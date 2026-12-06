@@ -4,7 +4,7 @@ The sequel to [Build Dangerous](../README.md): Inspector Thanos on holiday, swor
 
 ## Status
 
-**Milestone 4: the first four stops, the airport, the cruise ship, the hotel and the Pharaoh's Tomb, play from the title screen to the next-stop screen**, in both languages. Build Dangerous's engine, copied and changed; new title, text, people, trap tells and rooms. Runs in Caprice32 from disk as a CPC 464.
+**Milestone 5: the first five stops, the airport, the cruise ship, the hotel, the Pharaoh's Tomb and the ski resort, play from the title screen to the next-stop screen**, in both languages. Build Dangerous's engine, copied and changed; new title, text, people, trap tells and rooms. Runs in Caprice32 from disk as a CPC 464.
 
 | Stop | Rooms | |
 |---|---|---|
@@ -12,7 +12,7 @@ The sequel to [Build Dangerous](../README.md): Inspector Thanos on holiday, swor
 | 2. The *Unsinkable II* | 6 | Done |
 | 3. The All In Hotel | 6 | Done |
 | 4. The Pharaoh's Tomb | 6 | Done |
-| 5. The Avalanche | 6 | To do: also Mrs Eternia |
+| 5. The Avalanche | 6 | Done |
 | 6. The Grand Volcano | 8 | To do: also the policies, the cork, the twist and the real endings |
 
 Also to do: loading screen and tape, music, manuals, Windows and Linux packages.
@@ -36,6 +36,8 @@ Run from this directory. Needs rasm, iDSK, and Python with Pillow and z80. The t
 - **The conga line** (`src/conga.asm`, `tests/hotel.txt`; a building file with `conga`): drums, then three dancers along Thanos's floor. Caught, he goes to the end of it, and into the next room if there is one. A jump goes over them.
 - **The timeshare** (`hazard share <x> <row>`): a free gift that feels like a trap. Thirteen seconds of sales talk, and the gift is an ice cream, so an alibi. It needn't be touched for a postcard.
 - **The Pharaoh's curse** (`src/curse.asm`, `tests/tomb.txt`; a building file with `curse`): every 25-45 seconds, for six, left is right. The Pharaoh's own traps (`hazard spikes|boulder|blade <x> <row>`) feel like traps but are safe, and needn't be touched for a postcard: Thanos passed them in 1374 BC. Reading that brings the curse on for ten seconds. A round T on the wall gives them away.
+- **Mrs Eternia on skis** (`src/conga.asm`, `tests/ski.txt`; a building file with `skis`): the conga line with one dancer, three times as fast. She trips him up as she goes by, for half a hat; jump. At the same place, a trap going off brings an **avalanche** (`src/roll.asm`): a snowball along his floor.
+- **Ice** (`"` in room files, `src/player.asm`): he slides four cells on after he stops walking. Down stops him.
 - **Water slides**: the first game's escalators (`n` `N` down, `u` `U` up). At the hotel, one goes up.
 - **A stop's own outdoor scene and opening lines**: `outdoor <room>` and `intro` with four strings, in the building file. The ship is boarded from a quay.
 - **Baggage belts** (`>` and `<` in room files, `src/player.asm`, `tests/belt.txt`): floor that carries him along; quick to walk with, slow against.
@@ -47,10 +49,14 @@ Kept as they were, with new art and words: rooms, stairs, traps, the jump and th
 
 ## Memory
 
-The game loads at #0040 and must end below #A600. With four stops (and the test gallery) about 1.4K is free, and the text is packed (`pack_text` in `tools/cpcgfx.py`, `unpack_string` in `src/text.asm`: pairs of letters as one byte, in both languages). A stop of six rooms takes 3-4K in all, so **the Avalanche needs more room first**. #A600 is only a limit while loading: some 4K between the variables and the stack is never used. A packed file that unpacks itself over it at boot would free that, without loading stops separately.
+The file on the disk is the game packed (ZX0, 44K in 26K) with a small unpacker (`src/unpack.asm`): `RUN"RD` loads it below #A600, where AMSDOS lives, and in about a second it unpacks to #0040 and starts. `tools/checkpack.py` runs the unpacker at every build and checks what comes out. The tests run the unpacked game, `build/rd.bin`.
+
+The game may go up to #B800, where its variables are. With five stops (and the test gallery) 2.9K of that is free. The text is packed again (`pack_text` in `tools/cpcgfx.py`, `unpack_string` in `src/text.asm`), since it stays packed in memory. A stop of six rooms takes 3-4K, so **the Volcano, with its eight rooms and the endings, needs more**: the sprites' masks, stored more tightly, would give about 2K.
 
 ## Log
 
+- 2026-12-06: Milestone 5, the Avalanche. Seventeen test scripts, all passing; six runs of random keys there; the rink, and Mrs Eternia, seen in Caprice32 as a CPC 464.
+- 2026-12-06: The game packed, unpacking itself at boot, for 4.5K more room.
 - 2026-12-06: Milestone 4, the Pharaoh's Tomb. Fifteen test scripts, all passing; ten runs of random keys there; its first room seen in Caprice32 as a CPC 464.
 - 2026-12-06: Milestone 3, the All In Hotel. Thirteen test scripts, all passing; six runs of random keys there; the conga seen in Caprice32 as a CPC 464.
 - 2026-12-06: The text packed, for 4K more room.

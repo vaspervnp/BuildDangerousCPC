@@ -8,6 +8,8 @@ ESC_DELAY       equ 2           ; escalators are quicker than legs
 BELT_DELAY      equ 7           ; baggage belts: standing still,
 BELT_WITH       equ 2           ; walking along with one,
 BELT_AGAINST    equ 10          ; and against it
+ICE_CELLS       equ 4           ; cells he slides on over ice, once he stops walking,
+ICE_DELAY       equ 3           ; and frames for each
 JUMP_STEPS      equ 7           ; up 3, hang 1, down 3 - one cell per step, steerable
 HIT_STUN        equ 30          ; frames he reels after a thrown tool (workers.asm)
 
@@ -183,6 +185,7 @@ player_update:
 .redraw:
         ld (pl_duck),a
         xor a
+        ld (pl_slip),a          ; down is also how to stop
         jr .moved
 .standing:
         bit 2,c                 ; KEY_LEFT
@@ -195,6 +198,8 @@ player_update:
         call try_right
         ret nc
 .walked:
+        ld a,(ice_slide)        ; (on ice, he'll go on a bit)
+        ld (pl_slip),a
         xor a
         jr .pose
 .climbed:
@@ -217,11 +222,32 @@ player_update:
         call restore_2x2
         jp player_draw
 
-; Standing still: on a belt, it carries him, facing whichever way he was.
+; The test harness pokes this to 0 for scripts that stop dead.
+ice_slide:      db ICE_CELLS
+
+; Standing still: on a belt, it carries him, facing whichever way he was. On ice he slides on
+; the way he was going.
 belt_ride:
         ld a,(pl_belt)
         or a
         ret z
+        cp TILEF_ICE
+        jr nz,.belt
+        ld hl,pl_slip
+        ld a,(hl)
+        or a
+        ret z
+        dec (hl)
+        ld a,(pl_dir)
+        or a
+        push af
+        call z,try_right
+        pop af
+        jr z,.slid
+        call try_left
+.slid:  ld a,ICE_DELAY
+        jp player_update.moved
+.belt:  ld a,(pl_belt)
         ld b,a
         ld a,(pl_dir)
         ld (belt_dir),a
@@ -239,11 +265,15 @@ belt_ride:
 ; Out: A = frames until the next step: quicker along a belt, slower against it.
 belt_pace:
         ld a,(pl_belt)
+        cp TILEF_ICE
+        jr z,.plain
         rlca
         jr c,.left
         rlca
-        ld a,STEP_DELAY
-        ret nc                  ; plain floor (or stairs)
+        jr c,.right
+.plain: ld a,STEP_DELAY         ; plain floor (or stairs, or ice)
+        ret
+.right:
         ld a,(pl_dir)           ; running right: 0 with it, 1 against
         jr .pace
 .left:  ld a,(pl_dir)

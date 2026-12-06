@@ -23,7 +23,7 @@ SKIP = ('share', 'spikes', 'boulder', 'blade')     # no time for a timeshare, or
 
 # Tile flags (src/tiles.asm) by room character; out of the play area is solid.
 SOLID, CLIMB, STAIR_R, STAIR_L, ESC_UP, ESC_DOWN = 1, 2, 4, 8, 16, 32
-FLAGS = {'=': SOLID, '#': SOLID, '<': SOLID, '>': SOLID, '[': CLIMB, ']': CLIMB, '/': STAIR_R, '\\': STAIR_L,
+FLAGS = {'=': SOLID, '#': SOLID, '<': SOLID, '>': SOLID, '"': SOLID, '[': CLIMB, ']': CLIMB, '/': STAIR_R, '\\': STAIR_L,
          'u': STAIR_R | ESC_UP, 'U': STAIR_L | ESC_UP, 'n': STAIR_R | ESC_DOWN, 'N': STAIR_L | ESC_DOWN}
 
 # Costs in frames (game-loop iterations): a step is STEP_DELAY+1, a fall row FALL_DELAY+1.
@@ -338,6 +338,8 @@ def main(argv):
            "poke rolls_enabled 0",
            "poke conga_enabled 0",
            "poke curse_enabled 0",
+           "poke ice_slide 0",
+           "poke avalanche_enabled 0",
            f"pokew campaign_single+1 {b.label}",
            "pokew boot_campaign campaign_single",
            "run 5",

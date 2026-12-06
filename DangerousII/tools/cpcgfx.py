@@ -48,6 +48,10 @@ ROOM_LEGEND = {
     'H': 96, 'l': 97, '5': 98, '6': 99,         # column (top/shaft), a mummy's case (top/bottom)
     '7': 100, '8': 101, '9': 102, '0': 103,     # torch, souvenirs (2), pot
     'Y': 104, 'Q': 105, 'S': 106, '_': 107,     # spikes, boulder (but for its top left: a hazard)
+    '"': 108,                                   # ski resort: floor of ice
+    'Λ': 109, 'Π': 110, 'θ': 111, 'φ': 112,     # pine (top/bottom), snowman (top/bottom)
+    'ψ': 113, 'σ': 114,                         # skis on the wall, fireplace
+    'Γ': 115, 'Δ': 116, 'Ξ': 117, 'Σ': 118,     # cable car (2x2)
 }
 
 # Building palettes: hardware ink for pen 2 (walls, windows... and Thanos's suit).
@@ -333,13 +337,13 @@ def pacer(src, lines, line, who, floor, kind=1):
     return bytes((kind, xmin, feet - 1 + HUD_ROWS, xmin, xmax))
 
 
-SOLID_CHARS = '=#<>'
+SOLID_CHARS = '=#<>"'
 LADDER_CHARS = '[]'
 STAIR_DX = {'/': 1, '\\': -1}                 # stairs that can cross into the room above
 DIRS = ['left', 'right', 'up', 'down']
 OPPOSITE = {'left': 'right', 'right': 'left', 'up': 'down', 'down': 'up'}
 NO_EXIT = 255
-BUILDING_FLAGS = {'rolls': 1, 'conga': 2, 'curse': 4}       # BF_* in src/building.asm
+BUILDING_FLAGS = {'rolls': 1, 'conga': 2, 'curse': 4, 'skis': 8}       # BF_* in src/building.asm
 
 
 def parse_building(src):
@@ -358,6 +362,7 @@ def parse_building(src):
       rolls                  a ship: it rolls (src/roll.asm)
       conga                  there's a conga line about (src/conga.asm)
       curse                  a tomb, and cursed (src/curse.asm)
+      skis                   Mrs Eternia on skis (src/conga.asm), and avalanches (src/roll.asm)
       palette <name>         wall colour (pen 2): skyblue (default), green, mauve, cyan, paleblue,
                              magenta, sand
       caption <type> <STRING_ID>   this building's own caption for that trap

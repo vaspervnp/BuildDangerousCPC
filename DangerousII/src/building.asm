@@ -21,6 +21,7 @@ MISS_BORDER_FRAMES equ 12
 BF_ROLLS        equ 1           ; a ship (roll.asm)
 BF_CONGA        equ 2           ; there's a conga line (conga.asm)
 BF_CURSE        equ 4           ; it's cursed (curse.asm)
+BF_SKIS         equ 8           ; Mrs Eternia skis (conga.asm), and noise starts avalanches (roll.asm)
 
 NO_EXIT         equ #ff
 EXIT_LEFT       equ 0

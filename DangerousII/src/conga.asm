@@ -4,18 +4,22 @@
 ; from, and out at the other. If they catch him he goes where they go: to the end of the
 ; floor, and into the next room if there is one (PS_CONGA). A jump takes him over them, and
 ; on the stairs he's out of their way. They only dance where the floor goes all the way.
+;
+; At the ski resort (building file: skis) it's Mrs Eternia instead, on her own and a good deal
+; faster. She trips him up with her stick as she goes by: half a hat. She doesn't stop.
 
 CONGA_GAP       equ 600             ; frames between congas, plus up to 255
 CONGA_WARN      equ 75              ; drums before they appear
 CONGA_DRUM      equ 8               ; frames between drumbeats then
 CONGA_PACE      equ 6               ; frames per step
+SKIS_PACE       equ 2               ; Mrs Eternia's
 CONGA_LEN       equ 3
 
 CG_COMING       equ 1               ; cg_on
 CG_DANCING      equ 2
 
 ; The test harness pokes this to 0 for scripts written without it.
-conga_enabled:  db 1
+conga_enabled:  db BF_CONGA+BF_SKIS
 
 ; The last dancer first: pairs of frames
 conga_frames:
@@ -52,7 +56,6 @@ conga_schedule:
 ; Every play frame. Waits for traps and calls; in the siesta they doze off mid-step.
 conga_update:
         ld a,(conga_enabled)
-        add a,a                 ; BF_CONGA
         ld hl,bld_flags
         and (hl)
         ret z
@@ -80,8 +83,11 @@ conga_update:
         ld (cg_on),a
         ld a,CONGA_WARN
         ld (cg_step),a
+        call skis_here
         ld a,STR_CONGA
-        jp caption_show
+        jr z,.who
+        ld a,STR_SKIS
+.who:   jp caption_show
 .coming:
         ld hl,cg_step
         dec (hl)
@@ -93,6 +99,8 @@ conga_update:
 .start: inc (hl)                ; the first step next frame
         ld a,CG_DANCING
         ld (cg_on),a
+        xor a
+        ld (cg_tripped),a
         ld hl,(cg_min)          ; L = min, H = max
         ld a,(pl_x)
         cp MAP_W/2
@@ -121,15 +129,36 @@ conga_dance:
         call conga_each
         ld a,(cg_hit)
         or a
-        jr nz,conga_caught
+        jr z,.missed
+        call skis_here
+        jr z,conga_caught
+        ld hl,cg_tripped        ; once a run
+        ld a,(hl)
+        ld (hl),1
+        or a
+        call z,skis_trip
 .missed:
         ld hl,cg_step
         dec (hl)
         ret nz
+        call skis_here
         ld (hl),CONGA_PACE
-        call conga_move
+        jr z,.pace
+        ld (hl),SKIS_PACE
+.pace:  call conga_move
         jp z,conga_schedule     ; off they've gone
         jp player_draw
+
+; Out: NZ if it's Mrs Eternia. Preserves HL.
+skis_here:
+        ld a,(bld_flags)
+        and BF_SKIS
+        ret
+
+skis_trip:
+        call pl_hurt
+        ld a,STR_SKIS_HIT
+        jp caption_show
 
 conga_caught:
         call sense_hide
@@ -210,7 +239,10 @@ conga_each:
         ld (.call+1),hl
         ld a,(cg_x)
         ld e,a
+        call skis_here
         ld bc,CONGA_LEN*256     ; C = how many
+        jr z,.one
+        ld b,1
 .one:   call conga_inside
         jr c,.off
         inc c
@@ -249,6 +281,16 @@ conga_erase     equ restore_2x2
 
 conga_draw:
         push de
+        ld b,a
+        call skis_here
+        ld a,b
+        jr z,.dancer
+        ld a,(cg_dx)            ; to the right, or the left
+        rlca
+        and 1
+        add a,AF_ETERNIA
+        jr .frame
+.dancer:
         ld e,a
         ld d,0
         ld hl,conga_frames-1
@@ -256,7 +298,7 @@ conga_draw:
         ld a,(cg_beat)
         and 1
         add a,(hl)
-        call frame_addr
+.frame: call frame_addr
         pop de
         jp draw_sprite16
 
@@ -270,8 +312,11 @@ conga_touch:
         ld (cg_hit),a
         ret
 
-; One, two, three, hey!
+; One, two, three, hey! Or swish.
 conga_beat:
+        call skis_here
+        ld hl,sfx_skis
+        jr nz,.play
         ld hl,cg_beat
         inc (hl)
         ld a,(hl)

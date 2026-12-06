@@ -1,9 +1,10 @@
 ; Dangerous II: Relax Dangerous - Amstrad CPC (64K), Mode 1
-; Build Dangerous's engine, on holiday. Loaded at #0040, as low as memory goes (disk:
-; RUN"RD), then takes over the machine: firmware and ROMs off. Below #0040 are the Z80's
+; Build Dangerous's engine, on holiday. Unpacked to #0040, as low as memory goes (disk: RUN"RD;
+; src/unpack.asm), then takes over the machine: firmware and ROMs off. Below #0040 are the Z80's
 ; restart addresses (#0038 is ours: the interrupt handler).
 
 LOAD_ADDR       equ #0040
+VARS_ADDR       equ #b800
         org LOAD_ADDR
 
 start:
@@ -115,10 +116,12 @@ boot_campaign:  dw campaign_main   ; the test harness pokes this to play other c
         include "build/bld_ship.asm"
         include "build/bld_hotel.asm"
         include "build/bld_tomb.asm"
+        include "build/bld_ski.asm"
         include "build/bld_gallery.asm"
         include "build/room_outdoor.asm"
         include "build/room_outdoor_ship.asm"
         include "build/room_outdoor_tomb.asm"
+        include "build/room_outdoor_ski.asm"
         include "build/title.asm"
 
 ; ---------------------------------------------------------------- assets
@@ -131,15 +134,15 @@ people_gfx:     incbin "build/people.bin"
 lakis_gfx:      incbin "build/lakis.bin"
 
 code_end:
-        assert code_end < #a600, "binary overlaps AMSDOS/firmware workspace at load time"
+        assert code_end <= VARS_ADDR, "the game runs into its variables"
 
 ; ---------------------------------------------------------------- variables
-; Above the loaded binary, in what was AMSDOS/firmware workspace (unused once the
-; firmware is off); not part of the file. Boot zeroes them. The stack grows down from #C000.
+; Between the game and the stack; not part of the file. Boot zeroes them. The stack grows
+; down from #C000.
         nocode
-        org #a600
+        org VARS_ADDR
 vars_start:
         include "vars.asm"
 vars_end:
         code
-        assert vars_end < #bc00, "variables run into the stack"
+        assert vars_end < #be00, "variables run into the stack"

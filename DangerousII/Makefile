@@ -5,14 +5,14 @@ IDSK ?= iDSK
 PY   ?= python3
 B    := build
 
-BUILDINGS := airport ship hotel tomb gallery
-CAMPAIGN  := airport ship hotel tomb
-OUTDOORS  := outdoor outdoor_ship outdoor_tomb
+BUILDINGS := airport ship hotel tomb ski gallery
+CAMPAIGN  := airport ship hotel tomb ski
+OUTDOORS  := outdoor outdoor_ship outdoor_tomb outdoor_ski
 ROUTES    := $(CAMPAIGN:%=tests/route_%.txt)
 ASSETS := $(B)/tiles.bin $(B)/font.bin $(B)/thanos.bin $(B)/vignettes.bin \
           $(B)/hazards.bin $(B)/people.bin $(B)/lakis.bin $(B)/strings.asm $(B)/title.asm \
           $(OUTDOORS:%=$(B)/room_%.asm) $(BUILDINGS:%=$(B)/bld_%.asm)
-SRC    := $(wildcard src/*.asm)
+SRC    := $(filter-out src/unpack.asm,$(wildcard src/*.asm))
 GFX    := $(PY) tools/cpcgfx.py
 
 all: $(B)/rd.dsk
@@ -54,11 +54,17 @@ $(B)/bld_%.asm: assets/buildings/%.txt $(wildcard assets/rooms/*.txt) tools/cpcg
 $(B)/rd.bin: $(SRC) $(ASSETS)
 	$(RASM) src/main.asm -I. -ob $@ -os $(B)/rd.sym -s -sl
 
+# The file on the disk: the game packed, and what unpacks it.
+$(B)/disk/rd.bin: $(B)/rd.bin src/unpack.asm tools/checkpack.py
+	mkdir -p $(B)/disk
+	$(RASM) src/unpack.asm -I. -ob $@ -wc
+	$(PY) tools/checkpack.py $@ $(B)/rd.bin
+
 # The disk: RUN"RD.
-$(B)/rd.dsk: $(B)/rd.bin
+$(B)/rd.dsk: $(B)/disk/rd.bin
 	rm -f $@
 	$(IDSK) $@ -n
-	$(IDSK) $@ -i $(B)/rd.bin -t 1 -c 0040 -e 0040
+	$(IDSK) $@ -i $< -t 1 -c 0040 -e 0040
 
 # A planned clean run through each stop (tools/route.py), run by `make test`.
 tests/route_%.txt: assets/buildings/%.txt $(wildcard assets/rooms/*.txt) tools/route.py tools/cpcgfx.py

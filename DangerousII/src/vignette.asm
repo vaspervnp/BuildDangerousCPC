@@ -572,6 +572,8 @@ vig_update:
         ld a,PS_WALK
         ld (pl_state),a
         call player_draw
+        ld ix,(vig_hazard)
+        call avalanche
         jp work_outcome
 
 ; Restore the background where the last vignette frame and its particles were drawn.

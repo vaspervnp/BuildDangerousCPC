@@ -133,6 +133,27 @@ TASHA_ANGRY = over(TASHA, {0: 'W..............W', 1: '.W............W.', 2: 'W..
                            10: '...WB......BW...'})
 
 
+# Mrs Eternia, on skis, to the right. Nobody has ever seen her stop.
+ETERNIA = grid("""
+.....WW.........
+....WWWW........
+...WWWWWW.......
+....WOOOO.......
+....WKKOKK......
+....OOOOOOO.....
+.....OOWO.......
+...BBBBBB.......
+..BBWBBBBB......
+..BBBWBBBOOWWWWW
+..BBBBWBBBOO...W
+..BBBBBBBB.....W
+..KBBBBBBBK.....
+....WW..WW......
+O...WW..WW....OO
+OOOOOOOOOOOOOOO.
+""")
+
+
 def people():
     c = sheet('people', 16)
     for i in range(4):      # Don Mustachio: the owner, a boater and a moustache
@@ -149,6 +170,7 @@ def people():
     assert len(c) == 17
     # 17 Tasha angry, 18-19 walking right, 20-21 left: pairs start on even AF_* numbers
     c += [TASHA_ANGRY, TASHA, TASHA_STEP, mirror(TASHA), mirror(TASHA_STEP)]
+    c += [ETERNIA, mirror(ETERNIA)]     # 22-23
     save('people', c, 16)
 
 
@@ -211,7 +233,9 @@ def hazards():
     old = []
     for t in (SPIKES, BOULDER[0].replace('K', '.'), "...WW... ...WW... WO.WW.OW WOOWWOOW WWOOOOWW .WWOOWW. ..WWWW.. ........"):
         old += [grid(t), passed]
-    save('hazards', c[:26] + alibi + thrown + c[32:] + barrel + gift + old, 8)
+    snowball = [grid("..WWWW.. .WWWWBW. WWWWWWWW WBWWWWWW WWWWWWBW WWWWWBBW .WWBWWW. ..WWWW.."),
+                grid("..WWWW.. .WWBWWW. WWWWWWBW WWWWWWWW WBWWWWWW WBBWWWWW .WWWWBW. ..WWWW..")]
+    save('hazards', c[:26] + alibi + thrown + c[32:] + barrel + gift + old + snowball, 8)
 
 
 SPIKES = "...W.... ...W...W ..WWW..W ..WBW.WW ..WBW.WB .WWBWWWB .WBBBWBB WWBBBWBB"
@@ -320,6 +344,19 @@ def tiles():
         "KKKKKKKK KKOOKKKK KBOKOKKK KBOOOKKK KKBOOOOO WWWWWWWW KKKKKKKK KKKKKKKK",      # 102 9 ... sphinxes
         "KKOOOOKK KKKOOKKK KOOOOOOK OKBWBWKO OOOOOOOO KOBBBBOK KKOOOOKK KKKOOKKK")]     # 103 0 pot
     c += [grid(SPIKES.replace('.', 'K'))] + [grid(t) for t in BOULDER[1:]]      # 104 Y, 105 Q 106 S 107 _ boulder
+    car = grid("""KKKKKKKWWKKKKKKK KKKKKKKWWKKKKKKK KKKKKKWWWWKKKKKK KKWWWWWWWWWWWWKK
+                  KOOOOOOOOOOOOOOK OOOOOOOOOOOOOOOO OBBBBWBBBBWBBBBO OBBBWWBBBWWBBBWO
+                  OBBWBWBBWBWBBWBO OBWBBWBWBBWBWBBO OBBBBWBBBBWBBBBO OOOOOOOOOOOOOOOO
+                  OWWWWWWWWWWWWWWO OOOOOOOOOOOOOOOO KOOOOOOOOOOOOOOK KKKKKKKKKKKKKKKK""")
+    c += [grid(t) for t in (
+        "WWWWWWWW WWWWWWWW BWWBBWWB BBBBBBBB BBWBBBBB BBBBBBWB BWBBBBBB BBBBBBBB",      # 108 " ice
+        "KKKWWKKK KKKWWKKK KKWBBWKK KKBBBBKK KWWBBWWK KBBBBBBK KKWBBWKK KWBBBBWK",      # 109 Λ pine
+        "WBBBBBBW KBBBBBBK KWWBBWWK WWBBBBWW BBBBBBBB KKKOOKKK KKKOOKKK KKWOOWKK",      # 110 Π
+        "KKKKKKKK KKOOOOKK KKOOOOKK KOOOOOOK KKWKWKKK KKWWOOOK KKWWWWKK KOOOOOOK",      # 111 θ snowman
+        "KKWWWOKK KWWKWOKK WWWWWWWK WWWKWWWK WWWWWWWK KWWWWWKK BWWWWWBK KBBBBBKK",      # 112 φ
+        "KWKKKKWK KOKKKKOK KOKKKKOK KKOKKOKK KKKOOKKK KKKOOKKK KKOKKOKK KOKKKKOK",      # 113 ψ skis
+        "WWWWWWWW BKBBBBKB WWWWWWWW BKKOKKKB WKOOKOKW BKOWOOKB WOOWWOOW BOWWWWOB")]     # 114 σ fireplace
+    c += [[r[x:x + 8] for r in car[y:y + 8]] for y in (0, 8) for x in (0, 8)]     # 115-118 Γ Δ Ξ Σ cable car
     save('tiles', c, 8)
 
 

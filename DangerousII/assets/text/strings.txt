@@ -39,6 +39,18 @@ CAP_TO_POISON | A Cleopatra. I asked for no asp. | Ένα Κλεοπάτρα. Τ
 CAP_TO_SUCK | The Pharaoh's throne. It flushes. | Ο θρόνος του Φαραώ. Έχει καζανάκι.
 CAP_TO_CUT | Pharaoh's deckchair. Still folds. | Η ξαπλώστρα του Φαραώ. Διπλώνει ακόμα.
 CAP_TO_CATAPULT | Express to the afterlife. Return. | Εξπρές για τον άλλο κόσμο. Μ' επιστροφή.
+CAP_AV_ZAP | Heated ski boots. 380 volts a foot. | Θερμαινόμενες μπότες. 380 βολτ η μία.
+CAP_AV_BITE | I stroked the rug. It was a yeti. | Χάιδεψα το χαλί. Ήταν γέτι.
+CAP_AV_DROWN | Ice fishing. The fish won. | Ψάρεμα στον πάγο. Κέρδισε το ψάρι.
+CAP_AV_HEAD | A coconut at 2000 metres. Deep frozen. | Καρύδα στα 2000 μέτρα. Κατεψυγμένη.
+CAP_AV_IMPALE | Icicle massage. I got the point. | Μασάζ με σταλακτίτες. Έπιασα το νόημα.
+CAP_AV_SQUASH | The snow plough. I'm a piste now. | Το εκχιονιστικό. Τώρα είμαι πίστα.
+CAP_AV_FIRE | Sauna. Rare, medium, Thanos. | Σάουνα. Σενιάν, μέτριος, Θάνος.
+CAP_AV_ICE | Cryotherapy. I feel 600 again. | Κρυοθεραπεία. Νιώθω πάλι 600.
+CAP_AV_POISON | Fondue. The cheese ate first. | Φοντί. Πρώτο έφαγε το τυρί.
+CAP_AV_SUCK | Toilet with a view. From underneath. | Τουαλέτα με θέα. Από κάτω.
+CAP_AV_CUT | The chairlift folds away at the top. | Το τελεσιέζ διπλώνει στην κορυφή.
+CAP_AV_CATAPULT | Ski jump. A new record. No skis. | Άλμα με σκι. Ρεκόρ. Χωρίς σκι.
 CAP_SPIKES | It says: Inspected. T. 1374 BC. | Γράφει: Ελέγχθηκε. Θ. 1374 π.Χ.
 CAP_BOULDER | It says: Boulder rolls nicely. T. | Γράφει: Ο βράχος κυλάει ωραία. Θ.
 CAP_BLADE | It says: Blade too sharp. Passed. T. | Γράφει: Λεπίδα κοφτερή. Εγκρίνεται. Θ.
@@ -91,6 +103,11 @@ BLD_TO_1 | Open daily! Curse: except Mondays. | Ανοιχτά! Κατάρα: ε
 BLD_TO_2 | Today? Tuesday. It's always Tuesday. | Σήμερα; Τρίτη. Πάντα Τρίτη είναι.
 BLD_TO_3 | Tasha: That mummy looks like my mother. | Τασία: Η μούμια μοιάζει στη μαμά μου.
 BLD_TO_4 | Thanos: No. The mummy is smiling. | Θάνος: Όχι. Η μούμια χαμογελάει.
+BLD_AV_SIGN | The Avalanche | Η Χιονοστιβάδα
+BLD_AV_1 | The Avalanche! Daily, at three sharp. | Η Χιονοστιβάδα! Κάθε μέρα, στις τρεις.
+BLD_AV_2 | Until then, please: not a sound. | Ως τότε, παρακαλώ: όχι θόρυβο.
+BLD_AV_3 | Tasha: Look, mother came! On skis! | Τασία: Να κι η μαμά! Με τα σκι!
+BLD_AV_4 | Thanos: Does she stop? Tasha: Never. | Θάνος: Σταματάει; Τασία: Ποτέ.
 TITLE_TAG | Immortal. Unimpressed. On holiday. | Αθάνατος. Ασυγκίνητος. Σε άδεια.
 TITLE_START | Press fire to start | Πατήστε fire για να ξεκινήσετε
 TITLE_LANG | L: Ελληνικά | L: English
@@ -106,8 +123,8 @@ OVER_TIME2 | They were insured. That was the plan. | Ήταν ασφαλισμέ
 OVER_HATS1 | Tasha has gone back to her mother. | Η Τασία γύρισε στη μητέρα της.
 OVER_HATS2 | Room 12, across the hall. | Δωμάτιο 12, απέναντι.
 END_BIG | Checked out | Τσεκ άουτ
-END_PLAIN1 | Next stop: the Avalanche ski resort. | Επόμενη στάση: Χιονοδρομικό Χιονοστιβάδα
-END_PLAIN2 | The name is also the programme. | Το όνομα είναι και το πρόγραμμα.
+END_PLAIN1 | Last stop: the Grand Volcano. | Τελευταία στάση: Μέγα Ηφαίστειο.
+END_PLAIN2 | Crater views. From the inside. | Θέα στον κρατήρα. Από μέσα.
 PHONE_RING | Ring ring! It's Lakis, from work. | Ντριν ντριν! Ο Λάκης, απ' τη δουλειά.
 PHONE_END_GOOD | Call over. Lakis: in one piece. | Τέλος κλήσης. Λάκης: ολόκληρος.
 PHONE_END_BAD | Call over. Lakis: in bandages. | Τέλος κλήσης. Λάκης: με επιδέσμους.
@@ -194,6 +211,9 @@ ROLL_L | Captain: Hard to port! Or sherry! Hic! | Καπετάνιος: Όλο �
 CONGA | Here comes the conga! Jump, or join in. | Έρχεται τρενάκι χορού! Πήδα ή μπες!
 CONGA_IN1 | Thanos: I'm not dancing. I'm queueing. | Θάνος: Δεν χορεύω. Περιμένω στην ουρά.
 CONGA_IN2 | Thanos: My hips have not been inspected. | Θάνος: Η μέση μου δεν έχει ελεγχθεί.
+SKIS | Swish... Mother-in-law, on skis! Jump! | Φσσσ... Η πεθερά με τα σκι! Πήδα!
+SKIS_HIT | Mrs Eternia: Mind out, child! | Κα Αιωνία: Άκρη, παιδάκι μου!
+AVALANCHE | Too loud! Here comes the snow. Jump! | Πολύς θόρυβος! Έρχεται χιόνι. Πήδα!
 OWNER_REARM | Don Mustachio: It's traditional! | Δον Μουστάκιο: Είναι παραδοσιακό!
 TASHA_HERE | Flip, flop... It's Tasha. Look idle. | Φλιπ, φλοπ... Η Τασία. Κάνε τον αδιάφορο
 TASHA_SELFIE | Tasha: I saw the selfie. There you are! | Τασία: Είδα τη σέλφι. Εδώ είσαι!

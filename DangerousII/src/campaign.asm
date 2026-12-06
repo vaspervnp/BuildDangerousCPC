@@ -13,9 +13,9 @@ GS_END          equ 5
 ENERGY_REFILL   equ 6           ; 3 hats between buildings
 
 ; db building count, then dw building per building
-campaign_main:                  ; so far: the first four
-        db 4
-        dw bld_airport, bld_ship, bld_hotel, bld_tomb
+campaign_main:                  ; so far: the first five
+        db 5
+        dw bld_airport, bld_ship, bld_hotel, bld_tomb, bld_ski
 ; for the test harness (pokew boot_campaign ...)
 campaign_gallery:
         db 1

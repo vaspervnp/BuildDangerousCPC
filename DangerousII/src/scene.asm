@@ -56,6 +56,7 @@ AF_MAN          equ 14
 AF_KID          equ 16
 AF_NEPHEW       equ 18              ; Bambis (nephew.asm): walk A, walk B, selfie
 AF_NEPHEW_SELFIE equ 20
+AF_ETERNIA      equ AF_PEOPLE+22    ; Mrs Eternia on skis: right, left
 AF_VIGNETTE     equ 64
 AF_UPSIDE_DOWN  equ AF_VIGNETTE+VF_UPSIDE_DOWN
 

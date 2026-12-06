@@ -48,7 +48,9 @@ TILE_BANDAGE    equ 73          ; on Lakis's portrait
 ; 88-92 the hotel: sunbed and towel (2), a dish, parasol (top/bottom)
 ; 93-107 the tomb: hieroglyphs (2), "Inspected. T.", column (2), mummy's case (2), torch,
 ; souvenirs (2), pot, spikes, boulder (3)
-TILE_COUNT      equ 108
+TILE_ICE        equ 108         ; floor he slides along
+; 109-118 the ski resort: pine (2), snowman (2), skis, fireplace, cable car (2x2)
+TILE_COUNT      equ 119
 
 TILEF_SOLID     equ 1
 TILEF_CLIMB     equ 2           ; ladder
@@ -58,6 +60,7 @@ TILEF_ESC_UP    equ 16          ; with a STAIR_* bit: an escalator running up
 TILEF_ESC_DOWN  equ 32          ; ... or down
 TILEF_BELT_R    equ 64          ; with SOLID: a belt running right
 TILEF_BELT_L    equ 128         ; ... or left
+TILEF_ICE       equ TILEF_BELT_R+TILEF_BELT_L ; ... or both: ice
 
 tile_flags:
         db 0                    ; BLACK
@@ -98,5 +101,7 @@ tile_flags:
         ds 14,0                 ; aboard ship
         ds 5,0                  ; the hotel
         ds 15,0                 ; the tomb
+        db TILEF_SOLID+TILEF_ICE
+        ds 10,0                 ; the ski resort
 tile_flags_end:
         assert tile_flags_end-tile_flags == TILE_COUNT, "one tile_flags entry per tile"

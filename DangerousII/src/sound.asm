@@ -489,6 +489,8 @@ sfx_powerdown:  db 30 : dw 120 : db 12, 0, #2d     ; the hum of everything, dyin
 sfx_roll:       db 25 : dw 700 : db 6, 0, #1c    ; timbers
                 db 25 : dw 850 : db -5, 0, #1b
                 db 0
+sfx_skis:       db 3 : dw 0 : db 0, 3, #0a      ; Mrs Eternia: swish
+                db 0
 sfx_drum:       db 4 : dw 380 : db 20, 0, #1d   ; the conga: one, two, three...
                 db 0
 sfx_hey:        db 2 : dw 0 : db 0, 4, #0d      ; ...hey!

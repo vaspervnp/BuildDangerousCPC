@@ -10,6 +10,7 @@ ROLL_GAP        equ 700             ; frames between rolls, plus up to 511
 ROLL_LEN        equ 200
 ROLL_AT         equ 170             ; with this many frames to go, here it comes
 LOOSE_GFX       equ 42              ; hazard sheet: a barrel, two spin frames
+SNOW_GFX        equ 52              ; or a snowball
 LOOSE_SPEED     equ 3
 R2_LEVEL        equ 46              ; CRTC register 2, as the firmware leaves it
 
@@ -106,8 +107,37 @@ roll_picture:
         out (c),a
         ret
 
+; At the ski resort, a trap going off is noise enough to start an avalanche: a snowball along
+; his floor. In: IX = the trap that just went off.
+avalanche_enabled: db BF_SKIS           ; (the test harness pokes 0)
+
+avalanche:
+        ld a,(avalanche_enabled)
+        ld hl,bld_flags
+        and (hl)
+        ret z
+        ld a,(ix+HZ_TYPE)
+        cp HZ_EVIDENCE          ; picking things up is quiet
+        ret nc
+        call rand               ; from either side
+        ld b,a
+        ld a,SNOW_GFX
+        call loose_start
+        ld a,(pj_on)
+        or a
+        ret z
+        ld hl,sfx_roll
+        call sfx_play
+        ld a,STR_AVALANCHE
+        jp caption_show
+
 ; Something comes loose at the high side, on his floor, if nothing is flying already.
 roll_loose:
+        ld a,(roll_dir)
+        ld b,a
+        ld a,LOOSE_GFX
+loose_start:                    ; A = what: its sprite; B bit 7: from the right
+        ld (loose_what),a
         call on_floor           ; he's on the stairs, a ladder, or in the air: missed him
         ld hl,pl_jump
         or (hl)
@@ -120,9 +150,8 @@ roll_loose:
         ld d,a
         ld e,0
         ld c,1
-        ld a,(roll_dir)
-        rlca                    ; TILEF_BELT_L: from the right
-        jr nc,.find
+        bit 7,b                 ; (TILEF_BELT_L is)
+        jr z,.find
         ld e,MAP_W-1
         ld c,-1
 .find:  call flags_at           ; in from the wall, if there is one
@@ -144,7 +173,7 @@ roll_loose:
         ld (pj_x),a
         ld a,c
         ld (pj_dx),a
-        ld a,LOOSE_GFX
+        ld a,(loose_what)
         ld (pj_gfx),a
         ld a,LOOSE_SPEED
         ld (pj_speed),a

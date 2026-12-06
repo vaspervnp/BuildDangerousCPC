@@ -369,6 +369,8 @@ pj_enter:
 pl_hit:
         xor a
         ld (pj_on),a
+pl_hurt:
+        xor a
         ld (pl_jump),a          ; knocked out of a jump: he drops when he comes to
         ld hl,sfx_bonk
         call sfx_play

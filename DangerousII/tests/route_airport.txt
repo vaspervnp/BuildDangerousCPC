@@ -9,6 +9,8 @@ poke siestas_enabled 0
 poke rolls_enabled 0
 poke conga_enabled 0
 poke curse_enabled 0
+poke ice_slide 0
+poke avalanche_enabled 0
 pokew campaign_single+1 bld_airport
 pokew boot_campaign campaign_single
 run 5
