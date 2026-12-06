@@ -1,0 +1,158 @@
+; ID | English | Greek
+; Capitals only (lower case is folded, Greek accents are dropped). Max 40 characters;
+; 31 in phone lines, 29 in phone answers, 18 on a building's sign.
+; The trap captions are Thanos's excuses to Tasha.
+CAP_ZAP | A 380 volt jacuzzi. Most relaxing. | Τζακούζι στα 380 βολτ. Χαλαρωτικό.
+CAP_BITE | The shrimp was fresh. Very fresh. | Η γαρίδα ήταν φρέσκια. Πολύ φρέσκια.
+CAP_DROWN | I let some air in. It was the sea. | Άνοιξα να μπει αέρας. Μπήκε θάλασσα.
+CAP_HEAD | A coconut. Well, a bowling ball. | Καρύδα. Βασικά, μπάλα του μπόουλινγκ.
+CAP_CUT | The deckchair folded. So did I. | Δίπλωσε η ξαπλώστρα. Κι εγώ μαζί.
+CAP_IMPALE | Acupuncture. With sea urchins. | Βελονισμός. Με αχινούς.
+CAP_SQUASH | I now count as hand luggage. | Τώρα χωράω στις χειραποσκευές.
+CAP_FIRE | Sunbed with no off switch. I tanned. | Σολάριουμ χωρίς διακόπτη. Μαύρισα.
+CAP_ICE | Air con: either off or Antarctica. | Κλιματισμός: κλειστό ή Ανταρκτική.
+CAP_POISON | The welcome drink said goodbye. | Ποτό καλωσορίσματος. Αντίο έλεγε.
+CAP_SUCK | I flushed. It flushed back. | Τράβηξα το καζανάκι. Με τράβηξε κι αυτό.
+CAP_CATAPULT | The water slide goes uphill. | Η νεροτσουλήθρα ήταν ανηφορική.
+CAP_EVIDENCE | Life insurance. For every one of us. | Ασφάλεια ζωής. Για όλους μας.
+CAP_ALIBI | An ice cream. Now I'm on holiday. | Ένα παγωτό. Τώρα κάνω διακοπές.
+CAP_AP_ZAP | Just charging. My phone, and me. | Φόρτιζα. Το κινητό, κι εμένα.
+CAP_AP_BITE | Customs ferret. I declared nothing. | Κουνάβι τελωνείου. Δεν δήλωσα τίποτα.
+MARK_SAFE | Postcard sent. Lovely. And safe. | Έφυγε η κάρτα. Ωραία εδώ. Κι ασφαλή.
+MARK_MISS | Miss! The tourists will find it first. | Αστοχία! Θα το βρουν οι τουρίστες.
+MARK_ALREADY | One postcard per room. Stamps cost. | Μία κάρτα ανά δωμάτιο. Κοστίζουν.
+EXIT_LOCKED | Can't go. I still owe some postcards. | Δεν φεύγω. Χρωστάω κι άλλες κάρτες.
+EXIT_DONE | All postcards sent. | Στάλθηκαν όλες οι κάρτες.
+OUT_TIMEUP | The glass is empty! | Άδειασε το ποτήρι!
+OUT_DELAY | Don Mustachio pours another round. | Ο Δον Μουστάκιο κερνάει άλλον έναν.
+OUT_RIBBON | The tourists go in. All of them. | Οι τουρίστες μπαίνουν. Όλοι.
+OUT_FIRED | Holiday over. | Τέλος οι διακοπές.
+OUT_NOENERGY | Tasha's patience: 313 years, and gone. | Υπομονή Τασίας: 313 χρόνια. Τέλος.
+OUT_CLEAN | Not one miss. Practically a holiday. | Καμία αστοχία. Σχεδόν διακοπές.
+OUT_GOOD | A few misses. Nobody noticed. | Λίγες αστοχίες. Κανείς δεν κατάλαβε.
+OUT_BARELY | They survived. Barely. | Τη γλίτωσαν. Με το ζόρι.
+LBL_MISSES | Misses | Αστοχίες
+LBL_TIME | Drink bonus | Μπόνους ποτού
+LBL_ENERGY | Hat bonus | Μπόνους καπέλων
+LBL_CLEAN | Clean sweep | Καθαρή σάρωση
+LBL_SCORE | Score | Βαθμολογία
+PRESS_FIRE | Press fire | Πατήστε fire
+INTRO_2 | A welcome drink? Sign here. And here. | Ένα ποτό; Υπογράψτε εδώ. Κι εδώ.
+INTRO_3 | Tasha: You promised, Thanos. No work! | Τασία: Υποσχέθηκες, Θάνο. Όχι δουλειά!
+INTRO_4 | Thanos: No work. Just a look around. | Θάνος: Όχι δουλειά. Μια ματιά μόνο.
+OUTRO_WIN1 | Thanos: All safe. I mean, all lovely. | Θάνος: Ασφαλή. Θέλω να πω, υπέροχα.
+OUTRO_WIN2 | The tourists will never know. | Οι τουρίστες δεν θα το μάθουν ποτέ.
+OUTRO_DELAY1 | Thanos: Not yet. I like the view. | Θάνος: Όχι ακόμα. Μ' αρέσει η θέα.
+OUTRO_DELAY2 | Another drink. Another signature. | Άλλο ένα ποτό. Άλλη μία υπογραφή.
+OUTRO_LATE1 | Drinks are over! In you go! | Τέλος τα ποτά! Περάστε μέσα!
+OUTRO_LATE2 | Somebody will try the shrimp. | Κάποιος θα δοκιμάσει τη γαρίδα.
+OUTRO_HURT1 | Tasha: I'm going to my mother! | Τασία: Πάω στη μητέρα μου!
+BLD_AP_SIGN | Nowhere Airport | Α/Δ Κάτω Ραχούλας
+BLD_AP_WELCOME | Welcome to Eternal Rest Tours! | Καλώς ήρθατε στην Αιωνία Ανάπαυση!
+TITLE_TAG | Immortal. Unimpressed. On holiday. | Αθάνατος. Ασυγκίνητος. Σε άδεια.
+TITLE_START | Press fire to start | Πατήστε fire για να ξεκινήσετε
+TITLE_LANG | L: Ελληνικά | L: English
+TITLE_KEYS1 | Move: cursor keys or Q A O P | Κίνηση: βελάκια ή Q A O P
+TITLE_KEYS2 | Space: trap  M: postcard  ESC: pause | Space: παγίδα  M: κάρτα  ESC: παύση
+TITLE_KEYS3 | Up at the exit door: leave | Πάνω στην έξοδο: αποχώρηση
+TITLE_CREDIT | REVIVE8BIT - 2026 - VASPER | REVIVE8BIT - 2026 - VASPER
+LBL_HISCORE | Hi-score | Ρεκόρ
+LBL_FINAL | Final score | Τελικό σκορ
+OVER_BIG | Sent home | Επιστροφή
+OVER_TIME1 | The tour went ahead without him. | Η ξενάγηση έγινε χωρίς αυτόν.
+OVER_TIME2 | They were insured. That was the plan. | Ήταν ασφαλισμένοι. Αυτό ήταν το σχέδιο.
+OVER_HATS1 | Tasha has gone back to her mother. | Η Τασία γύρισε στη μητέρα της.
+OVER_HATS2 | Room 12, across the hall. | Δωμάτιο 12, απέναντι.
+END_BIG | All aboard | Επιβίβαση
+END_PLAIN1 | Next stop: the good ship Unsinkable II. | Επόμενη στάση: το πλοίο Αβύθιστο II.
+END_PLAIN2 | Nobody talks about Unsinkable I. | Για το Αβύθιστο I δεν μιλάει κανείς.
+PHONE_RING | Ring ring! It's Lakis, from work. | Ντριν ντριν! Ο Λάκης, απ' τη δουλειά.
+PHONE_END_GOOD | Call over. Lakis: in one piece. | Τέλος κλήσης. Λάκης: ολόκληρος.
+PHONE_END_BAD | Call over. Lakis: in bandages. | Τέλος κλήσης. Λάκης: με επιδέσμους.
+PHONE_SILENT1 | Hello? Mr Thanos? | Εμπρός; Κύριε Θάνο;
+PHONE_SILENT2 | I'll just decide, then. | Ας αποφασίσω μόνος μου, τότε.
+RANT1A | Hold on, something's ticking. | Μισό λεπτό, κάτι κάνει τικ.
+RANT1B | ...It stopped. Is that good? | ...Σταμάτησε. Καλό είναι;
+RANT2A | The ambulance men say hello. | Χαιρετισμούς από το ΕΚΑΒ.
+RANT2B | We're on first-name terms. | Μιλάμε πια στον ενικό.
+RANT3A | Where do we keep plasters? | Πού έχουμε τα τσιρότα;
+RANT3B | And stairs? Ours have gone. | Και σκάλες; Η δική μας έφυγε.
+CALL1_Q1 | Mr Thanos? It's Lakis. | Κύριε Θάνο; Ο Λάκης είμαι.
+CALL1_Q2 | I smell gas. A light, maybe? | Μυρίζει γκάζι. Ν' ανάψω φως;
+CALL1_GOOD | No. Open a window. | Όχι. Άνοιξε παράθυρο.
+CALL1_BAD | Try it, and tell me. | Άναψε, και πες μου.
+CALL1_YES1 | Right! Opening it now. | Μάλιστα! Το ανοίγω.
+CALL1_YES2 | ...It was painted on. | ...Ήταν ζωγραφισμένο.
+CALL1_NO1 | It was gas. | Ήταν γκάζι.
+CALL1_NO2 | Do eyebrows grow back? | Τα φρύδια ξαναβγαίνουν;
+CALL2_Q1 | I found a button. It says | Βρήκα ένα κουμπί. Γράφει
+CALL2_Q2 | DO NOT PRESS. Do I press it? | ΜΗΝ ΤΟ ΠΑΤΑΣ. Το πατάω;
+CALL2_GOOD | Read it again, slowly. | Διάβασέ το ξανά, αργά.
+CALL2_BAD | What do you think? | Εσύ τι λες;
+CALL2_YES1 | D-O... N-O-T... Oh. | Μ-Η-Ν... Α.
+CALL2_YES2 | You are very wise. | Είστε πολύ σοφός.
+CALL2_NO1 | I thought yes. We're short | Εγώ έλεγα ναι. Τώρα λείπει
+CALL2_NO2 | of a third floor now. | ο τρίτος όροφος.
+CALL3_Q1 | I've met a ferret. | Γνώρισα ένα κουνάβι.
+CALL3_Q2 | It says it knows you. | Λέει ότι σας ξέρει.
+CALL3_GOOD | Give it cheese. Slowly. | Δώσ' του τυρί. Αργά.
+CALL3_BAD | Stroke it. | Χάιδεψέ το.
+CALL3_YES1 | It took the cheese. | Πήρε το τυρί.
+CALL3_YES2 | It took my watch, too. | Πήρε και το ρολόι μου.
+CALL3_NO1 | I stroked it. Now I'm | Το χάιδεψα. Τώρα
+CALL3_NO2 | dialling with my nose. | καλώ με τη μύτη.
+CALL4_Q1 | I'm in the lift. Mostly. | Είμαι στο ασανσέρ. Κυρίως.
+CALL4_Q2 | Which button do I press? | Ποιο κουμπί πατάω;
+CALL4_GOOD | Door open, Lakis. | Το άνοιγμα, Λάκη.
+CALL4_BAD | What do you mean, mostly? | Τι θα πει κυρίως;
+CALL4_YES1 | It opened! I'm all | Άνοιξε! Είμαι πάλι
+CALL4_YES2 | in one place again. | όλος στο ίδιο μέρος.
+CALL4_NO1 | My tie is on its way | Η γραβάτα μου πηγαίνει
+CALL4_NO2 | to the seventh floor. | στον έβδομο όροφο.
+CALL5_Q1 | While you're away, I sign. | Όσο λείπετε, υπογράφω εγώ.
+CALL5_Q2 | I've signed everything. | Τα υπέγραψα όλα.
+CALL5_GOOD | Rub it all out. | Σβήσ' τα όλα.
+CALL5_BAD | Well done. Initiative. | Μπράβο. Πρωτοβουλία.
+CALL5_YES1 | With a rubber or a flame? | Με γόμα ή με φωτιά;
+CALL5_YES2 | ...A rubber. Of course. | ...Με γόμα. Φυσικά.
+CALL5_NO1 | Thanks! I've even licensed | Ευχαριστώ! Έβγαλα άδεια
+CALL5_NO2 | a hotel in a volcano. | και σε ένα ηφαίστειο.
+CALL6_Q1 | A man with a moustache | Ένας με μουστάκι έχασε
+CALL6_Q2 | lost an envelope. Open it? | έναν φάκελο. Τον ανοίγω;
+CALL6_GOOD | Open it. Read it out. | Άνοιξε και διάβασε.
+CALL6_BAD | Have your break first. | Κάνε πρώτα διάλειμμα.
+CALL6_YES1 | It says: under the bar. | Λέει: κάτω από το μπαρ.
+CALL6_YES2 | What does that mean? | Τι σημαίνει;
+CALL6_NO1 | Thanks! ...Oh. The ferret | Ευχαριστώ! ...Ωχ. Τον πήρε
+CALL6_NO2 | has run off with it. | το κουνάβι.
+NEPHEW_HI1 | Bambis: Selfie for my 13 followers! | Μπάμπης: Σέλφι για τους 13 φόλοουερς!
+NEPHEW_BYE1 | Posted! Mrs Tasha likes it already. | Ανέβηκε! Η κα Τασία έκανε ήδη λάικ.
+NEPHEW_HI2 | Bambis: Holiday vibes! Smile! ...No? | Μπάμπης: Διακοπές! Χαμόγελο! ...Όχι;
+NEPHEW_BYE2 | Tagged you. And exactly where you are. | Σας έκανα ταγκ. Με την τοποθεσία.
+NEPHEW_HI3 | Bambis: Living the dream! And you? | Μπάμπης: Ζω το όνειρο! Εσείς;
+NEPHEW_BYE3 | Now all thirteen know where you are! | Τώρα και οι 13 ξέρουν πού είστε!
+WORKER1 | Fun team: Come on, sir! All together! | Ανιματέρ: Ελάτε, κύριε! Όλοι μαζί!
+WORKER2 | Fun team: Catch, sir! You're it! | Ανιματέρ: Πιάστε, κύριε! Τα φυλάτε!
+WORKER3 | Fun team: I can't stop smiling. Help. | Ανιματέρ: Δεν σταματάω να γελάω. Σώστε!
+WORKER4 | Fun team: Aqua aerobics at three! | Ανιματέρ: Στις τρεις ακουαέρομπικ!
+OUCH | Ow! So this is fun. | Άου! Ώστε αυτό είναι διασκέδαση.
+HINT_TRAP1 | You are in front of a trap. | Είσαι μπροστά σε μια παγίδα.
+HINT_TRAP2 | Press SPACE to set it off. | Πάτα SPACE για να την ενεργοποιήσεις.
+HINT_OWN1 | From now on, you are on your own. | Από εδώ και πέρα είσαι μόνος σου.
+HINT_OWN2 | Don't let Tasha see you working! | Μη σε δει η Τασία να δουλεύεις!
+HINT_MARK1 | The room is safe now. Tell the office: | Το δωμάτιο είναι ασφαλές. Πες το
+HINT_MARK2 | press M to send a postcard. | στο γραφείο: πάτα M για καρτ ποστάλ.
+HINT_ALIBI1 | An ice cream! SPACE to take it. | Ένα παγωτό! Πάρ' το με SPACE.
+HINT_ALIBI2 | If Tasha sees you, it's your alibi. | Αν σε δει η Τασία, είναι το άλλοθι.
+SIESTA | Siesta. Quiet hours. Not a sound! | Ώρες κοινής ησυχίας. Ούτε κιχ!
+SIESTA_WOKE | You woke the whole place up! | Ξύπνησες όλο τον κόσμο!
+OWNER_REARM | Don Mustachio: It's traditional! | Δον Μουστάκιο: Είναι παραδοσιακό!
+TASHA_HERE | Flip, flop... It's Tasha. Look idle. | Φλιπ, φλοπ... Η Τασία. Κάνε τον αδιάφορο
+TASHA_SELFIE | Tasha: I saw the selfie. There you are! | Τασία: Είδα τη σέλφι. Εδώ είσαι!
+CAUGHT1 | Tasha: Thanos! Are you WORKING?! | Τασία: Θάνο! ΔΟΥΛΕΥΕΙΣ;!
+CAUGHT2 | Tasha: You swore on the toaster! | Τασία: Ορκίστηκες στην τοστιέρα!
+CAUGHT3 | Tasha: Was that an INSPECTION?! | Τασία: ΕΠΙΘΕΩΡΗΣΗ ήταν αυτό;!
+ALIBI1 | Thanos: Work? I'm having an ice cream. | Θάνος: Δουλειά; Παγωτό τρώω.
+ALIBI2 | Tasha: You're having fun! At last! | Τασία: Διασκεδάζεις! Επιτέλους!
+PAUSED | Paused. ESC or both fires to carry on. | Παύση. ESC ή Fire 1 και 2 για συνέχεια.
+PHONE_HINT | Up/down, then fire: | Πάνω/κάτω και fire:

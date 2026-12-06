@@ -8,7 +8,8 @@ Bilingual: **English (default) and Greek**, toggled with **L** from the main men
 
 - [scenario.md](scenario.md) — story, characters, the 12 trap types, the 5-building campaign, win/lose conditions, tone.
 - [plan.md](plan.md) — technical plan: memory budget, sprite specs (16×16 characters, 8×8 hazard "tells"), room/level data format, game systems, content pipeline, build milestones.
-- [DangerousII.md](DangerousII.md) — the story for the next game in the series, *Relax Dangerous* (in Greek).
+- [DangerousII.md](DangerousII.md) / [DangerousII_en.md](DangerousII_en.md) — the story of the next game in the series, *Relax Dangerous*, in Greek and English.
+- [DangerousII/](DangerousII/README.md) — that game, in progress: the first stop is playable.
 
 ## Status
 

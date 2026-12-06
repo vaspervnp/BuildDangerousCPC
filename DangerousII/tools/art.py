@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""The art of Relax Dangerous: the first game's sheets (../assets/gfx), with whatever is
+different about the holiday drawn over them, saved to assets/gfx.
+
+  tools/art.py              (from DangerousII/; `make art`)
+
+Cells are ASCII pictures: K black, O orange, B pen 2 (sky blue here), W white, '.'
+transparent. In overlays '.' keeps the pixel underneath. Re-running overwrites assets/gfx:
+change the pictures here, not in the PNGs.
+"""
+import os
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.join(HERE, '..', '..', 'assets', 'gfx')
+OUT = os.path.join(HERE, '..', 'assets', 'gfx')
+RGB = {'K': (0, 0, 0, 255), 'O': (255, 128, 0, 255), 'B': (0, 128, 255, 255),
+       'W': (255, 255, 255, 255), '.': (0, 0, 0, 0)}
+CHAR = {v: k for k, v in RGB.items()}
+
+
+def sheet(name, size):
+    """The first game's sheet as a list of cells (lists of strings)."""
+    im = Image.open(os.path.join(BASE, name + '.png')).convert('RGBA')
+    return [[''.join(CHAR[p] if (p := im.getpixel((c * size + x, y)))[3] else '.' for x in range(size))
+             for y in range(size)] for c in range(im.width // size)]
+
+
+def save(name, cells, size):
+    im = Image.new('RGBA', (size * len(cells), size), RGB['.'])
+    for c, rows in enumerate(cells):
+        assert len(rows) == size, f"{name} cell {c}: {len(rows)} rows"
+        for y, row in enumerate(rows):
+            assert len(row) == size, f"{name} cell {c} row {y}: {len(row)} columns"
+            for x, ch in enumerate(row):
+                im.putpixel((c * size + x, y), RGB[ch])
+    os.makedirs(OUT, exist_ok=True)
+    im.save(os.path.join(OUT, name + '.png'))
+    print(f"{name}: {len(cells)}")
+
+
+def edit(base, rows):
+    """base with some rows replaced: {row: picture}."""
+    return [rows.get(y, r) for y, r in enumerate(base)]
+
+
+def over(base, rows):
+    """base with pictures drawn over some rows."""
+    return [''.join(n if n != '.' else o for o, n in zip(r, rows[y])) if y in rows else r
+            for y, r in enumerate(base)]
+
+
+def mirror(cell):
+    return [r[::-1] for r in cell]
+
+
+def grid(text):
+    return text.split()
+
+
+# ------------------------------------------------------------------ Thanos, dressed for the beach
+LEGS = {'....KKK..KKK....': '....WWW..WWW....', '.....KKKKKK.....': '.....WWWWWW.....',
+        '...KKKK..KKKK...': '...OOOO..OOOO...', '.....KKKKKKK....': '.....OOOOOOO....'}
+
+
+def tourist(cell):
+    """Hawaiian shirt (flowers on the blue), white socks, sandals. The hard hat stays."""
+    out = []
+    for y, row in enumerate(cell):
+        row = LEGS.get(row, row)
+        out.append(''.join(('W' if (x + 2 * y) % 4 == 0 else 'O' if (x + 2 * y) % 8 == 2 else c)
+                           if c == 'B' else c for x, c in enumerate(row)))
+    return out
+
+
+def thanos():
+    save('thanos', [tourist(c) for c in sheet('thanos', 16)], 16)
+
+
+PLAIN = (22, 23, 24, 25)   # vignette frames left as they are: burnt to a crisp, and in ice
+
+
+def vignettes():
+    save('vignettes', [c if i in PLAIN else tourist(c) for i, c in enumerate(sheet('vignettes', 16))], 16)
+
+
+# ------------------------------------------------------------------ people (16x16)
+ANIMATOR = grid("""
+................
+.....BBBBBB.....
+....BBBBBBBB....
+....WWWWWWWWWW..
+....OOOOOOOO....
+....OKKOOKKO....
+....OOOOOOOO....
+....OWWWWWWO....
+....OOWWWWOO....
+.....OOOOOO.....
+...OWWOOWWOOW...
+..OOWWOOWWOOWOO.
+..O.WWOOWWOO.O..
+....BBBBBBBB....
+....OO....OO....
+...WWW....WWW...
+""")
+ANIMATOR_THROW = over(ANIMATOR, {0: '.WOB............', 1: 'WWOBB...........', 2: 'WOOBB...........',
+                                 3: '.OBB............', 4: '..O.............', 5: '..O.............',
+                                 6: '..OO............', 7: '...O............', 8: '...O............'})
+ANIMATOR_STEP = edit(ANIMATOR, {14: '...OO......OO...', 15: '..WWW......WWW..'})
+
+# Walking right; the left-facing pair is mirrored.
+TASHA = grid("""
+.....OOOOO......
+...OOOOOOOOO....
+..OOWOOOOWOOO...
+..OOOOOOOOOOO...
+..OOOOWWWWWO....
+..OOOWKKKKKK....
+...OOWWKKWKK....
+....OWWWWWWWW...
+.....WWWWOOW....
+......WWWW......
+....BBBBBBB.....
+...BBWBBBWBB....
+...WBBBBBBBW....
+...WBWBBBBWBOO..
+....BBBBWBBOOOO.
+....OOO..OOO....
+""")
+TASHA_STEP = edit(TASHA, {15: '.....OOOOOO.....'})
+TASHA_ANGRY = over(TASHA, {0: 'W..............W', 1: '.W............W.', 2: 'W..............W',
+                           7: '.W............W.', 8: '.WW..........WW.', 9: '..WW........WW..',
+                           10: '...WB......BW...'})
+
+
+def people():
+    c = sheet('people', 16)
+    for i in range(4):      # Don Mustachio: the owner, a boater and a moustache
+        c[i] = edit(over(c[i], {3: '..W.........W...', 4: '...WWWWWWWWW....'}),
+                    {0: '....WWWWWWW.....', 1: '..WWWWWWWWWWW...'})
+    for i in (4, 5):        # the tourists: a sun hat...
+        c[i] = edit(c[i], {0: '.....OOOOO......', 1: '...OOOOOOOOO....'})
+    for i in (6, 7):        # ...a camera...
+        c[i] = over(c[i], {9: '.....KKKKK......', 10: '.....KWOWK......', 11: '.....KKKKK......'})
+    for i in (8, 9):        # ...a rubber ring
+        c[i] = over(c[i], {11: '...OWOWOWOWOW...', 12: '...WOWOWOWOWO...'})
+    c[13], c[14], c[16] = ANIMATOR, ANIMATOR_THROW, ANIMATOR_STEP
+    c[15] = tourist(c[15])  # Thanos ducking
+    assert len(c) == 17
+    # 17 Tasha angry, 18-19 walking right, 20-21 left: pairs start on even AF_* numbers
+    c += [TASHA_ANGRY, TASHA, TASHA_STEP, mirror(TASHA), mirror(TASHA_STEP)]
+    save('people', c, 16)
+
+
+# ------------------------------------------------------------------ hazard tells (8x8)
+def hazards():
+    c = sheet('hazards', 8)
+    new = {
+        # drown: a porthole with a handle / bolted
+        4: "..WWWW.. .WBBBBW. WBWBBBBW WBBBBOOW WBBBBOOW WBBBBBBW .WBBBBW. ..WWWW..",
+        5: "..WWWW.. .WBBBBW. WBOBBOBW WBBOOBBW WBBOOBBW WBOBBOBW .WBBBBW. ..WWWW..",
+        # head: a coconut with finger holes / gone
+        6: "B.BBB.BB .BBBBBB. BB.BB.BB .OOOOOO. OOKOKOOO OOOKOOOO OOOOOOOO .OOOOOO.",
+        7: "B.BBB.BB .BBBBBB. BB.BB.BB ........ ........ ........ ........ ........",
+        # cut: a deckchair, half folded / flat
+        8: "O....... WO....W. .WO..WO. ..WOWO.. ...WO... ..W.W... .W...W.. W.....W.",
+        9: "........ ........ O....... WO...... .WOOOOO. ..WWWWWW ..W...W. ..W...W.",
+        # impale: a massage mat, spines up / down
+        10: "........ ........ ........ ........ W.W.W.W. W.W.W.W. BBBBBBBB BBBBBBBB",
+        11: "........ ........ ........ ........ ........ ........ BBBBBBBB BBBBBBBB",
+        # fire: a sunbed, smoking / cold
+        14: ".W...W.. ..W...W. .W...W.. OOOOOOOO O.O.O.O. ........ WWWWWWWW W......W",
+        15: "........ ........ ........ BBBBBBBB B.B.B.B. ........ WWWWWWWW W......W",
+        # ice: air conditioning with icicles / off
+        16: "WWWWWWWW WBBBBBOW WBBBBBBW WWWWWWWW B.B.BB.B B.B..B.B ..B..B.. ........",
+        17: "WWWWWWWW WKKKKKKW WKKKKKKW WWWWWWWW ........ ........ ........ ........",
+        # poison: a cocktail, boiling / drunk
+        18: "..B...B. ....B... WWWWWWW. .WOOOW.. ..WOW... ...W.... ...W.... .WWWWW..",
+        19: "........ ........ WWWWWWW. .W...W.. ..W.W... ...W.... ...W.... .WWWWW..",
+        # suck: an aeroplane toilet, whistling / lid down
+        20: "WWW..B.. WWW.B.B. WWW..B.. WWWWWWW. WWWBBBW. .WWWWW.. ..WWW... ..WWWW..",
+        21: "WWW..... WWW..... WWW..... WWWOOOO. WWWWWWW. .WWWWW.. ..WWW... ..WWWW..",
+        # catapult: a slide that goes up / flat
+        22: "......BW .....BW. ....BW.. ..BBW... BBWWO... WW..O... ....O... ....O...",
+        23: "........ ........ ........ BBBBBBBB WWWWWWWW ..O..O.. ..O..O.. ..O..O..",
+    }
+    for i, t in new.items():
+        c[i] = grid(t)
+    alibi = [grid("..WWW... .WWWWW.. .WBWWW.. .OOOOO.. ..OOO... ..OOO... ...O.... ........"),
+             ['........'] * 8]
+    thrown = [grid(t) for t in (
+        # beach ball
+        "..WWOO.. .WWWOOO. WWWWOOBB WWWWOBBB BBBWWWWW BBOOWWWW .OOOWWW. ..OOWW..",
+        "..BBWW.. .BBBWWW. OOBBWWWW OOOBWWWW WWWWOOOO WWWWBOOO .WWWBBO. ..WWBB..",
+        # frisbee
+        "........ ........ ..OOOO.. OOWWWWOO OOOOOOOO ..OOOO.. ........ ........",
+        "........ ........ ........ .OOOOOO. OWWWWWWO .OOOOOO. ........ ........",
+        # flip-flop
+        "........ ........ .WWWWWW. WWBWWWWW WBWBWWWW .WWWWWW. ........ ........",
+        "...WW... ..WBWW.. ..WWBW.. ..WBWW.. ..WWWW.. ..WWWW.. ..WWWW.. ...WW...")]
+    # types 0-13 (armed, dealt with), then what the entertainers throw, then the particles
+    save('hazards', c[:26] + alibi + thrown + c[32:], 8)
+
+
+# ------------------------------------------------------------------ tiles (8x8)
+def glass(gone):
+    """The welcome drink, with `gone` eighths drunk."""
+    rows = [list(r) for r in grid("KKKBBBBK KWOOOOWK KWOOOOWK KWOOOOWK KWOOOOWK KWOOOOWK KWOOOOWK KKWWWWKK")]
+    for n in range(gone * 3):
+        rows[1 + n // 4][2 + n % 4] = 'K'
+    return [''.join(r) for r in rows]
+
+
+def tiles():
+    c = sheet('tiles', 8)
+    new = {
+        11: "KKKKKKKK KKKOOKKK KKOOOOKK KKWWWWKK KOOOOOOK OOOOOOOO KKKKKKKK KKKKKKKK",  # straw hat
+        12: "KKKKKKKK KKKBBKKK KKBKKBKK KKBKKBKK KBKKKKBK BBBBBBBB KKKKKKKK KKKKKKKK",  # ... lost
+        17: "KKKKKKKK KKKOBKKK KKOOKBKK KKWWKBKK KOOOKKBK OOOOBBBB KKKKKKKK KKKKKKKK",  # ... half
+        13: "KKKKKKKK WWWWWWWW WKKKKKKW WKKKKKKW WKKKKKKW WKKKKKKW WWWWWWWW KKKKKKKK",  # no postcard yet
+        14: "KKKKKKKK WWWWWWWW WWWWWOOW WKKWWOOW WWWWWWWW WKKKWKKW WWWWWWWW KKKKKKKK",  # sent
+        39: "WWWWWWWW KKKKKKKK KOOKOOOK KKKKKKKK KOOOKOOK KKKKKKKK KOKOOKOK WWWWWWWW",  # C departures
+        49: "OOWWOOWW OOWWOOWW OOWWOOWW OOWWOOWW OOWWOOWW OOWWOOWW OOWWOOWW OOWWOOWW",  # T deckchair canvas
+        51: "KKKKKKKK KWWKKKKK WBBWKKKW BBBBWWWB BBBBBBBB BBWBBBBB BBBBBBWB BBBBBBBB",  # I the sea
+        52: "KKKWWKKK KKWKKWKK OOOOOOOO OWOOOOWO OOOOOOOO OWOOOOWO OOOOOOOO KWKKKKWK",  # $ suitcase
+        53: "WWWWWWWW WBBBWBBW WWBBWWBW WWWWWWWW WBBBWWBW WBBBWBBW WWWWWWWW KKKKKKKK",  # G travel poster
+        54: "KKKKKKKK KKKKKWKK KKKWWWKK WWWWWWKK WWWWWWKK KKKWWWKK KKKKKWKK KKKKKKKK",  # A loudspeaker
+        55: "BBKBBKBB BBKBBKBB BBKBBKBB BBKBBKBB WWWWWWWW KKKWKKKK KKKWKKKK KKWWWKKK",  # y seats
+        56: "BBKBBKBB BBKBBKBB BBKBBKBB BBKBBKBB WWWWWWWW KKKKWKKK KKKKWKKK KKKWWWKK",  # z
+        60: "BBBBBBBB BWOWOWKB BWOWOWOB BKKKKKKB BOWOWOKB BOWOWOKB BKKKKKKB BWOWOWKB",  # F vending machine
+        61: "BWOWOWKB BKKKKKKB BBBBBBBB BKKKKKKB BKKKKKKB BBBBBBBB BBBBBBBB KBKKKKBK",  # f
+    }
+    for i, t in new.items():
+        c[i] = grid(t)
+    for s in range(9):      # 19-27: the dial is a drink
+        c[19 + s] = glass(s)
+    assert len(c) == 70
+    c += [grid(t) for t in (
+        "WWWWWWWW KOKKKOKK KKOKKKOK KOKKKOKK WWWWWWWW BKBBBBBB BBBBBKBB KKKKKKKK",      # 70 > belt, right
+        "WWWWWWWW KKOKKKOK KOKKKOKK KKOKKKOK WWWWWWWW BKBBBBBB BBBBBKBB KKKKKKKK",      # 71 < belt, left
+        "KKKKKKKK KKWWWKKK KWWWWWKK KWBWWWKK KOOOOOKK KKOOOKKK KKKOKKKK KKKKKKKK",      # 72 alibi (HUD)
+        "WWWWWWWW WOWWWWOW WWOWWOWW WWWOOWWW WWWOOWWW WWOWWOWW WOWWWWOW WWWWWWWW")]     # 73 bandage
+    save('tiles', c, 8)
+
+
+# ------------------------------------------------------------------ Lakis (32x32 portrait)
+def lakis():
+    """The trainee on the phone: a hard hat two sizes too big, wide eyes, a hopeful smile.
+    The two frames differ only in the 8x8 mouth at (12,22)."""
+    def frame(talking):
+        rows = []
+        for y in range(32):
+            row = ''
+            for x in range(32):
+                def ell(cx, cy, rx, ry):
+                    return ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2
+                ch = 'B'
+                if ell(16, 38, 14, 9) <= 1:                             # shirt and tie
+                    ch = 'O' if 14 <= x <= 17 else 'W'
+                if ell(6.5, 18, 2.5, 3) <= 1 or ell(25.5, 18, 2.5, 3) <= 1:
+                    ch = 'O'                                            # ears
+                face = ell(16, 19, 9.5, 11.5)
+                if face <= 1:
+                    ch = 'K' if face > 0.84 else 'O'
+                if face <= 1:
+                    for ex in (11.5, 19.5):                             # eyes, wide open
+                        e = ell(ex, 15.5, 2.6, 3)
+                        if e <= 1:
+                            ch = 'W'
+                        if ell(ex, 16, 1.1, 1.2) <= 1:
+                            ch = 'K'
+                    if (x, y) in ((8, 20), (10, 21), (22, 21), (24, 20)):
+                        ch = 'K'                                        # freckles
+                    if y == 20 and 15 <= x <= 16:
+                        ch = 'K'                                        # nose
+                if talking:
+                    m = ell(15.5, 25.5, 3.4, 3)
+                    if m <= 1 and 22 <= y < 30 and 12 <= x < 20:
+                        ch = 'W' if y < 25 else 'K'
+                elif (y == 25 and 13 <= x <= 18) or (y == 24 and x in (12, 19)):
+                    ch = 'K'
+                hat = ell(16, 11, 13.5, 10.5)                           # the hat
+                if y <= 10 and hat <= 1:
+                    ch = 'K' if hat > 0.86 else 'W'
+                    if 14 <= x <= 17 and y > 1:
+                        ch = 'O'
+                if 10 <= y <= 12 and 1 <= x <= 30:
+                    ch = 'K' if y == 12 or x in (1, 30) else 'W'
+                if 26 <= x <= 29 and 14 <= y <= 27:                     # handset
+                    ch = 'W' if x == 27 and 15 < y < 26 else 'K'
+                row += ch
+            rows.append(row)
+        return rows
+    save('lakis', [frame(False), frame(True)], 32)
+
+
+def font():
+    save('font', sheet('font', 8), 8)
+
+
+if __name__ == '__main__':
+    for f in (thanos, vignettes, people, hazards, tiles, lakis, font):
+        f()
