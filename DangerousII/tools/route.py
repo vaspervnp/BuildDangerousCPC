@@ -19,6 +19,7 @@ from cpcgfx import HAZARD_TYPES, HUD_ROWS, parse_building, skip_cells  # noqa: E
 
 MAP_W, MAP_H = 40, 25
 EXIT_DOOR = 'x'
+SKIP = ('share', 'spikes', 'boulder', 'blade')     # no time for a timeshare, or for old traps
 
 # Tile flags (src/tiles.asm) by room character; out of the play area is solid.
 SOLID, CLIMB, STAIR_R, STAIR_L, ESC_UP, ESC_DOWN = 1, 2, 4, 8, 16, 32
@@ -255,7 +256,7 @@ class Building:
 
 def plan(b):
     """Returns (script lines, estimated frames)."""
-    armed = [[t != 'share' for _, _, t in h] for h in b.hazards]     # (no time for a timeshare)
+    armed = [[t not in SKIP for _, _, t in h] for h in b.hazards]
     marked = [False] * len(b.names)
     s = b.start
     lines, frames, shot = [], 0, {s[0]}
@@ -336,6 +337,7 @@ def main(argv):
            "poke siestas_enabled 0",
            "poke rolls_enabled 0",
            "poke conga_enabled 0",
+           "poke curse_enabled 0",
            f"pokew campaign_single+1 {b.label}",
            "pokew boot_campaign campaign_single",
            "run 5",
@@ -357,7 +359,7 @@ def main(argv):
             f"expect evidence {12 if evidence else 0}"]
     for r in range(len(b.names)):
         for j, (_, _, kind) in enumerate(b.hazards[r]):
-            if kind != 'share':
+            if kind not in SKIP:
                 out.append(f"expect {b.label}_{r}+{b.hazard_state_offset(r, j)} 1")
     out.append(f"shot route_{b.label[4:]}_results")
     open(dst, 'w').write('\n'.join(out) + '\n')

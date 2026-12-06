@@ -419,10 +419,17 @@ sfx_evidence:   db 4 : dw 0 : db 0, 2, #08      ; paper rustle
                 db 16 : dw 119 : db 0, 0, #2d   ; -daa
                 db 0
 
+sfx_curse:      db 6 : dw 700 : db 0, 0, #0d    ; dun, dun, dunnn
+                db 2 : dw 0 : db 0, 0, #00
+                db 6 : dw 700 : db 0, 0, #0d
+                db 2 : dw 0 : db 0, 0, #00
+                db 45 : dw 880 : db 0, 0, #4f
+                db 0
+
 trap_sfx:       ; by HZ_* type
         dw sfx_zap, sfx_bite, sfx_drown, sfx_head, sfx_cut, sfx_impale, sfx_squash
         dw sfx_fire, sfx_ice, sfx_poison, sfx_suck, sfx_catapult, sfx_evidence, sfx_evidence
-        dw sfx_evidence
+        dw sfx_evidence, sfx_evidence, sfx_evidence, sfx_evidence
 trap_sfx_end:
         assert trap_sfx_end-trap_sfx == HZ_TYPE_COUNT*2, "one trap_sfx entry per HZ_* type"
 

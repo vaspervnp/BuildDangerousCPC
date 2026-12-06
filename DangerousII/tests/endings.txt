@@ -83,5 +83,15 @@ until game_state 1 - 100
 run 2
 run 1 fire
 run 5
+expect camp_index 3             ; and the tomb
+run 1 fire
+until game_state 0 -
+poke pl_state 2
+run 5
+run 1 fire
+until game_state 1 - 100
+run 2
+run 1 fire
+run 5
 expect game_state 5
 shot ending

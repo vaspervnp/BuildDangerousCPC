@@ -335,6 +335,13 @@ vig_share:                          ; thirteen seconds of it
         db VF_POI_C, 215, FX_NONE, 0
         db VIG_END
 
+vig_old:                            ; what it says on it, and in the small print
+        db 0
+        db VF_READ, 100, FX_NONE, 0
+        db VIG_SAY, STR_OLD_SMALL
+        db VF_READ, 120, FX_NONE, 0
+        db VIG_END
+
 ; In: IX = hazard entry. Charges the energy, shows the caption, starts the script.
 vig_start:
         call sense_hide         ; the "?" first: the vignette draws over his head
@@ -548,11 +555,18 @@ vig_update:
         ld (evidence),a         ; non-zero: found
         ld de,SCORE_EVIDENCE
         jr .score
-.alibi: ld hl,alibi
+.alibi: cp HZ_OLD
+        jr nc,.old
+        ld hl,alibi
         inc (hl)
         ld (hint_alibi),a       ; (non-zero) he knows about them now
         push de
         call hud_draw_alibi
+        pop de
+        jr .score
+.old:   push de
+        ld hl,CURSE_OLD
+        call curse_start
         pop de
 .score: call score_add
         ld a,PS_WALK

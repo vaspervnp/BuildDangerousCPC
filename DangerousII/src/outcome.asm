@@ -43,6 +43,7 @@ play_begin:
         call siesta_reset
         call roll_reset
         call conga_reset
+        call curse_reset
         call tasha_reset
         ld a,GS_PLAY
         ld (game_state),a
@@ -119,6 +120,7 @@ outcome_start:
         push af
         call siesta_reset       ; everybody up
         call roll_reset
+        call curse_reset
         call palette_normal
         pop af
         ld (outcome),a

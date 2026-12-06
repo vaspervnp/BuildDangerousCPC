@@ -205,7 +205,20 @@ def hazards():
         "..OOOO.. .OOOOOO. OWWWWWWO OOOOOOOO OOOOOOOO OWWWWWWO .OOOOOO. ..OOOO..")]
     gift = [grid("..W..W.. ...WW... OOOWWOOO OOOWWOOO WWWWWWWW OOOWWOOO OOOWWOOO OOOWWOOO"),
             grid("........ O..WW..O .O.WW.O. ..OWWO.. WWWWWWWW OOOWWOOO OOOWWOOO OOOWWOOO")]
-    save('hazards', c[:26] + alibi + thrown + c[32:] + barrel + gift, 8)
+    # the Pharaoh's traps, long since passed: spikes, a boulder (its top left quarter; the rest
+    # is tiles), a blade; and, once read, what it says on them
+    passed = grid("OOOOOOOO OKKKKKKO OKWWWWKO OKKWWKKO OKKWWKKO OKKWWKKO OKKKKKKO OOOOOOOO")
+    old = []
+    for t in (SPIKES, BOULDER[0].replace('K', '.'), "...WW... ...WW... WO.WW.OW WOOWWOOW WWOOOOWW .WWOOWW. ..WWWW.. ........"):
+        old += [grid(t), passed]
+    save('hazards', c[:26] + alibi + thrown + c[32:] + barrel + gift + old, 8)
+
+
+SPIKES = "...W.... ...W...W ..WWW..W ..WBW.WW ..WBW.WB .WWBWWWB .WBBBWBB WWBBBWBB"
+BOULDER = ["...OOOOO ..OOOOOW .OOWWOOO OOOWOOOO OOOOOOOO OOOOOBOO OWOOOOOO OWWOOOOO".replace('.', 'K'),
+           "OOOOO... OWOOOO.. OOOOOOO. OOOOOOBO OOOOBBOO OOOOOBOO OBOOOOOO OOOOOBBO".replace('.', 'K'),
+           "OOOOOOOO OOOOBOOO OOOBBBOO OOOOBOOO BOOOOOOO .BOOOOBB ..BBOOOB ...BBBBB".replace('.', 'K'),
+           "OOOOBBOO OOOOOOOB OOOOOOBB OBOOOOBB OBBOOBBB OOOOBBB. OBBBBB.. BBBBB...".replace('.', 'K')]
 
 
 # The captain, who steers from the bar: white cap, white beard, a glass.
@@ -294,6 +307,19 @@ def tiles():
         "KKKWWKKK KKWWWWKK KWWWWWWK KWBWWWWK KWWWWWWK WWWWWWWW KOOOOOOK KKKKKKKK",      # 90 & a dish
         "KKKKKKKK KKKWWKKK KOOWWOOK OOWWWWOO OOWWWWOO OKKWWKKO KKKWWKKK KKKWWKKK",      # 91 ^ parasol
         "KKKWWKKK KKKWWKKK KKKWWKKK KKKWWKKK KKKWWKKK KKKWWKKK KKKWWKKK KKWWWWKK")]     # 92 , its pole
+    c += [grid(t) for t in (
+        "KKKKKKKK KWWWWKKK WKKKKWKK WKWWKKWK KWKKKWKK KKWWWKWK KKKWKKKW KKWWKKKK",      # 93 i hieroglyphs
+        "KKOOKKKK KOKKOKKK KOKKOKKK KKOOKKKK OOOOOOKK KKOOKKKW KKOOKKWW KKOOKWWW",      # 94 j
+        "KOOOOOOK OOKKKKOO OKWWWWKO OKKWWKKO OKKWWKKO OKKWWKKO OOKKKKOO KOOOOOOK",      # 95 a inspected. T.
+        "WOOBOOBW WOBOOBOW KWOOOOWK KWWWWWWK KKOOOOKK KKWWWWKK KKBOOBKK KKBOOBKK",      # 96 H column
+        "KKBOOBKK KKBOOBKK KKBOOBKK KKBOOBKK KKBOOBKK KKBOOBKK KKBOOBKK KKBOOBKK",      # 97 l
+        "KKOOOOKK KOBOOBOK OBOOOOBO OBWKWKBO OOWWWWOO OBOOOOBO OOBWWBOO OWOOOOWO",      # 98 5 a mummy's case
+        "OOWWWWOO OBBOOBBO OOOWWOOO OWBBBBWO KOWBBWOK KOBBBBOK KKOWWOKK KKOOOOKK",      # 99 6
+        "KKKOKKKK KKOWOKKK KKOWOOKK KOWWWOKK KKOWOKKK KBBBBBKK KKBBBKKK KKKBKKKK",      # 100 7 torch
+        "KKKKKKKK KKKOKKKK KKOOBKKO KOOOBBOO OOOOBBBO WWWWWWWW KKKKKKKK KKKKKKKK",      # 101 8 souvenir pyramids
+        "KKKKKKKK KKOOKKKK KBOKOKKK KBOOOKKK KKBOOOOO WWWWWWWW KKKKKKKK KKKKKKKK",      # 102 9 ... sphinxes
+        "KKOOOOKK KKKOOKKK KOOOOOOK OKBWBWKO OOOOOOOO KOBBBBOK KKOOOOKK KKKOOKKK")]     # 103 0 pot
+    c += [grid(SPIKES.replace('.', 'K'))] + [grid(t) for t in BOULDER[1:]]      # 104 Y, 105 Q 106 S 107 _ boulder
     save('tiles', c, 8)
 
 

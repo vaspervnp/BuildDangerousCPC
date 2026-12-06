@@ -27,6 +27,24 @@ CAP_SH_CUT | A magician sawed me in half. No trick. | Με πριόνισε ο �
 CAP_SH_BITE | No rabbit in the hat. The ferret. | Στο καπέλο δεν είχε λαγό. Κουνάβι.
 CAP_SH_ICE | The air con. It found the iceberg. | Ο κλιματισμός. Βρήκε το παγόβουνο.
 CAP_AP_BITE | Customs ferret. I declared nothing. | Κουνάβι τελωνείου. Δεν δήλωσα τίποτα.
+CAP_TO_ZAP | A mummy lamp. We both lit up. | Φωτιστικό μούμια. Ανάψαμε κι οι δύο.
+CAP_TO_BITE | Souvenir cobra. Batteries not needed. | Κόμπρα σουβενίρ. Δεν θέλει μπαταρίες.
+CAP_TO_DROWN | A porthole in a pyramid. And the Nile. | Φινιστρίνι σε πυραμίδα. Κι ο Νείλος.
+CAP_TO_HEAD | Not a coconut. The Sphinx's nose. | Δεν ήταν καρύδα. Η μύτη της Σφίγγας.
+CAP_TO_IMPALE | The fakir's mat. Two for one, sadly. | Χαλάκι φακίρη. Δύο στην τιμή του ενός.
+CAP_TO_SQUASH | Sarcophagus: one size fits nobody. | Σαρκοφάγος. Δεν είχε το νούμερό μου.
+CAP_TO_FIRE | Ra, god of the sun. No off switch. | Ο Ρα, θεός Ήλιος. Χωρίς διακόπτη.
+CAP_TO_ICE | Mummies must be kept chilled. Not me. | Οι μούμιες θέλουν ψύξη. Εγώ όχι.
+CAP_TO_POISON | A Cleopatra. I asked for no asp. | Ένα Κλεοπάτρα. Το ζήτησα χωρίς οχιά.
+CAP_TO_SUCK | The Pharaoh's throne. It flushes. | Ο θρόνος του Φαραώ. Έχει καζανάκι.
+CAP_TO_CUT | Pharaoh's deckchair. Still folds. | Η ξαπλώστρα του Φαραώ. Διπλώνει ακόμα.
+CAP_TO_CATAPULT | Express to the afterlife. Return. | Εξπρές για τον άλλο κόσμο. Μ' επιστροφή.
+CAP_SPIKES | It says: Inspected. T. 1374 BC. | Γράφει: Ελέγχθηκε. Θ. 1374 π.Χ.
+CAP_BOULDER | It says: Boulder rolls nicely. T. | Γράφει: Ο βράχος κυλάει ωραία. Θ.
+CAP_BLADE | It says: Blade too sharp. Passed. T. | Γράφει: Λεπίδα κοφτερή. Εγκρίνεται. Θ.
+OLD_SMALL | Small print: cursed be whoever reads. | Ψιλά: καταραμένος όποιος το διαβάσει.
+CURSE | The curse! Left is right is left! | Η κατάρα! Το δεξιά είναι αριστερά!
+CURSE_OVER | The curse is off on its break. | Η κατάρα βγήκε για διάλειμμα.
 MARK_SAFE | Postcard sent. Lovely. And safe. | Έφυγε η κάρτα. Ωραία εδώ. Κι ασφαλή.
 MARK_MISS | Miss! The tourists will find it first. | Αστοχία! Θα το βρουν οι τουρίστες.
 MARK_ALREADY | One postcard per room. Stamps cost. | Μία κάρτα ανά δωμάτιο. Κοστίζουν.
@@ -68,6 +86,11 @@ BLD_HO_1 | Everything is included! Everything! | Όλα περιλαμβάνον
 BLD_HO_2 | The pool is green. It's organic. | Η πισίνα είναι πράσινη. Βιολογική.
 BLD_HO_3 | Tasha: My towel! I left it here in 1986! | Τασία: Η πετσέτα μου! Από το 1986!
 BLD_HO_4 | Thanos: So every bed is taken. Home? | Θάνος: Πιασμένες όλες. Πάμε σπίτι;
+BLD_TO_SIGN | Pharaoh's Tomb | Τάφος του Φαραώ
+BLD_TO_1 | Open daily! Curse: except Mondays. | Ανοιχτά! Κατάρα: εκτός Δευτέρας.
+BLD_TO_2 | Today? Tuesday. It's always Tuesday. | Σήμερα; Τρίτη. Πάντα Τρίτη είναι.
+BLD_TO_3 | Tasha: That mummy looks like my mother. | Τασία: Η μούμια μοιάζει στη μαμά μου.
+BLD_TO_4 | Thanos: No. The mummy is smiling. | Θάνος: Όχι. Η μούμια χαμογελάει.
 TITLE_TAG | Immortal. Unimpressed. On holiday. | Αθάνατος. Ασυγκίνητος. Σε άδεια.
 TITLE_START | Press fire to start | Πατήστε fire για να ξεκινήσετε
 TITLE_LANG | L: Ελληνικά | L: English
@@ -83,8 +106,8 @@ OVER_TIME2 | They were insured. That was the plan. | Ήταν ασφαλισμέ
 OVER_HATS1 | Tasha has gone back to her mother. | Η Τασία γύρισε στη μητέρα της.
 OVER_HATS2 | Room 12, across the hall. | Δωμάτιο 12, απέναντι.
 END_BIG | Checked out | Τσεκ άουτ
-END_PLAIN1 | Next stop: the Pharaoh's Tomb. | Επόμενη στάση: ο Τάφος του Φαραώ.
-END_PLAIN2 | Open daily. Curse: except Mondays. | Ανοιχτά. Κατάρα: εκτός Δευτέρας.
+END_PLAIN1 | Next stop: the Avalanche ski resort. | Επόμενη στάση: Χιονοδρομικό Χιονοστιβάδα
+END_PLAIN2 | The name is also the programme. | Το όνομα είναι και το πρόγραμμα.
 PHONE_RING | Ring ring! It's Lakis, from work. | Ντριν ντριν! Ο Λάκης, απ' τη δουλειά.
 PHONE_END_GOOD | Call over. Lakis: in one piece. | Τέλος κλήσης. Λάκης: ολόκληρος.
 PHONE_END_BAD | Call over. Lakis: in bandages. | Τέλος κλήσης. Λάκης: με επιδέσμους.

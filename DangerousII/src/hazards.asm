@@ -22,7 +22,9 @@ HZ_CATAPULT     equ 11
 HZ_EVIDENCE     equ 12          ; not a trap: the owner's papers. Never counts as live.
 HZ_ALIBI        equ 13          ; nor is this: an ice cream, for Tasha's benefit (tasha.asm)
 HZ_SHARE        equ 14          ; nor this, though it looks it: a timeshare presentation
-HZ_TYPE_COUNT   equ 15          ; (from HZ_EVIDENCE on: things to pick up)
+HZ_OLD          equ 15          ; from here on nor are these: the Pharaoh's, passed by Thanos
+                                ; himself in 1374 BC. But reading that is cursed (curse.asm)
+HZ_TYPE_COUNT   equ 18          ; (from HZ_EVIDENCE on: things to pick up)
 
 HZ_ARMED        equ 0
 HZ_DISARMED     equ 1
@@ -34,7 +36,8 @@ HZ_STATE        equ 3
 HZ_SIZE         equ 4
 
 ; Sprites in build/hazards.bin: per type its armed tell (type*2), then its disarmed look.
-SHARE_GFX       equ 44          ; ... except the free gift's: after everything else
+SHARE_GFX       equ 44          ; ... except the free gift's and the Pharaoh's: after everything else
+OLD_GFX         equ 46
 
 ; Reach: Thanos can set off a hazard within one column of his body and anywhere
 ; from 4 rows above his head down to his feet, i.e. the whole storey he is on.
@@ -80,6 +83,12 @@ hz_types:
         db HZ_ALIBI*2, STR_CAP_ALIBI, 0
         dw vig_share
         db SHARE_GFX, STR_CAP_SHARE, 0
+        dw vig_old
+        db OLD_GFX, STR_CAP_SPIKES, 0
+        dw vig_old
+        db OLD_GFX+2, STR_CAP_BOULDER, 0
+        dw vig_old
+        db OLD_GFX+4, STR_CAP_BLADE, 0
 hz_types_end:
         assert hz_types_end-hz_types == HZ_TYPE_COUNT*HZT_SIZE, "hz_types must have one entry per HZ_* type"
 

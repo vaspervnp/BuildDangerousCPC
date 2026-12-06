@@ -44,17 +44,22 @@ ROOM_LEGEND = {
     '-': 86, '|': 87,                           # pipes
     '{': 88, '}': 89, '&': 90,                  # hotel: sunbed and towel (2), a dish of something
     '^': 91, ',': 92,                           # parasol (top/bottom)
+    'i': 93, 'j': 94, 'a': 95,                  # tomb: hieroglyphs (2), "Inspected. T."
+    'H': 96, 'l': 97, '5': 98, '6': 99,         # column (top/shaft), a mummy's case (top/bottom)
+    '7': 100, '8': 101, '9': 102, '0': 103,     # torch, souvenirs (2), pot
+    'Y': 104, 'Q': 105, 'S': 106, '_': 107,     # spikes, boulder (but for its top left: a hazard)
 }
 
 # Building palettes: hardware ink for pen 2 (walls, windows... and Thanos's suit).
 PALETTES = {'skyblue': 0x57, 'green': 0x56, 'mauve': 0x5D, 'cyan': 0x5B, 'paleblue': 0x5F,
-            'magenta': 0x4D}
+            'magenta': 0x4D, 'sand': 0x5E}
 ROOM_W, ROOM_H = 40, 23
 HUD_ROWS = 2
 
 # Hazard type names used in room files -> HZ_* in src/hazards.asm.
 HAZARD_TYPES = ['electric', 'bite', 'drown', 'head', 'cut', 'impale', 'squash', 'fire', 'ice',
-                'poison', 'suck', 'catapult', 'evidence', 'alibi', 'share']
+                'poison', 'suck', 'catapult', 'evidence', 'alibi', 'share',
+                'spikes', 'boulder', 'blade']
 
 # Glyph order of assets/gfx/font.png (see FONT in tools/art/gen_placeholder_art.lua).
 FONT_CHARS = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?:;-'/ΓΔΘΛΞΠΣΦΨΩ"
@@ -334,7 +339,7 @@ STAIR_DX = {'/': 1, '\\': -1}                 # stairs that can cross into the r
 DIRS = ['left', 'right', 'up', 'down']
 OPPOSITE = {'left': 'right', 'right': 'left', 'up': 'down', 'down': 'up'}
 NO_EXIT = 255
-BUILDING_FLAGS = {'rolls': 1, 'conga': 2}       # BF_* in src/building.asm
+BUILDING_FLAGS = {'rolls': 1, 'conga': 2, 'curse': 4}       # BF_* in src/building.asm
 
 
 def parse_building(src):
@@ -352,8 +357,9 @@ def parse_building(src):
       outdoor <room>         the outdoor scene (default: outdoor)
       rolls                  a ship: it rolls (src/roll.asm)
       conga                  there's a conga line about (src/conga.asm)
+      curse                  a tomb, and cursed (src/curse.asm)
       palette <name>         wall colour (pen 2): skyblue (default), green, mauve, cyan, paleblue,
-                             magenta
+                             magenta, sand
       caption <type> <STRING_ID>   this building's own caption for that trap
       calls <n>              Lakis phones n times (1-3, default 2), at random times: the
                              first 20-51 s into the inspection, then every 30-61 s
@@ -394,7 +400,7 @@ def parse_building(src):
             intro = parts[1:]
         elif parts[0] == 'outdoor' and len(parts) == 2:
             outdoor = parts[1]
-        elif parts in (['rolls'], ['conga']):
+        elif len(parts) == 1 and parts[0] in BUILDING_FLAGS:
             flags |= BUILDING_FLAGS[parts[0]]
         else:
             sys.exit(f"{src}:{n}: expected room / start / clock / misses_ok")

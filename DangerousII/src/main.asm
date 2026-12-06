@@ -61,6 +61,7 @@ main_loop:
         jr nz,main_loop         ; paused: everything waits, the clock too
         call siesta_update
         call roll_update
+        call curse_update
         call player_update
         call nephew_update
         call worker_update
@@ -103,6 +104,7 @@ boot_campaign:  dw campaign_main   ; the test harness pokes this to play other c
         include "siesta.asm"
         include "roll.asm"
         include "conga.asm"
+        include "curse.asm"
         include "tasha.asm"
         include "build/strings.asm"
 
@@ -112,9 +114,11 @@ boot_campaign:  dw campaign_main   ; the test harness pokes this to play other c
         include "build/bld_airport.asm"
         include "build/bld_ship.asm"
         include "build/bld_hotel.asm"
+        include "build/bld_tomb.asm"
         include "build/bld_gallery.asm"
         include "build/room_outdoor.asm"
         include "build/room_outdoor_ship.asm"
+        include "build/room_outdoor_tomb.asm"
         include "build/title.asm"
 
 ; ---------------------------------------------------------------- assets

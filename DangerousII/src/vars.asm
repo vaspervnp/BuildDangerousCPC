@@ -201,4 +201,7 @@ cg_max:         defs 1
 cg_beat:        defs 1
 cg_hit:         defs 1
 cg_line:        defs 1
+curse_on:       defs 1              ; curse.asm: left is right
+curse_timer:    defs 2              ; frames to the next change, 0: not scheduled
+curse_ink:      defs 1              ; the walls' colour, meanwhile
 lakis_hurt:     defs 1              ; phone.asm: bandages on Lakis, campaign-wide

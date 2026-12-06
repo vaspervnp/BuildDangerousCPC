@@ -46,7 +46,9 @@ TILE_BANDAGE    equ 73          ; on Lakis's portrait
 ; 74-87 aboard ship: porthole, painted lifeboat (2), wheel, the captain (2x2), water, rail,
 ; curtain, dial, pipes (2)
 ; 88-92 the hotel: sunbed and towel (2), a dish, parasol (top/bottom)
-TILE_COUNT      equ 93
+; 93-107 the tomb: hieroglyphs (2), "Inspected. T.", column (2), mummy's case (2), torch,
+; souvenirs (2), pot, spikes, boulder (3)
+TILE_COUNT      equ 108
 
 TILEF_SOLID     equ 1
 TILEF_CLIMB     equ 2           ; ladder
@@ -95,5 +97,6 @@ tile_flags:
         ds 2,0                  ; ALIBI, BANDAGE
         ds 14,0                 ; aboard ship
         ds 5,0                  ; the hotel
+        ds 15,0                 ; the tomb
 tile_flags_end:
         assert tile_flags_end-tile_flags == TILE_COUNT, "one tile_flags entry per tile"

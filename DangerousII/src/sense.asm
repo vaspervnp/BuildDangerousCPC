@@ -22,7 +22,7 @@ sense_update:
         jr nc,sense_hide
         ld a,(ix+HZ_TYPE)
         cp HZ_SHARE             ; (it gives him the same feeling)
-        jr z,.tingle
+        jr nc,.tingle           ; ... as do the old ones
         cp HZ_EVIDENCE
         jr nc,sense_hide
 .tingle:
