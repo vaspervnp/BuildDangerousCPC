@@ -1,7 +1,9 @@
 ; ---------------------------------------------------------------- text
 ; Font glyphs are stored as Mode 1 tiles drawn in pen 3, so printing in pen P is
 ; just AND-ing each byte with that pen's mask. Strings are glyph indices ending in #ff,
-; generated from assets/text/strings.txt into two parallel tables (EN / GR).
+; generated from assets/text/strings.txt, packed (cpcgfx.py pack_text): a code from TEXT_GLYPHS
+; up stands for two others, in text_pairs, and they may be pairs too. One address per
+; language and per sixteen strings; the rest are found by counting #ffs.
 
 PEN1_MASK       equ #f0
 PEN2_MASK       equ #0f
@@ -10,22 +12,77 @@ PEN3_MASK       equ #ff
 LANG_EN         equ 0
 LANG_GR         equ 1
 
-; In: A = STR_* id. Out: HL = string in the current language. Trashes AF,DE.
+; In: A = STR_* id. Out: HL = string in the current language, unpacked into text_buf: good
+; until the next one. Trashes AF,DE.
 get_string:
-        ld l,a
-        ld h,0
-        add hl,hl               ; ids go past 127
+        ld hl,text_buf
+; In: also HL = where to unpack it (TEXT_MAX+1 bytes). Out: HL the same.
+unpack_string:
+        push bc
+        push hl
+        ld c,a
+        and #f0                 ; its sixteen: an address each
+        rrca
+        rrca
+        rrca
+        ld e,a
+        ld d,0
+        ld hl,strings_en
         ld a,(lang)
         or a
-        ld de,strings_en
         jr z,.table
-        ld de,strings_gr
+        ld hl,strings_gr
 .table: add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ex de,hl
+        ld a,c
+        and 15
+        jr z,.found
+        ld e,a
+        ld a,#ff
+.skip:  ld bc,0                 ; past the next #ff
+        cpir
+        dec e
+        jr nz,.skip
+.found: pop de
+        push de
+.code:  ld a,(hl)
+        inc hl
+        cp #ff
+        jr z,.end
+        call unpack_code
+        jr .code
+.end:   ld (de),a
+        pop hl
+        pop bc
+        ret
+
+; In: A = a glyph or a pair, DE = where to. Out: DE past it. Preserves BC,HL.
+unpack_code:
+        cp TEXT_GLYPHS
+        jr nc,.pair
+        ld (de),a
+        inc de
+        ret
+.pair:  push hl
+        sub TEXT_GLYPHS
+        ld l,a
+        ld h,0
+        add hl,hl
+        ld a,l
+        add a,text_pairs & #ff
+        ld l,a
+        ld a,h
+        adc a,text_pairs >> 8
+        ld h,a
         ld a,(hl)
         inc hl
-        ld h,(hl)
-        ld l,a
-        ret
+        call unpack_code
+        ld a,(hl)
+        pop hl
+        jr unpack_code
 
 ; In: HL = string, D=row, E=col, C = pen mask. Out: E past the text. Trashes AF,HL.
 print_str:

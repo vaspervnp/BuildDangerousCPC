@@ -305,7 +305,8 @@ caption_show:
         push af
         call caption_clear
         pop af
-        call get_string
+        ld hl,caption_buf       ; its own copy: it's typed over the frames to come
+        call unpack_string
         ld (caption_ptr),hl
         xor a
         ld (caption_col),a

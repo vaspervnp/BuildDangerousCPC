@@ -49,6 +49,8 @@ dial_index:     defs 1          ; 0 full .. DIAL_STEPS empty
 energy:         defs 1
 border_timer:   defs 1
 caption_timer:  defs 1
+caption_buf:    defs TEXT_MAX+1 ; what it says
+text_buf:       defs TEXT_MAX+1 ; any other string (text.asm get_string)
 caption_ptr:    defs 2          ; next character to type, 0 when done
 caption_col:    defs 1
 

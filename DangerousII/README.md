@@ -43,9 +43,10 @@ Kept as they were, with new art and words: rooms, stairs, traps, the jump and th
 
 ## Memory
 
-The game loads at #0040 and must end below #A600. With two stops (and the test gallery) about 3.9K is free. The ship took 3.2K in all: rooms, text, tiles and code. Another stop that size fits, **two don't**: before stop 4, either the text is compressed or each stop loads separately.
+The game loads at #0040 and must end below #A600. With two stops (and the test gallery) about 7.8K is free, now that the text is packed (`pack_text` in `tools/cpcgfx.py`, `unpack_string` in `src/text.asm`: pairs of letters as one byte, 9.9K of strings in 5.8K). The ship took 3.2K in all: rooms, text, tiles and code.
 
 ## Log
 
+- 2026-12-06: The text packed, for 4K more room.
 - 2026-12-06: Milestone 2, the *Unsinkable II*. Eleven test scripts, all passing; six runs of random keys aboard; the ship's first room seen rolling in Caprice32 as a CPC 464.
 - 2026-12-06: Milestone 1. Nine test scripts, all passing; also six runs of random keys with everyone switched on.
