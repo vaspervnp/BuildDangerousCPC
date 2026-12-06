@@ -51,7 +51,8 @@ hint_update:
         ld a,(ix+HZ_TYPE)       ; something to pick up: an alibi, the first time
         cp HZ_EVIDENCE
         jr c,.real
-        jr z,hint_hide
+        cp HZ_ALIBI
+        jr nz,hint_hide
         ld a,(hint_alibi)
         or a
         jr nz,hint_hide

@@ -65,6 +65,7 @@ main_loop:
         call nephew_update
         call worker_update
         call tasha_update
+        call conga_update
         call hint_update
         call sense_update
         call hud_update
@@ -101,6 +102,7 @@ boot_campaign:  dw campaign_main   ; the test harness pokes this to play other c
         include "sense.asm"
         include "siesta.asm"
         include "roll.asm"
+        include "conga.asm"
         include "tasha.asm"
         include "build/strings.asm"
 
@@ -109,6 +111,7 @@ boot_campaign:  dw campaign_main   ; the test harness pokes this to play other c
 ; written into it.
         include "build/bld_airport.asm"
         include "build/bld_ship.asm"
+        include "build/bld_hotel.asm"
         include "build/bld_gallery.asm"
         include "build/room_outdoor.asm"
         include "build/room_outdoor_ship.asm"

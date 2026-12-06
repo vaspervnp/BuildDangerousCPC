@@ -30,7 +30,7 @@ ROOM_LEGEND = {
     'h': 32, 'p': 33, 'b': 34, 'e': 35, '+': 36, 'k': 37, 'K': 38, 'C': 39,
     'g': 40, 'q': 41, 'v': 42,
     '/': 43, '\\': 44,                         # stairs rising right / left
-    'u': 45, 'U': 46, 'n': 47, 'N': 48,         # escalators: up rising right / left, down ...
+    'u': 45, 'U': 46, 'n': 47, 'N': 48,         # water slides (escalators): up rising right / left, down ...
     'T': 49, 'Z': 50, 'I': 51,                  # title logo: bricks, barrier stripes, girder
     '$': 52, 'G': 53, 'A': 54,                  # suitcase, travel poster, loudspeaker
     'y': 55, 'z': 56, 'P': 57, 'c': 58,         # seats left/right, picture, clock,
@@ -42,6 +42,8 @@ ROOM_LEGEND = {
     '1': 78, '2': 79, '3': 80, '4': 81,         # the captain (top, bottom)
     '~': 82, ':': 83, '!': 84, '%': 85,         # water (surface: I), rail, curtain, dial
     '-': 86, '|': 87,                           # pipes
+    '{': 88, '}': 89, '&': 90,                  # hotel: sunbed and towel (2), a dish of something
+    '^': 91, ',': 92,                           # parasol (top/bottom)
 }
 
 # Building palettes: hardware ink for pen 2 (walls, windows... and Thanos's suit).
@@ -52,7 +54,7 @@ HUD_ROWS = 2
 
 # Hazard type names used in room files -> HZ_* in src/hazards.asm.
 HAZARD_TYPES = ['electric', 'bite', 'drown', 'head', 'cut', 'impale', 'squash', 'fire', 'ice',
-                'poison', 'suck', 'catapult', 'evidence', 'alibi']
+                'poison', 'suck', 'catapult', 'evidence', 'alibi', 'share']
 
 # Glyph order of assets/gfx/font.png (see FONT in tools/art/gen_placeholder_art.lua).
 FONT_CHARS = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?:;-'/ΓΔΘΛΞΠΣΦΨΩ"
@@ -332,6 +334,7 @@ STAIR_DX = {'/': 1, '\\': -1}                 # stairs that can cross into the r
 DIRS = ['left', 'right', 'up', 'down']
 OPPOSITE = {'left': 'right', 'right': 'left', 'up': 'down', 'down': 'up'}
 NO_EXIT = 255
+BUILDING_FLAGS = {'rolls': 1, 'conga': 2}       # BF_* in src/building.asm
 
 
 def parse_building(src):
@@ -348,6 +351,7 @@ def parse_building(src):
                              whoever the last line says
       outdoor <room>         the outdoor scene (default: outdoor)
       rolls                  a ship: it rolls (src/roll.asm)
+      conga                  there's a conga line about (src/conga.asm)
       palette <name>         wall colour (pen 2): skyblue (default), green, mauve, cyan, paleblue,
                              magenta
       caption <type> <STRING_ID>   this building's own caption for that trap
@@ -357,7 +361,7 @@ def parse_building(src):
     Rooms are assets/rooms/<name>.txt, indexed in the order listed."""
     rooms, links, start = [], {}, None
     clock, misses_ok, sign, intro, palette = 300, 2, None, None, 'skyblue'
-    calls, outdoor, rolls = 2, 'outdoor', 0
+    calls, outdoor, flags = 2, 'outdoor', 0
     captions = []
     for n, line in enumerate(open(src, encoding='utf-8'), 1):
         parts = line.split(';', 1)[0].split()
@@ -390,8 +394,8 @@ def parse_building(src):
             intro = parts[1:]
         elif parts[0] == 'outdoor' and len(parts) == 2:
             outdoor = parts[1]
-        elif parts == ['rolls']:
-            rolls = 1
+        elif parts in (['rolls'], ['conga']):
+            flags |= BUILDING_FLAGS[parts[0]]
         else:
             sys.exit(f"{src}:{n}: expected room / start / clock / misses_ok")
     if not rooms or start is None or start[0] not in rooms or not sign or not intro:
@@ -437,7 +441,7 @@ def parse_building(src):
                     sys.exit(f"{src}: {a} up={b} needs a ladder or a flight of stairs between them")
     return dict(rooms=rooms, links=links, start=start, clock=clock, misses_ok=misses_ok,
                 sign=sign, intro=intro, palette=palette, calls=calls, captions=captions,
-                outdoor=outdoor, rolls=rolls,
+                outdoor=outdoor, flags=flags,
                 loaded=loaded)
 
 
@@ -456,7 +460,7 @@ def convert_building(src, dst, label):
            f"        db STR_{sign}, {', '.join('STR_' + s for s in b['intro'])}, #{PALETTES[palette]:02x}"
            "   ; outdoor scene: facade sign, what's said; pen 2 ink",
            f"        dw room_{b['outdoor']}",
-           f"        db {b['rolls']}   ; rolls",
+           f"        db {b['flags']}   ; BF_* flags",
            f"        db {b['calls']}   ; Lakis phones this many times",
            f"        db {len(b['captions'])}" + ''.join(f", {t}, STR_{c}" for t, c in b['captions']) +
            "   ; its own captions: count, (type, string)..."]

@@ -345,6 +345,8 @@ tasha_sees:
 ; A trap is going off (vig_start). In: A = its type. Works out what will be said about it
 ; afterwards. Trashes AF,BC,DE,HL.
 work_noticed:
+        cp HZ_SHARE             ; a free gift: one ice cream
+        jr z,.gift
         cp HZ_EVIDENCE          ; picking things up isn't work
         ret nc
         ld a,(siesta)
@@ -381,6 +383,10 @@ work_noticed:
         add hl,bc
         ld b,(hl)
         jr .cost
+.gift:  xor a
+        ld (vig_cost),a
+        ld a,STR_SHARE_GIFT
+        jr .after
 .woke:  call siesta_over
         ld b,STR_SIESTA_WOKE
 .cost:  ld a,CAUGHT_COST

@@ -18,8 +18,8 @@ rolls_enabled:  db 1
 
 ; Every play frame. Waits, like everyone, for traps and calls.
 roll_update:
-        ld a,(bld_rolls)
-        ld hl,rolls_enabled
+        ld a,(rolls_enabled)    ; (BF_ROLLS)
+        ld hl,bld_flags
         and (hl)
         ret z
         ld a,(pl_state)

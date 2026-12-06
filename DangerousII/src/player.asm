@@ -21,6 +21,7 @@ PS_VIGNETTE     equ 1           ; a trap is going off: input locked
 PS_DONE         equ 2           ; left the building: input locked
 PS_PHONE        equ 3           ; on the phone to Lakis (phone.asm): input is his
 PS_SELFIE       equ 4           ; caught by the nephew (nephew.asm)
+PS_CONGA        equ 5           ; caught by the conga line (conga.asm)
 AF_DUCK         equ AF_PEOPLE+15 ; ducking: a front-facing frame in the people sheet
 
 ; Position comes from building_start; he is drawn when his first room is.
@@ -45,6 +46,8 @@ player_update:
         jp z,phone_update
         cp PS_SELFIE
         jp z,selfie_update
+        cp PS_CONGA
+        jp z,conga_ride
         ret
 
 ; One-shot actions are checked every frame (keys_new lasts a single frame),

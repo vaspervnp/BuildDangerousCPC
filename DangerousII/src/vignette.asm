@@ -8,9 +8,10 @@
 ;                         SHAKE (the screen jolts for the step), SND (the trap's sound again),
 ;                         and L1..L4 / R1..R3 (he is shoved that many cells sideways)
 ;   db dy                 signed rows from where he stands
-; terminated by VIG_END. Input is locked while it plays; when it ends the hazard is disarmed.
+; or db VIG_SAY, STR_*: a caption. Terminated by VIG_END. Input is locked while it plays; when it ends the hazard is disarmed.
 
 VIG_END         equ #ff
+VIG_SAY         equ #fe             ; then a STR_*: a caption, between steps
 VF_NONE         equ #3e             ; draw nothing: he is off screen / inside the vent
 
 P1              equ #40             ; particles beside him, left high and right low
@@ -324,6 +325,16 @@ vig_evidence:
         db VF_READ, 50, FX_NONE, 0
         db VIG_END
 
+vig_share:                          ; thirteen seconds of it
+        db 0
+        db VF_READ, 210, FX_NONE, 0
+        db VIG_SAY, STR_SHARE_2
+        db VF_POI_A, 100, FX_NONE, 0
+        db VF_POI_B, 120, FX_NONE, 0
+        db VIG_SAY, STR_SHARE_3
+        db VF_POI_C, 215, FX_NONE, 0
+        db VIG_END
+
 ; In: IX = hazard entry. Charges the energy, shows the caption, starts the script.
 vig_start:
         call sense_hide         ; the "?" first: the vignette draws over his head
@@ -389,7 +400,15 @@ vig_update:
         ld a,(hl)
         cp VIG_END
         jp z,.done
-        ld c,a                  ; frame + pattern
+        cp VIG_SAY
+        jr nz,.frame
+        inc hl
+        ld a,(hl)
+        inc hl
+        ld (vig_ptr),hl
+        call caption_show
+        jr .step
+.frame: ld c,a                  ; frame + pattern
         inc hl
         ld a,(hl)
         ld (vig_timer),a

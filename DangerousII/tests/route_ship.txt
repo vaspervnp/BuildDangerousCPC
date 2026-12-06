@@ -7,6 +7,7 @@ poke workers_enabled 0
 poke tasha_enabled 0
 poke siestas_enabled 0
 poke rolls_enabled 0
+poke conga_enabled 0
 pokew campaign_single+1 bld_ship
 pokew boot_campaign campaign_single
 run 5

@@ -21,8 +21,11 @@ sense_update:
         call hazard_in_reach
         jr nc,sense_hide
         ld a,(ix+HZ_TYPE)
+        cp HZ_SHARE             ; (it gives him the same feeling)
+        jr z,.tingle
         cp HZ_EVIDENCE
         jr nc,sense_hide
+.tingle:
         ld de,(pl_x)
         dec d                   ; the row over his head
         ld a,(sense_on)

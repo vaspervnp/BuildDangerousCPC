@@ -42,6 +42,7 @@ building_new:
 play_begin:
         call siesta_reset
         call roll_reset
+        call conga_reset
         call tasha_reset
         ld a,GS_PLAY
         ld (game_state),a

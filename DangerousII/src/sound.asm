@@ -422,6 +422,7 @@ sfx_evidence:   db 4 : dw 0 : db 0, 2, #08      ; paper rustle
 trap_sfx:       ; by HZ_* type
         dw sfx_zap, sfx_bite, sfx_drown, sfx_head, sfx_cut, sfx_impale, sfx_squash
         dw sfx_fire, sfx_ice, sfx_poison, sfx_suck, sfx_catapult, sfx_evidence, sfx_evidence
+        dw sfx_evidence
 trap_sfx_end:
         assert trap_sfx_end-trap_sfx == HZ_TYPE_COUNT*2, "one trap_sfx entry per HZ_* type"
 
@@ -480,6 +481,11 @@ sfx_powerdown:  db 30 : dw 120 : db 12, 0, #2d     ; the hum of everything, dyin
                 db 0
 sfx_roll:       db 25 : dw 700 : db 6, 0, #1c    ; timbers
                 db 25 : dw 850 : db -5, 0, #1b
+                db 0
+sfx_drum:       db 4 : dw 380 : db 20, 0, #1d   ; the conga: one, two, three...
+                db 0
+sfx_hey:        db 2 : dw 0 : db 0, 4, #0d      ; ...hey!
+                db 6 : dw 142 : db -3, 0, #1d
                 db 0
 sfx_scold:      db 5 : dw 150 : db -4, 0, #0e   ; "Tha-NOS!"
                 db 3 : dw 0 : db 0, 0, #00

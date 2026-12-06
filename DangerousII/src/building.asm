@@ -8,7 +8,7 @@
 ;   db room count, start room, start x, start row
 ;   db clock seconds (BCD hi, lo), seconds per dial step, Misses still graded "good"
 ;   db STR_* facade sign, four STR_* for the intro (Don Mustachio twice, Tasha, Thanos),
-;   db pen 2 ink (wall colour), dw the outdoor scene's room, db 1 if it rolls (roll.asm)
+;   db pen 2 ink (wall colour), dw the outdoor scene's room, db BF_* flags
 ;   db phone calls
 ;   db n, then n times: HZ_* type, STR_* (its own captions for those traps)
 ;   per room: dw room data, db exit left, right, up, down (room index or NO_EXIT)
@@ -17,6 +17,9 @@ MAX_ROOMS       equ 32          ; bld_marked is 4 bytes
 MISS_COST       equ 4           ; two hats; traps cost no energy, only time
 MISS_TALLY_MAX  equ #99         ; BCD
 MISS_BORDER_FRAMES equ 12
+
+BF_ROLLS        equ 1           ; a ship (roll.asm)
+BF_CONGA        equ 2           ; there's a conga line (conga.asm)
 
 NO_EXIT         equ #ff
 EXIT_LEFT       equ 0
@@ -67,7 +70,7 @@ building_start:
         ld a,(hl)
         ld (ink_table+2),a
         inc hl
-        ld de,bld_outdoor       ; and bld_rolls
+        ld de,bld_outdoor       ; and bld_flags
         ld bc,3
         ldir
         ld b,(hl)               ; Lakis's calls: how many; phone_schedule picks when
@@ -176,6 +179,7 @@ room_change:
         call nephew_init
         call worker_init
         call tasha_init
+        call conga_init
         xor a                   ; a hint window went with the old room
         ld (hint_row),a
         ld (sense_on),a         ; and the "?"

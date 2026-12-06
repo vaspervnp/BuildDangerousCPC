@@ -16,6 +16,10 @@ CAP_SUCK | I flushed. It flushed back. | Τράβηξα το καζανάκι. �
 CAP_CATAPULT | The water slide goes uphill. | Η νεροτσουλήθρα ήταν ανηφορική.
 CAP_EVIDENCE | Life insurance. For every one of us. | Ασφάλεια ζωής. Για όλους μας.
 CAP_ALIBI | An ice cream. Now I'm on holiday. | Ένα παγωτό. Τώρα κάνω διακοπές.
+CAP_SHARE | Timeshare. Not a trap. Worse. | Χρονομεριστική. Παγίδα όχι. Χειρότερο.
+SHARE_2 | Salesman: And it's yours for life! | Πωλητής: Και είναι δικό σας ισόβια!
+SHARE_3 | Thanos: My life, or yours? | Θάνος: Τα δικά μου ή τα δικά σας;
+SHARE_GIFT | The free gift: one ice cream. | Το δωρεάν δώρο: ένα παγωτό.
 CAP_AP_ZAP | Just charging. My phone, and me. | Φόρτιζα. Το κινητό, κι εμένα.
 CAP_SH_ZAP | The engine needed a spark. I helped. | Η μηχανή ήθελε σπινθήρα. Βοήθησα.
 CAP_SH_SQUASH | Piston massage. I feel a little flat. | Μασάζ με πιστόνι. Ισιώθηκα.
@@ -59,6 +63,11 @@ BLD_SH_1 | All aboard the Unsinkable II! | Όλοι πάνω στο Αβύθισ
 BLD_SH_2 | Lifeboats? Of course. On every wall. | Σωσίβιες λέμβοι; Σε κάθε τοίχο.
 BLD_SH_3 | Tasha: And the Unsinkable I? | Τασία: Και το Αβύθιστο I τι απέγινε;
 BLD_SH_4 | Don Mustachio: Bon voyage! | Δον Μουστάκιο: Καλό ταξίδι!
+BLD_HO_SIGN | All In Hotel | Όλα Πληρωμένα
+BLD_HO_1 | Everything is included! Everything! | Όλα περιλαμβάνονται! Όλα!
+BLD_HO_2 | The pool is green. It's organic. | Η πισίνα είναι πράσινη. Βιολογική.
+BLD_HO_3 | Tasha: My towel! I left it here in 1986! | Τασία: Η πετσέτα μου! Από το 1986!
+BLD_HO_4 | Thanos: So every bed is taken. Home? | Θάνος: Πιασμένες όλες. Πάμε σπίτι;
 TITLE_TAG | Immortal. Unimpressed. On holiday. | Αθάνατος. Ασυγκίνητος. Σε άδεια.
 TITLE_START | Press fire to start | Πατήστε fire για να ξεκινήσετε
 TITLE_LANG | L: Ελληνικά | L: English
@@ -73,9 +82,9 @@ OVER_TIME1 | The tour went ahead without him. | Η ξενάγηση έγινε �
 OVER_TIME2 | They were insured. That was the plan. | Ήταν ασφαλισμένοι. Αυτό ήταν το σχέδιο.
 OVER_HATS1 | Tasha has gone back to her mother. | Η Τασία γύρισε στη μητέρα της.
 OVER_HATS2 | Room 12, across the hall. | Δωμάτιο 12, απέναντι.
-END_BIG | Land ahoy | Στεριά
-END_PLAIN1 | Next stop: the All In Hotel. | Επόμενη στάση: Όλα Πληρωμένα.
-END_PLAIN2 | All included. The consequences too. | Όλα περιλαμβάνονται. Κι οι συνέπειες.
+END_BIG | Checked out | Τσεκ άουτ
+END_PLAIN1 | Next stop: the Pharaoh's Tomb. | Επόμενη στάση: ο Τάφος του Φαραώ.
+END_PLAIN2 | Open daily. Curse: except Mondays. | Ανοιχτά. Κατάρα: εκτός Δευτέρας.
 PHONE_RING | Ring ring! It's Lakis, from work. | Ντριν ντριν! Ο Λάκης, απ' τη δουλειά.
 PHONE_END_GOOD | Call over. Lakis: in one piece. | Τέλος κλήσης. Λάκης: ολόκληρος.
 PHONE_END_BAD | Call over. Lakis: in bandages. | Τέλος κλήσης. Λάκης: με επιδέσμους.
@@ -159,6 +168,9 @@ SIESTA_WOKE | You woke the whole place up! | Ξύπνησες όλο τον κό
 ROLL_HINT | The ship leans! Hold DOWN to hang on. | Το πλοίο γέρνει! Κρατήσου με το κάτω.
 ROLL_R | Captain: Hard to starboard! Hic! | Καπετάνιος: Όλο δεξιά! Χικ!
 ROLL_L | Captain: Hard to port! Or sherry! Hic! | Καπετάνιος: Όλο αριστερά! Και διπλό!
+CONGA | Here comes the conga! Jump, or join in. | Έρχεται τρενάκι χορού! Πήδα ή μπες!
+CONGA_IN1 | Thanos: I'm not dancing. I'm queueing. | Θάνος: Δεν χορεύω. Περιμένω στην ουρά.
+CONGA_IN2 | Thanos: My hips have not been inspected. | Θάνος: Η μέση μου δεν έχει ελεγχθεί.
 OWNER_REARM | Don Mustachio: It's traditional! | Δον Μουστάκιο: Είναι παραδοσιακό!
 TASHA_HERE | Flip, flop... It's Tasha. Look idle. | Φλιπ, φλοπ... Η Τασία. Κάνε τον αδιάφορο
 TASHA_SELFIE | Tasha: I saw the selfie. There you are! | Τασία: Είδα τη σέλφι. Εδώ είσαι!

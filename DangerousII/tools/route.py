@@ -255,7 +255,7 @@ class Building:
 
 def plan(b):
     """Returns (script lines, estimated frames)."""
-    armed = [[True] * len(h) for h in b.hazards]
+    armed = [[t != 'share' for _, _, t in h] for h in b.hazards]     # (no time for a timeshare)
     marked = [False] * len(b.names)
     s = b.start
     lines, frames, shot = [], 0, {s[0]}
@@ -335,6 +335,7 @@ def main(argv):
            "poke tasha_enabled 0",
            "poke siestas_enabled 0",
            "poke rolls_enabled 0",
+           "poke conga_enabled 0",
            f"pokew campaign_single+1 {b.label}",
            "pokew boot_campaign campaign_single",
            "run 5",
@@ -355,8 +356,9 @@ def main(argv):
             "expect energy 16",
             f"expect evidence {12 if evidence else 0}"]
     for r in range(len(b.names)):
-        for j in range(len(b.hazards[r])):
-            out.append(f"expect {b.label}_{r}+{b.hazard_state_offset(r, j)} 1")
+        for j, (_, _, kind) in enumerate(b.hazards[r]):
+            if kind != 'share':
+                out.append(f"expect {b.label}_{r}+{b.hazard_state_offset(r, j)} 1")
     out.append(f"shot route_{b.label[4:]}_results")
     open(dst, 'w').write('\n'.join(out) + '\n')
     print(f"{dst}: {len(body)} steps, estimated {frames / 50:.0f} s + ~{extra} s of distractions "

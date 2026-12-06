@@ -1,4 +1,4 @@
-; How it can end, at the airport: out of hats, out of time, and the two-stop test campaign.
+; How it can end, at the airport: out of hats, out of time, and all the stops there are, one after another.
 poke calls_enabled 0
 poke nephew_enabled 0
 poke workers_enabled 0
@@ -45,7 +45,7 @@ run 1 fire
 run 5
 
 poke lang 0
-pokew boot_campaign campaign_main   ; on to the ship
+pokew boot_campaign campaign_main   ; on to the ship, and so on
 run 1 fire
 run 3
 run 1 fire
@@ -64,6 +64,16 @@ run 3
 expect camp_index 1
 expect alibi 0                  ; it melted
 run 2
+run 1 fire
+until game_state 0 -
+poke pl_state 2
+run 5
+run 1 fire
+until game_state 1 - 100
+run 2
+run 1 fire
+run 5
+expect camp_index 2             ; and the hotel
 run 1 fire
 until game_state 0 -
 poke pl_state 2

@@ -28,7 +28,7 @@ TILE_RIBBON_CUT equ 31
 ; 32-42: building decor and decoys (see ROOM_LEGEND in tools/cpcgfx.py); never solid
 TILE_STAIR_R    equ 43          ; one step of a flight rising to the right
 TILE_STAIR_L    equ 44          ; ... rising to the left
-TILE_ESC_UP_R   equ 45          ; escalator steps: carry him up / down by themselves
+TILE_ESC_UP_R   equ 45          ; water slides (escalators): carry him up / down by themselves
 TILE_ESC_UP_L   equ 46
 TILE_ESC_DN_R   equ 47
 TILE_ESC_DN_L   equ 48
@@ -45,7 +45,8 @@ TILE_ALIBI      equ 72          ; HUD: an ice cream in hand
 TILE_BANDAGE    equ 73          ; on Lakis's portrait
 ; 74-87 aboard ship: porthole, painted lifeboat (2), wheel, the captain (2x2), water, rail,
 ; curtain, dial, pipes (2)
-TILE_COUNT      equ 88
+; 88-92 the hotel: sunbed and towel (2), a dish, parasol (top/bottom)
+TILE_COUNT      equ 93
 
 TILEF_SOLID     equ 1
 TILEF_CLIMB     equ 2           ; ladder
@@ -93,5 +94,6 @@ tile_flags:
         db TILEF_SOLID+TILEF_BELT_L
         ds 2,0                  ; ALIBI, BANDAGE
         ds 14,0                 ; aboard ship
+        ds 5,0                  ; the hotel
 tile_flags_end:
         assert tile_flags_end-tile_flags == TILE_COUNT, "one tile_flags entry per tile"

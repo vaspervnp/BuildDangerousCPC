@@ -5,8 +5,8 @@ IDSK ?= iDSK
 PY   ?= python3
 B    := build
 
-BUILDINGS := airport ship gallery
-CAMPAIGN  := airport ship
+BUILDINGS := airport ship hotel gallery
+CAMPAIGN  := airport ship hotel
 OUTDOORS  := outdoor outdoor_ship
 ROUTES    := $(CAMPAIGN:%=tests/route_%.txt)
 ASSETS := $(B)/tiles.bin $(B)/font.bin $(B)/thanos.bin $(B)/vignettes.bin \

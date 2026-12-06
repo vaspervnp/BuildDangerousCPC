@@ -199,11 +199,13 @@ def hazards():
         "........ ........ .WWWWWW. WWBWWWWW WBWBWWWW .WWWWWW. ........ ........",
         "...WW... ..WBWW.. ..WWBW.. ..WBWW.. ..WWWW.. ..WWWW.. ..WWWW.. ...WW...")]
     # types 0-13 (armed, dealt with), what the entertainers throw, the particles, and what
-    # comes loose when the ship rolls
+    # comes loose when the ship rolls; the timeshare's free gift
     barrel = [grid(t) for t in (
         "..OOOO.. .OWOOWO. OOWOOWOO OOWOOWOO OOWOOWOO OOWOOWOO .OWOOWO. ..OOOO..",
         "..OOOO.. .OOOOOO. OWWWWWWO OOOOOOOO OOOOOOOO OWWWWWWO .OOOOOO. ..OOOO..")]
-    save('hazards', c[:26] + alibi + thrown + c[32:] + barrel, 8)
+    gift = [grid("..W..W.. ...WW... OOOWWOOO OOOWWOOO WWWWWWWW OOOWWOOO OOOWWOOO OOOWWOOO"),
+            grid("........ O..WW..O .O.WW.O. ..OWWO.. WWWWWWWW OOOWWOOO OOOWWOOO OOOWWOOO")]
+    save('hazards', c[:26] + alibi + thrown + c[32:] + barrel + gift, 8)
 
 
 # The captain, who steers from the bar: white cap, white beard, a glass.
@@ -257,6 +259,11 @@ def tiles():
     }
     # 36 + a lifebelt
     new[36] = "KKOOWWKK KOOOWWWK OOKKKKWW OOKKKKWW WWKKKKOO WWKKKKOO KWWWOOOK KKWWOOKK"
+    # the escalators are water slides: 45, 46 those that go up, 47, 48 those that go down
+    slide = grid("KKKKKKKW KKKKKKWB KKKKKWBB KKKKWBBB KKKWBBBW KKWBBBWK KWBBBWKK WBBBWKKK")
+    for s, t in ((47, slide), (48, mirror(slide)), (45, [r.replace('W', 'O') for r in slide]),
+                 (46, [r.replace('W', 'O') for r in mirror(slide)])):
+        new[s] = ' '.join(t)
     for i, t in new.items():
         c[i] = grid(t)
     for s in range(9):      # 19-27: the dial is a drink
@@ -280,6 +287,13 @@ def tiles():
         "KKWWWWKK KWKKKKWK WKKKKOKW WKKKOKKW WKKOKKKW WKKKKKKW KWKKKKWK KKWWWWKK",      # 85 % dial
         "KKKKKKKK KKKKKKKK WWWWWWWW BBBBBBBB BBBBBBBB WWWWWWWW KKKKKKKK KKKKKKKK",      # 86 - pipe
         "KKWBBWKK KKWBBWKK KKWBBWKK KKWBBWKK KKWBBWKK KKWBBWKK KKWBBWKK KKWBBWKK")]     # 87 | pipe
+    bed = grid("""KKKKKKKKKKKKKKKK KKKKKKKKKKKKKKKK WKKKKKKKKKKKKKKK WWKKOOWWOOWWOOKK
+                  KWWKOOWWOOWWOOKK KKWWWWWWWWWWWWWW KKKWKKKKKKKKKWKK KKKWKKKKKKKKKWKK""")
+    c += [[r[:8] for r in bed], [r[8:] for r in bed]]       # 88-89 { } a sunbed, taken since 1986
+    c += [grid(t) for t in (
+        "KKKWWKKK KKWWWWKK KWWWWWWK KWBWWWWK KWWWWWWK WWWWWWWW KOOOOOOK KKKKKKKK",      # 90 & a dish
+        "KKKKKKKK KKKWWKKK KOOWWOOK OOWWWWOO OOWWWWOO OKKWWKKO KKKWWKKK KKKWWKKK",      # 91 ^ parasol
+        "KKKWWKKK KKKWWKKK KKKWWKKK KKKWWKKK KKKWWKKK KKKWWKKK KKKWWKKK KKWWWWKK")]     # 92 , its pole
     save('tiles', c, 8)
 
 
