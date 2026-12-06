@@ -43,7 +43,9 @@ TILE_BELT_R     equ 70          ; a baggage belt: floor that carries him along
 TILE_BELT_L     equ 71
 TILE_ALIBI      equ 72          ; HUD: an ice cream in hand
 TILE_BANDAGE    equ 73          ; on Lakis's portrait
-TILE_COUNT      equ 74
+; 74-87 aboard ship: porthole, painted lifeboat (2), wheel, the captain (2x2), water, rail,
+; curtain, dial, pipes (2)
+TILE_COUNT      equ 88
 
 TILEF_SOLID     equ 1
 TILEF_CLIMB     equ 2           ; ladder
@@ -90,5 +92,6 @@ tile_flags:
         db TILEF_SOLID+TILEF_BELT_R
         db TILEF_SOLID+TILEF_BELT_L
         ds 2,0                  ; ALIBI, BANDAGE
+        ds 14,0                 ; aboard ship
 tile_flags_end:
         assert tile_flags_end-tile_flags == TILE_COUNT, "one tile_flags entry per tile"

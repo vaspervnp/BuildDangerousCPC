@@ -45,7 +45,7 @@ run 1 fire
 run 5
 
 poke lang 0
-pokew boot_campaign campaign_test   ; the airport twice
+pokew boot_campaign campaign_main   ; on to the ship
 run 1 fire
 run 3
 run 1 fire

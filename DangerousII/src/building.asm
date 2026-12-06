@@ -7,7 +7,8 @@
 ; Building data (generated from assets/buildings/*.txt by tools/cpcgfx.py):
 ;   db room count, start room, start x, start row
 ;   db clock seconds (BCD hi, lo), seconds per dial step, Misses still graded "good"
-;   db STR_* facade sign, STR_* owner's welcome (outdoor scene), pen 2 ink (wall colour)
+;   db STR_* facade sign, four STR_* for the intro (Don Mustachio twice, Tasha, Thanos),
+;   db pen 2 ink (wall colour), dw the outdoor scene's room, db 1 if it rolls (roll.asm)
 ;   db phone calls
 ;   db n, then n times: HZ_* type, STR_* (its own captions for those traps)
 ;   per room: dw room data, db exit left, right, up, down (room index or NO_EXIT)
@@ -58,12 +59,17 @@ building_start:
         ld a,(hl)
         ld (bld_sign),a
         inc hl
-        ld a,(hl)
-        ld (bld_welcome),a
+        ld (bld_lines),hl
+        inc hl
+        inc hl
+        inc hl
         inc hl
         ld a,(hl)
         ld (ink_table+2),a
         inc hl
+        ld de,bld_outdoor       ; and bld_rolls
+        ld bc,3
+        ldir
         ld b,(hl)               ; Lakis's calls: how many; phone_schedule picks when
         inc hl
         ld (bld_caps),hl        ; its own captions, then the rooms

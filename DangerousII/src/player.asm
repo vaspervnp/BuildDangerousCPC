@@ -134,6 +134,9 @@ player_update:
         jp .moved
 
 .floor: and TILEF_BELT_R+TILEF_BELT_L
+        jr nz,.moving
+        ld a,(roll_dir)         ; a ship rolling: every floor is a belt (roll.asm)
+.moving:
         ld (pl_belt),a
 .input: ld a,(keys)
         ld c,a

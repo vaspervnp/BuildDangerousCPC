@@ -121,7 +121,7 @@ The same kind of game: one-screen rooms, stairs, jumping and ducking, traps that
 *One flight a year. It's delayed.* The tutorial: check-in, duty free, the lounge, and the ferret in Customs. The baggage belts carry you along.
 
 ### 2. The cruise ship *Unsinkable II* — 6 rooms
-*"What happened to Unsinkable I?" "Bon voyage!"* The bridge, the engine room, the pool, the theatre. The captain steers from the bar. The lifeboats are painted on the wall.
+*"What happened to Unsinkable I?" "Bon voyage!"* The bridge, the engine room, the pool, the theatre. The captain steers from the bar. The lifeboats are painted on the wall. The ship leans, and everything that isn't screwed down slides: Thanos included.
 
 ### 3. The All In Hotel — 6 rooms
 *Everything is included. So are the consequences.* Buffet, water slides, and sunbeds that have had towels on them since 1986. The conga line and the timeshare turn up here.

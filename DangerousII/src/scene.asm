@@ -1,11 +1,10 @@
 ; ---------------------------------------------------------------- outdoor scenes
-; The welcome drink outside every stop: one shared tile room (assets/rooms/outdoor.txt)
-; with the place's name lit up on the facade, up to ACTOR_COUNT 16x16 actors, and a
+; The welcome drink outside every stop: a tile room (assets/rooms/outdoor*.txt) with the place's name lit up on the facade, up to ACTOR_COUNT 16x16 actors, and a
 ; byte-code script per scene. Commands run one after another; SAY, WALK and CHEER take
 ; several frames. Fire skips the whole scene (handled in main.asm).
 ;
 ;   SC_WAIT  frames
-;   SC_SAY   actor (or NOBODY), STR_* (or SAY_WELCOME), frames to hold once typed
+;   SC_SAY   actor (or NOBODY), STR_* (or SAY_LINE+n), frames to hold once typed
 ;            - types a caption; the actor's mouth (frame pair) moves while it types
 ;   SC_SHOW  actor, x, row, frame
 ;   SC_HIDE  actor
@@ -25,7 +24,7 @@ SC_TILE         equ 7
 SC_CHEER        equ 8
 SC_SFX          equ 9           ; db voice (0/1) : dw effect
 
-SAY_WELCOME     equ #fe             ; the building's own welcome line
+SAY_LINE        equ #fc             ; to #ff: the building's own lines (bld_lines)
 NOBODY          equ #ff
 
 SM_NEXT         equ 0               ; scene_mode: ready for the next command
@@ -80,14 +79,14 @@ actors_init:                        ; visible, x, row, frame
 scene_intro:
         db SC_SFX, 1 : dw sfx_crowd
         db SC_WAIT, 25
-        db SC_SAY, ACT_OWNER, SAY_WELCOME, 40
-        db SC_SAY, ACT_OWNER, STR_INTRO_2, 40
+        db SC_SAY, ACT_OWNER, SAY_LINE, 40
+        db SC_SAY, ACT_OWNER, SAY_LINE+1, 40
         db SC_SHOW, ACT_THANOS, 38, STREET_Y, AF_THANOS_L
         db SC_WALK, ACT_THANOS, 31, 3
         db SC_SHOW, ACT_TASHA, 38, STREET_Y, AF_TASHA_L
         db SC_WALK, ACT_TASHA, 34, 4
-        db SC_SAY, ACT_TASHA, STR_INTRO_3, 40
-        db SC_SAY, NOBODY, STR_INTRO_4, 30
+        db SC_SAY, ACT_TASHA, SAY_LINE+2, 40
+        db SC_SAY, NOBODY, SAY_LINE+3, 30
         db SC_WALK, ACT_THANOS, DOOR_X, 3
         db SC_WAIT, 10
         db SC_HIDE, ACT_THANOS
@@ -174,7 +173,7 @@ scene_start:
         ld (scene_mode),a
         call palette_black
         call caption_reset
-        ld hl,room_outdoor
+        ld hl,(bld_outdoor)
         call room_load
         call room_draw
         call hud_draw_numbers
@@ -247,9 +246,16 @@ cmd_say:
         ld (scene_speaker),a
         ld a,(hl)
         inc hl
-        cp SAY_WELCOME
-        jr nz,.text
-        ld a,(bld_welcome)
+        cp SAY_LINE
+        jr c,.text
+        push hl
+        sub SAY_LINE
+        ld e,a
+        ld d,0
+        ld hl,(bld_lines)
+        add hl,de
+        ld a,(hl)
+        pop hl
 .text:  ld b,(hl)
         inc hl
         ld (scene_ptr),hl
@@ -298,7 +304,7 @@ say_tick:
         ld (scene_wait),a
         xor a
         ld (scene_mode),a
-        jr scene_cont
+        jp scene_cont
 
 cmd_sfx:
         ld a,(hl)

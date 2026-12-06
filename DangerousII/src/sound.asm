@@ -478,6 +478,9 @@ sfx_bonk:       db 2 : dw 0 : db 0, 2, #0f      ; bonk
                 db 0
 sfx_powerdown:  db 30 : dw 120 : db 12, 0, #2d     ; the hum of everything, dying
                 db 0
+sfx_roll:       db 25 : dw 700 : db 6, 0, #1c    ; timbers
+                db 25 : dw 850 : db -5, 0, #1b
+                db 0
 sfx_scold:      db 5 : dw 150 : db -4, 0, #0e   ; "Tha-NOS!"
                 db 3 : dw 0 : db 0, 0, #00
                 db 16 : dw 110 : db 3, 0, #2f

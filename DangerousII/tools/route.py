@@ -334,6 +334,7 @@ def main(argv):
            "poke workers_enabled 0",
            "poke tasha_enabled 0",
            "poke siestas_enabled 0",
+           "poke rolls_enabled 0",
            f"pokew campaign_single+1 {b.label}",
            "pokew boot_campaign campaign_single",
            "run 5",

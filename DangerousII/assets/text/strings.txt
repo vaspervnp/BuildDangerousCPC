@@ -17,6 +17,11 @@ CAP_CATAPULT | The water slide goes uphill. | Η νεροτσουλήθρα ήτ
 CAP_EVIDENCE | Life insurance. For every one of us. | Ασφάλεια ζωής. Για όλους μας.
 CAP_ALIBI | An ice cream. Now I'm on holiday. | Ένα παγωτό. Τώρα κάνω διακοπές.
 CAP_AP_ZAP | Just charging. My phone, and me. | Φόρτιζα. Το κινητό, κι εμένα.
+CAP_SH_ZAP | The engine needed a spark. I helped. | Η μηχανή ήθελε σπινθήρα. Βοήθησα.
+CAP_SH_SQUASH | Piston massage. I feel a little flat. | Μασάζ με πιστόνι. Ισιώθηκα.
+CAP_SH_CUT | A magician sawed me in half. No trick. | Με πριόνισε ο μάγος. Χωρίς κόλπα.
+CAP_SH_BITE | No rabbit in the hat. The ferret. | Στο καπέλο δεν είχε λαγό. Κουνάβι.
+CAP_SH_ICE | The air con. It found the iceberg. | Ο κλιματισμός. Βρήκε το παγόβουνο.
 CAP_AP_BITE | Customs ferret. I declared nothing. | Κουνάβι τελωνείου. Δεν δήλωσα τίποτα.
 MARK_SAFE | Postcard sent. Lovely. And safe. | Έφυγε η κάρτα. Ωραία εδώ. Κι ασφαλή.
 MARK_MISS | Miss! The tourists will find it first. | Αστοχία! Θα το βρουν οι τουρίστες.
@@ -49,6 +54,11 @@ OUTRO_LATE2 | Somebody will try the shrimp. | Κάποιος θα δοκιμάσ
 OUTRO_HURT1 | Tasha: I'm going to my mother! | Τασία: Πάω στη μητέρα μου!
 BLD_AP_SIGN | Nowhere Airport | Α/Δ Κάτω Ραχούλας
 BLD_AP_WELCOME | Welcome to Eternal Rest Tours! | Καλώς ήρθατε στην Αιωνία Ανάπαυση!
+BLD_SH_SIGN | Unsinkable II | Αβύθιστο II
+BLD_SH_1 | All aboard the Unsinkable II! | Όλοι πάνω στο Αβύθιστο II!
+BLD_SH_2 | Lifeboats? Of course. On every wall. | Σωσίβιες λέμβοι; Σε κάθε τοίχο.
+BLD_SH_3 | Tasha: And the Unsinkable I? | Τασία: Και το Αβύθιστο I τι απέγινε;
+BLD_SH_4 | Don Mustachio: Bon voyage! | Δον Μουστάκιο: Καλό ταξίδι!
 TITLE_TAG | Immortal. Unimpressed. On holiday. | Αθάνατος. Ασυγκίνητος. Σε άδεια.
 TITLE_START | Press fire to start | Πατήστε fire για να ξεκινήσετε
 TITLE_LANG | L: Ελληνικά | L: English
@@ -63,9 +73,9 @@ OVER_TIME1 | The tour went ahead without him. | Η ξενάγηση έγινε �
 OVER_TIME2 | They were insured. That was the plan. | Ήταν ασφαλισμένοι. Αυτό ήταν το σχέδιο.
 OVER_HATS1 | Tasha has gone back to her mother. | Η Τασία γύρισε στη μητέρα της.
 OVER_HATS2 | Room 12, across the hall. | Δωμάτιο 12, απέναντι.
-END_BIG | All aboard | Επιβίβαση
-END_PLAIN1 | Next stop: the good ship Unsinkable II. | Επόμενη στάση: το πλοίο Αβύθιστο II.
-END_PLAIN2 | Nobody talks about Unsinkable I. | Για το Αβύθιστο I δεν μιλάει κανείς.
+END_BIG | Land ahoy | Στεριά
+END_PLAIN1 | Next stop: the All In Hotel. | Επόμενη στάση: Όλα Πληρωμένα.
+END_PLAIN2 | All included. The consequences too. | Όλα περιλαμβάνονται. Κι οι συνέπειες.
 PHONE_RING | Ring ring! It's Lakis, from work. | Ντριν ντριν! Ο Λάκης, απ' τη δουλειά.
 PHONE_END_GOOD | Call over. Lakis: in one piece. | Τέλος κλήσης. Λάκης: ολόκληρος.
 PHONE_END_BAD | Call over. Lakis: in bandages. | Τέλος κλήσης. Λάκης: με επιδέσμους.
@@ -146,6 +156,9 @@ HINT_ALIBI1 | An ice cream! SPACE to take it. | Ένα παγωτό! Πάρ' τ�
 HINT_ALIBI2 | If Tasha sees you, it's your alibi. | Αν σε δει η Τασία, είναι το άλλοθι.
 SIESTA | Siesta. Quiet hours. Not a sound! | Ώρες κοινής ησυχίας. Ούτε κιχ!
 SIESTA_WOKE | You woke the whole place up! | Ξύπνησες όλο τον κόσμο!
+ROLL_HINT | The ship leans! Hold DOWN to hang on. | Το πλοίο γέρνει! Κρατήσου με το κάτω.
+ROLL_R | Captain: Hard to starboard! Hic! | Καπετάνιος: Όλο δεξιά! Χικ!
+ROLL_L | Captain: Hard to port! Or sherry! Hic! | Καπετάνιος: Όλο αριστερά! Και διπλό!
 OWNER_REARM | Don Mustachio: It's traditional! | Δον Μουστάκιο: Είναι παραδοσιακό!
 TASHA_HERE | Flip, flop... It's Tasha. Look idle. | Φλιπ, φλοπ... Η Τασία. Κάνε τον αδιάφορο
 TASHA_SELFIE | Tasha: I saw the selfie. There you are! | Τασία: Είδα τη σέλφι. Εδώ είσαι!

@@ -4,12 +4,12 @@ The sequel to [Build Dangerous](../README.md): Inspector Thanos on holiday, swor
 
 ## Status
 
-**Milestone 1: the first stop, the airport, plays from the title screen to the next-stop screen**, in both languages. Build Dangerous's engine, copied and changed; new title, text, people, trap tells and rooms. Runs in Caprice32 from disk as a CPC 464.
+**Milestone 2: the first two stops, the airport and the cruise ship, play from the title screen to the next-stop screen**, in both languages. Build Dangerous's engine, copied and changed; new title, text, people, trap tells and rooms. Runs in Caprice32 from disk as a CPC 464.
 
 | Stop | Rooms | |
 |---|---|---|
 | 1. Lower Nowhere Airport | 4 | Done |
-| 2. The *Unsinkable II* | 6 | To do |
+| 2. The *Unsinkable II* | 6 | Done |
 | 3. The All In Hotel | 6 | To do: also the conga line and the timeshare |
 | 4. The Pharaoh's Tomb | 6 | To do |
 | 5. The Avalanche | 6 | To do: also Mrs Eternia |
@@ -32,17 +32,20 @@ Run from this directory. Needs rasm, iDSK, and Python with Pillow and z80. The t
 - **Bambis's selfies** bring Tasha to the room (`tests/people.txt`).
 - **Lakis on the phone** (`src/phone.asm`, `tests/lakis.txt`): one more bandage on his portrait, up to four, for every wrong answer, for the rest of the trip.
 - **Siesta** (`src/siesta.asm`, `tests/siesta.txt`), in place of blackouts, from the second stop on: for 8 seconds everyone is asleep, but a trap wakes the place up and costs a hat.
+- **The ship rolls** (`src/roll.asm`, `tests/ship.txt`; a building file with `rolls`): every 14-24 seconds she leans to one side for four. All floors slide that way, Down hangs on, and a barrel comes along his floor to be jumped.
+- **A stop's own outdoor scene and opening lines**: `outdoor <room>` and `intro` with four strings, in the building file. The ship is boarded from a quay.
 - **Baggage belts** (`>` and `<` in room files, `src/player.asm`, `tests/belt.txt`): floor that carries him along; quick to walk with, slow against.
 - **A stop's own captions**: `caption <type> <STRING_ID>` in a building file replaces the usual excuse for that trap. At the airport the live socket is "just charging" rather than a jacuzzi.
 
-Kept as they were, with new art and words: rooms, stairs, traps, the jump and the duck, the "?", the hint windows, the fun team (the workers, in the source), Don Mustachio (the owner; not in a room yet), pause, results.
+Kept as they were, with new art and words: rooms, stairs, traps, the jump and the duck, the "?", the hint windows, the fun team (the workers, in the source), Don Mustachio (the owner; on the ship, in the theatre), pause, results.
 
 `tools/art.py` builds every sheet: the first game's (`../assets/gfx`) with the new pictures drawn over them, so no Aseprite is needed.
 
 ## Memory
 
-The game loads at #0040 and must end below #A600. With the airport (and the test gallery) about 7.2K is free. The airport's four rooms take 1.1K, so the other 32 would need around 8.7K before any new text or code: **they won't all fit at once.** Before stop 5, either the engine and text are trimmed or each stop loads separately.
+The game loads at #0040 and must end below #A600. With two stops (and the test gallery) about 3.9K is free. The ship took 3.2K in all: rooms, text, tiles and code. Another stop that size fits, **two don't**: before stop 4, either the text is compressed or each stop loads separately.
 
 ## Log
 
+- 2026-12-06: Milestone 2, the *Unsinkable II*. Eleven test scripts, all passing; six runs of random keys aboard; the ship's first room seen rolling in Caprice32 as a CPC 464.
 - 2026-12-06: Milestone 1. Nine test scripts, all passing; also six runs of random keys with everyone switched on.

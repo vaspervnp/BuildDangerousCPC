@@ -63,7 +63,9 @@ vig_spots:      defs 4          ; col,row of each particle drawn (row #ff: none)
 bld_ptr:        defs 2          ; building being played
 bld_start:      defs 1          ; room Thanos enters first
 bld_sign:       defs 1          ; STR_* lit up on the facade
-bld_welcome:    defs 1          ; STR_* the owner opens with
+bld_lines:      defs 2          ; -> four STR_*: what's said in the intro
+bld_outdoor:    defs 2          ; the outdoor scene's room
+bld_rolls:      defs 1          ; 1: a ship (roll.asm)
 bld_rooms:      defs 1
 rooms_bcd:      defs 1
 bld_signed:     defs 1          ; rooms signed off
@@ -183,4 +185,7 @@ caught_line:    defs 1
 hint_alibi:     defs 1              ; has picked one up: no more hints about it
 vig_after:      defs 1              ; STR_* to say when the trap is over, or NO_AFTER
 vig_cost:       defs 1              ; energy it costs him
+roll_dir:       defs 1              ; roll.asm: TILEF_BELT_R/L while the ship leans, else 0
+roll_timer:     defs 2              ; frames to the next change, 0: not scheduled
+roll_seen:      defs 1              ; has been explained, this ship
 lakis_hurt:     defs 1              ; phone.asm: bandages on Lakis, campaign-wide

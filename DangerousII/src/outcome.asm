@@ -41,6 +41,7 @@ building_new:
 ; The intro is over (or skipped): Thanos is through the door.
 play_begin:
         call siesta_reset
+        call roll_reset
         call tasha_reset
         ld a,GS_PLAY
         ld (game_state),a
@@ -116,6 +117,7 @@ play_update:
 outcome_start:
         push af
         call siesta_reset       ; everybody up
+        call roll_reset
         call palette_normal
         pop af
         ld (outcome),a

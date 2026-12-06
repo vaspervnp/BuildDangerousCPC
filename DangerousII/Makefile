@@ -5,12 +5,13 @@ IDSK ?= iDSK
 PY   ?= python3
 B    := build
 
-BUILDINGS := airport gallery
-CAMPAIGN  := airport
+BUILDINGS := airport ship gallery
+CAMPAIGN  := airport ship
+OUTDOORS  := outdoor outdoor_ship
 ROUTES    := $(CAMPAIGN:%=tests/route_%.txt)
 ASSETS := $(B)/tiles.bin $(B)/font.bin $(B)/thanos.bin $(B)/vignettes.bin \
-          $(B)/hazards.bin $(B)/people.bin $(B)/lakis.bin $(B)/strings.asm $(B)/room_outdoor.asm $(B)/title.asm \
-          $(BUILDINGS:%=$(B)/bld_%.asm)
+          $(B)/hazards.bin $(B)/people.bin $(B)/lakis.bin $(B)/strings.asm $(B)/title.asm \
+          $(OUTDOORS:%=$(B)/room_%.asm) $(BUILDINGS:%=$(B)/bld_%.asm)
 SRC    := $(wildcard src/*.asm)
 GFX    := $(PY) tools/cpcgfx.py
 
@@ -41,8 +42,8 @@ $(B)/lakis.bin: assets/gfx/lakis.png tools/cpcgfx.py | $(B)
 $(B)/title.asm: assets/title.txt tools/cpcgfx.py | $(B)
 	$(GFX) tilemap $< $@ title_logo
 
-$(B)/room_outdoor.asm: assets/rooms/outdoor.txt tools/cpcgfx.py | $(B)
-	$(GFX) room $< $@ room_outdoor
+$(B)/room_%.asm: assets/rooms/%.txt tools/cpcgfx.py | $(B)
+	$(GFX) room $< $@ room_$*
 
 $(B)/strings.asm: assets/text/strings.txt assets/gfx/font.png tools/cpcgfx.py | $(B)
 	$(GFX) text $< $@ assets/gfx/font.png

@@ -198,8 +198,33 @@ def hazards():
         # flip-flop
         "........ ........ .WWWWWW. WWBWWWWW WBWBWWWW .WWWWWW. ........ ........",
         "...WW... ..WBWW.. ..WWBW.. ..WBWW.. ..WWWW.. ..WWWW.. ..WWWW.. ...WW...")]
-    # types 0-13 (armed, dealt with), then what the entertainers throw, then the particles
-    save('hazards', c[:26] + alibi + thrown + c[32:], 8)
+    # types 0-13 (armed, dealt with), what the entertainers throw, the particles, and what
+    # comes loose when the ship rolls
+    barrel = [grid(t) for t in (
+        "..OOOO.. .OWOOWO. OOWOOWOO OOWOOWOO OOWOOWOO OOWOOWOO .OWOOWO. ..OOOO..",
+        "..OOOO.. .OOOOOO. OWWWWWWO OOOOOOOO OOOOOOOO OWWWWWWO .OOOOOO. ..OOOO..")]
+    save('hazards', c[:26] + alibi + thrown + c[32:] + barrel, 8)
+
+
+# The captain, who steers from the bar: white cap, white beard, a glass.
+CAPTAIN = grid("""
+KKKKKKKKKKKKKKKK
+KKKKWWWWWWWWKKKK
+KKKWWWWOOWWWWKKK
+KKKKBBBBBBBBKKKK
+KKKKOOOOOOOOKKKK
+KKKKOKKOOKKOKKKK
+KKKKOOOOOOOOKKKK
+KKKKWWWOOWWWKKKK
+KKKKWWWWWWWWKKKK
+KKKKKWWWWWWKKKKK
+KKKBBBWWWWBBBKKK
+KKBBBOBWWBOBBBKK
+KKBBBBBBBBBBBBOK
+KKBBBOBBBBOBKOOK
+KKBBBBBBBBBBKWOW
+KKBBBBBBBBBBKKWK
+""")
 
 
 # ------------------------------------------------------------------ tiles (8x8)
@@ -230,6 +255,8 @@ def tiles():
         60: "BBBBBBBB BWOWOWKB BWOWOWOB BKKKKKKB BOWOWOKB BOWOWOKB BKKKKKKB BWOWOWKB",  # F vending machine
         61: "BWOWOWKB BKKKKKKB BBBBBBBB BKKKKKKB BKKKKKKB BBBBBBBB BBBBBBBB KBKKKKBK",  # f
     }
+    # 36 + a lifebelt
+    new[36] = "KKOOWWKK KOOOWWWK OOKKKKWW OOKKKKWW WWKKKKOO WWKKKKOO KWWWOOOK KKWWOOKK"
     for i, t in new.items():
         c[i] = grid(t)
     for s in range(9):      # 19-27: the dial is a drink
@@ -240,6 +267,19 @@ def tiles():
         "WWWWWWWW KKOKKKOK KOKKKOKK KKOKKKOK WWWWWWWW BKBBBBBB BBBBBKBB KKKKKKKK",      # 71 < belt, left
         "KKKKKKKK KKWWWKKK KWWWWWKK KWBWWWKK KOOOOOKK KKOOOKKK KKKOKKKK KKKKKKKK",      # 72 alibi (HUD)
         "WWWWWWWW WOWWWWOW WWOWWOWW WWWOOWWW WWWOOWWW WWOWWOWW WOWWWWOW WWWWWWWW")]     # 73 bandage
+    boat = grid("""WWWWWWWWWWWWWWWW WKKKKKKKKKKKKKKW WKKKKKKKKKKKKKKW WKOOOOOOOOOOOOKW
+                   WKKWWWWWWWWWWKKW WKKKWWWWWWWWKKKW WBBBBBBBBBBBBBBW WWWWWWWWWWWWWWWW""")
+    c += [grid("KKWWWWKK KWBBBBWK WBWBBBBW WBBBBBBW WBBBBBBW WBBBBBBW KWBBBBWK KKWWWWKK")]      # 74 O porthole: the
+    c += [[r[:8] for r in boat], [r[8:] for r in boat]]                                      #   live ones have a handle
+    c += [grid("KKKOOKKK KOKOOKOK KKOWWOKK OOWOOWOO OOWOOWOO KKOWWOKK KOKOOKOK KKKOOKKK")]      # 77 @ wheel
+    c += [[r[x:x + 8] for r in CAPTAIN[y:y + 8]] for y in (0, 8) for x in (0, 8)]             # 78-81 the captain
+    c += [grid(t) for t in (
+        "BBBBBBBB BBBBBBBB BWWBBBBB BBBBBBBB BBBBBBBB BBBBBWWB BBBBBBBB BBBBBBBB",      # 82 ~ water
+        "WWWWWWWW KKKWKKKK KKKWKKKK WWWWWWWW KKKWKKKK KKKWKKKK KKKWKKKK KKKWKKKK",      # 83 : rail
+        "OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO",      # 84 ! curtain
+        "KKWWWWKK KWKKKKWK WKKKKOKW WKKKOKKW WKKOKKKW WKKKKKKW KWKKKKWK KKWWWWKK",      # 85 % dial
+        "KKKKKKKK KKKKKKKK WWWWWWWW BBBBBBBB BBBBBBBB WWWWWWWW KKKKKKKK KKKKKKKK",      # 86 - pipe
+        "KKWBBWKK KKWBBWKK KKWBBWKK KKWBBWKK KKWBBWKK KKWBBWKK KKWBBWKK KKWBBWKK")]     # 87 | pipe
     save('tiles', c, 8)
 
 

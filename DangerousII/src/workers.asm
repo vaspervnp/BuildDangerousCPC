@@ -112,15 +112,15 @@ worker_overlap:
 
 ; Every play frame, after the player.
 worker_update:
-        ld a,(wk_on)
-        or a
-        ret z
         ld a,(pl_state)
         or a                    ; PS_WALK only: everyone waits for calls and vignettes
         ret nz
         ld a,(pj_on)
         or a
         call nz,pj_update
+        ld a,(wk_on)
+        or a
+        ret z
         ld hl,wk_x              ; close to Thanos, redraws wipe each other: draw both
         call near_player
         call c,worker_overlap

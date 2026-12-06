@@ -60,6 +60,7 @@ main_loop:
         or a
         jr nz,main_loop         ; paused: everything waits, the clock too
         call siesta_update
+        call roll_update
         call player_update
         call nephew_update
         call worker_update
@@ -99,6 +100,7 @@ boot_campaign:  dw campaign_main   ; the test harness pokes this to play other c
         include "hints.asm"
         include "sense.asm"
         include "siesta.asm"
+        include "roll.asm"
         include "tasha.asm"
         include "build/strings.asm"
 
@@ -106,8 +108,10 @@ boot_campaign:  dw campaign_main   ; the test harness pokes this to play other c
 ; Generated from assets/buildings/*.txt. Room data stays in RAM: hazard states are
 ; written into it.
         include "build/bld_airport.asm"
+        include "build/bld_ship.asm"
         include "build/bld_gallery.asm"
         include "build/room_outdoor.asm"
+        include "build/room_outdoor_ship.asm"
         include "build/title.asm"
 
 ; ---------------------------------------------------------------- assets

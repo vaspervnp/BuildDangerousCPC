@@ -2,4 +2,4 @@
 room gallery
 start gallery 3 21
 sign BLD_AP_SIGN
-welcome BLD_AP_WELCOME
+intro BLD_AP_WELCOME INTRO_2 INTRO_3 INTRO_4

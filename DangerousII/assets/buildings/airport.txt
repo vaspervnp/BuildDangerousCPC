@@ -9,7 +9,7 @@ start ap_checkin 5 21
 clock 320
 misses_ok 2
 sign BLD_AP_SIGN
-welcome BLD_AP_WELCOME
+intro BLD_AP_WELCOME INTRO_2 INTRO_3 INTRO_4
 calls 2
 caption electric CAP_AP_ZAP
 caption bite CAP_AP_BITE
