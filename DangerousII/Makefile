@@ -117,6 +117,21 @@ manual.pdf manual_gr.pdf: %.pdf: %.md ../tools/mkmanual.py $(wildcard docs/img/*
 shots: $(B)/rd.bin
 	$(PY) tools/shots.py
 
+# Five minutes of it, cut (videos/trip_gr.txt) from a whole game that tools/play.py plays by
+# itself: build/video/relax_dangerous_gr.mp4, 1920x1080. Needs ffmpeg, a C compiler, and the
+# caprice32 snap for the CPC's letters.
+video: $(B)/video/relax_dangerous_gr.mp4
+
+$(B)/video/trip_gr.mkv: $(B)/rd.bin tools/play.py tools/route.py
+	mkdir -p $(B)/video
+	$(PY) tools/play.py $(B)/video/trip_gr --lang gr --wait 373
+
+$(B)/ay: tools/ay.c
+	$(CC) -O2 -o $@ $< -lm
+
+$(B)/video/relax_dangerous_gr.mp4: videos/trip_gr.txt $(B)/video/trip_gr.mkv $(B)/ay tools/video.py $(B)/loadscreen.png
+	$(PY) tools/video.py $< $(B)/video/trip_gr $(B)/ay $@
+
 # Windows: one .exe with the game and the Caprice32 emulator inside, and a release zip with the
 # manuals (build/win/; run from WSL - the launcher is compiled by Windows' own csc.exe).
 windows: $(B)/rd.dsk manual.pdf manual_gr.pdf
@@ -130,4 +145,4 @@ linux: $(B)/rd.dsk manual.pdf manual_gr.pdf
 clean:
 	rm -rf $(B)
 
-.PHONY: all art test manual shots windows linux clean
+.PHONY: all art test manual shots video windows linux clean

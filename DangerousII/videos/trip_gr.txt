@@ -1,0 +1,63 @@
+; The video, in Greek: five minutes of a whole game (make video). Not how it ends, though.
+; For tools/video.py. The frames are those of tools/play.py --lang gr --wait 373, and go with the
+; game as it was then: after changing it, find them again (build/video/trip_gr.events).
+
+boot 3.2 run"rd
+picture ../assets/revive8b.scr 3
+picture build/loadscreen.png 4
+24 330                  ; the title
+
+; 1. The airport
+420 1082                ; Don Mustachio, Tasha, the first trap
+1370 1700               ; another; the first postcard
+1771 2040               ; a beach ball; the welcome drink
+2338 2815               ; Tasha sees; an old friend, in Customs
+2881 3344               ; Lakis phones: bad advice
+3560 3910               ; Bambis
+5320 5730               ; out, and the results
+
+; 2. The ship
+5790 6140
+6290 6560               ; a flip-flop; the porthole
+7628 7990               ; she leans
+8926 9375               ; siesta, and how to end it
+9795 9990               ; the slide that goes up
+10558 10886             ; Lakis again, the worse for wear
+11440 11610             ; the magician
+
+; 3. The hotel
+12605 12962
+13235 13440             ; timeshare
+14990 15310             ; the conga
+17020 17330             ; it's traditional
+18609 18950             ; the pool
+20300 20640             ; the conga, jumped
+
+; 4. The tomb
+22140 22500
+22880 23330             ; cursed
+24700 24870             ; a suitcase press
+26590 27045             ; a deckchair; a selfie
+28264 28640             ; the gift shop
+
+; 5. The snow
+30500 30858
+31480 31860             ; an ice cream; the sauna, an avalanche
+32700 32900             ; Mrs Eternia
+34387 34590             ; Mrs Eternia again
+35660 35965             ; Bambis again
+37455 37670             ; a jump, without skis
+
+; 6. The volcano
+38520 38886
+39020 39138
+39585 39752             ; over the lava
+40050 40262             ; the conga
+41050 41265             ; an earthquake
+41745 41890             ; the boiler
+42350 42530             ; a thermopidakas
+45955 46200             ; the honeymoon suite
+48560 50128             ; the cork; all the way round; just in time
+
+text 3.5 ΚΑΙ ΜΕΤΑ; | | ΠΑΙΞΤΕ ΤΟ ΝΑ ΔΕΙΤΕ.
+24 387~~
