@@ -81,7 +81,12 @@ PLAIN = (22, 23, 24, 25)   # vignette frames left as they are: burnt to a crisp,
 
 
 def vignettes():
-    save('vignettes', [c if i in PLAIN else tourist(c) for i, c in enumerate(sheet('vignettes', 16))], 16)
+    c = [c if i in PLAIN else tourist(c) for i, c in enumerate(sheet('vignettes', 16))]
+    # 38-39: sitting on a champagne cork, in flight
+    cork = ['...OWWWOOWWWO...', '...OOWOOOOWOO...', '....OOOWOOOO....']
+    ride = c[15][2:14] + cork
+    c += [ride + ['....W..O.W..O...'], ride + ['..O...W..O..W...']]
+    save('vignettes', c, 16)
 
 
 # ------------------------------------------------------------------ people (16x16)
@@ -154,8 +159,19 @@ OOOOOOOOOOOOOOO.
 """)
 
 
+def sparse(rows):
+    """A 16x16 cell, mostly empty: {row: picture}."""
+    return [rows.get(y, '.' * 16) for y in range(16)]
+
+
+MOUSTACHE = sparse({5: 'WW............WW', 6: '.WWW........WWW.', 7: '..WWWWW..WWWWW..', 8: '....WWWWWWWW....',
+                    9: '......W..W......'})
+MOUSTACHE_FLAP = sparse({6: '......WWWW......', 7: '..WWWWWWWWWWWW..', 8: '.WWWW......WWWW.', 9: 'WW............WW'})
+
+
 def people():
     c = sheet('people', 16)
+    bare, shrug = c[0], c[1]
     for i in range(4):      # Don Mustachio: the owner, a boater and a moustache
         c[i] = edit(over(c[i], {3: '..W.........W...', 4: '...WWWWWWWWW....'}),
                     {0: '....WWWWWWW.....', 1: '..WWWWWWWWWWW...'})
@@ -171,6 +187,8 @@ def people():
     # 17 Tasha angry, 18-19 walking right, 20-21 left: pairs start on even AF_* numbers
     c += [TASHA_ANGRY, TASHA, TASHA_STEP, mirror(TASHA), mirror(TASHA_STEP)]
     c += [ETERNIA, mirror(ETERNIA)]     # 22-23
+    c += [bare, shrug]                  # 24-25 Don Mustachio after the wind has been
+    c += [MOUSTACHE, mirror(MOUSTACHE_FLAP)]    # 26-27 what it took, on the wing
     save('people', c, 16)
 
 
@@ -235,7 +253,10 @@ def hazards():
         old += [grid(t), passed]
     snowball = [grid("..WWWW.. .WWWWBW. WWWWWWWW WBWWWWWW WWWWWWBW WWWWWBBW .WWBWWW. ..WWWW.."),
                 grid("..WWWW.. .WWBWWW. WWWWWWBW WWWWWWWW WBWWWWWW WBBWWWWW .WWWWBW. ..WWWW..")]
-    save('hazards', c[:26] + alibi + thrown + c[32:] + barrel + gift + old + snowball, 8)
+    wire = [grid("...WW... ..WOOW.. .W.WW.W. W..WW..W W..WW..W .W.WW.W. .W.WW.W. ..WWWW.."), ['........'] * 8]
+    lava = [grid("..OOOO.. .OOWOOO. OOWWOOOO OOOOOBBO OBOOOBBO OBBOOOOO .OOOOWO. ..OOOO.."),
+            grid("..OOOO.. .OBBOOO. OOBBOOWO OOOOOWWO OOOOOOOO OWWOOBOO .OWOOBO. ..OOOO..")]
+    save('hazards', c[:26] + alibi + thrown + c[32:] + barrel + gift + old + snowball + wire + lava, 8)
 
 
 SPIKES = "...W.... ...W...W ..WWW..W ..WBW.WW ..WBW.WB .WWBWWWB .WBBBWBB WWBBBWBB"
@@ -357,6 +378,12 @@ def tiles():
         "KWKKKKWK KOKKKKOK KOKKKKOK KKOKKOKK KKKOOKKK KKKOOKKK KKOKKOKK KOKKKKOK",      # 113 ψ skis
         "WWWWWWWW BKBBBBKB WWWWWWWW BKKOKKKB WKOOKOKW BKOWOOKB WOOWWOOW BOWWWWOB")]     # 114 σ fireplace
     c += [[r[x:x + 8] for r in car[y:y + 8]] for y in (0, 8) for x in (0, 8)]     # 115-118 Γ Δ Ξ Σ cable car
+    c += [grid(t) for t in (
+        "KKOKKKKO KOWOKKOW OWWWOOWW WWOWWWWO OOOOOWOO OOBOOOOO OOOOBOOO OBOOOOOO",      # 119 λ lava
+        "OOOOOOOO OOBOOOOO OOOOOOBO OOOOOOOO OBOOOOOO OOOOBOOO OOOOOOOO OOOOOOBO",      # 120 μ ... below
+        "WWWWWWWW WOWWWWWW WWWWWOWW WWWKWWWW WWWWWWOW WKWWWWWW WWWWOWWW WWOWWWWK",      # 121 Ω cork
+        "BKKKKKKB KBKOOKBK KKBOOBKK OOKBBKOO OOKWWKOO KKKWWKKK KKKKKKKK KKKKKKKK",      # 122 ω garland
+        "KKKWWKKK KKWKKWKK KKWOKWKK KWKKOKWK KWOOKKWK WKKOOOKW WOOOOOOW WWWWWWWW")]     # 123 δ lava lamp
     save('tiles', c, 8)
 
 

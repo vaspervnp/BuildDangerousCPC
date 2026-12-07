@@ -31,6 +31,12 @@ building_new:
         ld (alibi),a
         ld hl,(bld_ptr)
         call building_start
+        ld a,(bld_flags)        ; at the last stop, Lakis has found something
+        and BF_CORK
+        jr z,.calls
+        ld a,CALL_ENVELOPE
+        ld (call_count),a
+.calls:
         call hud_init
         call player_init
         ld a,GS_INTRO
@@ -76,11 +82,16 @@ scene_finish:
         ld a,(game_state)
         cp GS_INTRO
         jr z,play_begin
+        ld a,(fin_step)
+        or a
+        jp nz,finale_next
         ; fall through: the outro is over
 
 results_show:
         ld a,GS_RESULTS
         ld (game_state),a
+        xor a
+        ld (str_page),a
         call caption_reset
         call caption_clear
         jp outcome_draw
@@ -188,7 +199,14 @@ outcome_start:
 outro_start:
         ld a,GS_OUTRO
         ld (game_state),a
-        ld a,(outcome)
+        ld a,(bld_flags)        ; the last stop: the finale
+        and BF_CORK
+        ld hl,outcome
+        jr z,.usual
+        ld a,(hl)
+        or a                    ; OUT_WIN
+        jp z,finale_start
+.usual: ld a,(hl)
         add a,a
         ld l,a
         ld h,0

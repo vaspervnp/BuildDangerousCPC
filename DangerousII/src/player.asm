@@ -138,7 +138,9 @@ player_update:
         ld a,FALL_DELAY
         jp .moved
 
-.floor: and TILEF_BELT_R+TILEF_BELT_L
+.floor: bit 4,a                 ; TILEF_LAVA
+        jp nz,lava_hop
+.cool:  and TILEF_BELT_R+TILEF_BELT_L
         jr nz,.moving
         ld a,(roll_dir)         ; a ship rolling: every floor is a belt (roll.asm)
 .moving:
@@ -221,6 +223,40 @@ player_update:
         ld de,(old_xy)
         call restore_2x2
         jp player_draw
+
+; Lava: up he goes again, half a hat the poorer. The sandals were a present.
+lava_hot:       db 1                ; (the test harness pokes 0)
+
+lava_hop:
+        ld a,(lava_hot)
+        or a
+        jr z,.cool
+        ld a,b                  ; under either foot (and not the foot of a slide)
+        and TILEF_SOLID+TILEF_LAVA
+        cp TILEF_SOLID+TILEF_LAVA
+        jr z,.hot
+        ld a,c
+        and TILEF_SOLID+TILEF_LAVA
+        cp TILEF_SOLID+TILEF_LAVA
+        jr z,.hot
+.cool:  ld a,c
+        or b
+        jp player_update.cool
+.hot:   ld b,HIT_COST
+        call energy_lose
+        ld hl,sfx_lava
+        call sfx_play
+        ld a,INK_RED
+        call set_border
+        ld a,HIT_BORDER
+        ld (border_timer),a
+        ld a,STR_LAVA
+        call caption_show
+        xor a
+        ld (pl_duck),a
+        ld (pl_slip),a
+        ld a,JUMP_STEPS
+        jp jump_step
 
 ; The test harness pokes this to 0 for scripts that stop dead.
 ice_slide:      db ICE_CELLS

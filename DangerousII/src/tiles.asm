@@ -50,7 +50,9 @@ TILE_BANDAGE    equ 73          ; on Lakis's portrait
 ; souvenirs (2), pot, spikes, boulder (3)
 TILE_ICE        equ 108         ; floor he slides along
 ; 109-118 the ski resort: pine (2), snowman (2), skis, fireplace, cable car (2x2)
-TILE_COUNT      equ 119
+TILE_LAVA       equ 119         ; floor too hot to stand on
+; 120-123 the volcano: lava (below), cork, garland, lava lamp
+TILE_COUNT      equ 124
 
 TILEF_SOLID     equ 1
 TILEF_CLIMB     equ 2           ; ladder
@@ -61,6 +63,7 @@ TILEF_ESC_DOWN  equ 32          ; ... or down
 TILEF_BELT_R    equ 64          ; with SOLID: a belt running right
 TILEF_BELT_L    equ 128         ; ... or left
 TILEF_ICE       equ TILEF_BELT_R+TILEF_BELT_L ; ... or both: ice
+TILEF_LAVA      equ TILEF_ESC_UP ; with SOLID (and no STAIR_*): lava
 
 tile_flags:
         db 0                    ; BLACK
@@ -103,5 +106,8 @@ tile_flags:
         ds 15,0                 ; the tomb
         db TILEF_SOLID+TILEF_ICE
         ds 10,0                 ; the ski resort
+        db TILEF_SOLID+TILEF_LAVA
+        ds 2,TILEF_SOLID        ; lava below, cork
+        ds 2,0                  ; garland, lava lamp
 tile_flags_end:
         assert tile_flags_end-tile_flags == TILE_COUNT, "one tile_flags entry per tile"

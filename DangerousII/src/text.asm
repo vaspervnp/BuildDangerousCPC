@@ -25,6 +25,8 @@ unpack_string:
         rrca
         rrca
         rrca
+        ld hl,str_page          ; (strings.txt has a second page)
+        add a,(hl)
         ld e,a
         ld d,0
         ld hl,strings_en

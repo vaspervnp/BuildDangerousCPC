@@ -24,7 +24,8 @@ HZ_ALIBI        equ 13          ; nor is this: an ice cream, for Tasha's benefit
 HZ_SHARE        equ 14          ; nor this, though it looks it: a timeshare presentation
 HZ_OLD          equ 15          ; from here on nor are these: the Pharaoh's, passed by Thanos
                                 ; himself in 1374 BC. But reading that is cursed (curse.asm)
-HZ_TYPE_COUNT   equ 18          ; (from HZ_EVIDENCE on: things to pick up)
+HZ_CORK         equ 18          ; and the last stop's way out (finale.asm)
+HZ_TYPE_COUNT   equ 19          ; (from HZ_EVIDENCE on: things to pick up)
 
 HZ_ARMED        equ 0
 HZ_DISARMED     equ 1
@@ -38,6 +39,7 @@ HZ_SIZE         equ 4
 ; Sprites in build/hazards.bin: per type its armed tell (type*2), then its disarmed look.
 SHARE_GFX       equ 44          ; ... except the free gift's and the Pharaoh's: after everything else
 OLD_GFX         equ 46
+CORK_GFX        equ 54
 
 ; Reach: Thanos can set off a hazard within one column of his body and anywhere
 ; from 4 rows above his head down to his feet, i.e. the whole storey he is on.
@@ -89,6 +91,8 @@ hz_types:
         db OLD_GFX+2, STR_CAP_BOULDER, 0
         dw vig_old
         db OLD_GFX+4, STR_CAP_BLADE, 0
+        dw vig_cork
+        db CORK_GFX, STR_CAP_CORK, 0
 hz_types_end:
         assert hz_types_end-hz_types == HZ_TYPE_COUNT*HZT_SIZE, "hz_types must have one entry per HZ_* type"
 
@@ -189,7 +193,16 @@ draw_small:
 try_trigger:
         call hazard_in_reach
         ret nc
-        call vig_start
+        ld a,(ix+HZ_TYPE)
+        cp HZ_CORK              ; that one last of all
+        jr nz,.go
+        call all_signed
+        ld a,STR_CORK_LATER
+        jr z,.go
+        call try_exit.not_yet
+        scf
+        ret
+.go:    call vig_start
         scf
         ret
 

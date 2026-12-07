@@ -19,11 +19,11 @@ from cpcgfx import HAZARD_TYPES, HUD_ROWS, parse_building  # noqa: E402
 
 MAP_W, MAP_H = 40, 25
 EXIT_DOOR = 'x'
-SKIP = ('share', 'spikes', 'boulder', 'blade')     # no time for a timeshare, or for old traps
+SKIP = ('share', 'spikes', 'boulder', 'blade', 'cork')     # no time for a timeshare, or for old traps
 
 # Tile flags (src/tiles.asm) by room character; out of the play area is solid.
 SOLID, CLIMB, STAIR_R, STAIR_L, ESC_UP, ESC_DOWN = 1, 2, 4, 8, 16, 32
-FLAGS = {'=': SOLID, '#': SOLID, '<': SOLID, '>': SOLID, '"': SOLID, '[': CLIMB, ']': CLIMB, '/': STAIR_R, '\\': STAIR_L,
+FLAGS = {'=': SOLID, '#': SOLID, '<': SOLID, '>': SOLID, '"': SOLID, 'λ': SOLID, 'μ': SOLID, 'Ω': SOLID, '[': CLIMB, ']': CLIMB, '/': STAIR_R, '\\': STAIR_L,
          'u': STAIR_R | ESC_UP, 'U': STAIR_L | ESC_UP, 'n': STAIR_R | ESC_DOWN, 'N': STAIR_L | ESC_DOWN}
 
 # Costs in frames (game-loop iterations): a step is STEP_DELAY+1, a fall row FALL_DELAY+1.
@@ -300,12 +300,24 @@ def plan(b):
         r, x, y = u
         return EXIT_DOOR in (b.cell(r, x, y + 1), b.cell(r, x + 1, y + 1))
 
-    found = b.path_to(s, at_exit)
+    cork = [(r, hx, hrow) for r, h in enumerate(b.hazards) for hx, hrow, t in h if t == 'cork']
+    if cork:                    # the volcano: to the left of the cork, over the lava, and up onto it
+        (r, hx, hrow), = cork
+        left = next(x for x in range(hx, 0, -1) if b.cell(r, x, hrow + 1) != 'Ω') - 1
+        found = b.path_to(s, lambda u: u == (r, left, hrow))
+    else:
+        found = b.path_to(s, at_exit)
     if not found:
         sys.exit(f"{b.src}: can't get back to the exit")
     s, path, cost = found
     walk(path)
     frames += cost
+    if cork:
+        lines.extend(["run 8 up", "until pl_jump 0 right", f"expect pl_y {hrow - 1}",
+                      "run 30", "run 1 fire                      ; the cork",
+                      f"shot route_{b.label[4:]}_cork"])
+    else:
+        lines.extend(["run 1", "run 1 up                        ; out through the door", "expect pl_state 2"])
     return lines, frames
 
 
@@ -332,6 +344,7 @@ def main(argv):
            "poke conga_enabled 0",
            "poke curse_enabled 0",
            "poke ice_slide 0",
+           "poke lava_hot 0",
            "poke avalanche_enabled 0",
            f"pokew campaign_single+1 {b.label}",
            "pokew boot_campaign campaign_single",
@@ -342,10 +355,7 @@ def main(argv):
            "until game_state 0 -",
            "run 1                           ; let go of Fire (a trap may be in reach already)"]
     out += body
-    out += ["run 1",
-            "run 1 up                        ; out through the door",
-            "expect pl_state 2",
-            "until game_state 1 - 3000      ; outro, then the results",
+    out += ["until game_state 1 - 12000     ; outro, then the results",
             "print clock_hi 2",
             "print score 3",
             "expect outcome 0",

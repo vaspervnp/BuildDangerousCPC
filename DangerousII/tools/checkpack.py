@@ -20,7 +20,7 @@ t = 0
 while m.pc != ORG:
     m.ticks_to_stop = 100000
     m.run()
-    t += 100000 - m.ticks_to_stop
+    t += 100000 - m.ticks_to_stop if 0 <= m.ticks_to_stop < 100000 else 100000     # (an LDIR may overshoot)
     if t > 60 * 4000000:
         sys.exit(f"still unpacking after a minute, at #{m.pc:04x}")
 if bytes(m.memory[ORG:ORG + len(game)]) != game:

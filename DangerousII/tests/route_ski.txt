@@ -10,6 +10,7 @@ poke rolls_enabled 0
 poke conga_enabled 0
 poke curse_enabled 0
 poke ice_slide 0
+poke lava_hot 0
 poke avalanche_enabled 0
 pokew campaign_single+1 bld_ski
 pokew boot_campaign campaign_single
@@ -108,7 +109,7 @@ goto 0 3 21 left
 run 1
 run 1 up                        ; out through the door
 expect pl_state 2
-until game_state 1 - 3000      ; outro, then the results
+until game_state 1 - 12000     ; outro, then the results
 print clock_hi 2
 print score 3
 expect outcome 0

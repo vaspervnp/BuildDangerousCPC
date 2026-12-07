@@ -5,9 +5,9 @@ IDSK ?= iDSK
 PY   ?= python3
 B    := build
 
-BUILDINGS := airport ship hotel tomb ski gallery
-CAMPAIGN  := airport ship hotel tomb ski
-OUTDOORS  := outdoor outdoor_ship outdoor_tomb outdoor_ski
+BUILDINGS := airport ship hotel tomb ski volcano gallery
+CAMPAIGN  := airport ship hotel tomb ski volcano
+OUTDOORS  := outdoor outdoor_ship outdoor_tomb outdoor_ski outdoor_volcano
 ROUTES    := $(CAMPAIGN:%=tests/route_%.txt)
 ASSETS := $(B)/tiles.bin $(B)/font.bin $(B)/thanos.bin $(B)/vignettes.bin \
           $(B)/hazards.bin $(B)/people.bin $(B)/lakis.bin $(B)/strings.asm $(B)/title.asm \

@@ -205,6 +205,9 @@ curse_on:       defs 1              ; curse.asm: left is right
 curse_timer:    defs 2              ; frames to the next change, 0: not scheduled
 curse_ink:      defs 1              ; the walls' colour, meanwhile
 cg_tripped:     defs 1              ; Mrs Eternia's had him, this time
+fin_step:       defs 1              ; finale.asm: which scene of it, 0 none
+total_misses:   defs 1              ; on the whole trip
+str_page:       defs 1              ; text.asm: 0, or TEXT_PAGE2
 loose_what:     defs 1              ; roll.asm: what came loose
 pl_slip:        defs 1              ; player.asm: cells he'd still slide on ice
 lakis_hurt:     defs 1              ; phone.asm: bandages on Lakis, campaign-wide

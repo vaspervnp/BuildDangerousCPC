@@ -4,7 +4,7 @@ The sequel to [Build Dangerous](../README.md): Inspector Thanos on holiday, swor
 
 ## Status
 
-**Milestone 5: the first five stops, the airport, the cruise ship, the hotel, the Pharaoh's Tomb and the ski resort, play from the title screen to the next-stop screen**, in both languages. Build Dangerous's engine, copied and changed; new title, text, people, trap tells and rooms. Runs in Caprice32 from disk as a CPC 464.
+**Milestone 6: all six stops, and the finale. The game plays from the title screen to the end**, in both languages. Build Dangerous's engine, copied and changed; new title, text, people, trap tells and rooms. Runs in Caprice32 from disk as a CPC 464.
 
 | Stop | Rooms | |
 |---|---|---|
@@ -13,7 +13,7 @@ The sequel to [Build Dangerous](../README.md): Inspector Thanos on holiday, swor
 | 3. The All In Hotel | 6 | Done |
 | 4. The Pharaoh's Tomb | 6 | Done |
 | 5. The Avalanche | 6 | Done |
-| 6. The Grand Volcano | 8 | To do: also the policies, the cork, the twist and the real endings |
+| 6. The Grand Volcano | 8 | Done |
 
 Also to do: loading screen and tape, music, manuals, Windows and Linux packages.
 
@@ -38,6 +38,8 @@ Run from this directory. Needs rasm, iDSK, and Python with Pillow and z80. The t
 - **The Pharaoh's curse** (`src/curse.asm`, `tests/tomb.txt`; a building file with `curse`): every 25-45 seconds, for six, left is right. The Pharaoh's own traps (`hazard spikes|boulder|blade <x> <row>`) feel like traps but are safe, and needn't be touched for a postcard: Thanos passed them in 1374 BC. Reading that brings the curse on for ten seconds. A round T on the wall gives them away.
 - **Mrs Eternia on skis** (`src/conga.asm`, `tests/ski.txt`; a building file with `skis`): the conga line with one dancer, three times as fast. She trips him up as she goes by, for half a hat; jump. At the same place, a trap going off brings an **avalanche** (`src/roll.asm`): a snowball along his floor.
 - **Ice** (`"` in room files, `src/player.asm`): he slides four cells on after he stops walking. Down stops him.
+- **The Grand Volcano** (`tests/volcano.txt`; a building file with `volcano`): **earthquakes** are the ship's rolling, with lumps of lava for barrels. **Lava** (`λ` in room files, `src/player.asm`) makes him hop, half a hat a hop; a jump takes him over it. Don Mustachio's **policies** (`hazard evidence <x> <row>`) are under the bar, which is what Lakis's call there is about. There's no exit door: once every postcard has gone, SPACE on **the cork** (`hazard cork <x> <row>`) is the way out.
+- **The finale** (`src/finale.asm`, `tests/finale.txt`): round the world on a champagne cork, past all six stops backwards; the wedding; the twist. It ends one way with the policies and another without, and with no Misses on the whole trip there's a dance. Then Monday. Fire hurries it along rather than skipping it. Its words are a second page of `strings.txt`, after the `---`: string ids are bytes, and the first page is nearly full.
 - **Water slides**: the first game's escalators (`n` `N` down, `u` `U` up). At the hotel, one goes up.
 - **A stop's own outdoor scene and opening lines**: `outdoor <room>` and `intro` with four strings, in the building file. The ship is boarded from a quay.
 - **Baggage belts** (`>` and `<` in room files, `src/player.asm`, `tests/belt.txt`): floor that carries him along; quick to walk with, slow against.
@@ -49,12 +51,13 @@ Kept as they were, with new art and words: rooms, stairs, traps, the jump and th
 
 ## Memory
 
-The file on the disk is the game packed (ZX0, 44K in 26K) with a small unpacker (`src/unpack.asm`): `RUN"RD` loads it below #A600, where AMSDOS lives, and in about a second it unpacks to #0040 and starts. `tools/checkpack.py` runs the unpacker at every build and checks what comes out. The tests run the unpacked game, `build/rd.bin`.
+The file on the disk is the game packed (ZX0, 44K in 30K) with a small unpacker (`src/unpack.asm`): `RUN"RD` loads it below #A600, where AMSDOS lives, and in about a second it unpacks to #0040 and starts. `tools/checkpack.py` runs the unpacker at every build and checks what comes out. The tests run the unpacked game, `build/rd.bin`.
 
-The game may go up to #B800, where its variables are. Two things stay packed in memory until they're used: the text (`pack_text` in `tools/cpcgfx.py`, `unpack_string` in `src/text.asm`), and each room's tiles (ZX0; `unpack` in `src/room.asm`). The sprites' masks are stored a bit a pixel. With five stops (and the test gallery) that leaves 7.9K.
+The game may go up to #B800, where its variables are. Two things stay packed in memory until they're used: the text (`pack_text` in `tools/cpcgfx.py`, `unpack_string` in `src/text.asm`), and each room's tiles (ZX0; `unpack` in `src/room.asm`). The sprites' masks are stored a bit a pixel. With all six stops, the finale and the test gallery, that leaves 2.1K, for the music.
 
 ## Log
 
+- 2026-12-07: Milestone 6, the Grand Volcano and the finale. Twenty test scripts, all passing; eight runs of random keys there, one from each room; the cork, the tour and the wedding seen in Caprice32 as a CPC 464.
 - 2026-12-07: Rooms packed and sprite masks tightened, for 5K more room.
 - 2026-12-06: Milestone 5, the Avalanche. Seventeen test scripts, all passing; six runs of random keys there; the rink, and Mrs Eternia, seen in Caprice32 as a CPC 464.
 - 2026-12-06: The game packed, unpacking itself at boot, for 4.5K more room.

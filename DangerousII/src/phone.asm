@@ -37,6 +37,7 @@ MOUTH_W         equ 8
 MOUTH_H         equ 8
 SCORE_CALL      equ #50
 CALL_SCRIPT_COUNT    equ 6
+CALL_ENVELOPE   equ 5           ; the one about where the policies are
 CS_SIZE         equ 9           ; call script: Q1, Q2, good, bad, yes1, yes2, no1, no2,
                                 ; 1 if the good answer is listed first
 

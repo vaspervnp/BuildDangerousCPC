@@ -2,7 +2,7 @@
 ; Title screen -> stops in order -> an ending.
 ;   win or soft fail : on to the next stop (energy carries over, plus ENERGY_REFILL)
 ;   fail             : game over, sent home
-;   win the last one : the good ending (for now: the last one there is)
+;   win the last one : the finale (finale.asm), then Monday morning
 ;   soft fail on the last one: game over, like any fail
 ; GS_TITLE: the title (Fire starts, L switches language). GS_END: game over or the
 ; ending (Fire back to the title).
@@ -13,9 +13,9 @@ GS_END          equ 5
 ENERGY_REFILL   equ 6           ; 3 hats between buildings
 
 ; db building count, then dw building per building
-campaign_main:                  ; so far: the first five
-        db 5
-        dw bld_airport, bld_ship, bld_hotel, bld_tomb, bld_ski
+campaign_main:
+        db 6
+        dw bld_airport, bld_ship, bld_hotel, bld_tomb, bld_ski, bld_volcano
 ; for the test harness (pokew boot_campaign ...)
 campaign_gallery:
         db 1
@@ -100,6 +100,8 @@ campaign_start:
         xor a
         ld (camp_index),a
         ld (evidence),a
+        ld (fin_step),a
+        ld (total_misses),a
         ld (call_count),a       ; Lakis's calls start from the first script
         ld (lakis_hurt),a
         ld (hint_alibi),a
@@ -200,24 +202,52 @@ gameover_show:
         call end_line
         jr end_screen_done
 
+; After the credits, if there were any: Monday morning, at the office.
 ending_show:
         call end_screen
-        ld hl,sfx_fanfare
+        call palette_normal
+        ld a,TEXT_PAGE2
+        ld (str_page),a
+        ld hl,sfx_ring
         call sfx_play
-        ld a,STR_END_BIG
-        ld d,3
+        ld a,1                  ; Lakis's face, with whatever he has earned (phone.asm)
+        ld (call_row),a
+        xor a
+        ld (call_mouth),a
+        call draw_face
+        ld a,STR2_END_BIG
+        ld d,2
         ld c,PEN1_MASK
         call big_text
-        ld hl,thanos_gfx
-        ld de,8*256+19
-        call draw_sprite16
-        ld a,STR_END_PLAIN1     ; so far: the next stop
-        ld d,12
-        call end_line
-        ld a,STR_END_PLAIN2
+        ld a,STR2_END1
+        ld d,7
+        call end_slow
+        ld a,STR2_END2
+        ld d,9
+        call end_slow
+        ld a,STR2_END3
+        ld d,11
+        call end_slow
+        ld hl,sfx_fanfare
+        call sfx_play
+        ld a,STR2_END4
         ld d,14
+        ld c,PEN1_MASK
+        call print_text_centered
+        xor a
+        ld (str_page),a
+        jr end_screen_done
+
+; end_line, and time to take it in.
+end_slow:
         call end_line
-        ; fall through
+        ld b,90
+.frame: push bc
+        call wait_vbl
+        call sound_update
+        pop bc
+        djnz .frame
+        ret
 
 ; Final score, hi-score, "press fire".
 end_screen_done:

@@ -23,6 +23,8 @@ SC_WALK         equ 6
 SC_TILE         equ 7
 SC_CHEER        equ 8
 SC_SFX          equ 9           ; db voice (0/1) : dw effect
+SC_CALL         equ 10          ; dw routine
+WALK_GLIDE      equ #80         ; with a walk's frames per step: the same frame all the way
 
 SAY_LINE        equ #fc             ; to #ff: the building's own lines (bld_lines)
 NOBODY          equ #ff
@@ -36,7 +38,8 @@ ACT_THANOS      equ 0
 ACT_OWNER       equ 1
 ACT_CROWD       equ 2               ; 2..5
 ACT_TASHA       equ 6               ; (cheers with the rest)
-ACTOR_COUNT     equ 7
+ACT_EXTRA       equ 7               ; whatever else
+ACTOR_COUNT     equ 8
 ACT_SIZE        equ 4
 A_VIS           equ 0
 A_X             equ 1
@@ -75,6 +78,7 @@ actors_init:                        ; visible, x, row, frame
         db 1, 5, STREET_Y, AF_KID
         db 1, 7, STREET_Y, AF_MAN
         db 0, 38, STREET_Y, AF_TASHA_L
+        db 0, 38, STREET_Y, AF_MOUSTACHE
 
 ; ---------------------------------------------------------------- scripts
 scene_intro:
@@ -172,6 +176,7 @@ scene_start:
         xor a
         ld (scene_wait),a
         ld (scene_mode),a
+        ld (str_page),a
         call palette_black
         call caption_reset
         ld hl,(bld_outdoor)
@@ -187,6 +192,15 @@ scene_start:
         ld de,actors
         ld bc,ACTOR_COUNT*ACT_SIZE
         ldir
+        call finale_touring
+        jr nc,.cast
+        ld hl,actors            ; (A_VIS) nobody about
+        ld de,ACT_SIZE
+        ld b,ACTOR_COUNT
+.hide:  ld (hl),d
+        add hl,de
+        djnz .hide
+.cast:
         call actors_draw
         jp palette_normal
 
@@ -228,7 +242,7 @@ scene_update:
 
 scene_commands:
         dw cmd_wait, cmd_say, cmd_show, cmd_hide, cmd_frame, cmd_walk, cmd_tile, cmd_cheer
-        dw cmd_sfx
+        dw cmd_sfx, cmd_call
 
 ; Handlers get HL = operands, must leave scene_ptr past them and return carry clear.
 cmd_wait:
@@ -323,6 +337,17 @@ cmd_sfx:
 .b:     call sfx_play_b
         jp scene_cont
 
+cmd_call:
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        ld (scene_ptr),hl
+        ld hl,scene_cont
+        push hl
+        push de
+        ret
+
 cmd_show:
         ld a,(hl)
         inc hl
@@ -389,6 +414,7 @@ walk_tick:
         ld hl,scene_tick
         inc (hl)
         ld a,(scene_delay)
+        and #ff-WALK_GLIDE
         cp (hl)
         jp nz,scene_cont
         ld (hl),0
@@ -402,9 +428,13 @@ walk_tick:
         dec (ix+A_X)
         jr .step
 .right: inc (ix+A_X)
-.step:  ld a,(ix+A_FRAME)
+.step:  ld a,(scene_delay)
+        rlca                    ; WALK_GLIDE
+        jr c,.glide
+        ld a,(ix+A_FRAME)
         xor 1
         ld (ix+A_FRAME),a
+.glide:
         call actors_draw
         jp scene_cont
 .arrived:

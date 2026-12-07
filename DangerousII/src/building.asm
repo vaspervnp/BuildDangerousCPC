@@ -22,6 +22,7 @@ BF_ROLLS        equ 1           ; a ship (roll.asm)
 BF_CONGA        equ 2           ; there's a conga line (conga.asm)
 BF_CURSE        equ 4           ; it's cursed (curse.asm)
 BF_SKIS         equ 8           ; Mrs Eternia skis (conga.asm), and noise starts avalanches (roll.asm)
+BF_CORK         equ 16          ; the volcano: the cork's the way out (finale.asm), and it quakes (roll.asm)
 
 NO_EXIT         equ #ff
 EXIT_LEFT       equ 0
@@ -271,9 +272,19 @@ try_mark:
         call score_add
         ld hl,sfx_safe
         call sfx_play
+        ld a,(bld_flags)        ; the last postcard, at the volcano: just one more thing
+        and BF_CORK
         ld a,STR_MARK_SAFE
-        jp caption_show
-.miss:  ld hl,sfx_miss
+        jr z,.say
+        call all_signed
+        ld a,STR_MARK_SAFE
+        jr nz,.say
+        ld a,STR_CORK_NOW
+.say:   jp caption_show
+
+.miss:  ld hl,total_misses
+        inc (hl)
+        ld hl,sfx_miss
         call sfx_play
         ld a,(miss_tally)
         cp MISS_TALLY_MAX
@@ -293,6 +304,13 @@ try_mark:
         ld (border_timer),a
         ld a,STR_MARK_MISS
         jp caption_show
+
+; Out: Z if every room has been signed off. Trashes AF,HL.
+all_signed:
+        ld a,(bld_rooms)
+        ld hl,bld_signed
+        cp (hl)
+        ret
 
 ; Out: carry set if Thanos is standing in front of the exit door.
 at_exit:
@@ -315,22 +333,17 @@ at_exit:
 
 ; Up at the exit door: leave if every room is signed off.
 try_exit:
-        ld a,(bld_rooms)
-.room:  or a
+        call all_signed
         jr z,.open
-        dec a
-        ld c,a
-        call room_bit
-        and (hl)
-        jr z,.locked
-        ld a,c
-        jr .room
-.locked:
+        ld a,STR_EXIT_LOCKED
+.not_yet:
+        push af
         ld hl,sfx_locked
         call sfx_play
-        ld a,STR_EXIT_LOCKED
+        pop af
         jp caption_show
-.open:  ld hl,sfx_exit
+.open:
+        ld hl,sfx_exit
         call sfx_play
         ld a,PS_DONE
         ld (pl_state),a

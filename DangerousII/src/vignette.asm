@@ -96,6 +96,7 @@ VF_CAT_B        equ 34              ; launched
 VF_CAT_D        equ 35              ; landed, plaster and feathers
 VF_READ         equ 36              ; reading the owner's papers
 VF_PHONE        equ 37              ; on the phone (not a trap: phone.asm)
+VF_RIDE         equ 38              ; riding the cork (a pair)
 
 vig_electric:
         db P_SPARK
@@ -342,6 +343,26 @@ vig_old:                            ; what it says on it, and in the small print
         db VF_READ, 120, FX_NONE, 0
         db VIG_END
 
+vig_cork:                           ; he sits down, as he would on anything
+        db P_STAR
+        db VF_IMP_A, 60, FX_NONE, 0
+        db VF_IMP_A, 4, FX_NONE+SHAKE, 0
+        db VF_IMP_A, 20, FX_NONE, 0
+        db VF_IMP_A, 4, FX_FIRE+SHAKE, 0
+        db VF_IMP_A, 12, FX_NONE, 0
+        db VF_IMP_A, 4, FX_FIRE+SHAKE, 0
+        db VF_IMP_A, 4, FX_NONE, 0
+        db VF_RIDE+P1, 3, FX_FLASH+SHAKE+SND, 0      ; pop
+        db VF_RIDE+P2, 3, FX_FIRE+SHAKE, -2
+        db VF_RIDE+1, 3, FX_FLASH, -5
+        db VF_RIDE, 3, FX_FIRE+SHAKE, -8
+        db VF_RIDE+1, 3, FX_FLASH, -11
+        db VF_NONE, 4, FX_FIRE+SHAKE, 0
+        db VF_NONE, 4, FX_FLASH, 0
+        db VF_NONE, 4, FX_FIRE+SHAKE, 0
+        db VF_NONE, 40, FX_FIRE, 0
+        db VIG_END
+
 ; In: IX = hazard entry. Charges the energy, shows the caption, starts the script.
 vig_start:
         call sense_hide         ; the "?" first: the vignette draws over his head
@@ -537,7 +558,9 @@ vig_update:
         ld (evidence),a         ; non-zero: found
         ld de,SCORE_EVIDENCE
         jr .score
-.alibi: cp HZ_OLD
+.alibi: cp HZ_CORK
+        jr z,.cork
+        cp HZ_OLD
         jr nc,.old
         ld hl,alibi
         inc (hl)
@@ -546,6 +569,9 @@ vig_update:
         call hud_draw_alibi
         pop de
         jr .score
+.cork:  ld a,PS_DONE            ; and away
+        ld (pl_state),a
+        ret
 .old:   push de
         ld hl,CURSE_OLD
         call curse_start

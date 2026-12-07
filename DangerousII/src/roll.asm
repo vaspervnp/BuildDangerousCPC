@@ -4,6 +4,7 @@
 ; uphill is slow, downhill quick - ducking, he holds on, and stairs and ladders have rails.
 ; And something that wasn't screwed down comes sliding along his floor from the high side:
 ; jump it, like anything the fun team throws at the feet (workers.asm pj_*).
+; The volcano (building file: volcano) does the same, with earthquakes, and lumps of lava.
 ; The picture leans too: the CRTC's horizontal sync moves by a character.
 
 ROLL_GAP        equ 700             ; frames between rolls, plus up to 511
@@ -11,15 +12,16 @@ ROLL_LEN        equ 200
 ROLL_AT         equ 170             ; with this many frames to go, here it comes
 LOOSE_GFX       equ 42              ; hazard sheet: a barrel, two spin frames
 SNOW_GFX        equ 52              ; or a snowball
+ROCK_GFX        equ 56              ; or a lump of lava
 LOOSE_SPEED     equ 3
 R2_LEVEL        equ 46              ; CRTC register 2, as the firmware leaves it
 
 ; The test harness pokes this to 0 for scripts written without it.
-rolls_enabled:  db 1
+rolls_enabled:  db BF_ROLLS+BF_CORK
 
 ; Every play frame. Waits, like everyone, for traps and calls.
 roll_update:
-        ld a,(rolls_enabled)    ; (BF_ROLLS)
+        ld a,(rolls_enabled)
         ld hl,bld_flags
         and (hl)
         ret z
@@ -62,7 +64,15 @@ roll_update:
         ld a,STR_ROLL_HINT
         jr z,.say
         ld a,c
-.say:   call caption_show
+.say:   ld b,a
+        call quaking
+        ld a,b
+        jr z,.said
+        cp STR_ROLL_HINT
+        ld a,STR_QUAKE_HINT
+        jr z,.said
+        ld a,STR_QUAKE
+.said:  call caption_show
         ld hl,ROLL_LEN
         ld (roll_timer),hl
         ret
@@ -107,6 +117,12 @@ roll_picture:
         out (c),a
         ret
 
+; Out: NZ if it isn't a ship.
+quaking:
+        ld a,(bld_flags)
+        and BF_CORK
+        ret
+
 ; At the ski resort, a trap going off is noise enough to start an avalanche: a snowball along
 ; his floor. In: IX = the trap that just went off.
 avalanche_enabled: db BF_SKIS           ; (the test harness pokes 0)
@@ -135,7 +151,10 @@ avalanche:
 roll_loose:
         ld a,(roll_dir)
         ld b,a
+        call quaking
         ld a,LOOSE_GFX
+        jr z,loose_start
+        ld a,ROCK_GFX
 loose_start:                    ; A = what: its sprite; B bit 7: from the right
         ld (loose_what),a
         call on_floor           ; he's on the stairs, a ladder, or in the air: missed him

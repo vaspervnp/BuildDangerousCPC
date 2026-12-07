@@ -48,18 +48,27 @@ main_loop:
         call hud_update         ; an outdoor scene: Fire skips it
         ld a,(keys_new)
         and KEY_FIRE
-        jr nz,.scene_end
+        jr nz,.scene_fire
+.scene:
         call scene_update
-        jr nc,main_loop
+        jp nc,main_loop
+        jr .scene_end
+.scene_fire:
+        ld a,(fin_step)         ; or, in the finale, hurries it along
+        or a
+        jr z,.scene_end
+        xor a
+        ld (scene_wait),a
+        jr .scene
 .scene_end:
         call scene_finish
-        jr main_loop
+        jp main_loop
 .play:  ld a,(keys_new)
         and KEY_PAUSE
         call nz,pause_toggle
         ld a,(paused)
         or a
-        jr nz,main_loop         ; paused: everything waits, the clock too
+        jp nz,main_loop         ; paused: everything waits, the clock too
         call siesta_update
         call roll_update
         call curse_update
@@ -72,14 +81,14 @@ main_loop:
         call sense_update
         call hud_update
         call play_update
-        jr main_loop
+        jp main_loop
 .results:
         call outcome_update
-        jr main_loop
+        jp main_loop
 .title: call title_update
-        jr main_loop
+        jp main_loop
 .end:   call end_update
-        jr main_loop
+        jp main_loop
 
 boot_campaign:  dw campaign_main   ; the test harness pokes this to play other campaigns
 
@@ -96,6 +105,7 @@ boot_campaign:  dw campaign_main   ; the test harness pokes this to play other c
         include "outcome.asm"
         include "scene.asm"
         include "campaign.asm"
+        include "finale.asm"
         include "sound.asm"
         include "phone.asm"
         include "nephew.asm"
@@ -117,11 +127,13 @@ boot_campaign:  dw campaign_main   ; the test harness pokes this to play other c
         include "build/bld_hotel.asm"
         include "build/bld_tomb.asm"
         include "build/bld_ski.asm"
+        include "build/bld_volcano.asm"
         include "build/bld_gallery.asm"
         include "build/room_outdoor.asm"
         include "build/room_outdoor_ship.asm"
         include "build/room_outdoor_tomb.asm"
         include "build/room_outdoor_ski.asm"
+        include "build/room_outdoor_volcano.asm"
         include "build/title.asm"
 
 ; ---------------------------------------------------------------- assets

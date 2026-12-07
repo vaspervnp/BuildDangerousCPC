@@ -122,9 +122,6 @@ OVER_TIME1 | The tour went ahead without him. | Η ξενάγηση έγινε �
 OVER_TIME2 | They were insured. That was the plan. | Ήταν ασφαλισμένοι. Αυτό ήταν το σχέδιο.
 OVER_HATS1 | Tasha has gone back to her mother. | Η Τασία γύρισε στη μητέρα της.
 OVER_HATS2 | Room 12, across the hall. | Δωμάτιο 12, απέναντι.
-END_BIG | Checked out | Τσεκ άουτ
-END_PLAIN1 | Last stop: the Grand Volcano. | Τελευταία στάση: Μέγα Ηφαίστειο.
-END_PLAIN2 | Crater views. From the inside. | Θέα στον κρατήρα. Από μέσα.
 PHONE_RING | Ring ring! It's Lakis, from work. | Ντριν ντριν! Ο Λάκης, απ' τη δουλειά.
 PHONE_END_GOOD | Call over. Lakis: in one piece. | Τέλος κλήσης. Λάκης: ολόκληρος.
 PHONE_END_BAD | Call over. Lakis: in bandages. | Τέλος κλήσης. Λάκης: με επιδέσμους.
@@ -224,3 +221,69 @@ ALIBI1 | Thanos: Work? I'm having an ice cream. | Θάνος: Δουλειά; Π
 ALIBI2 | Tasha: You're having fun! At last! | Τασία: Διασκεδάζεις! Επιτέλους!
 PAUSED | Paused. ESC or both fires to carry on. | Παύση. ESC ή Fire 1 και 2 για συνέχεια.
 PHONE_HINT | Up/down, then fire: | Πάνω/κάτω και fire:
+BLD_VO_SIGN | Grand Volcano | Μέγα Ηφαίστειο
+BLD_VO_1 | The Grand Volcano! Always hot water! | Μέγα Ηφαίστειο! Πάντα ζεστό νερό!
+BLD_VO_2 | The cork? Decorative. Do not touch it. | Ο φελλός; Διακοσμητικός. Μην αγγίζετε.
+BLD_VO_3 | Tasha: Our vows, at sunset. Be there! | Τασία: Οι όρκοι στη δύση. Μην αργήσεις!
+BLD_VO_4 | Thanos: Is it dead? Don: Just resting. | Θάνος: Σβηστό είναι; Δον: Ξεκουράζεται.
+CAP_VO_ZAP | A lava lamp. Both words were true. | Λάμπα λάβας. Και τα δύο αλήθεια.
+CAP_VO_BITE | The mini bar bites. 12 euros a bite. | Το μίνι μπαρ δαγκώνει. Δώδεκα ευρώ.
+CAP_VO_DROWN | A mud bath. Very deep relaxation. | Λασπόλουτρο. Βαθιά χαλάρωση.
+CAP_VO_HEAD | Wedding rice. Still in the sack. | Ρύζι του γάμου. Μέσα στο τσουβάλι.
+CAP_VO_CUT | They cut the cake. I was in the way. | Έκοψαν την τούρτα. Ήμουν μπροστά.
+CAP_VO_IMPALE | The bouquet. I caught the thorny end. | Έπιασα την ανθοδέσμη. Απ' τα αγκάθια.
+CAP_VO_SQUASH | The honeymoon suite is cosy. Very. | Η γαμήλια σουίτα είναι στενή. Πολύ.
+CAP_VO_FIRE | Volcano grill. I'd asked for the fish. | Σχάρα ηφαιστείου. Ψάρι είχα πει.
+CAP_VO_ICE | The ice sculpture needed a model. | Ήθελαν μοντέλο για το παγογλυπτό.
+CAP_VO_POISON | Sulphur steam. My lungs have left. | Ατμοί θειαφιού. Έφυγαν τα πνευμόνια.
+CAP_VO_SUCK | The crater breathes in. And then out. | Ο κρατήρας παίρνει ανάσα. Και βγάζει.
+CAP_VO_CATAPULT | A geyser. Right on time, too. | Θερμοπίδακας. Στην ώρα του κιόλας.
+CAP_CORK | It's going to blow. I'd better sit. | Πάει να σκάσει. Ας καθίσω.
+CORK_LATER | The cork can wait. The postcards can't. | Ο φελλός περιμένει. Οι κάρτες όχι.
+CORK_NOW | That's all of them. Now, that cork... | Έφυγαν όλες. Τώρα, εκείνος ο φελλός...
+LAVA | Lava! The sandals were a present! | Λάβα! Τα σανδάλια ήταν δώρο!
+QUAKE_HINT | An earthquake! Hold DOWN to hang on. | Σεισμός! Κρατήσου με το κάτω.
+QUAKE | Don Mustachio: It's only digesting! | Δον Μουστάκιο: Απλώς χωνεύει!
+---
+; The second page: the finale (src/finale.asm) and the ending, STR2_* in the source.
+FLY1 | The year's one flight. It's on time. | Η μία πτήση του χρόνου. Στην ώρα της.
+FLY2 | The Unsinkable II. A submarine, now. | Το Αβύθιστο II. Υποβρύχιο, πλέον.
+FLY3 | The towel is still there. | Η πετσέτα είναι ακόμα εκεί.
+FLY4 | Inspected again. From above. | Ελέγχθηκε ξανά. Από ψηλά.
+FLY5 | Today's avalanche was early. | Η χιονοστιβάδα ήρθε νωρίτερα σήμερα.
+FLY6 | The volcano is now open. | Το ηφαίστειο άνοιξε.
+VOW1 | Don: And the groom? Dead, I hope? | Δον: Κι ο γαμπρός; Πέθανε, ελπίζω;
+VOW2 | Tasha: Where have you been? | Τασία: Πού ήσουν;
+VOW3 | Thanos: Out. For some air. | Θάνος: Μια βόλτα.
+VOW4 | Tasha: You're black all over. | Τασία: Είσαι κατάμαυρος.
+VOW5 | Thanos: I tanned. | Θάνος: Μαύρισα.
+VOW6 | Don: Till death do you part? | Δον: Μέχρι να σας χωρίσει ο θάνατος;
+VOW7 | Both of them: Ha. | Και οι δύο: Χα.
+TWIST1 | Tasha: And this is your present. | Τασία: Κι αυτό είναι το δώρο σου.
+TWIST2 | Tasha: Your postcards. I posted them. | Τασία: Οι κάρτες σου. Εγώ τις έστελνα.
+TWIST3 | Thanos: You knew? | Θάνος: Το ήξερες;
+TWIST4 | Tasha: Since the airport. | Τασία: Από το αεροδρόμιο.
+TWIST5 | Tasha: Remember our 1847 holiday? | Τασία: Θυμάσαι τις διακοπές του 1847;
+TWIST6 | You watched the sea. For three weeks. | Κοιτούσες τη θάλασσα. Τρεις εβδομάδες.
+TWIST7 | Then you said it was leaking. | Μετά είπες ότι στάζει.
+TWIST8 | Thanos: It was. | Θάνος: Έσταζε.
+TWIST9 | So this year, I read the reviews. | Γι' αυτό φέτος διάβασα τις κριτικές.
+TWIST10 | One star. We nearly died. And I said: | Ένα αστέρι. Παραλίγο να σκοτωθούμε.
+TWIST11 | That's the one. He'll love it. | Και είπα: αυτό είναι, θα του αρέσει.
+CAUGHT1 | Thanos: These policies. Yours? | Θάνος: Τα ασφαλιστήρια. Δικά σας;
+CAUGHT2 | Me? I'm just a man with a moustache! | Εγώ; Εγώ έχω απλώς ένα μουστάκι!
+CAUGHT3 | The wind gets up. | Φυσάει.
+CAUGHT4 | Everyone: The Skyscraper man! | Όλοι: Αυτός με τον Ουρανοξύστη!
+CAUGHT5 | Sentence: a holiday with Mrs Eternia. | Ποινή: διακοπές με την κυρία Αιωνία.
+CAUGHT6 | For life. Hers. | Ισόβια. Τα δικά της.
+AWAY1 | All home safe. The tour gets two stars. | Όλοι σώοι. Το γραφείο πήρε 2 αστέρια.
+AWAY2 | Must dash! My speedboat's waiting! | Φεύγω! Με περιμένει το ταχύπλοο!
+AWAY3 | He had a second moustache in the boat. | Είχε μέσα και δεύτερο μουστάκι.
+AWAY4 | If only someone had looked in the bar. | Αν είχε ψάξει κανείς το μπαρ...
+DANCE1 | Not one miss. So Thanos dances. | Καμία αστοχία. Ο Θάνος χορεύει.
+DANCE2 | Two frames. The face is the same. | Δύο καρέ. Το πρόσωπο, ίδιο.
+END_BIG | Monday | Δευτέρα
+END1 | Lakis: Mr Thanos! We have a new mayor. | Λάκης: Έχουμε νέο δήμαρχο, κ. Θάνο!
+END2 | Thanos: What's he like? | Θάνος: Πώς είναι;
+END3 | Lakis: He seems nice. He has a beard. | Λάκης: Καλός φαίνεται. Έχει μούσι.
+END4 | Dangerous III: Vote Dangerous | Dangerous III: Vote Dangerous
