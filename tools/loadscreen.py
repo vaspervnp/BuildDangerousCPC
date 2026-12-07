@@ -3,7 +3,7 @@
 
   loadscreen.py IN.png|jpg SCREEN.BIN LOADER.BAS [--preview OUT.png] [--dither ordered|fs]
                 [--crop x0,y0,x1,y1] [--inks a,b,...] [--saturation f] [--contrast f]
-                [--inks-out INKS.BIN] [--splash NOTE.TXT]
+                [--inks-out INKS.BIN] [--splash NOTE.TXT] [--loader ADDR]
 
 Scales to 160x200 (Mode 0 pixels are twice as wide), picks the 16 of the CPC's 27 colours
 that fit the picture best (black always kept for pen 0, the border), dithers with
@@ -14,6 +14,8 @@ INKS.BIN is the 16 firmware colours as bytes, for the tape loader (src/tape_load
 --splash puts a ready-made screen up first (NOTE.TXT's picture: the .scr beside it, with
 its 16 inks read off the note's table), for 10 seconds or until Space, then the loading
 screen and the game as usual.
+--loader leaves the rest to a machine code loader, LOADER.BIN at ADDR (the second game's: a
+RUN"GAME that then takes a second to unpack itself would spend it on a blank screen).
 """
 import argparse
 from PIL import Image, ImageEnhance, ImageFilter
@@ -125,7 +127,7 @@ def splash_inks(note):
     return [rows[p] for p in range(16)]
 
 
-def loader(inks, splash=None):
+def loader(inks, splash=None, mc=None):
     """BD.BAS. With a splash (file name on the disc, its inks): that screen first, held for
     10 s or until Space - counted after its load, as TIME stands still during disc reads -
     then a clear screen in the loading picture's inks."""
@@ -140,6 +142,10 @@ def loader(inks, splash=None):
             f"60 IF INKEY({KEY_SPACE})<>0 AND TIME<t THEN 60",
             "70 MODE 0",
         ]
+    if mc:
+        lines[0] = f"10 MEMORY &{mc - 1:X}:MODE 0:BORDER 0"
+        lines += [f"80 LOAD\"LOADER.BIN\",&{mc:X}", f"90 CALL &{mc:X}"]
+        return ("\r\n".join(lines) + "\r\n").encode('ascii') + b"\x1a"
     lines += [
         "80 FOR i=0 TO 15:READ c:INK i,c:NEXT",
         "90 LOAD\"SCREEN.BIN\",&C000",
@@ -163,6 +169,7 @@ def main():
     ap.add_argument('--inks-out', help='also write the 16 inks as bytes here')
     ap.add_argument('--splash', help="a screen to show first: its palette note (NAME.txt, "
                                      "beside NAME.scr, which goes on the disc as NAME.SCR)")
+    ap.add_argument('--loader', type=lambda v: int(v, 16), help='the address (hex) of LOADER.BIN, which does the rest')
     ap.add_argument('--inks', help='the 16 firmware colours to use (comma-separated), '
                                    'instead of picking them; 0 first')
     args = ap.parse_args()
@@ -190,7 +197,7 @@ def main():
         import os
         name = os.path.splitext(os.path.basename(args.splash))[0].upper() + '.SCR'
         splash = (name, splash_inks(args.splash))
-    open(args.basic, 'wb').write(loader(inks, splash))
+    open(args.basic, 'wb').write(loader(inks, splash, args.loader))
     if args.inks_out:
         open(args.inks_out, 'wb').write(bytes(inks))
     if args.preview:

@@ -15,13 +15,14 @@ The sequel to [Build Dangerous](../README.md): Inspector Thanos on holiday, swor
 | 5. The Avalanche | 6 | Done |
 | 6. The Grand Volcano | 8 | Done |
 
-Also to do: loading screen and tape, music, manuals, Windows and Linux packages.
+Also to do: music, manuals, Windows and Linux packages.
 
 ## Build
 
-    make            # build/rd.dsk: RUN"RD
+    make            # build/rd.dsk: RUN"RD; build/rd.cdt, the tape: RUN"" (|TAPE first, with a disc drive)
     make test       # headless runs of tests/*.txt; screenshots in build/shots
     make art        # redraw assets/gfx, after editing tools/art.py
+    make loadart    # repaint the loading picture, after editing tools/loadart.py (needs pycairo)
 
 Run from this directory. Needs rasm, iDSK, and Python with Pillow and z80. The test harness is the first game's, `../tools/cpcrun.py`.
 
@@ -49,14 +50,19 @@ Kept as they were, with new art and words: rooms, stairs, traps, the jump and th
 
 `tools/art.py` builds every sheet: the first game's (`../assets/gfx`) with the new pictures drawn over them, so no Aseprite is needed.
 
+## Loading
+
+The loading picture (`assets/gfx/loadscreen.png`, any 16:10 picture) becomes a Mode 0 screen with the first game's `../tools/loadscreen.py`. `src/loader.asm` shows it as it loads, then loads the game, and the picture stays up until the title screen. On disk it comes after REVIVE8BIT's screen. On tape the picture and the game are one long record each, with none of the firmware's stops every 2K: 3.3 minutes rather than 5.9.
+
 ## Memory
 
-The file on the disk is the game packed (ZX0, 44K in 30K) with a small unpacker (`src/unpack.asm`): `RUN"RD` loads it below #A600, where AMSDOS lives, and in about a second it unpacks to #0040 and starts. `tools/checkpack.py` runs the unpacker at every build and checks what comes out. The tests run the unpacked game, `build/rd.bin`.
+The file on the disk is the game packed (ZX0, 44K in 30K) with a small unpacker (`src/unpack.asm`): it loads below #A600, where AMSDOS lives, and in about a second it unpacks to #0040 and starts. `tools/checkpack.py` runs the unpacker at every build and checks what comes out. The tests run the unpacked game, `build/rd.bin`.
 
 The game may go up to #B800, where its variables are. Two things stay packed in memory until they're used: the text (`pack_text` in `tools/cpcgfx.py`, `unpack_string` in `src/text.asm`), and each room's tiles (ZX0; `unpack` in `src/room.asm`). The sprites' masks are stored a bit a pixel. With all six stops, the finale and the test gallery, that leaves 2.1K, for the music.
 
 ## Log
 
+- 2026-12-07: The loading picture, and the tape. Seen loading in Caprice32: from disk as a 464 and a 6128, from tape as a 464.
 - 2026-12-07: Milestone 6, the Grand Volcano and the finale. Twenty test scripts, all passing; eight runs of random keys there, one from each room; the cork, the tour and the wedding seen in Caprice32 as a CPC 464.
 - 2026-12-07: Rooms packed and sprite masks tightened, for 5K more room.
 - 2026-12-06: Milestone 5, the Avalanche. Seventeen test scripts, all passing; six runs of random keys there; the rink, and Mrs Eternia, seen in Caprice32 as a CPC 464.

@@ -2,11 +2,12 @@
 """Write a CPC tape image (.cdt, the TZX format) of binary files, as the CPC firmware
 would have saved them.
 
-  mkcdt.py OUT.cdt [--baud 1000|2000] NAME:FILE:LOAD[:ENTRY] ...
+  mkcdt.py OUT.cdt [--baud 1000|2000] NAME:FILE:LOAD[:ENTRY] | @FILE ...
 
 Each file is saved as a binary (type 2) with that tape name, load address and entry
 address (default: the load address), in the order given. The first one is what RUN""
-loads. Addresses take #hex, &hex, 0xhex or decimal.
+loads. Addresses take #hex, &hex, 0xhex or decimal. @FILE is saved as a single data record,
+with no name, headers or stops, for a loader that reads it with CAS READ: much quicker.
 
 Firmware tape format: a file is cut into 2K blocks; each block is a header record and a
 data record. A record is a leader of 1-bits, a 0-bit, a sync byte (#2C header, #16 data),
@@ -23,6 +24,7 @@ LEADER_PULSES = 4096        # 2048 1-bits
 TRAILER = b'\xff' * 4
 SEGMENT = 256
 BLOCK = 2048
+RECORD_GAP = 800            # ms after an @FILE: its loader keeps the motor running
 MOTOR_GAP = 2500            # ms of silence after each block: the motor stops and starts
 
 
@@ -45,7 +47,14 @@ def record(sync, data):
     return out + TRAILER
 
 
+seconds = 0                 # of tape, so far
+
+
 def turbo_block(payload, baud, pause_ms):
+    global seconds
+    ones = sum(b.bit_count() for b in payload)
+    pulses = LEADER_PULSES * 2 + 4 * ones + 2 * (8 * len(payload) - ones)     # in 0-pulses
+    seconds += pulses / 3 / baud + pause_ms / 1000
     zero = round(1e6 / baud / 3 * T_PER_US)      # 1000 baud: 333 us per 0-pulse
     one = 2 * zero
     return (b'\x11' + struct.pack('<HHHHHHBH', one, zero, zero, zero, one, LEADER_PULSES,
@@ -93,6 +102,11 @@ def main(argv):
     out = bytearray(b'ZXTape!\x1a\x01\x14')
     out += b'\x20' + struct.pack('<H', 1000)                 # a second of silence first
     for spec in args[1:]:
+        if spec[0] == '@':
+            data = open(spec[1:], 'rb').read()
+            out += turbo_block(record(0x16, data), baud, RECORD_GAP)
+            print(f"{spec[1:]}: {len(data)} bytes, one record")
+            continue
         parts = spec.split(':')
         if len(parts) not in (3, 4):
             sys.exit(f"bad file spec {spec!r}: NAME:FILE:LOAD[:ENTRY]")
@@ -104,10 +118,7 @@ def main(argv):
         out += tape_file(name, data, load, entry, baud)
         print(f"{name}: {len(data)} bytes at #{load:04X}, entry #{entry:04X}")
     open(args[0], 'wb').write(out)
-    records = out.count(b'\x11' + struct.pack('<H', round(2e6 / baud / 3 * T_PER_US)))
-    secs = (len(out) * 8 / baud + records * (LEADER_PULSES / 2 / baud * 1.5)
-            + records / 2 * MOTOR_GAP / 1000)
-    print(f"{args[0]}: {len(out)} bytes, about {secs / 60:.1f} min to load at {baud} baud")
+    print(f"{args[0]}: {len(out)} bytes, {seconds / 60:.1f} min to load at {baud} baud")
 
 
 if __name__ == '__main__':

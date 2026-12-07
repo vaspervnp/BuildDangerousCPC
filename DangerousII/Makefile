@@ -12,10 +12,10 @@ ROUTES    := $(CAMPAIGN:%=tests/route_%.txt)
 ASSETS := $(B)/tiles.bin $(B)/font.bin $(B)/thanos.bin $(B)/vignettes.bin \
           $(B)/hazards.bin $(B)/people.bin $(B)/lakis.bin $(B)/strings.asm $(B)/title.asm \
           $(OUTDOORS:%=$(B)/room_%.asm) $(BUILDINGS:%=$(B)/bld_%.asm)
-SRC    := $(filter-out src/unpack.asm,$(wildcard src/*.asm))
+SRC    := $(filter-out src/unpack.asm src/loader.asm,$(wildcard src/*.asm))
 GFX    := $(PY) tools/cpcgfx.py
 
-all: $(B)/rd.dsk
+all: $(B)/rd.dsk $(B)/rd.cdt
 
 $(B):
 	mkdir -p $@
@@ -54,17 +54,46 @@ $(B)/bld_%.asm: assets/buildings/%.txt $(wildcard assets/rooms/*.txt) tools/cpcg
 $(B)/rd.bin: $(SRC) $(ASSETS)
 	$(RASM) src/main.asm -I. -ob $@ -os $(B)/rd.sym -s -sl
 
-# The file on the disk: the game packed, and what unpacks it.
-$(B)/disk/rd.bin: $(B)/rd.bin src/unpack.asm tools/checkpack.py
+# GAME.BIN: the game packed, and what unpacks it.
+$(B)/disk/game.bin: $(B)/rd.bin src/unpack.asm tools/checkpack.py
 	mkdir -p $(B)/disk
 	$(RASM) src/unpack.asm -I. -ob $@ -wc
 	$(PY) tools/checkpack.py $@ $(B)/rd.bin
 
-# The disk: RUN"RD.
-$(B)/rd.dsk: $(B)/disk/rd.bin
+# The loading picture -> a Mode 0 screen, its inks, and the disk's BASIC loader, which shows
+# REVIVE8BIT's screen first (10 seconds, or Space), then calls src/loader.asm. The first
+# game's tools.
+$(B)/disk/screen.bin $(B)/disk/rd.bas $(B)/inks.bin &: assets/gfx/loadscreen.png ../assets/revive8b.txt ../tools/loadscreen.py
+	mkdir -p $(B)/disk
+	$(PY) ../tools/loadscreen.py $< $(B)/disk/screen.bin $(B)/disk/rd.bas --inks-out $(B)/inks.bin \
+	    --saturation 1 --contrast 1 --splash ../assets/revive8b.txt --loader a600 --preview $(B)/loadscreen.png
+
+# Repaint the loading picture (needs pycairo): only after editing tools/loadart.py.
+loadart:
+	$(PY) tools/loadart.py
+
+# Loads SCREEN and GAME, from disk or tape.
+$(B)/disk/loader.bin: src/loader.asm $(B)/inks.bin
+	$(RASM) $< -I. -ob $@
+
+# The disk: RUN"RD (RD.BAS: REVIVE8B.SCR, LOADER.BIN, SCREEN.BIN, GAME.BIN).
+$(B)/rd.dsk: $(B)/disk/rd.bas $(B)/disk/loader.bin $(B)/disk/screen.bin $(B)/disk/game.bin ../assets/revive8b.scr
 	rm -f $@
+	cp ../assets/revive8b.scr $(B)/disk/revive8b.scr
 	$(IDSK) $@ -n
-	$(IDSK) $@ -i $< -t 1 -c 0040 -e 0040
+	$(IDSK) $@ -i $(B)/disk/rd.bas -t 0
+	$(IDSK) $@ -i $(B)/disk/revive8b.scr -t 1 -c c000
+	$(IDSK) $@ -i $(B)/disk/loader.bin -t 1 -c a600 -e a600
+	$(IDSK) $@ -i $(B)/disk/screen.bin -t 1 -c c000
+	$(IDSK) $@ -i $(B)/disk/game.bin -t 1 -c 0040 -e 0040
+
+# The tape, for the CPC 464: RUN"" loads the loader, which reads the other two.
+$(B)/tapeldr.bin: src/loader.asm $(B)/inks.bin $(B)/disk/game.bin
+	$(RASM) $< -I. -DTAPE=1 -DGAME_SIZE=$(shell stat -c %s $(B)/disk/game.bin) -ob $@
+
+$(B)/rd.cdt: $(B)/tapeldr.bin $(B)/disk/screen.bin $(B)/disk/game.bin ../tools/mkcdt.py
+	$(PY) ../tools/mkcdt.py $@ "RELAX DANGEROUS:$(B)/tapeldr.bin:0xA600" \
+	    @$(B)/disk/screen.bin @$(B)/disk/game.bin
 
 # A planned clean run through each stop (tools/route.py), run by `make test`.
 tests/route_%.txt: assets/buildings/%.txt $(wildcard assets/rooms/*.txt) tools/route.py tools/cpcgfx.py
@@ -80,4 +109,4 @@ test: $(B)/rd.bin $(ROUTES)
 clean:
 	rm -rf $(B)
 
-.PHONY: all art test clean
+.PHONY: all art loadart test clean

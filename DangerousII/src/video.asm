@@ -13,6 +13,7 @@ INK_BRWHITE     equ #4b
 INK_RED         equ #4c
 
 video_init:
+        call palette_black      ; the loading picture is in another mode
         ld bc,#7f8d             ; RMR: mode 1, lower + upper ROM disabled
         out (c),c
         call screen_clear

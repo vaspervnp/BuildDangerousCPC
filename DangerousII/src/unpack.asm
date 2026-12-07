@@ -1,8 +1,8 @@
 ; ---------------------------------------------------------------- what's on the disk
-; RUN"RD: the game (main.asm's build/rd.bin) packed, ZX0. Loading must stay below #A600, where
+; GAME.BIN: the game (main.asm's build/rd.bin) packed, ZX0. Loading must stay below #A600, where
 ; AMSDOS lives; the game itself may run past it. So: the packed game moves out of the way, up
-; against PACK_END, and is unpacked from there down to where it belongs. Nothing is drawn, and
-; the screen isn't used. Unpacking ends where reading does: what's written never catches up
+; against PACK_END, and is unpacked from there down to where it belongs. The screen isn't used:
+; the loading picture (Mode 0) stays up meanwhile. Unpacking ends where reading does: what's written never catches up
 ; with what's still to be read (tools/checkpack.py runs it, to make sure).
 
 GAME_ADDR       equ #0040           ; LOAD_ADDR in main.asm
@@ -10,7 +10,7 @@ PACK_END        equ #bf00           ; the packed game ends here; the unpacker ru
 
         org GAME_ADDR
         di
-        ld bc,#7f8d                 ; mode 1, ROMs off
+        ld bc,#7f8c                 ; mode 0, ROMs off
         out (c),c
         ld sp,#c000
         ld hl,unpacker_image
