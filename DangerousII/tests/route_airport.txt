@@ -86,12 +86,12 @@ expect outcome 0
 expect miss_tally 0
 expect energy 16
 expect evidence 0
-expect bld_airport_0+261 1
-expect bld_airport_0+265 1
-expect bld_airport_1+262 1
-expect bld_airport_1+266 1
-expect bld_airport_2+225 1
-expect bld_airport_2+229 1
-expect bld_airport_3+229 1
-expect bld_airport_3+233 1
+expect bld_airport_0+5 1
+expect bld_airport_0+9 1
+expect bld_airport_1+5 1
+expect bld_airport_1+9 1
+expect bld_airport_2+5 1
+expect bld_airport_2+9 1
+expect bld_airport_3+5 1
+expect bld_airport_3+9 1
 shot route_airport_results

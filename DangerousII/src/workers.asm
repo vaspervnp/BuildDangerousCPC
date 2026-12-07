@@ -355,16 +355,7 @@ pj_enter:
 .draw:  ld a,(pj_spin)
         ld hl,pj_gfx
         add a,(hl)
-        ld l,a                  ; HL = hazard_gfx + frame*32
-        ld h,0
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        ld bc,hazard_gfx
-        add hl,bc
-        jp draw_sprite8
+        jp draw_small
 
 pl_hit:
         xor a

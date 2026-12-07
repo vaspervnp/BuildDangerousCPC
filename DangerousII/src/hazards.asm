@@ -167,17 +167,21 @@ draw_hazard:
         inc hl
         ld a,(hl)
         add a,c
-        ld l,a                  ; HL = hazard_gfx + sprite*32
+        ; fall through
+
+; Sprite A of the hazard sheet on cell D=row, E=col. Preserves DE; trashes AF,BC,HL.
+draw_small:
+        ld l,a                  ; * 24
         ld h,0
         add hl,hl
         add hl,hl
         add hl,hl
+        ld b,h
+        ld c,l
         add hl,hl
-        add hl,hl
-        push de
-        ld de,hazard_gfx
-        add hl,de
-        pop de
+        add hl,bc
+        ld bc,hazard_gfx
+        add hl,bc
         jp draw_sprite8
 
 ; Fire pressed: set off the first armed hazard within reach.

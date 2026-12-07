@@ -132,34 +132,6 @@ draw_cell:
         ret nc
         jp draw_hazard
 
-; Draw an RLE tile map (cpcgfx.py tilemap) from the top-left of the screen, skipping
-; black cells (the screen is clear). In: HL = map. Trashes AF,BC,DE,HL.
-draw_tilemap:
-        ld de,0
-.run:   ld a,(hl)
-        or a
-        ret z
-        ld b,a
-        inc hl
-        ld c,(hl)
-        inc hl
-.cell:  ld a,c
-        or a
-        jr z,.skip
-        push bc
-        push hl
-        call draw_tile_at
-        pop hl
-        pop bc
-.skip:  inc e
-        ld a,e
-        cp MAP_W
-        jr nz,.next
-        ld e,0
-        inc d
-.next:  djnz .cell
-        jr .run
-
 ; Draw tile A at D=row, E=col. Preserves DE; trashes AF,BC,HL.
 draw_tile_at:
         push de
@@ -191,13 +163,13 @@ draw_tile_at:
         ret
 
 ; Masked 16x16 sprite at cell D=row, E=col (tile aligned).
-; In: HL = frame (16 lines x 4 x (mask,data)). Preserves DE; trashes AF,BC,HL.
+; In: HL = frame (16 lines x 2 x (mask,data,data)). Preserves DE; trashes AF,BC,HL.
 draw_sprite16:
         ld (spr_ptr),hl
         call cell_addr
         push de
         ld de,(spr_ptr)
-        ld b,4
+        ld b,2
         call blit_masked8
         ld (spr_ptr),de
         pop de
@@ -205,26 +177,27 @@ draw_sprite16:
         call cell_addr
         push de
         ld de,(spr_ptr)
-        ld b,4
+        ld b,2
         call blit_masked8
         pop de
         dec d
         ret
 
 ; Masked 8x8 sprite at cell D=row, E=col.
-; In: HL = frame (8 lines x 2 x (mask,data)). Preserves DE; trashes AF,BC,HL.
+; In: HL = frame (8 lines of mask,data,data). Preserves DE; trashes AF,BC,HL.
 draw_sprite8:
         ld (spr_ptr),hl
         call cell_addr
         push de
         ld de,(spr_ptr)
-        ld b,2
+        ld b,1
         call blit_masked8
         pop de
         ret
 
 ; 8 lines of masked bytes: screen = (screen AND mask) OR data.
-; In: HL = screen, DE = (mask,data) pairs, B = width in bytes. Out: DE past the data.
+; In: HL = screen, B = width in cells, DE = per cell and line: the mask, a bit a pixel, and two
+; bytes of pixels. Out: DE past it all.
 ; Trashes AF,BC,HL.
 blit_masked8:
         ld a,b
@@ -233,16 +206,41 @@ blit_masked8:
 .line:  push hl
         ld a,(blit_w)
         ld b,a
-.byte:  ld a,(de)               ; mask
-        and (hl)
+.cell:  push bc
+        ld a,(de)               ; mask
         inc de
+        ld b,a
+        and #f0                 ; each half of it twice over, for a byte
+        ld c,a
+        rrca
+        rrca
+        rrca
+        rrca
+        or c
+        and (hl)
         ex de,hl
         or (hl)                 ; data
         ex de,hl
         ld (hl),a
         inc de
         inc hl
-        djnz .byte
+        ld a,b
+        and #0f
+        ld c,a
+        rrca
+        rrca
+        rrca
+        rrca
+        or c
+        and (hl)
+        ex de,hl
+        or (hl)
+        ex de,hl
+        ld (hl),a
+        inc de
+        inc hl
+        pop bc
+        djnz .cell
         pop hl
         ld a,h
         add a,#08

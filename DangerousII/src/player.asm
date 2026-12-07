@@ -583,11 +583,9 @@ restore_2x2:
 player_draw:
         ld a,(pl_duck)
         or a
-        jr z,.up
         ld a,AF_DUCK
-        call frame_addr
-        jr .draw
-.up:    ld a,(pl_climb)
+        jr nz,.frame
+        ld a,(pl_climb)
         or a
         jr z,.walk
         ld a,(pl_anim)
@@ -599,16 +597,6 @@ player_draw:
         ld b,a
         ld a,(pl_anim)
         add a,b
-.frame: ld l,a                  ; HL = thanos_gfx + frame*128
-        ld h,0
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        ld de,thanos_gfx
-        add hl,de
-.draw:  ld de,(pl_x)
+.frame: call frame_addr
+        ld de,(pl_x)
         jp draw_sprite16

@@ -463,19 +463,10 @@ vig_update:
         and #3f
         cp VF_NONE
         jr z,.particles
-        ld l,a                  ; HL = vignette_gfx + frame*128
-        ld h,0
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        ld de,vignette_gfx
-        add hl,de
-        ld de,(vig_col)
         push bc
+        add a,AF_VIGNETTE
+        call frame_addr
+        ld de,(vig_col)
         call draw_sprite16
         pop bc
 .particles:                     ; two particles where the pattern puts them
@@ -518,16 +509,7 @@ vig_update:
         ld d,b
         ld e,c
         ld a,(vig_particle)
-        ld l,a                  ; HL = hazard_gfx + sprite*32
-        ld h,0
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        ld bc,hazard_gfx
-        add hl,bc
-        call draw_sprite8
+        call draw_small
         pop hl
         pop de
 .skip:  inc hl

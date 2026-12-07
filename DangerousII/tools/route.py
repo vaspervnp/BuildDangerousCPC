@@ -15,7 +15,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cpcgfx import HAZARD_TYPES, HUD_ROWS, parse_building, skip_cells  # noqa: E402
+from cpcgfx import HAZARD_TYPES, HUD_ROWS, parse_building  # noqa: E402
 
 MAP_W, MAP_H = 40, 25
 EXIT_DOOR = 'x'
@@ -43,36 +43,29 @@ class Building:
         self.label = 'bld_' + os.path.splitext(os.path.basename(src))[0]
         self.names = b['rooms']
         self.grids = [b['loaded'][r][0] for r in self.names]
-        self.data = [b['loaded'][r][1] for r in self.names]
+        self.data = [b['loaded'][r][2] for r in self.names]
         self.exits = [{d: self.names.index(t) for d, t in b['links'][r].items()} for r in self.names]
         name, x, y = b['start']
         self.start = (self.names.index(name), x, y)
         self.clock = b['clock']
         self.calls = b['calls']
-        self.nephews = sum(1 for d in self.data if d[self._hazard_list(d) + 1 + 4 * d[self._hazard_list(d)]])
+        self.nephews = sum(1 for d in self.data if d[1 + 4 * d[0]])
         self.workers = sum(1 for d in self.data if d[self._worker(d)])
         # hazards[room] = [(x, screen row, type name)], in list order (the order Fire tries them)
         self.hazards = [self._hazards(d) for d in self.data]
 
-    @staticmethod
-    def _hazard_list(data):
-        """Offset of the hazard count in room data (after the tiles)."""
-        return skip_cells(data)
-
     def _worker(self, data):
         """Offset of the worker byte: after the hazards and the nephew."""
-        i = self._hazard_list(data)
-        i += 1 + 4 * data[i]
+        i = 1 + 4 * data[0]
         return i + (5 if data[i] else 1)
 
     def _hazards(self, data):
-        i = self._hazard_list(data)
-        return [(data[i + 1 + 4 * j], data[i + 2 + 4 * j], HAZARD_TYPES[data[i + 3 + 4 * j]])
-                for j in range(data[i])]
+        return [(data[1 + 4 * j], data[2 + 4 * j], HAZARD_TYPES[data[3 + 4 * j]])
+                for j in range(data[0])]
 
     def hazard_state_offset(self, room, j):
-        """Offset of hazard j's state byte in the room's data."""
-        return self._hazard_list(self.data[room]) + 1 + 4 * j + 3
+        """Offset of hazard j's state byte in the room's data (after its length byte)."""
+        return 2 + 4 * j + 3
 
     def cell(self, r, x, y):
         if not (HUD_ROWS <= y < MAP_H and 0 <= x < MAP_W):

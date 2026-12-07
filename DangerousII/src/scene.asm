@@ -511,7 +511,7 @@ actors_draw:
         pop ix
         ret
 
-; In: A = AF_* frame. Out: HL = its 128 bytes.
+; In: A = AF_* frame. Out: HL = its 96 bytes. Trashes BC,DE.
 frame_addr:
         cp AF_VIGNETTE
         jr nc,.vignette
@@ -526,14 +526,16 @@ frame_addr:
 .vignette:
         sub AF_VIGNETTE
         ld de,vignette_gfx
-.mul:   ld l,a
+.mul:   ld l,a                  ; * 96
         ld h,0
         add hl,hl
         add hl,hl
         add hl,hl
         add hl,hl
         add hl,hl
+        ld b,h
+        ld c,l
         add hl,hl
-        add hl,hl
+        add hl,bc
         add hl,de
         ret

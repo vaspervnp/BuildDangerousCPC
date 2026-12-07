@@ -198,7 +198,7 @@ phone_start:
         call caption_show
         ld de,(pl_x)            ; he picks up
         call restore_2x2
-        ld hl,vignette_gfx+VF_PHONE*128
+        ld hl,vignette_gfx+VF_PHONE*96
         ld de,(pl_x)
         jp draw_sprite16
 

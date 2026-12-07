@@ -42,6 +42,11 @@ CAPTION_CPF     equ 2           ; characters typed per frame
 
 ; Energy is not reset here: it carries over through the campaign.
 hud_init:
+        ld hl,room_map          ; (the title may have left its own there)
+        ld de,room_map+1
+        ld bc,MAP_W*HUD_ROWS-1
+        ld (hl),0
+        ldir
         xor a
         ld (border_timer),a
         ld a,INK_BLACK

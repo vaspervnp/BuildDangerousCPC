@@ -64,9 +64,9 @@ expect pl_state 0
 ; --- the room's own traps are what count: a postcard from a room with only old ones left
 goto 0 38 14 right
 run 2
-poke bld_tomb_0+253 1
-poke bld_tomb_0+257 1
-poke bld_tomb_0+261 0
+poke bld_tomb_0+5 1
+poke bld_tomb_0+9 1
+poke bld_tomb_0+13 0
 run 1 mark
 run 2
 expect miss_tally 0

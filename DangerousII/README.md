@@ -51,10 +51,11 @@ Kept as they were, with new art and words: rooms, stairs, traps, the jump and th
 
 The file on the disk is the game packed (ZX0, 44K in 26K) with a small unpacker (`src/unpack.asm`): `RUN"RD` loads it below #A600, where AMSDOS lives, and in about a second it unpacks to #0040 and starts. `tools/checkpack.py` runs the unpacker at every build and checks what comes out. The tests run the unpacked game, `build/rd.bin`.
 
-The game may go up to #B800, where its variables are. With five stops (and the test gallery) 2.9K of that is free. The text is packed again (`pack_text` in `tools/cpcgfx.py`, `unpack_string` in `src/text.asm`), since it stays packed in memory. A stop of six rooms takes 3-4K, so **the Volcano, with its eight rooms and the endings, needs more**: the sprites' masks, stored more tightly, would give about 2K.
+The game may go up to #B800, where its variables are. Two things stay packed in memory until they're used: the text (`pack_text` in `tools/cpcgfx.py`, `unpack_string` in `src/text.asm`), and each room's tiles (ZX0; `unpack` in `src/room.asm`). The sprites' masks are stored a bit a pixel. With five stops (and the test gallery) that leaves 7.9K.
 
 ## Log
 
+- 2026-12-07: Rooms packed and sprite masks tightened, for 5K more room.
 - 2026-12-06: Milestone 5, the Avalanche. Seventeen test scripts, all passing; six runs of random keys there; the rink, and Mrs Eternia, seen in Caprice32 as a CPC 464.
 - 2026-12-06: The game packed, unpacking itself at boot, for 4.5K more room.
 - 2026-12-06: Milestone 4, the Pharaoh's Tomb. Fifteen test scripts, all passing; ten runs of random keys there; its first room seen in Caprice32 as a CPC 464.

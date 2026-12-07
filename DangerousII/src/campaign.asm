@@ -36,7 +36,11 @@ title_draw:                     ; (L redraws it in the other language, without t
         call palette_black
         call screen_clear
         ld hl,title_logo        ; RELAX in deckchair canvas by the sea, DANGEROUS in stripes
-        call draw_tilemap
+        ld de,room_map
+        call unpack
+        ld d,0
+        ld b,TITLE_LOGO_ROWS
+        call rows_restore
         ld hl,thanos_gfx        ; on the water: Thanos, and Thanos mid-electrocution
         ld de,6*256+1
         call draw_sprite16

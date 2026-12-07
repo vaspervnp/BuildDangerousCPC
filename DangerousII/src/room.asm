@@ -1,10 +1,9 @@
 ; ---------------------------------------------------------------- room
-; The room map mirrors the screen: 40x25 cells. Rows 0-1 are the HUD band,
-; rows 2-24 come from the room's tile codes (runs, single tiles, copies of the row above;
-; see room_load and cpcgfx.py encode_cells), terminated by 0.
-; The hazard list follows (see hazards.asm). Cells holding a hazard have bit 7 set.
-; Room data lives in RAM and hazard states are written back into it, so a room
-; remembers what was disarmed when it is loaded again.
+; The room map mirrors the screen: 40x25 cells. Rows 0-1 are the HUD band, rows 2-24 the
+; room. Its data (cpcgfx.py load_room): a length, that many bytes - its hazard list
+; (hazards.asm), then who walks about in it - and its tiles, packed (ZX0). Cells holding a
+; hazard have bit 7 set. Hazard states are written back into the data, so a room remembers
+; what was disarmed when it is loaded again.
 
 MAP_W           equ 40
 MAP_H           equ 25
@@ -12,37 +11,14 @@ HUD_ROWS        equ 2
 
 ; In: HL = room data. The HUD rows of the map are left alone (the HUD owns them).
 room_load:
-        ld de,room_map+MAP_W*HUD_ROWS
-.op:    ld a,(hl)               ; tile codes (cpcgfx.py encode_cells)
-        inc hl
-        or a
-        jr z,.hazards
-        jp m,.short
-        ld b,a                  ; 1-127: a run, then its tile
-        ld a,(hl)
-        inc hl
-.fill:  ld (de),a
-        inc de
-        djnz .fill
-        jr .op
-.short: bit 6,a
-        jr nz,.copy
-        and #3f                 ; %10tttttt: one tile
-        ld (de),a
-        inc de
-        jr .op
-.copy:  and #3f                 ; %11nnnnnn: n+1 cells from the row above
-        inc a
-        ld c,a
+        ld c,(hl)
         ld b,0
-        push hl
-        ld hl,-MAP_W
-        add hl,de
-        ldir
-        pop hl
-        jr .op
-.hazards:
+        inc hl
         ld (room_hazards),hl
+        add hl,bc
+        ld de,room_map+MAP_W*HUD_ROWS
+        call unpack
+        ld hl,(room_hazards)
         ld b,(hl)
         inc hl
         ld a,b
@@ -63,17 +39,8 @@ room_load:
 
 room_draw:
         ld d,0
-.row:   ld e,0
-.col:   call draw_cell
-        inc e
-        ld a,e
-        cp MAP_W
-        jr nz,.col
-        inc d
-        ld a,d
-        cp MAP_H
-        jr nz,.row
-        ret
+        ld b,MAP_H
+        jp rows_restore
 
 ; In: D=row, E=col. Out: HL = &room_map[row][col]. Preserves DE; trashes A.
 map_addr:
@@ -147,3 +114,54 @@ rowi = 0
         dw room_map + rowi*MAP_W
 rowi = rowi + 1
         rend
+
+; Einar Saukas's ZX0 "standard" unpacker (v2). HL = packed, DE = where to. Trashes all but IX.
+unpack:
+        ld bc,#ffff                 ; the first "last offset": 1
+        push bc
+        inc bc
+        ld a,#80
+.literals:
+        call .elias
+        ldir
+        add a,a
+        jr c,.new_offset
+        call .elias
+.copy:  ex (sp),hl
+        push hl
+        add hl,de
+        ldir
+        pop hl
+        ex (sp),hl
+        add a,a
+        jr nc,.literals
+.new_offset:
+        pop bc
+        ld c,#fe
+        call .elias_loop
+        inc c
+        ret z                       ; the end
+        ld b,c
+        ld c,(hl)
+        inc hl
+        rr b
+        rr c
+        push bc
+        ld bc,1
+        call nc,.elias_backtrack
+        inc bc
+        jr .copy
+.elias: inc c
+.elias_loop:
+        add a,a
+        jr nz,.elias_skip
+        ld a,(hl)
+        inc hl
+        rla
+.elias_skip:
+        ret c
+.elias_backtrack:
+        add a,a
+        rl c
+        rl b
+        jr .elias_loop
