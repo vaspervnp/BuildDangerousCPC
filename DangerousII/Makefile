@@ -60,17 +60,15 @@ $(B)/disk/game.bin: $(B)/rd.bin src/unpack.asm tools/checkpack.py
 	$(RASM) src/unpack.asm -I. -ob $@ -wc
 	$(PY) tools/checkpack.py $@ $(B)/rd.bin
 
-# The loading picture -> a Mode 0 screen, its inks, and the disk's BASIC loader, which shows
+# The loading picture (a little off its edges, the inks picked by hand, and touched up at
+# 160x200) -> a Mode 0 screen, its inks, and the disk's BASIC loader, which shows
 # REVIVE8BIT's screen first (10 seconds, or Space), then calls src/loader.asm. The first
 # game's tools.
-$(B)/disk/screen.bin $(B)/disk/rd.bas $(B)/inks.bin &: assets/gfx/loadscreen.png ../assets/revive8b.txt ../tools/loadscreen.py
+$(B)/disk/screen.bin $(B)/disk/rd.bas $(B)/inks.bin &: assets/gfx/loadscreen.jpg assets/gfx/loadscreen_touchup.txt ../assets/revive8b.txt ../tools/loadscreen.py
 	mkdir -p $(B)/disk
 	$(PY) ../tools/loadscreen.py $< $(B)/disk/screen.bin $(B)/disk/rd.bas --inks-out $(B)/inks.bin \
-	    --saturation 1 --contrast 1 --splash ../assets/revive8b.txt --loader a600 --preview $(B)/loadscreen.png
-
-# Repaint the loading picture (needs pycairo): only after editing tools/loadart.py.
-loadart:
-	$(PY) tools/loadart.py
+	    --crop 30,10,1305,807 --saturation 1.45 --contrast 1.2 --inks 0,1,3,2,6,5,14,11,15,13,20,24,16,17,25,26 \
+	    --touchup assets/gfx/loadscreen_touchup.txt --splash ../assets/revive8b.txt --loader a600 --preview $(B)/loadscreen.png
 
 # Loads SCREEN and GAME, from disk or tape.
 $(B)/disk/loader.bin: src/loader.asm $(B)/inks.bin
@@ -109,4 +107,4 @@ test: $(B)/rd.bin $(ROUTES)
 clean:
 	rm -rf $(B)
 
-.PHONY: all art loadart test clean
+.PHONY: all art test clean

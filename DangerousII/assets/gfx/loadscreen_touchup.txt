@@ -1,0 +1,58 @@
+; By hand, on the loading picture once it's 160x200 (../tools/loadscreen.py --touchup).
+ink K 0
+ink B 2
+ink D 3
+ink R 6
+ink S 11
+ink L 14
+ink P 16
+ink C 20
+ink Y 24
+ink T 25
+ink W 26
+
+; the toaster's sparks: five bolts, where there was a cloud
+swap 74 128 32 10 C L
+swap 74 138 21 10 C S
+swap 95 138 9 10 C L
+swap 99 143 8 5 W T
+swap 78 148 6 8 C T
+swap 78 148 5 6 W T
+swap 95 146 8 8 C T
+swap 95 146 8 8 W T
+bolt Y K 78,127 83,135 79,138 85,146
+bolt Y K 92,126 88,135 92,137 89,145
+bolt Y K 102,127 96,135 100,138 94,146
+bolt Y K 70,139 77,145 73,148 81,154
+bolt Y K 108,139 101,145 105,148 97,154
+
+; Tasha's eyes, over her glasses, on Thanos; and her mouth
+at 120 127
+KDDPPPPPPPPDDP.
+.PDDDPPPPPDDDP.
+.PPPDDPPPDDPPP.
+.KKKKKPPKKKKKP.
+.KWWWWKPKWWWWK.
+.KKKWWKPKKKWWK.
+.KKKWWKPKKKWWK.
+.KWWWWKPKWWWWKK
+KKKKKKKKKKKKKK.
+at 123 145
+PRRPRRP
+RDDDDDR
+PRRRRRP
+PPTPTPP
+
+; the star on the cork
+at 136 40
+....DD....
+...DYYD...
+...DYYD...
+DYYYYYYYYD
+DYYYYYYYYD
+.DDYYYYDD.
+..DYYYYD..
+..DYYYYD..
+.DYYDDYYD.
+.DYD..DYD.
+.DD....DD.

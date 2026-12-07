@@ -3,7 +3,7 @@
 
   loadscreen.py IN.png|jpg SCREEN.BIN LOADER.BAS [--preview OUT.png] [--dither ordered|fs]
                 [--crop x0,y0,x1,y1] [--inks a,b,...] [--saturation f] [--contrast f]
-                [--inks-out INKS.BIN] [--splash NOTE.TXT] [--loader ADDR]
+                [--inks-out INKS.BIN] [--splash NOTE.TXT] [--loader ADDR] [--touchup FILE]
 
 Scales to 160x200 (Mode 0 pixels are twice as wide), picks the 16 of the CPC's 27 colours
 that fit the picture best (black always kept for pen 0, the border), dithers with
@@ -16,6 +16,7 @@ its 16 inks read off the note's table), for 10 seconds or until Space, then the 
 screen and the game as usual.
 --loader leaves the rest to a machine code loader, LOADER.BIN at ADDR (the second game's: a
 RUN"GAME that then takes a second to unpack itself would spend it on a blank screen).
+--touchup changes pixels by hand once the picture is 160x200 (see touchup).
 """
 import argparse
 from PIL import Image, ImageEnhance, ImageFilter
@@ -110,6 +111,48 @@ def encode(pens):
     return scr
 
 
+def touchup(path, pens, inks):
+    """Draw over the finished 160x200 pens. Lines (';' comments):
+      ink <char> <firmware colour>            what the letters below mean
+      swap <x> <y> <w> <h> <char> <char>      in that rectangle, the first colour becomes the second
+      bolt <char> <char> x,y x,y ...          a line (two pixels wide) through those points, outlined
+      at <x> <y>                              then rows of letters, '.' leaving the picture alone"""
+    ink, at = {}, None
+    for n, line in enumerate(open(path, encoding='utf-8'), 1):
+        parts = line.split(';', 1)[0].split()
+        if not parts:
+            continue
+        if parts[0] == 'ink':
+            ink[parts[1]] = inks.index(int(parts[2]))
+        elif parts[0] == 'swap':
+            x, y, w, h = map(int, parts[1:5])
+            for yy in range(y, y + h):
+                for xx in range(x, x + w):
+                    if pens[yy][xx] == ink[parts[5]]:
+                        pens[yy][xx] = ink[parts[6]]
+        elif parts[0] == 'bolt':
+            pts = [tuple(map(int, p.split(','))) for p in parts[3:]]
+            cells = []
+            for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+                steps = max(abs(x1 - x0), abs(y1 - y0), 1)
+                cells += [(round(x0 + (x1 - x0) * i / steps), round(y0 + (y1 - y0) * i / steps))
+                          for i in range(steps + 1)]
+            for x, y in cells:
+                for dx, dy in ((-1, 0), (2, 0), (0, -1), (0, 1), (1, -1), (1, 1)):
+                    pens[y + dy][x + dx] = ink[parts[2]]
+            for x, y in cells:
+                pens[y][x] = pens[y][x + 1] = ink[parts[1]]
+        elif parts[0] == 'at':
+            at = [int(parts[1]), int(parts[2])]
+        elif at and len(parts) == 1:
+            for i, ch in enumerate(parts[0]):
+                if ch != '.':
+                    pens[at[1]][at[0] + i] = ink[ch]
+            at[1] += 1
+        else:
+            raise SystemExit(f"{path}:{n}: {line.strip()!r}?")
+
+
 SPLASH_TICKS = 3000         # 10 s: TIME counts in 1/300 s
 KEY_SPACE = 47
 
@@ -170,6 +213,7 @@ def main():
     ap.add_argument('--splash', help="a screen to show first: its palette note (NAME.txt, "
                                      "beside NAME.scr, which goes on the disc as NAME.SCR)")
     ap.add_argument('--loader', type=lambda v: int(v, 16), help='the address (hex) of LOADER.BIN, which does the rest')
+    ap.add_argument('--touchup', help='changes made by hand to the finished picture')
     ap.add_argument('--inks', help='the 16 firmware colours to use (comma-separated), '
                                    'instead of picking them; 0 first')
     args = ap.parse_args()
@@ -191,6 +235,8 @@ def main():
     else:
         inks = pick_inks([half.getpixel((x, y)) for y in range(200) for x in range(160)])
     pens = dither_ordered(half, inks) if args.dither == 'ordered' else dither(half, inks)
+    if args.touchup:
+        touchup(args.touchup, pens, inks)
     open(args.screen, 'wb').write(encode(pens))
     splash = None
     if args.splash:

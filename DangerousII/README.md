@@ -22,7 +22,6 @@ Also to do: music, manuals, Windows and Linux packages.
     make            # build/rd.dsk: RUN"RD; build/rd.cdt, the tape: RUN"" (|TAPE first, with a disc drive)
     make test       # headless runs of tests/*.txt; screenshots in build/shots
     make art        # redraw assets/gfx, after editing tools/art.py
-    make loadart    # repaint the loading picture, after editing tools/loadart.py (needs pycairo)
 
 Run from this directory. Needs rasm, iDSK, and Python with Pillow and z80. The test harness is the first game's, `../tools/cpcrun.py`.
 
@@ -52,7 +51,7 @@ Kept as they were, with new art and words: rooms, stairs, traps, the jump and th
 
 ## Loading
 
-The loading picture (`assets/gfx/loadscreen.png`, any 16:10 picture) becomes a Mode 0 screen with the first game's `../tools/loadscreen.py`. `src/loader.asm` shows it as it loads, then loads the game, and the picture stays up until the title screen. On disk it comes after REVIVE8BIT's screen. On tape the picture and the game are one long record each, with none of the firmware's stops every 2K: 3.3 minutes rather than 5.9.
+The loading picture is the user's illustration (`assets/gfx/loadscreen.jpg`). The first game's `../tools/loadscreen.py` makes it a Mode 0 screen, in 16 inks picked by hand; what's lost at 160x200 (the toaster's sparks, Tasha's eyes, the star on the cork) is drawn back in, pixel by pixel, from `assets/gfx/loadscreen_touchup.txt`. `src/loader.asm` shows it as it loads, then loads the game, and the picture stays up until the title screen. On disk it comes after REVIVE8BIT's screen. On tape the picture and the game are one long record each, with none of the firmware's stops every 2K: 3.3 minutes rather than 5.9.
 
 ## Memory
 
@@ -62,6 +61,7 @@ The game may go up to #B800, where its variables are. Two things stay packed in 
 
 ## Log
 
+- 2026-12-07: The user's loading picture, in place of the painted one.
 - 2026-12-07: The loading picture, and the tape. Seen loading in Caprice32: from disk as a 464 and a 6128, from tape as a 464.
 - 2026-12-07: Milestone 6, the Grand Volcano and the finale. Twenty test scripts, all passing; eight runs of random keys there, one from each room; the cork, the tour and the wedding seen in Caprice32 as a CPC 464.
 - 2026-12-07: Rooms packed and sprite masks tightened, for 5K more room.
