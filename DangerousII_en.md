@@ -61,10 +61,10 @@ The last stop is the Grand Volcano, a five-star hotel inside one. At sunset Than
 
 Thanos knows only one way to deal with a trap. He sits on the cork and presses SPACE.
 
-Off he goes, round the world. All six destinations pass by, upside down. He lands at the ceremony, on his feet, on time, smoking.
+Off he goes, round the world. All six destinations go by, backwards. He lands at the ceremony, on his feet, on time, smoking.
 
 — Where were you?
-— I went for a walk.
+— Out. For some air.
 — You're black all over.
 — I tanned.
 
@@ -130,7 +130,7 @@ The same kind of game: one-screen rooms, stairs, jumping and ducking, traps that
 *Open daily. Curse: except Mondays.* The level with the decoys. Spikes, pits and giant boulders are **perfectly safe**, because on one wall, in hieroglyphics, it says *"Inspected. T."*: he passed them himself, 3,400 years ago. What's deadly is the gift shop.
 
 ### 5. The Avalanche Ski Resort — 6 rooms
-*The name is also the programme.* A chalet, a sauna, a cable car on a thread. Mrs Eternia skis; nobody has ever seen her stop.
+*The name is also the timetable.* A chalet, a sauna, a cable car on a thread. Mrs Eternia skis; nobody has ever seen her stop.
 
 ### 6. The Grand Volcano Resort — 8 rooms
 *Crater views. From the inside.* The wedding hall, the lava spa, the room with the cork. Lakis signed its licence. The **insurance policies** are hidden somewhere here too.
@@ -147,7 +147,7 @@ The same twelve disasters as the first game, each with a new tell and its excuse
 | Hit on the head | A palm whose coconuts have finger holes | A coconut. Well, a bowling ball. | Καρύδα. Βασικά, μπάλα του μπόουλινγκ. |
 | Cut in half | A half-folded deckchair | The deckchair folded. So did I. | Δίπλωσε η ξαπλώστρα. Κι εγώ μαζί. |
 | Impaled | A massage mat with spines | Acupuncture. With sea urchins. | Βελονισμός. Με αχινούς. |
-| Squashed | A sign: "NOT A LUGGAGE PRESS" | I now count as hand luggage. | Τώρα χωράω στις χειραποσκευές. |
+| Squashed | A sign: "NOT A SUITCASE PRESS" | I now count as hand luggage. | Τώρα χωράω στις χειραποσκευές. |
 | Incinerated | A smoking sunbed | Sunbed with no off switch. I tanned. | Σολάριουμ χωρίς διακόπτη. Μαύρισα. |
 | Frozen | An air conditioner with icicles | Air con: either off or Antarctica. | Κλιματισμός: κλειστό ή Ανταρκτική. |
 | Poisoned | A cocktail, boiling | The welcome drink said goodbye. | Ποτό καλωσορίσματος. Αντίο έλεγε. |
