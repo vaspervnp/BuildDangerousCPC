@@ -122,7 +122,12 @@ shots: $(B)/rd.bin
 windows: $(B)/rd.dsk manual.pdf manual_gr.pdf
 	tools/mkwin.sh
 
+# Linux: one self-extracting RelaxDangerous.run with the game, Caprice32 (from the caprice32
+# snap) and its libraries, and a release tar.gz with the manuals (build/linux/).
+linux: $(B)/rd.dsk manual.pdf manual_gr.pdf
+	tools/mklinux.sh
+
 clean:
 	rm -rf $(B)
 
-.PHONY: all art test manual shots windows clean
+.PHONY: all art test manual shots windows linux clean

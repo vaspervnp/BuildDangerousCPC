@@ -17,12 +17,11 @@ The sequel to [Build Dangerous](../README.md): Inspector Thanos on holiday, swor
 
 The manuals: [English](manual.md) ([PDF](manual.pdf)), [Ελληνικά](manual_gr.md) ([PDF](manual_gr.pdf)).
 
-Also to do: a Linux package.
-
 ## Build
 
     make            # build/rd.dsk: RUN"RD; build/rd.cdt, the tape: RUN"" (|TAPE first, with a disc drive)
     make windows    # build/win: RelaxDangerous.exe, with the emulator inside, and a zip of it (from WSL)
+    make linux      # build/linux: RelaxDangerous.run, the same for Linux, and a tar.gz of it (caprice32 snap)
     make manual     # the manuals' PDFs (pip install markdown fpdf2)
     make shots      # their screenshots again, in both languages, from docs/shots.txt
     make test       # headless runs of tests/*.txt; screenshots in build/shots
@@ -67,6 +66,7 @@ The game may go up to #B800, where its variables are. Two things stay packed in 
 
 ## Log
 
+- 2026-12-07: Linux: one self-extracting file with the game and Caprice32 in it (`tools/mklinux.sh`; the first game's launcher). Run here, unpacked from the tar.gz into a folder with a space in its name: REVIVE8BIT, the loading picture, the title and the first room seen. Its sound was recorded rather than heard.
 - 2026-12-07: The manuals, in English and Greek, nine pages each, checked against the source. Their screenshots are taken by script (`tools/shots.py`), each in its manual's language.
 - 2026-12-07: The music. Twenty-one test scripts, all passing; what the sound chip plays checked against the tunes, note by note.
 - 2026-12-07: Windows: one exe with the game and Caprice32 in it (`tools/mkwin.sh`; the first game's launcher). Run on Windows: the loading picture, the title and the first scene seen.

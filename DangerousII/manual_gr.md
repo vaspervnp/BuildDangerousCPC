@@ -34,6 +34,8 @@
 
 **Windows**: διπλό κλικ στο `RelaxDangerous.exe`.
 
+**Linux**: τρέξτε το `RelaxDangerous.run`.
+
 ## Χειρισμός
 
 | Ενέργεια | Πληκτρολόγιο | Joystick |

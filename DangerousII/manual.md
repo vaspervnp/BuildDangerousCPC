@@ -34,6 +34,8 @@ then press **PLAY** and any key. Loading takes about three and a half minutes. O
 
 **Windows**: double-click `RelaxDangerous.exe`.
 
+**Linux**: run `RelaxDangerous.run`.
+
 ## Controls
 
 | Action | Keyboard | Joystick |
