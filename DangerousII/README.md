@@ -15,11 +15,12 @@ The sequel to [Build Dangerous](../README.md): Inspector Thanos on holiday, swor
 | 5. The Avalanche | 6 | Done |
 | 6. The Grand Volcano | 8 | Done |
 
-Also to do: music, manuals, Windows and Linux packages.
+Also to do: music, manuals, a Linux package.
 
 ## Build
 
     make            # build/rd.dsk: RUN"RD; build/rd.cdt, the tape: RUN"" (|TAPE first, with a disc drive)
+    make windows    # build/win: RelaxDangerous.exe, with the emulator inside, and a zip of it (from WSL)
     make test       # headless runs of tests/*.txt; screenshots in build/shots
     make art        # redraw assets/gfx, after editing tools/art.py
 
@@ -61,6 +62,7 @@ The game may go up to #B800, where its variables are. Two things stay packed in 
 
 ## Log
 
+- 2026-12-07: Windows: one exe with the game and Caprice32 in it (`tools/mkwin.sh`; the first game's launcher). Run on Windows: the loading picture, the title and the first scene seen.
 - 2026-12-07: The user's loading picture, in place of the painted one.
 - 2026-12-07: The loading picture, and the tape. Seen loading in Caprice32: from disk as a 464 and a 6128, from tape as a 464.
 - 2026-12-07: Milestone 6, the Grand Volcano and the finale. Twenty test scripts, all passing; eight runs of random keys there, one from each room; the cork, the tour and the wedding seen in Caprice32 as a CPC 464.

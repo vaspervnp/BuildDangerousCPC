@@ -104,7 +104,12 @@ test: $(B)/rd.bin $(ROUTES)
 	  $(PY) ../tools/cpcrun.py $(B)/rd.bin --sym $(B)/rd.sym --script $$t --out $(B)/shots; \
 	done
 
+# Windows: one .exe with the game and the Caprice32 emulator inside, and a release zip
+# (build/win/; run from WSL - the launcher is compiled by Windows' own csc.exe).
+windows: $(B)/rd.dsk
+	tools/mkwin.sh
+
 clean:
 	rm -rf $(B)
 
-.PHONY: all art test clean
+.PHONY: all art test windows clean
