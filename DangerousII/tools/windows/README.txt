@@ -23,6 +23,7 @@ KEYS
   M                        send a postcard from the room
   Up at the exit door      leave, once every postcard has gone
   ESC                      pause
+  S                        music off / on
   L                        English / Greek (on the title screen)
   A joystick works too (Fire 1 = SPACE, Fire 2 = M, both together = pause).
 
@@ -58,6 +59,7 @@ RELAX DANGEROUS (Dangerous II) - για Windows
   M                        καρτ ποστάλ από το δωμάτιο
   Πάνω, στην έξοδο         αποχώρηση, όταν φύγουν όλες οι κάρτες
   ESC                      παύση
+  S                        μουσική: ναι / όχι
   L                        ελληνικά / αγγλικά (στην οθόνη τίτλου)
   Παίζει και με χειριστήριο (Fire 1 = SPACE, Fire 2 = M, και τα δύο μαζί = παύση).
 

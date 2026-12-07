@@ -13,6 +13,7 @@ room to_treasure  left=to_burial     up=to_gallery
 start to_gate 3 7
 clock 300
 misses_ok 2
+music tomb
 sign BLD_TO_SIGN
 intro BLD_TO_1 BLD_TO_2 BLD_TO_3 BLD_TO_4
 outdoor outdoor_tomb

@@ -70,6 +70,7 @@ vows_script:
         db SC_SAY, ACT_TASHA, STR2_TWIST9, FIN_READ
         db SC_SAY, ACT_TASHA, STR2_TWIST10, FIN_READ
         db SC_SAY, ACT_TASHA, STR2_TWIST11, FIN_READ
+        db SC_CALL : dw music_stop
         db SC_CALL : dw face_show
         db SC_WAIT, 120
         db SC_CALL : dw face_smile
@@ -143,6 +144,8 @@ dance_script:
 finale_start:
         xor a
         ld (fin_step),a
+        ld a,TUNE_VOLCANO       ; from the beginning
+        call music_start
 finale_next:
         ld hl,fin_step
         inc (hl)
@@ -150,16 +153,22 @@ finale_next:
         cp FIN_VOWS
         jr c,.tour
         ld hl,vows_script
-        jr z,.play
+        ld b,TUNE_WEDDING
+        jr z,.tune
         ld hl,dance_script
         cp FIN_DANCE
         jr z,.dance
         jr nc,.done
+        ld b,TUNE_TITLE
         ld hl,fin_caught
         ld a,(evidence)
         or a
-        jr nz,.play
+        jr nz,.tune
         ld hl,fin_away
+.tune:  push hl
+        ld a,b
+        call music_start
+        pop hl
         jr .play
 .dance: ld a,(total_misses)
         or a

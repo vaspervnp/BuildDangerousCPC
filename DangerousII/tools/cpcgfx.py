@@ -349,13 +349,14 @@ def parse_building(src):
       palette <name>         wall colour (pen 2): skyblue (default), green, mauve, cyan, paleblue,
                              magenta, sand, red
       caption <type> <STRING_ID>   this building's own caption for that trap
+      music <tune>           from assets/music.txt (default: airport)
       calls <n>              Lakis phones n times (1-3, default 2), at random times: the
                              first 20-51 s into the inspection, then every 30-61 s
 
     Rooms are assets/rooms/<name>.txt, indexed in the order listed."""
     rooms, links, start = [], {}, None
     clock, misses_ok, sign, intro, palette = 300, 2, None, None, 'skyblue'
-    calls, outdoor, flags = 2, 'outdoor', 0
+    calls, outdoor, flags, music = 2, 'outdoor', 0, 'airport'
     captions = []
     for n, line in enumerate(open(src, encoding='utf-8'), 1):
         parts = line.split(';', 1)[0].split()
@@ -386,6 +387,8 @@ def parse_building(src):
             sign = parts[1]
         elif parts[0] == 'intro' and len(parts) == 5:
             intro = parts[1:]
+        elif parts[0] == 'music' and len(parts) == 2:
+            music = parts[1]
         elif parts[0] == 'outdoor' and len(parts) == 2:
             outdoor = parts[1]
         elif len(parts) == 1 and parts[0] in BUILDING_FLAGS:
@@ -435,7 +438,7 @@ def parse_building(src):
                     sys.exit(f"{src}: {a} up={b} needs a ladder or a flight of stairs between them")
     return dict(rooms=rooms, links=links, start=start, clock=clock, misses_ok=misses_ok,
                 sign=sign, intro=intro, palette=palette, calls=calls, captions=captions,
-                outdoor=outdoor, flags=flags,
+                outdoor=outdoor, flags=flags, music=music,
                 loaded=loaded)
 
 
@@ -455,7 +458,7 @@ def convert_building(src, dst, label):
            "   ; outdoor scene: facade sign, what's said; pen 2 ink",
            f"        dw room_{b['outdoor']}",
            f"        db {b['flags']}   ; BF_* flags",
-           f"        db {b['calls']}   ; Lakis phones this many times",
+           f"        db {b['calls']}, TUNE_{b['music'].upper()}   ; Lakis phones this many times; the music",
            f"        db {len(b['captions'])}" + ''.join(f", {t}, STR_{c}" for t, c in b['captions']) +
            "   ; its own captions: count, (type, string)..."]
     for i, r in enumerate(rooms):

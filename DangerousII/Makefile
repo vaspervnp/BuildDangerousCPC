@@ -10,7 +10,7 @@ CAMPAIGN  := airport ship hotel tomb ski volcano
 OUTDOORS  := outdoor outdoor_ship outdoor_tomb outdoor_ski outdoor_volcano
 ROUTES    := $(CAMPAIGN:%=tests/route_%.txt)
 ASSETS := $(B)/tiles.bin $(B)/font.bin $(B)/thanos.bin $(B)/vignettes.bin \
-          $(B)/hazards.bin $(B)/people.bin $(B)/lakis.bin $(B)/strings.asm $(B)/title.asm \
+          $(B)/hazards.bin $(B)/people.bin $(B)/lakis.bin $(B)/strings.asm $(B)/title.asm $(B)/music.asm \
           $(OUTDOORS:%=$(B)/room_%.asm) $(BUILDINGS:%=$(B)/bld_%.asm)
 SRC    := $(filter-out src/unpack.asm src/loader.asm,$(wildcard src/*.asm))
 GFX    := $(PY) tools/cpcgfx.py
@@ -47,6 +47,9 @@ $(B)/room_%.asm: assets/rooms/%.txt tools/cpcgfx.py | $(B)
 
 $(B)/strings.asm: assets/text/strings.txt assets/gfx/font.png tools/cpcgfx.py | $(B)
 	$(GFX) text $< $@ assets/gfx/font.png
+
+$(B)/music.asm: assets/music.txt tools/music.py | $(B)
+	$(PY) tools/music.py $< $@
 
 $(B)/bld_%.asm: assets/buildings/%.txt $(wildcard assets/rooms/*.txt) tools/cpcgfx.py | $(B)
 	$(GFX) building $< $@ bld_$*

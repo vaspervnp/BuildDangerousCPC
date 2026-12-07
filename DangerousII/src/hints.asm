@@ -24,9 +24,18 @@ hint_hide:
         call rows_restore
         jp player_draw
 
-; Redraw B rows of the room from row D. Trashes AF,BC,DE,HL.
+; Redraw B rows of the room from row D. It can take a while (a room: a dozen frames), so it
+; keeps the sound going: two rows take about a frame. Trashes AF,BC,DE,HL.
 rows_restore:
         push bc
+        bit 0,b
+        jr nz,.row
+        push de
+        push ix
+        call sound_update
+        pop ix
+        pop de
+.row:
         ld e,0
 .cell:  call draw_cell
         inc e

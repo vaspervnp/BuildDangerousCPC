@@ -2,7 +2,8 @@
 ; AY-3-8912 sound effects, stepped once per game loop (sound_update). Two voices:
 ;   voice 0, channel A: events - traps, sign-off, Miss, exit, scenes, jingles
 ;   voice 1, channel B: small things - footsteps, the escalator, clock ticks, speech
-; Channel C stays silent. A new effect replaces whatever its voice was playing.
+; Channel C is the music's, which borrows the other two as well when they're free (music.asm).
+; A new effect replaces whatever its voice was playing.
 ;
 ; An effect is a list of 6-byte steps ended by a 0:
 ;   db frames           ; how long the step lasts (1-255)
@@ -29,13 +30,13 @@ SND_MIXER_OFF   equ %00111111   ; every tone and noise off, PSG port A input
 
 sound_init:
         ld hl,snd_voice0
-        ld b,2*V_SIZE
+        ld b,3*V_SIZE
 .clear: ld (hl),0
         inc hl
         djnz .clear
         ; fall through: write the silent state
 
-; Write both voices to the PSG. Trashes AF,BC,DE,HL.
+; Write the voices to the PSG. Trashes AF,BC,DE,HL.
 sound_write:
         ld hl,(snd_voice0+V_PERIOD)
         xor a
@@ -49,6 +50,13 @@ sound_write:
         ld c,l
         call psg_write
         ld a,3
+        ld c,h
+        call psg_write
+        ld hl,(snd_voice2+V_PERIOD)
+        ld a,4
+        ld c,l
+        call psg_write
+        ld a,5
         ld c,h
         call psg_write
         ld a,(snd_voice0+V_NOISE)       ; one noise generator: voice 0 has it first
@@ -65,6 +73,9 @@ sound_write:
         ld hl,snd_voice1+V_PERIOD
         ld d,%00010010                  ; channel B: tone bit 1, noise bit 4
         call .mix
+        ld hl,snd_voice2+V_PERIOD
+        ld d,%00000100                  ; channel C: tone bit 2
+        call .mix
         ld a,7
         ld c,e
         call psg_write
@@ -76,8 +87,9 @@ sound_write:
         ld c,a
         ld a,9
         call psg_write
+        ld a,(snd_voice2+V_VOL)
+        ld c,a
         ld a,10
-        ld c,0
         jp psg_write
 ; In: HL = voice+V_PERIOD, D = its tone and noise bits, E = mixer. Clears the bits in use.
 .mix:   ld a,(hl)
@@ -147,6 +159,7 @@ sound_update:
         call voice_tick
         ld ix,snd_voice1
         call voice_tick
+        call music_tick
         jp sound_write
 
 ; In: IX = voice. Trashes AF,DE,HL.

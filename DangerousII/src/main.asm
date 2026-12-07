@@ -34,6 +34,7 @@ start:
 main_loop:
         call wait_vbl
         call input_read
+        call music_key
         call sound_update
         call rand               ; keep the generator moving: player timing seeds it
         ld a,(game_state)
@@ -107,6 +108,7 @@ boot_campaign:  dw campaign_main   ; the test harness pokes this to play other c
         include "campaign.asm"
         include "finale.asm"
         include "sound.asm"
+        include "music.asm"
         include "phone.asm"
         include "nephew.asm"
         include "workers.asm"

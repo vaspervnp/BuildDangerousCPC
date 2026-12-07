@@ -14,6 +14,7 @@ room vo_crater  left=vo_grill                    down=vo_boiler
 start vo_lobby 5 21
 clock 400
 misses_ok 2
+music volcano
 sign BLD_VO_SIGN
 intro BLD_VO_1 BLD_VO_2 BLD_VO_3 BLD_VO_4
 outdoor outdoor_volcano

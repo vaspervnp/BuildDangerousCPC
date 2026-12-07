@@ -12,6 +12,7 @@ room ho_slides   left=ho_roof      down=ho_spa
 start ho_lobby 5 21
 clock 300
 misses_ok 2
+music hotel
 sign BLD_HO_SIGN
 intro BLD_HO_1 BLD_HO_2 BLD_HO_3 BLD_HO_4
 conga

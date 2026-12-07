@@ -9,7 +9,7 @@
 ;   db clock seconds (BCD hi, lo), seconds per dial step, Misses still graded "good"
 ;   db STR_* facade sign, four STR_* for the intro (Don Mustachio twice, Tasha, Thanos),
 ;   db pen 2 ink (wall colour), dw the outdoor scene's room, db BF_* flags
-;   db phone calls
+;   db phone calls, TUNE_*
 ;   db n, then n times: HZ_* type, STR_* (its own captions for those traps)
 ;   per room: dw room data, db exit left, right, up, down (room index or NO_EXIT)
 
@@ -77,6 +77,9 @@ building_start:
         ld bc,3
         ldir
         ld b,(hl)               ; Lakis's calls: how many; phone_schedule picks when
+        inc hl
+        ld a,(hl)
+        ld (bld_tune),a
         inc hl
         ld (bld_caps),hl        ; its own captions, then the rooms
         ld a,(hl)

@@ -95,6 +95,26 @@ room_hazards:   defs 2          ; -> hazard list inside the current room's data
 room_map:       defs MAP_W*MAP_H
 snd_voice0:     defs V_SIZE         ; sound.asm voices
 snd_voice1:     defs V_SIZE
+snd_voice2:     defs V_SIZE         ; the music's
+mus_tune:       defs 2              ; music.asm: the tune, 0 none
+mus_mel:        defs 2              ; its next note
+mus_len:        defs 1              ; sixteenths left of this one
+mus_chords:     defs 2              ; its next chord
+mus_step:       defs 1              ; sixteenths into the bar
+mus_tempo:      defs 1              ; frames to a sixteenth
+mus_count:      defs 1              ; left of this one
+mus_env:        defs 1
+mus_bvol:       defs 1              ; volumes: bass, chord, tune, in that order
+mus_cvol:       defs 1
+mus_mvol:       defs 1
+mus_bper:       defs 2              ; periods
+mus_mper:       defs 2
+mus_notes:      defs 3              ; the chord's
+mus_arp:        defs 1
+mus_alt:        defs 1
+mus_off:        defs 1              ; S has turned it off
+mus_key:        defs 1
+bld_tune:       defs 1              ; this building's TUNE_*
 snd_babble:     defs 7              ; one speech syllable, built on the fly
 bld_calls:      defs 6              ; this building's call times (s into the inspection)
 bld_elapsed:    defs 2              ; seconds into the inspection

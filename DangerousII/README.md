@@ -15,7 +15,7 @@ The sequel to [Build Dangerous](../README.md): Inspector Thanos on holiday, swor
 | 5. The Avalanche | 6 | Done |
 | 6. The Grand Volcano | 8 | Done |
 
-Also to do: music, manuals, a Linux package.
+Also to do: manuals, a Linux package.
 
 ## Build
 
@@ -41,6 +41,7 @@ Run from this directory. Needs rasm, iDSK, and Python with Pillow and z80. The t
 - **Ice** (`"` in room files, `src/player.asm`): he slides four cells on after he stops walking. Down stops him.
 - **The Grand Volcano** (`tests/volcano.txt`; a building file with `volcano`): **earthquakes** are the ship's rolling, with lumps of lava for barrels. **Lava** (`λ` in room files, `src/player.asm`) makes him hop, half a hat a hop; a jump takes him over it. Don Mustachio's **policies** (`hazard evidence <x> <row>`) are under the bar, which is what Lakis's call there is about. There's no exit door: once every postcard has gone, SPACE on **the cork** (`hazard cork <x> <row>`) is the way out.
 - **The finale** (`src/finale.asm`, `tests/finale.txt`): round the world on a champagne cork, past all six stops backwards; the wedding; the twist. It ends one way with the policies and another without, and with no Misses on the whole trip there's a dance. Then Monday. Fire hurries it along rather than skipping it. Its words are a second page of `strings.txt`, after the `---`: string ids are bytes, and the first page is nearly full.
+- **Music** (`assets/music.txt`, `tools/music.py`, `src/music.asm`, `tests/music.txt`; `music <tune>` in a building file): a tune for the title and one for every stop, each a melody and a chord a bar, about 80 bytes. The melody has channel C; a bass and arpeggiated chords use A and B whenever the effects leave them free. S turns it off. It stops for the siesta and the pause, and hurries through the last half minute. The tunes: two of our own (title, airport) and the tomb's; *Drunken Sailor* on the ship, *La Cucaracha* at the hotel, *The Blue Danube* on the ice, *In the Hall of the Mountain King*, faster and faster, in the volcano, and the *Bridal Chorus*: traditional, or long out of copyright.
 - **Water slides**: the first game's escalators (`n` `N` down, `u` `U` up). At the hotel, one goes up.
 - **A stop's own outdoor scene and opening lines**: `outdoor <room>` and `intro` with four strings, in the building file. The ship is boarded from a quay.
 - **Baggage belts** (`>` and `<` in room files, `src/player.asm`, `tests/belt.txt`): floor that carries him along; quick to walk with, slow against.
@@ -56,12 +57,13 @@ The loading picture is the user's illustration (`assets/gfx/loadscreen.jpg`). Th
 
 ## Memory
 
-The file on the disk is the game packed (ZX0, 44K in 30K) with a small unpacker (`src/unpack.asm`): it loads below #A600, where AMSDOS lives, and in about a second it unpacks to #0040 and starts. `tools/checkpack.py` runs the unpacker at every build and checks what comes out. The tests run the unpacked game, `build/rd.bin`.
+The file on the disk is the game packed (ZX0, 45K in 31K) with a small unpacker (`src/unpack.asm`): it loads below #A600, where AMSDOS lives, and in about a second it unpacks to #0040 and starts. `tools/checkpack.py` runs the unpacker at every build and checks what comes out. The tests run the unpacked game, `build/rd.bin`.
 
-The game may go up to #B800, where its variables are. Two things stay packed in memory until they're used: the text (`pack_text` in `tools/cpcgfx.py`, `unpack_string` in `src/text.asm`), and each room's tiles (ZX0; `unpack` in `src/room.asm`). The sprites' masks are stored a bit a pixel. With all six stops, the finale and the test gallery, that leaves 2.1K, for the music.
+The game may go up to #B800, where its variables are. Two things stay packed in memory until they're used: the text (`pack_text` in `tools/cpcgfx.py`, `unpack_string` in `src/text.asm`), and each room's tiles (ZX0; `unpack` in `src/room.asm`). The sprites' masks are stored a bit a pixel. With all six stops, the finale and the test gallery, and the music, that leaves 0.9K.
 
 ## Log
 
+- 2026-12-07: The music. Twenty-one test scripts, all passing; what the sound chip plays checked against the tunes, note by note.
 - 2026-12-07: Windows: one exe with the game and Caprice32 in it (`tools/mkwin.sh`; the first game's launcher). Run on Windows: the loading picture, the title and the first scene seen.
 - 2026-12-07: The user's loading picture, in place of the painted one.
 - 2026-12-07: The loading picture, and the tape. Seen loading in Caprice32: from disk as a 464 and a 6128, from tape as a 464.

@@ -31,6 +31,8 @@ building_new:
         ld (alibi),a
         ld hl,(bld_ptr)
         call building_start
+        ld a,(bld_tune)
+        call music_start
         ld a,(bld_flags)        ; at the last stop, Lakis has found something
         and BF_CORK
         jr z,.calls
@@ -129,6 +131,7 @@ play_update:
 ; In: A = OUT_*. Adds the bonuses (wins only), then plays that ending's outdoor scene.
 outcome_start:
         push af
+        call music_stop
         call siesta_reset       ; everybody up
         call roll_reset
         call curse_reset

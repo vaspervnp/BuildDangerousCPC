@@ -26,9 +26,9 @@ campaign_single:                ; one building, poked in by generated route test
 
 ; ---------------------------------------------------------------- title
 title_show:
-        ld hl,sfx_jingle
-        call sfx_play
-title_draw:                     ; (L redraws it in the other language, without the jingle)
+        ld a,TUNE_TITLE
+        call music_start
+title_draw:                     ; (L redraws it in the other language)
         ld a,GS_TITLE
         ld (game_state),a
         ld a,INK_SKYBLUE
@@ -228,8 +228,8 @@ ending_show:
         ld a,STR2_END3
         ld d,11
         call end_slow
-        ld hl,sfx_fanfare
-        call sfx_play
+        ld a,TUNE_TITLE
+        call music_start
         ld a,STR2_END4
         ld d,14
         ld c,PEN1_MASK
