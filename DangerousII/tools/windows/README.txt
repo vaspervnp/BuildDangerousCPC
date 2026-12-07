@@ -26,6 +26,7 @@ KEYS
   S                        music off / on
   L                        English / Greek (on the title screen)
   A joystick works too (Fire 1 = SPACE, Fire 2 = M, both together = pause).
+  The whole manual is manual.pdf, in the zip.
 
   F1 opens the emulator's menu, F2 switches to full screen, F10 quits.
 
@@ -62,5 +63,6 @@ RELAX DANGEROUS (Dangerous II) - για Windows
   S                        μουσική: ναι / όχι
   L                        ελληνικά / αγγλικά (στην οθόνη τίτλου)
   Παίζει και με χειριστήριο (Fire 1 = SPACE, Fire 2 = M, και τα δύο μαζί = παύση).
+  Ολόκληρο το εγχειρίδιο είναι το manual_gr.pdf, στο zip.
 
   F1: μενού του εξομοιωτή, F2: πλήρης οθόνη, F10: έξοδος.

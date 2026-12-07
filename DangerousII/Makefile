@@ -28,7 +28,7 @@ $(B)/tiles.bin $(B)/font.bin: $(B)/%.bin: assets/gfx/%.png tools/cpcgfx.py | $(B
 	$(GFX) tiles $< $@
 
 $(B)/thanos.bin: assets/gfx/thanos.png tools/cpcgfx.py | $(B)
-	$(GFX) sprites $< $@ --mirror
+	$(GFX) sprites $< $@ 86--mirror
 
 $(B)/vignettes.bin $(B)/people.bin: $(B)/%.bin: assets/gfx/%.png tools/cpcgfx.py | $(B)
 	$(GFX) sprites $< $@
@@ -37,22 +37,22 @@ $(B)/hazards.bin: assets/gfx/hazards.png tools/cpcgfx.py | $(B)
 	$(GFX) sprites8 $< $@
 
 $(B)/lakis.bin: assets/gfx/lakis.png tools/cpcgfx.py | $(B)
-	$(GFX) portrait $< $@ 12 22 8 8    # the mouth: MOUTH_* in src/phone.asm
+	$(GFX) portrait $< $@ 86 22 8 8    # the mouth: MOUTH_* in src/phone.asm
 
 $(B)/title.asm: assets/title.txt tools/cpcgfx.py | $(B)
-	$(GFX) tilemap $< $@ title_logo
+	$(GFX) tilemap $< $@ 86title_logo
 
 $(B)/room_%.asm: assets/rooms/%.txt tools/cpcgfx.py | $(B)
-	$(GFX) room $< $@ room_$*
+	$(GFX) room $< $@ 86room_$*
 
 $(B)/strings.asm: assets/text/strings.txt assets/gfx/font.png tools/cpcgfx.py | $(B)
-	$(GFX) text $< $@ assets/gfx/font.png
+	$(GFX) text $< $@ 86assets/gfx/font.png
 
 $(B)/music.asm: assets/music.txt tools/music.py | $(B)
 	$(PY) tools/music.py $< $@
 
 $(B)/bld_%.asm: assets/buildings/%.txt $(wildcard assets/rooms/*.txt) tools/cpcgfx.py | $(B)
-	$(GFX) building $< $@ bld_$*
+	$(GFX) building $< $@ 86bld_$*
 
 $(B)/rd.bin: $(SRC) $(ASSETS)
 	$(RASM) src/main.asm -I. -ob $@ -os $(B)/rd.sym -s -sl
@@ -107,12 +107,22 @@ test: $(B)/rd.bin $(ROUTES)
 	  $(PY) ../tools/cpcrun.py $(B)/rd.bin --sym $(B)/rd.sym --script $$t --out $(B)/shots; \
 	done
 
-# Windows: one .exe with the game and the Caprice32 emulator inside, and a release zip
-# (build/win/; run from WSL - the launcher is compiled by Windows' own csc.exe).
-windows: $(B)/rd.dsk
+# The manuals, English and Greek, as PDFs (the first game's ../tools/mkmanual.py; needs: pip
+# install markdown fpdf2). `make shots` takes their screenshots again (docs/shots.txt).
+manual: manual.pdf manual_gr.pdf
+
+manual.pdf manual_gr.pdf: %.pdf: %.md ../tools/mkmanual.py $(wildcard docs/img/*.png docs/img/*/*.png)
+	$(PY) ../tools/mkmanual.py $< $@ 86
+
+shots: $(B)/rd.bin
+	$(PY) tools/shots.py
+
+# Windows: one .exe with the game and the Caprice32 emulator inside, and a release zip with the
+# manuals (build/win/; run from WSL - the launcher is compiled by Windows' own csc.exe).
+windows: $(B)/rd.dsk manual.pdf manual_gr.pdf
 	tools/mkwin.sh
 
 clean:
 	rm -rf $(B)
 
-.PHONY: all art test windows clean
+.PHONY: all art test manual shots windows clean

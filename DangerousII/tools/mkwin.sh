@@ -3,7 +3,7 @@
 # (../tools/mkwin.sh), whose launcher and copy of Caprice32 it uses:
 #   build/win/RelaxDangerous.exe          one file: the launcher, with Caprice32 (the
 #                                         emulator), its ROMs and the game's disk inside
-#   build/win/RelaxDangerous-win64.zip    that exe, how to play, the licences
+#   build/win/RelaxDangerous-win64.zip    that exe, how to play, the manuals, the licences
 set -e
 cd "$(dirname "$0")/.."
 B=build/win
@@ -72,7 +72,7 @@ rm -rf "${WTMP:?}"
 # The release zip
 rm -rf build/win/release build/win/RelaxDangerous-win64.zip
 mkdir -p $B/release/RelaxDangerous/licences
-cp $B/RelaxDangerous.exe $B/README.txt $B/release/RelaxDangerous/
+cp $B/RelaxDangerous.exe $B/README.txt manual.pdf manual_gr.pdf $B/release/RelaxDangerous/
 cp $B/payload/COPYING.txt $B/release/RelaxDangerous/licences/Caprice32-GPL.txt
 cp $B/payload/licenses/* $B/release/RelaxDangerous/licences/
 (cd $B/release && zip -qr ../RelaxDangerous-win64.zip RelaxDangerous)

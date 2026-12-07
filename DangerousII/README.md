@@ -15,12 +15,16 @@ The sequel to [Build Dangerous](../README.md): Inspector Thanos on holiday, swor
 | 5. The Avalanche | 6 | Done |
 | 6. The Grand Volcano | 8 | Done |
 
-Also to do: manuals, a Linux package.
+The manuals: [English](manual.md) ([PDF](manual.pdf)), [Ελληνικά](manual_gr.md) ([PDF](manual_gr.pdf)).
+
+Also to do: a Linux package.
 
 ## Build
 
     make            # build/rd.dsk: RUN"RD; build/rd.cdt, the tape: RUN"" (|TAPE first, with a disc drive)
     make windows    # build/win: RelaxDangerous.exe, with the emulator inside, and a zip of it (from WSL)
+    make manual     # the manuals' PDFs (pip install markdown fpdf2)
+    make shots      # their screenshots again, in both languages, from docs/shots.txt
     make test       # headless runs of tests/*.txt; screenshots in build/shots
     make art        # redraw assets/gfx, after editing tools/art.py
 
@@ -63,6 +67,7 @@ The game may go up to #B800, where its variables are. Two things stay packed in 
 
 ## Log
 
+- 2026-12-07: The manuals, in English and Greek, nine pages each, checked against the source. Their screenshots are taken by script (`tools/shots.py`), each in its manual's language.
 - 2026-12-07: The music. Twenty-one test scripts, all passing; what the sound chip plays checked against the tunes, note by note.
 - 2026-12-07: Windows: one exe with the game and Caprice32 in it (`tools/mkwin.sh`; the first game's launcher). Run on Windows: the loading picture, the title and the first scene seen.
 - 2026-12-07: The user's loading picture, in place of the painted one.
