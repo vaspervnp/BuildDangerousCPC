@@ -24,7 +24,7 @@ The manuals: [English](manual.md) ([PDF](manual.pdf)), [Ελληνικά](manual
     make linux      # build/linux: RelaxDangerous.run, the same for Linux, and a tar.gz of it (caprice32 snap)
     make manual     # the manuals' PDFs (pip install markdown fpdf2)
     make shots      # their screenshots again, in both languages, from docs/shots.txt
-    make video      # build/video: five minutes of it, 1920x1080, with sound (ffmpeg, caprice32 snap)
+    make video      # build/video: five minutes of it, in Greek and in English, 1920x1080, with sound (ffmpeg, caprice32 snap)
     make test       # headless runs of tests/*.txt; screenshots in build/shots
     make art        # redraw assets/gfx, after editing tools/art.py
 
@@ -57,7 +57,7 @@ Kept as they were, with new art and words: rooms, stairs, traps, the jump and th
 
 ## Video
 
-`make video`: `build/video/relax_dangerous_gr.mp4`, five minutes exactly, in Greek, and not a word about how it ends. `tools/play.py` plays a whole game, title to credits, with everyone switched on (18 minutes of it, recorded in five): it plans its way round with `tools/route.py`, waits for Tasha to look away, jumps, ducks, advises Lakis, and lets the funny things go wrong once each. `tools/ay.c` plays back the sound. `tools/video.py` makes the cuts listed in `videos/trip_gr.txt`, by frame number; they go with this version of the game, and have to be found again after changing it (`video.py ... --sheet` shows them at a glance).
+`make video`: `build/video/relax_dangerous_gr.mp4` and `relax_dangerous_en.mp4`, five minutes exactly each, in Greek and in English, and not a word about how it ends. Each is cut from a game of its own: the words take longer or shorter to type, so from the first scene on the dice fall differently. `tools/play.py` plays a whole game, title to credits, with everyone switched on (18 minutes of it, recorded in five): it plans its way round with `tools/route.py`, waits for Tasha to look away, jumps, ducks, advises Lakis, and lets the funny things go wrong once each. `tools/ay.c` plays back the sound. `tools/video.py` makes the cuts listed in `videos/trip_gr.txt` and `videos/trip_en.txt`, by frame number; they go with this version of the game, and have to be found again after changing it (`video.py ... --sheet` shows them at a glance).
 
 ## Loading
 
@@ -71,6 +71,7 @@ The game may go up to #B800, where its variables are. Two things stay packed in 
 
 ## Log
 
+- 2026-12-09: The video in English too.
 - 2026-12-07: A five-minute video, cut from a game that plays itself.
 - 2026-12-07: Linux: one self-extracting file with the game and Caprice32 in it (`tools/mklinux.sh`; the first game's launcher). Run here, unpacked from the tar.gz into a folder with a space in its name: REVIVE8BIT, the loading picture, the title and the first room seen. Its sound was recorded rather than heard.
 - 2026-12-07: The manuals, in English and Greek, nine pages each, checked against the source. Their screenshots are taken by script (`tools/shots.py`), each in its manual's language.

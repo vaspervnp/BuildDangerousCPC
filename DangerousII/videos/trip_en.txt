@@ -1,0 +1,60 @@
+; The video, in English: five minutes of a whole game (make video). Not how it ends, though.
+; For tools/video.py. The frames are those of tools/play.py --lang en --wait 313, and go with the
+; game as it was then: after changing it, find them again (build/video/trip_en.events).
+
+boot 3.2 run"rd
+picture ../assets/revive8b.scr 3
+picture build/loadscreen.png 4
+24 330                  ; the title
+
+; 1. The airport
+346 1007                ; Don Mustachio, Tasha, the first trap
+1293 1680               ; another; the first postcard
+1700 1985               ; the welcome drink
+2260 2905               ; Tasha sees; and Lakis phones: bad advice
+3030 3200               ; an old friend, in Customs
+3560 3900               ; Bambis
+5250 5660               ; out, and the results
+
+; 2. The ship
+5716 6066
+6216 6486               ; the porthole
+7440 7890               ; she leans
+8420 9200               ; Lakis again, the worse for wear; siesta, and how to end it
+9674 9870               ; the slide that goes up
+10983 11153             ; the magician
+
+; 3. The hotel
+12583 12948
+13221 13426             ; timeshare
+14610 14960             ; the conga
+16900 17540             ; the conga, jumped; it's traditional
+19175 19510             ; the pool
+
+; 4. The tomb
+22374 22737
+23117 23567             ; cursed
+24935 25170             ; a suitcase press, and Tasha
+25640 26020             ; the gift shop
+28400 28890             ; a deckchair; a selfie
+
+; 5. The snow
+30962 31325
+31946 32330             ; an ice cream; the sauna, an avalanche
+32820 33020             ; Mrs Eternia
+34860 35090             ; Mrs Eternia again
+36840 37130             ; Bambis
+38086 38300             ; a jump, without skis
+
+; 6. The volcano
+39460 39827
+39958 40076
+40526 40693             ; over the lava
+42310 42455             ; the boiler
+43140 43450             ; an earthquake, and the conga
+44122 44302             ; a thermopidakas
+47600 47790             ; the honeymoon suite
+49870 51480             ; the cork; all the way round; just in time
+
+text 3.5 AND THEN? | | PLAY IT AND SEE.
+24 338~~
