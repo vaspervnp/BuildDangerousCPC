@@ -1,0 +1,7 @@
+; It starts: the waiting room, and GP Weird, singing.
+run 5
+shot start
+run 60
+shot song1
+goto 0 9 21 right 200
+shot walk

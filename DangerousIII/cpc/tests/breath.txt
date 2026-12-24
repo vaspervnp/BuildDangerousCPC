@@ -1,0 +1,28 @@
+; The clock: a second goes, her face fills up, she wobbles at the end, gasps, and starts again.
+run 3
+expect breath_left 240
+expect breath_part 64
+expect gw_blue 66     ; nothing blue yet
+run 55
+expect breath_left 239
+run 700                 ; the caption has been and gone
+pokew breath_left 121
+run 55
+expect breath_left 120
+expect breath_part 32
+expect gw_blue 40     ; half way: up to her mouth
+shot blue_half
+pokew breath_left 9
+run 60
+expect breath_part 3
+shot blue_nearly
+until breath_left 0 - 600
+expect gw_blue 14
+run 20
+expect gw_mouth 2       ; breathing in
+expect gw_eyes 0
+shot gasp
+until breath_gasp 0 - 100
+expect breath_left 240
+expect gw_blue 66     ; and white again
+shot again

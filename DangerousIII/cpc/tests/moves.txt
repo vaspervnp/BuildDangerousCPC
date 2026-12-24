@@ -1,0 +1,27 @@
+; Jumping and ducking, the edges of a room, and two rooms joined by a flight.
+run 5
+expect cur_room 0
+expect pl_x 4
+expect pl_y 21
+run 1 up                ; up on the floor, with no stairs there: a jump
+until pl_y 18 - 60      ; three rows
+shot jump
+until pl_jump 0 - 60
+expect pl_y 21          ; and down again
+expect pl_x 4
+run 4 up+right          ; steered
+until pl_jump 0 right 60
+expect pl_y 21
+run 6
+run 8 down
+expect pl_duck 1
+shot duck
+run 6
+expect pl_duck 0
+goto 0 1 21 left        ; the wall
+run 30 left
+expect pl_x 1
+expect cur_room 0
+goto 0 30 21 right 400  ; and the way through
+goto 1 0 21 right
+goto 0 30 21 left

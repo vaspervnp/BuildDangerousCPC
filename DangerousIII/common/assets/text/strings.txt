@@ -1,0 +1,9 @@
+; Everything the game says: ID | English | Greek. 32 characters at most (a Spectrum's width).
+PANEL_NAME      | GP Weird | Παραξένη
+PANEL_BREATH    | Breath | Ανάσα
+GASP            | GP Weird snatches another breath | Η Παραξένη παίρνει ανάσα.
+PAUSED          | Interval. ESC: go on | Διάλειμμα. ESC: συνέχεια
+MA_WAITING      | The waiting room. Take a number. | Αίθουσα αναμονής. Πάρε νούμερο.
+MA_SURGERY      | The surgery. Ten minutes each. | Το ιατρείο. Δέκα λεπτά έκαστος.
+MA_LIBRARY      | The library. Overdue since 1791 | Βιβλιοθήκη. Εκπρόθεσμα του 1791.
+MA_CONSERVATORY | The conservatory. It was glass.  | Το ωδείο. Γυάλινο. Ήταν.

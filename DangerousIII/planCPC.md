@@ -116,7 +116,7 @@ It was the chairs. Tasha had tested the chairs.
 | | Who they are | In the game |
 |---|---|---|
 | **Tasha** (Τασία) | Immortal, 313 years married, not in the mood. Hair, sunglasses, handbag. | The player. |
-| **GP Weird** (Παθολόγος Παραξένη) | The sorcerer soprano. White streaks in her hair, stethoscope, high collar, waiting room. Wears the Dressing Gown of Levitation, which goes out without her. | The clock. She's in the panel beside the picture, holding a note, going slowly purple. |
+| **GP Weird** (Παθολόγος Παραξένη) | The sorcerer soprano. White streaks in her hair, stethoscope, high collar, waiting room. Wears the Dressing Gown of Levitation, which goes out without her. | The clock. She's in the panel beside the picture, holding a note, going slowly blue in the face. |
 | **Thanos** (Θάνος) | Missing. | Postcards. |
 | **The other Thanoses** | One per universe. Same face, other hat. | Walk from room to room making things safe. *"Someone could get hurt."* |
 | **Mrs Eternia** (Κυρία Αιωνία) | Tasha's mother. Came for the weekend, in 1890. | Phones. Has the number in every universe. |
@@ -314,7 +314,7 @@ The CPC has eight columns left over, and they go to the star. **GP Weird stands 
 |                                | (sings,|
 |       the room, 32 x 22        |  and   |
 |                                |  goes  |
-|       (three floors)           | purple)|
+|       (three floors)           |  blue) |
 |                                +--------+
 |                                | breath |
 |                                | Look   |
@@ -390,7 +390,7 @@ The same way as the first two, with nobody at the keyboard: `cpcrun.py` runs scr
 
 Each ends with something that can be played, or at least seen, in Caprice32 as a CPC 464.
 
-1. **The room.** The engine copied; 32×22 rooms; Tasha walks, climbs, jumps and ducks; the panel, with GP Weird singing.
+1. **The room.** The engine copied; 32×22 rooms; Tasha walks, climbs, jumps and ducks; the panel, with GP Weird singing. **Done:** see the [README](README.md).
 2. **The portal.** Universes loaded separately, from disk and from tape, with the firmware gone.
 3. **Reverse.** Tape off, live traps, the danger counter, the threshold, going through short. All twelve vignettes with Tasha.
 4. **The mansion**, playable from end to end: the local Thanos, the Look, the handbag, victims, the phone, the breath. **The decision point:** is it fun? Tune here, before there's content to redo.

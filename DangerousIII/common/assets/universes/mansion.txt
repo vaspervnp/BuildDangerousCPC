@@ -1,0 +1,10 @@
+; GP Weird's mansion: where it starts, and, the other way round, where it ends.
+;   ma_library   ma_conservatory    (3rd-5th floor)
+;   ma_waiting   ma_surgery         (ground-2nd)
+room ma_waiting       MA_WAITING       right=ma_surgery       up=ma_library
+room ma_surgery       MA_SURGERY       left=ma_waiting        up=ma_conservatory
+room ma_library       MA_LIBRARY       right=ma_conservatory  down=ma_waiting
+room ma_conservatory  MA_CONSERVATORY  left=ma_library        down=ma_surgery
+start ma_waiting 4 21
+breath 240
+music mansion

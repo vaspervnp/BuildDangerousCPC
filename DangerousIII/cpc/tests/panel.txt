@@ -1,0 +1,41 @@
+; Her mouth goes with the tune; L changes the language, S stops the music, ESC everything.
+run 20
+expect mus_pitch 41     ; F5, held: half open
+expect gw_mouth 2
+expect gw_eyes 0
+until mus_pitch 48 - 400        ; the C6s: wide, eyes shut
+run 2
+expect gw_mouth 3
+expect gw_eyes 1
+shot top_c
+until gw_mouth 2 - 20   ; each one ends
+until gw_mouth 3 - 20   ; and there's the next
+until mus_pitch 53 - 2000       ; the high F
+psgon 10
+until mus_pitch 0 - 2000        ; a rest
+run 1
+expect gw_mouth 0
+run 1 lang
+run 40
+expect lang 1
+shot greek
+run 1 lang
+run 5
+expect lang 0
+run 1 music
+run 5
+expect gw_mouth 2       ; one long note, on her own
+psg 10 0
+run 1 music
+run 20
+run 1 esc
+run 3
+expect paused 1
+expect gw_mouth 0
+psg 10 0
+shot interval
+run 30 right
+expect pl_x 4
+run 1 esc
+run 30 right
+expect pl_x 10

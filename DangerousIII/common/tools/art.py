@@ -1,0 +1,291 @@
+#!/usr/bin/env python3
+"""The art of Reverse Dangerous for the four-ink machines: the last game's tiles
+(../../DangerousII/assets/gfx) with new ones over them, Tasha, and GP Weird, drawn here and saved to
+common/assets/gfx.
+
+  common/tools/art.py              (`make art`)
+
+Cells are ASCII pictures: K black, O orange, B pen 2 (sky blue here), W white, '.' transparent.
+Re-running overwrites the PNGs: change the pictures here.
+"""
+import math
+import os
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.join(HERE, '../../../DangerousII/assets/gfx')
+OUT = os.path.join(HERE, '../assets/gfx')
+RGB = {'K': (0, 0, 0, 255), 'O': (255, 128, 0, 255), 'B': (0, 128, 255, 255),
+       'W': (255, 255, 255, 255), '.': (0, 0, 0, 0)}
+CHAR = {v: k for k, v in RGB.items()}
+
+
+def sheet(name, size):
+    im = Image.open(os.path.join(BASE, name + '.png')).convert('RGBA')
+    return [[''.join(CHAR[p] if (p := im.getpixel((c * size + x, y)))[3] else '.' for x in range(size))
+             for y in range(size)] for c in range(im.width // size)]
+
+
+def save(name, cells):
+    """Cells side by side, all as tall as the first."""
+    h = len(cells[0])
+    im = Image.new('RGBA', (sum(len(c[0]) for c in cells), h), RGB['.'])
+    left = 0
+    for n, rows in enumerate(cells):
+        assert len(rows) == h, f"{name} cell {n}: {len(rows)} rows"
+        for y, row in enumerate(rows):
+            assert len(row) == len(rows[0]), f"{name} cell {n} row {y}: {len(row)} columns"
+            for x, ch in enumerate(row):
+                im.putpixel((left + x, y), RGB[ch])
+        left += len(rows[0])
+    os.makedirs(OUT, exist_ok=True)
+    im.save(os.path.join(OUT, name + '.png'))
+    print(f"{name}: {len(cells)}")
+
+
+def mirror(cell):
+    return [r[::-1] for r in cell]
+
+
+def edit(base, rows):
+    return [rows.get(y, r) for y, r in enumerate(base)]
+
+
+def grid(text):
+    return text.split()
+
+
+# ------------------------------------------------------------------ Tasha (16x16)
+# Walking right (the converter mirrors her). The hair is the same in every frame there is.
+WALK = grid("""
+.....OOOOO......
+...OOOOOOOOO....
+..OOWOOOOWOOO...
+..OOOOOOOOOOO...
+..OOOOWWWWWO....
+..OOOWKKKKKK....
+...OOWWKKWKK....
+....OWWWWWWWW...
+.....WWWWOOW....
+......WWWW......
+....BBBBBBB.....
+...BBWBBBWBB....
+...WBBBBBBBW....
+...WBWBBBBWBOO..
+....BBBBWBBOOOO.
+....OOO..OOO....
+""")
+STEP = edit(WALK, {15: '.....OOOOOO.....'})
+CLIMB = grid("""
+.....OOOOO......
+...OOOOOOOOO....
+..OOWOOOOWOOO...
+..OOOOOOOOOOO.WW
+..OOOOOOOOOOO.WW
+..OOOOOOOOOOO.WW
+...OOOOOOOOO.WW.
+...OOOOOOOOO.WW.
+....OOOOOOO.WW..
+......WWW..WW...
+....BBBBBBBBB...
+...BBWBBBWBB....
+.WWBBBBBBBB.....
+.WOOBWBBBWB.....
+OOOOBBBBWBB.....
+....OOO..OOO....
+""")
+DUCK = ['.' * 16] * 5 + grid("""
+.....OOOOO......
+...OOOOOOOOO....
+..OOWOOOOWOOO...
+..OOOOOOOOOOO...
+..OOWWWWWWWOO...
+..OKKKKKKKKKO...
+..OOKKWWKKWOO...
+...WWWWWWWWW....
+..BBWWOOWWBBOO..
+.BBWBBBBBWBBOOO.
+.BOOOBBBOOOBB...
+""")
+
+
+def tasha():
+    save('tasha', [WALK, STEP, CLIMB, mirror(CLIMB)])
+    save('duck', [DUCK])
+
+
+# ------------------------------------------------------------------ GP Weird
+# 64x80, for the panel. The white of her face turns blue from the bottom up as she runs out of
+# breath: the CPC's src/panel.asm does that, to every white pixel in columns 16-47, so there is no other
+# white there. Then her mouths and her eyes, which change as she sings.
+FACE_W, FACE_H = 64, 80
+MOUTH = (20, 40, 24, 18)        # x, y, w, h
+EYES = (16, 28, 32, 8)
+
+
+def ell(x, y, cx, cy, rx, ry):
+    return ((x + .5 - cx) / rx) ** 2 + ((y + .5 - cy) / ry) ** 2
+
+
+def weird(mouth, eyes):
+    """mouth 0 shut ... 3 as wide as it goes; eyes 0 open, 1 shut."""
+    rows = []
+    for y in range(FACE_H):
+        row = ''
+        for x in range(FACE_W):
+            m = x if x < 32 else 63 - x             # she's symmetrical, nearly
+            c = 'K'
+            # the Dressing Gown of Levitation: a collar like a pair of wings
+            if y >= 34:
+                edge = 25 - (y - 34) * .62 if y < 62 else 7.6
+                outer = max(0, 12 - (y - 34) * .55)
+                if outer <= m < edge + max(0, (y - 62) * .2):
+                    c = 'O'
+                    if m < outer + 1.5 or m >= edge - 1.2:
+                        c = 'W' if m < 16 else 'O'
+                    elif (m * 2 + y) % 9 < 1.5:
+                        c = 'B'
+            # gown
+            if y >= 62 and m >= 7 + (y - 62) * .2:
+                c = 'B' if (m + y) % 6 else 'K'
+                if m > 24 - (y - 62) * .5:
+                    c = 'O'
+            # hair, piled up, with white wings at the temples
+            hair = ell(x, y, 32, 23, 24, 22)
+            curl = 1 + .05 * math.sin(math.atan2(y - 23, x - 32) * 14)
+            if hair <= curl and y < 46:
+                c = 'B'
+                if hair > curl - .1:
+                    c = 'K'
+                elif int(ell(x, y, 32, 40, 30, 36) * 13) % 3 == 0:
+                    c = 'K'
+                if 9 <= m <= 14 and 8 + (m - 9) * -1.2 < y < 40 and (y + m * 2) % 7 > 1:
+                    c = 'W'
+            # neck, face
+            if 24 <= m and 52 <= y < 66:
+                c = 'W' if m > 24 else 'K'
+            face = ell(x, y, 32, 37, 15, 21)
+            if face <= 1:
+                c = 'W' if face < .88 else 'K'
+            if face < .88 and y < 22 + 3 * math.sin((x - 16) / 32 * math.pi):
+                c = 'B' if (x + y) % 3 else 'K'     # fringe
+            # stethoscope
+            if y >= 60 and abs(m - (21 + (y - 60) * .35)) < .9:
+                c = 'W' if m < 16 else 'B'
+            # a tuning fork, for a brooch
+            if (68 <= y < 74 and m == 29) or (y == 74 and m >= 29) or (75 <= y < 79 and m == 31):
+                c = 'W'
+            if face < .84:
+                # brows: up, of course
+                if abs(y - (26 - (6.5 - abs(m - 25)) * .35)) < .8 and 19 <= m <= 28:
+                    c = 'K'
+                # eyes
+                ex, ey = 25, 32
+                if eyes == 0:
+                    if ell(m, y, ex, ey, 4.4, 2.6) <= 1:
+                        c = 'K' if ell(m, y, ex + .6, ey, 1.6, 2.4) <= 1 or ell(m, y, ex, ey, 4.4, 2.6) > .62 else 'B'
+                elif abs(y + .5 - (31.5 + 2 * (1 - ((m - ex) / 4.5) ** 2))) < .8 and abs(m - ex) <= 4.4:
+                    c = 'K'
+                if 28.4 <= y < 29.6 + (eyes and 1.5) and abs(m - ex) <= 4:
+                    c = 'B'                         # eye shadow
+                # nose
+                if y in (38, 39) and m in (29, 30):
+                    c = 'K' if y == 39 else c
+                # beauty spot
+                if (x, y) == (43, 42):
+                    c = 'K'
+                # cheeks
+                if ell(m, y, 21, 39, 2.4, 1.6) <= 1 and (x + y) % 2:
+                    c = 'O'
+            # the mouth
+            mw, mh, my = [(5, 1.6, 47), (4.6, 3.6, 47.5), (6.4, 6, 48.5), (8.6, 8, 49)][mouth]
+            lips = ell(x, y, 32, my, mw, mh)
+            if lips <= 1.0:
+                c = 'O'
+                inner = ell(x, y, 32, my, max(.1, mw - 1.7), max(.1, mh - 1.7))
+                if mouth and inner <= 1:
+                    c = 'K'
+                    if ell(x, y, 32, my + mh * .75, mw * .55, mh * .4) <= 1:
+                        c = 'O'                     # tongue
+                if not mouth and int(y) == 47:
+                    c = 'K'
+            row += c
+        rows.append(row)
+    return rows
+
+
+def cut(rows, box):
+    x, y, w, h = box
+    return [r[x:x + w] for r in rows[y:y + h]]
+
+
+def soprano():
+    base = weird(0, 0)
+    for m in range(4):
+        for e in (0, 1):
+            test = weird(m, e)
+            for y in range(FACE_H):
+                for x in range(FACE_W):
+                    inside = any(bx <= x < bx + bw and by <= y < by + bh for bx, by, bw, bh in (MOUTH, EYES))
+                    assert inside or test[y][x] == base[y][x], (m, e, x, y)
+    save('weird', [base])
+    save('mouths', [cut(weird(m, 0), MOUTH) for m in range(4)])
+    save('eyes', [cut(weird(0, e), EYES) for e in range(2)])
+
+
+# ------------------------------------------------------------------ tiles (8x8)
+def tiles():
+    c = sheet('tiles', 8)[:74]
+    new = {
+        11: "KKKKKKKK KWOOOOWK WOWOOWOW WOOWWOOW WOOWWOOW WOWOOWOW KWOOOOWK KKKKKKKK",  # HUD: a curler
+        12: "KKKKKKKK KKBKKBKK KBKKKKBK KKKKKKKK KKKKKKKK KBKKKKBK KKBKKBKK KKKKKKKK",  # ... lost
+        17: "KKKKKKKK KWOOKBKK WOWOKKBK WOOWKKKK WOOWKKKK WOWOKKBK KWOOKBKK KKKKKKKK",  # ... half
+        13: "KKKKKKKK KKKOOKKK KKKOOKKK KKOKKOKK KKOKKOKK KOOOOOOK KOOKKOOK OOOOOOOO",  # HUD: danger
+        49: "OOWWOOWW OOWWOOWW OOWWOOWW OOWWOOWW OOWWOOWW OOWWOOWW OOWWOOWW OOWWOOWW",
+    }
+    for i, t in new.items():
+        c[i] = grid(t)
+    lamp = grid("""KKKKKKKWWKKKKKKK KKKKKKKWWKKKKKKK KKOKKKWWWWKKKOKK KWOWKWBWWBWKWOWK
+                   KKWWWWWBBWWWWWKK WKKWBWBWWBWBWKKW KWKWKWKWWKWKWKWK KKWKWKKBBKKWKWKK""")
+    c += [[r[:8] for r in lamp], [r[8:] for r in lamp]]                                      # 74-75 ( ) chandelier
+    c += [grid("OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO")]    # 76 ! curtain
+    piano = grid("""KKKKKKKKKKKKKKWWKKKKKKKK KKKKKKKKKKKWWWBBWKKKKKKK KKKKKKKKWWWBBBBBBWWKKKKK
+                    KKKKKWWWBBBBBBBBBBBWWKKK KKKKWWBBBBBBBBBBBBBBBWKK KKKKWKKWKKKKKKKKKKKKKKWK
+                    KKKWKKWKKKKKKKKKKKKKKKWK KWWWWWWWWWWWWWWWWWWWWWWW WBBBBBBBBBBBBBBBBBBBBBBW
+                    WWWWWWBBBBBBBBBBBBBBBBBW WKWKWKWBBBBBBBBBBBBBBBBW WWWWWWWWWWWWWWWWWWWWWWWK
+                    KWWKKKKKKKKWWKKKKKKWWKKK KWWKKKKKKKKWWKKKKKKWWKKK KWWKKKKKKKKWWKKKKKKWWKKK
+                    KOOKKKKKKKKOOKKKKKKOOKKK""")
+    c += [[r[x:x + 8] for r in piano[y:y + 8]] for y in (0, 8) for x in (0, 8, 16)]           # 77-82 1-6 the piano
+    c += [grid(t) for t in (
+        "WWWWWWWW WKKKKKKW WWKWWWWW WWKKWWWW WWKWWWWW WWKKKKWW WWWWWWWW WKWKKWKW",      # 83 7 eye chart
+        "WWWWWWWW WKWKWKWW WWWWWWWW WKWKWKWW WWWWWWWW WKKWKKWW WWWWWWWW KKKKKKKK",      # 84 8
+        "KKWWWWKK KWKWWKWK KWWKKWWK KKWWWWKK KKKWWKKK KWWWWWWK WKKWWKKW WKWWWWKW",      # 85 9 skeleton
+        "WKKWWKKW KKWWWWKK KKKWWKKK KKWWWWKK KKWKKWKK KKWKKWKK KKWKKWKK KWWKKWWK",      # 86 0
+        "WWWWWWWW WWWOOWWW WWWOOWWW WOOOOOOW WOOOOOOW WWWOOWWW WWWOOWWW WWWWWWWW",      # 87 % red cross
+        "KOOOOOOK KOWWWWOK KOWKKWOK KOOOOOOK KOKKKKOK KOOWWOOK KKKWWKKK KKKWWKKK",      # 88 & take a number
+        "WWWWWWWW WKKKKBKW WKKKBKKW WKKBKKKW WKBKKKBW WBKKKBKW WKKKBKKW WWWWWWWW",      # 89 : a pane of glass
+        "WWWWWWWW WKKWKKKW WKKKWKKW WWWKKWKW WKKWKKWW WKWKWKKW WKWKKWKW WWWWWWWW",      # 90 ~ ... after a high C
+        "KWWWWWWK KWKWKWWK KWWWWWWK KKKWWKKK KKKWWKKK KKKWWKKK KKKWWKKK KKWWWWKK",      # 91 @ music stand
+        "KKWWWWKK KWWWWWWK KWBWWBWK KWWWWWWK KKWBBWKK KKKWWKKK KWWWWWWK WWWWWWWW",      # 92 ^ a composer
+        "KOOOOOOK KKWBWBKK KKWBWBKK KKWBWBKK KKWBWBKK KKWBWBKK KOOOOOOK OOOOOOOO",      # 93 , ... on a plinth
+        "KWBBWBWK KWBBWBWK KWBBWBWK KWBBWBWK KWBBWBWK KWBBWBWK KWBBWBWK KWBBWBWK",      # 94 | column
+        "KKKOKKKK OKKWKKOK WKKWKKWK WWWWWWWK KKKWKKKK KKKWKKKK KKKWKKKK KKWWWKKK")]     # 95 i candles
+    # herself, by herself
+    pic = grid("""OOOOOOOOOOOOOOOO OKKKKBBBBBBKKKKO OKKKWBBBBBBWKKKO OKKWWBBBBBBWWKKO
+                  OKKWBBWWWWBBWKKO OKKWBWWWWWWBWKKO OKKKBWKWWKWBKKKO OKOKBWWWWWWBKOKO
+                  OKOOBWWWWWWBOOKO OKOOKWWOOWWKOOKO OKKOOWWOOWWOOKKO OKKOOKWWWWKOOKKO
+                  OKKKOOBWWBOOKKKO OKKKOBBOOBBOKKKO OKKKBBBOOBBBKKKO OOOOOOOOOOOOOOOO""")
+    c += [[r[x:x + 8] for r in pic[y:y + 8]] for y in (0, 8) for x in (0, 8)]                 # 96-99 Q S Y _
+    c += [grid("KKOOOKKK KOOOOOKK KOBOBOKK KOOOOOKK KOBOBOKK WOOOOOWK WOOOOOWK KWKKKWKK")]    # 100 j a seat
+    save('tiles', c)
+
+
+def font():
+    save('font', sheet('font', 8))
+
+
+if __name__ == '__main__':
+    tasha()
+    tiles()
+    font()
+    soprano()
