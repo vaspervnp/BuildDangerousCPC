@@ -598,6 +598,8 @@ thing_enter:
         ld hl,pl_x                  ; her: her feet always, her head unless she's ducking
         call in_2x2
         jr nc,.draw
+        call norm_misses
+        jr c,.draw
         ld a,(pl_y)
         cp d
         jp nz,her_hit

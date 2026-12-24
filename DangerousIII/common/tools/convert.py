@@ -39,6 +39,7 @@ ROOM_LEGEND = {
     'R': 67, 'M': 68, 'J': 69,                  # reception desk left/middle/right
     '>': 70, '<': 71,                           # baggage belts: floor that moves right / left
     '{': 19, '}': 20, '`': 21,                  # a pole, which goes down only; wet paint
+    '╟': 76, '╢': 77, '≈': 78,                  # a chimney: down like a pole, up like magic; ice
     '!': 74,                                    # curtain
 }
 
@@ -49,23 +50,23 @@ PORTAL_W, PORTAL_H = 3, 4
 DOOR_TILES, DOOR_W, DOOR_H = 22, 2, 3       # the small ones (DOOR_* in common/rules/tiles.asm)
 
 # In the order they're numbered: universe.0, universe.1... on the disk.
-UNIVERSES = ['mansion', 'bc', 'martel', 'what', 'trip']
+UNIVERSES = ['mansion', 'bc', 'martel', 'what', 'trip', 'skirmish', 'christmas']
 
 # What somebody does all day (ACTS_* in common/rules/people.asm), and what's special about a universe
 # (RULE_*).
 ACTS = {'throws': 1, 'talks': 2, 'creeps': 3, 'keen': 4}
-RULES = {'dark': 1, 'snap': 2, 'back': 4, 'hit': 8, 'trebles': 16, 'bag': 32}
+RULES = {'dark': 1, 'snap': 2, 'back': 4, 'hit': 8, 'trebles': 16, 'bag': 32, 'miss': 64, 'farce': 128}
 
 # Building palettes: hardware ink for pen 2 (walls, windows... and Thanos's suit).
 PALETTES = {'skyblue': 0x57, 'green': 0x56, 'mauve': 0x5D, 'cyan': 0x5B, 'paleblue': 0x5F,
-            'magenta': 0x4D, 'sand': 0x5E, 'red': 0x4C, 'teal': 0x46}
+            'magenta': 0x4D, 'sand': 0x5E, 'red': 0x4C, 'teal': 0x46, 'grey': 0x40}
 ROOM_W, ROOM_H = 32, 22
 HUD_ROWS = 2
 
 # Trap names used in room files; the order is that of trap_types in common/rules/traps.asm.
 HAZARD_TYPES = ['electric', 'bite', 'drown', 'head', 'cut', 'impale', 'squash', 'fire', 'ice',
                 'poison', 'suck', 'catapult',
-                'decoy', 'card']        # these two aren't: furniture he's taped up, and a postcard
+                'decoy', 'card', 'letter']      # these aren't: furniture he's taped up, a postcard, a letter
 REAL_TRAPS = 12
 
 # Glyph order of assets/gfx/font.png (see FONT in tools/art/gen_placeholder_art.lua).
@@ -268,8 +269,8 @@ def beat(src, lines, line):
     return bytes((xmin, xmax, feet - 1 + HUD_ROWS))
 
 
-SOLID_CHARS = '=#<>`'
-LADDER_CHARS = '[]{}'
+SOLID_CHARS = '=#<>`≈'
+LADDER_CHARS = '[]{}╟╢'
 STAIR_DX = {'/': 1, '\\': -1}                 # stairs that can cross into the room above
 DIRS = ['left', 'right', 'up', 'down']
 OPPOSITE = {'left': 'right', 'right': 'left', 'up': 'down', 'down': 'up'}
@@ -285,14 +286,14 @@ def parse_universe(src):
       start <room> <x> <screen row>
       breath <seconds>       how long GP Weird can hold it (48-399)
       palette <name>         wall colour (pen 2): skyblue (default), green, mauve, cyan, paleblue,
-                             magenta, sand, red, teal
+                             magenta, sand, red, teal, grey
       music <tune>           from common/assets/music.txt
       stay <seconds>         how long its Thanos stays in a room, and up to five more (2-30)
       people <name>:throws|talks|creeps|keen ...     everybody else, in the order of their pictures (four at the most):
                              in a room, <name> <min> <max> <row>; what they say is the string NAME
       doors <room> <x> <screen row> <room> <x> <screen row>      a pair of small portals, where she
                              stands in them: two cells wide, three high
-      rule dark|snap|back|hit|trebles|bag     what's special here (RULE_* in common/rules/universe.asm);
+      rule dark|snap|back|hit|trebles|bag|miss|farce     what's special here (RULE_* in common/rules/universe.asm);
                              as many lines as it takes
       call top|bottom        where the right answer to her mother is (text: CALL_Q1 and nine more lines)
       says <type> <STRING_ID>     what she thinks of a kind of trap here, if it isn't the usual

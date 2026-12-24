@@ -73,14 +73,29 @@ player_update:
         ld (pl_onladder),a
         jr z,.foot
         bit 5,c                 ; TILEF_ESC_DOWN: a pole. There's only one way on a pole
-        jr z,.input
-        call try_down
+        jp z,.input
+        bit 4,c                 ; TILEF_ESC_UP as well: a chimney. UP, and up she goes, all the way
+        jr z,.down
+        ld a,(keys)
+        and 1                   ; KEY_UP
+        ld hl,pl_rise
+        or (hl)
+        jr z,.down
+        ld (pl_uphold),a        ; (not a jump, at the top)
+        cp (hl)
+        ld (hl),a
+        ld hl,sfx_door
+        call nz,sfx_play
+        call try_up
+        jp c,.slid
+.down:  call try_down
         jp c,.slid
         xor a                   ; the bottom of it: it's just a floor
         ld (pl_onladder),a
         ld de,(pl_x)
         inc d
-.foot:
+.foot:  xor a
+        ld (pl_rise),a
         inc d                   ; row under the feet: solid under either foot,
         call flags_pair         ; or the top of a ladder under both
         ld c,a

@@ -8,10 +8,10 @@ C    := ../common
 CONV := $(PY) $(C)/tools/convert.py
 GFX  := $(C)/assets/gfx
 
-UNIVERSES := mansion bc martel what trip # in the order of UNIVERSES in convert.py
+UNIVERSES := mansion bc martel what trip skirmish christmas # in the order of UNIVERSES in convert.py
 UNIFILES  := $(UNIVERSES:%=$(B)/%.uni)
 # In the order they come on the tape, after the game
-TAPE_UNIS := 0 1 2 3 4 0
+TAPE_UNIS := 0 1 2 3 4 5 6 0
 
 BINS := $(B)/portal.bin $(B)/portal_small.bin $(B)/vignettes.bin $(B)/acts.bin $(B)/traps.bin $(B)/mother.bin $(B)/mother_mouths.bin $(B)/vortex.bin $(B)/tiles.bin $(B)/font.bin $(B)/tasha.bin $(B)/duck.bin $(B)/weird.bin $(B)/mouths.bin $(B)/eyes.bin
 ASMS := $(B)/strings.asm

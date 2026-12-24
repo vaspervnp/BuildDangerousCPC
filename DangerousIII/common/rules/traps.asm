@@ -9,10 +9,11 @@ TRAP_ROW        equ 1
 TRAP_TYPE       equ 2               ; HAZARD_TYPES in convert.py
 TRAP_STATE      equ 3
 TRAP_SIZE       equ 4
-TRAP_KINDS      equ 14
+TRAP_KINDS      equ 15
 TRAP_REAL       equ 12              ; from here up they aren't:
 TRAP_DECOY      equ 12              ; something he's taped up that was only ever furniture
 TRAP_CARD       equ 13              ; a postcard
+TRAP_LETTER     equ 14              ; somebody else's post. No: hers
 
 TRAP_TAPED      equ 0
 TRAP_LIVE       equ 1
@@ -59,6 +60,8 @@ trap_types:
         db STR_DECOY
         dw vig_card
         db STR_DECOY                ; (every universe with a card has its own words for it)
+        dw vig_letter
+        db STR_LETTER1
 trap_types_end:
         assert trap_types_end-trap_types == TRAPT_SIZE*TRAP_KINDS, "trap_types must have one entry per type"
 

@@ -302,8 +302,10 @@ TRAPS = [
      "WW...... WW...... WW...... WWWWWWWW WWWWWWWW W..WW..W W..WW..W W......W"),
     # nor is this: a postcard; and where it was
     ("........ WWWWWWWW WBBWWOOW WBBWWOOW WWWWWWWW WBBBBWWW WWWWWWWW ........", "........ " * 8),
-    ("........ " * 8, "........ " * 8),        # (room for two more: the particles start at 32)
-    ("........ " * 8, "........ " * 8),
+    # nor this: a letter, stamped; and open
+    ("........ WWWWWWWW WWBBBBWW WBWWWWOW WBWWWWWW WWBBBBWW WWWWWWWW ........",
+     "WWWWWWK. WBBBBWW. WWWWWWW. WBBBWWW. WWWWWWW. WBBBBWW. WWWWOWW. WWWWWWW."),
+    ("........ " * 8, "........ " * 8),        # (room for one more: the particles start at 32)
 ]
 
 

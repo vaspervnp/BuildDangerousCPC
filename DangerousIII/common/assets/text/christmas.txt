@@ -1,0 +1,29 @@
+; What's only said at Christmas.
+XM_ROOF         | The roof. It's always the 24th. | Η σκεπή. Πάντα 24 του μήνα.
+XM_POST         | The post room. They keep it all. | Το ταχυδρομείο. Τα κρατάνε όλα.
+XM_WORKSHOP     | The workshop. Shut: small parts. | Το εργαστήρι. Μικρά κομμάτια.
+XM_SLEIGH       | The sleigh. No seat belts. Shut. | Το έλκηθρο. Χωρίς ζώνες. Κλειστό
+XM_KITCHEN      | The kitchen. Biscuits, on hold. | Η κουζίνα. Κουραμπιέδες τέλος.
+XM_STABLES      | Christmas is off. For safety. | Ματαιώθηκαν τα Χριστούγεννα.
+XM_BITE         | A nutcracker. I'm not a nut. | Καρυοθραύστης. Δεν είμαι καρύδι.
+XM_FIRE         | Chestnuts. And me. | Κάστανα. Κι εγώ.
+XM_CATAPULT     | I believe I passed the sleigh. | Νομίζω πως προσπέρασα το έλκηθρο
+XM_ICE          | The North Pole. As advertised. | Βόρειος Πόλος. Το λέει κι η λέξη
+XM_CARD         | 'Found a heater. It's off now.' | 'Βρήκα σόμπα. Την έκλεισα. Θ.'
+; Who's in
+LOCAL           | A beard, on elastic. Not hers. | Γένια με λάστιχο. Άλλος κι αυτός
+FIX             | 'It exceeds permitted joy.' | 'Υπερβαίνει την επιτρεπτή χαρά.'
+ELF             | An elf. That's a snowball. | Ένα ξωτικό. Με χιονόμπαλα.
+SANTA           | 'Ho ho. He's shut my chimneys.' | 'Χο χο. Μου έκλεισε καμινάδες.'
+CLAUS           | Mrs Claus: 'You look thin.' | 'Αδύνατη σε βρίσκω, παιδί μου.'
+REINDEER        | Rudolph. Too bright, he's told. | Ρούντολφ. Παραείναι φωτεινός.
+CALL_Q1         | I'm laying the table. | Στρώνω το τραπέζι.
+CALL_Q2         | Is he coming? | Θα έρθει κι αυτός;
+CALL_GOOD       | Lay a place, mother. | Βάλε ένα πιάτο, μαμά.
+CALL_BAD        | Whatever you like. | Ό,τι θέλεις εσύ.
+CALL_YES1       | The small chair, then. | Τη μικρή καρέκλα, τότε.
+CALL_YES2       | Merry Christmas, dear. | Καλά Χριστούγεννα.
+CALL_NO1        | I like eleven at table. | Μ' αρέσουν οι έντεκα στο
+CALL_NO2        | I always have. Now, there's | τραπέζι. Πάντα. Λοιπόν,
+CALL_NO3        | me, and you, and Aunt Voula, | εγώ, εσύ, η θεία Βούλα, που
+CALL_NO4        | who doesn't eat | δεν τρώει

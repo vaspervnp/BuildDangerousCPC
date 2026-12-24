@@ -68,6 +68,30 @@ poke patience 16                ; (squeezing through costs)
 run 1 up
 run 30
 run 1 fire
+same universe build/skirmish.uni
+expect cur_room 1
+expect pl_x 5
+run 20
+poke cur_room 0
+pokew pl_x #071a
+run 3
+expect portal_at 1
+poke patience 16                ; (squeezing through costs)
+run 1 up
+run 30
+run 1 fire
+same universe build/christmas.uni
+expect cur_room 5
+expect pl_x 25
+run 20
+poke cur_room 0
+pokew pl_x #071b
+run 3
+expect portal_at 1
+poke patience 16                ; (squeezing through costs)
+run 1 up
+run 30
+run 1 fire
 same universe build/mansion.uni
 expect cur_room 0
 expect pl_x 4

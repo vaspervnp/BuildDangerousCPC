@@ -9,7 +9,7 @@ room st_sickbay      ST_SICKBAY      left=st_transporter   up=st_bridge     down
 room st_engine       ST_ENGINE       up=st_transporter     right=st_shuttle
 room st_shuttle      ST_SHUTTLE      left=st_engine        up=st_sickbay
 start st_shuttle 8 21
-portal st_bridge 4 7 mansion
+portal st_bridge 4 7 skirmish
 doors st_transporter 6 21 st_planet 25 21
 breath 230
 stay 6

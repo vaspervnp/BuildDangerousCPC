@@ -64,3 +64,8 @@ SENT            | An Angel. It's a while ago now. | Άγγελος. Σε πήγ�
 HIT             | Scotch: 'She cannae take more!' | Σκοτς: 'Δεν αντέχει άλλο!'
 TREBLES         | Trebles. One high note, and two. | Πρίμα. Σε κάθε ψηλή, διπλά.
 BAG_FIRST       | The handbag got there first. | Η τσάντα έφτασε πρώτη.
+MISSED          | He missed. Norms always miss. | Αστόχησε. Οι Νορμ όλο αστοχούν.
+FARCE           | The Farce is with her. | Η Φάρσα είναι μαζί της.
+LETTER1         | 1712. 'Dear Santa, | 1712. 'Αγαπητέ Άγιε Βασίλη,
+LETTER2         | a husband, please. I'm not fussy | έναν άντρα. Ό,τι να 'ναι.
+LETTER3         | Tasha.' Stamped: DELIVERED. | Τασία.' Σφραγίδα: ΠΑΡΑΔΟΘΗΚΕ.

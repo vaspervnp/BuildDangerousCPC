@@ -4,11 +4,11 @@
 
 ## Status
 
-**Milestone 6 of 10: Doctor What and Star Trip.** That makes five universes of seven: the mansion, Goth Town, Earth 42, the TARDY (eight rooms, bigger on the inside) and the USS *Free Enterprise* (six, one of them a quarry). Star Trip's portal goes back to the mansion until there's somewhere else to go.
+**Milestone 7 of 10: Star Skirmish and Christmas.** All seven places are there, one after another: the mansion, Goth Town, Earth 42, the TARDY, the USS *Free Enterprise*, the Debt Star and the North Pole. That's 41 rooms and 84 traps. The North Pole's portal leads back to the mansion, which isn't reversed yet: that's the finale, and it's next.
 
 Milestone 4's question is still open: is it fun? Please play it.
 
-Still to come: Bambis, Star Skirmish and Christmas, a title, a loading picture and an ending. Out of breath or out of curlers, it's the same universe again. Runs in Caprice32 as a CPC 464.
+Still to come: Bambis, the finale and the endings, a title and a loading picture. Out of breath or out of curlers, it's the same universe again. Runs in Caprice32 as a CPC 464.
 
 ## Build
 
@@ -41,10 +41,32 @@ A room is 32×22 cells, a width all three machines have. The CPC's other eight c
 The game is one file. Each universe is another, `universe.0` and so on: its rooms, tiles, words and tune, packed. It's unpacked to #9000, where there's room for 10K, one at a time. By then the firmware is gone, so the readers are our own.
 
 - **Disk:** AMSDOS's DATA format. Files are found by name, so the disk can be copied file by file. A sector that won't read is tried six times.
-- **Tape:** 2000 baud, a record for each universe, in the order she visits them: the mansion, BC, Martel, Doctor What, Star Trip, the mansion again. How long a bit is gets measured on each leader. Records for other universes are passed over.
+- **Tape:** 2000 baud, a record for each universe, in the order she visits them: the mansion, BC, Martel, Doctor What, Star Trip, Star Skirmish, Christmas, the mansion again. How long a bit is gets measured on each leader. Records for other universes are passed over.
 - Everything has a checksum. If something's wrong, she's told, and can put the disk back or rewind.
 
 ## Log
+
+### Milestone 7: Star Skirmish and Christmas
+
+- **Norm Troopers always miss.** Whatever they fire goes straight through her if she hasn't moved, jumped or ducked for eight frames. Dodge, and she may get in its way. The handbag still works.
+- **The Farce:** on the Debt Star the Look also takes the tape off a trap, the nearest one ahead of her on her storey, however far. There's no vignette, so it takes no time. Once each time she's in a room, and it still has to be worked up for ten seconds.
+- **Duke Jaywalker** never looks where he's going. He's a Red Jumper, to the program.
+- **The opening text** is on the hangar wall, going off into the distance. It can't be read. The **exhaust port** is a trap like the others, with something of its own to say.
+- **Chimneys** go down like the Bath Pole, and up as well: a tap of UP at the bottom and she's on the roof. `route.py` knows about them.
+- **The letter** in the post room, from 1712, takes three captions to read. It's worth what a postcard is, and doesn't count as a trap.
+- **Ice** is wet paint with another picture. **Snowballs** are what elves throw.
+- **The music:** the Soldiers' Chorus from *Faust*, as planned, from the MIDI file in [Project Gutenberg's edition](https://www.gutenberg.org/ebooks/45806). There was nothing to read the Evening Prayer from, so Christmas has another tune from *Hansel and Gretel*, "Brother, come and dance with me", all sixteen bars of it, from Frank Nordberg's [transcription](http://trillian.mit.edu/~jc/music/abc/mirror/musicaviva.com/humperdinck-engelbert/humperdinck-kjaere-kom-og.abc) at Musica Viva.
+- **Put right:** milestone 6 had two telephone calls that weren't the plan's. They are now. And a sign in the workshop meant to say SHUT didn't, quite. It says NO!
+- **How hard it is,** by `play.py`, 16 games each:
+
+| Breath left | Hopeless | Average | Expert | Average, going for the clean sweep |
+|---|---|---|---|---|
+| Star Skirmish, of 230 | 40 | 52 | 56 | 9 of 16 needed the second breath |
+| Christmas, of 230 | 31 | 48 | 76 | 11 of 16 needed the second breath |
+
+  Everybody got out of both, after the player had been taught that SPACE does nothing on a ladder: at first half of them stood on one in the sleigh hangar until GP Weird ran out. The "?" doesn't come up on ladders any more. The player doesn't know about the Farce, or that Norms miss if she stands still; a person who does has it easier.
+
+- **Memory:** 27.4K of the 36K; the two new ones are 5.6K each of their 10K. On the disk, everything together takes 45K of 178.
 
 ### Milestone 6: Doctor What and Star Trip
 

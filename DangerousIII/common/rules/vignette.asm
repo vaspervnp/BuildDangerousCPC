@@ -329,6 +329,15 @@ vig_card:
         db VF_READ, 100, FX_NONE, 0
         db VIG_END
 
+vig_letter:                         ; from 1712
+        db 0
+        db VF_READ, 110, FX_NONE, 0
+        db VIG_SAY, STR_LETTER2
+        db VF_READ, 110, FX_NONE, 0
+        db VIG_SAY, STR_LETTER3
+        db VF_READ, 120, FX_NONE, 0
+        db VIG_END
+
 ; In: IX = the trap. Off comes the tape.
 vig_start:
         call sense_hide         ; the "?" first: the vignette draws over it
@@ -511,14 +520,19 @@ vig_update:
         ld a,(ix+TRAP_TYPE)
         cp TRAP_DECOY
         ret z
-        jr c,.real
+        jr c,trap_sprung
+        cp TRAP_LETTER
+        jr z,.points
         call card_bit               ; one for the collection
         or e
         ld (hl),a
         call panel_cards
+.points:
         ld de,SCORE_CARD
         jp score_add
-.real:
+
+; There's one more live trap in the world. In: IX. Trashes everything.
+trap_sprung:
         ld (back_trap),ix           ; (if time runs back, this never happened)
         xor a
         ld (back_age),a

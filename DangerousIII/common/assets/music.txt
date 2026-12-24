@@ -109,3 +109,41 @@ G  | G4.2 G4.1 G4.1 G5.4 Eb5.1 D5.1 C5.2 D5.4
 Bb | Bb4.2 Bb4.1 Bb4.1 Bb5.4 G5.1 F5.1 Eb5.2 F5.1 Eb5.1 D5.2
 G  | Eb5.1 D5.1 C5.2 D5.1 C#5.1 D5.2 G5.8
 G  | G5.8 F5.8
+
+; Star Skirmish: the Soldiers' Chorus from Faust ("Gloire immortelle de nos aieux"). Gounod, 1859. The top
+; line of the MIDI file with Project Gutenberg's edition (no. 45806), its first sixteen bars.
+tune skirmish
+tempo 6
+bass x.....
+chords ...x..
+Bb | Bb4.12
+Bb | F4.6 Bb4.6
+F  | C5.2 D5.2 Bb4.2 C5.2 r.3 C5.1
+F  | F5.8 r.4
+Bb | D5.12
+Gm | Bb4.6 G4.6
+D  | A4.2 Bb4.2 G4.2 A4.2 r.3 A4.1
+D  | D5.8 r.4
+Bb | Bb4.12
+Bb | F4.6 Bb4.6
+F  | C5.2 D5.2 Bb4.2 C5.2 r.3 C5.1
+F  | F5.8 r.2 F5.2
+Bb | F5.2 G5.2 A5.2 Bb5.2 r.2 Bb4.2
+F  | C5.2 D5.2 Eb5.2 F5.2 r.2 F4.2
+F  | F5.8 Eb5.2 C5.2
+Bb | Bb4.2 r.2 r.8
+
+; Christmas: "Brother, come and dance with me", from Hansel and Gretel. Humperdinck, 1893. All of it, as
+; Musica Viva has it in ABC, an octave up; two of his bars to one of these.
+tune christmas
+tempo 6
+bass x...x...
+chords ..x...x.
+F  | C6.3 D6.1 C6.2 Bb5.2 A5.2 G5.2 F5.4
+C  | G5.3 A5.1 G5.2 F5.2 E5.2 D5.2 C5.2 r.2
+F  | A5.2 F5.2 C6.4 Bb5.2 G5.2 D6.4
+C  | E6.3 D6.1 C6.2 Bb5.2 A5.2 G5.2 F5.4
+F  | C5.2 F5.2 A5.2 F5.2 C6.2 C6.2 C6.2 r.2
+F  | C5.2 F5.2 A5.2 F5.2 D6.2 D6.2 D6.2 r.2
+C  | Bb5.2 G5.2 E6.4 C6.2 A5.2 F6.4
+C  | E6.3 D6.1 C6.2 Bb5.2 A5.2 G5.2 F5.4

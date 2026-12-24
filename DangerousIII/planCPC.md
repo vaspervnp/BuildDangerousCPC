@@ -191,7 +191,7 @@ Everything is parody: our own names, our own drawings, no logos, no borrowed tun
 - **The twist in play:** **ice** underfoot, **snowballs** at both heights, and **chimneys**, which work like a pole going down and like magic going up.
 - **In the post room**, if she looks: a letter from 1712. *Dear Santa, a husband, please. I'm not fussy. Tasha.* It's stamped DELIVERED.
 - **Postcard:** *Found a heater. It's off now. Th.*
-- **Music:** the Evening Prayer, *Hansel and Gretel* (Humperdinck).
+- **Music:** "Brother, come and dance with me", *Hansel and Gretel* (Humperdinck).
 
 ### 7. The mansion, reversed — 5 rooms
 The same four rooms, mirrored, and the concert hall. Everybody she's met is in it. When GP Weird runs flat, so do the controls: left is right. Then the row of Thanoses.
@@ -398,7 +398,7 @@ Each ends with something that can be played, or at least seen, in Caprice32 as a
 4. **The mansion**, playable from end to end: the local Thanos, the Look, the handbag, victims, the phone, the breath. **Done, and to be played.** **The decision point:** is it fun? Tune here, before there's content to redo.
 5. **BC**, then **Martel**: the first two complete universes, with their music and their own rules. **Done**, without Bambis.
 6. **Doctor What** and **Star Trip.** **Done**, Trebles and all, without Bambis.
-7. **Star Skirmish** and **Christmas.**
+7. **Star Skirmish** and **Christmas.** **Done**, without Bambis.
 8. **The finale:** the mansion mirrored, the line-up, all the endings.
 9. **The title, the loading picture, the text in both languages** gone over together, and the difficulty.
 10. **Out of the door:** disk, tape, Windows, Linux, manuals, videos. The tools for these exist.

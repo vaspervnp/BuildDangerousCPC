@@ -27,6 +27,9 @@ DOOR_W          equ 2
 DOOR_H          equ 3
 TILE_CURTAIN    equ 74
 TILE_TREBLE     equ 75
+TILE_CHIMNEY_L  equ 76          ; down like a pole, and up like magic
+TILE_CHIMNEY_R  equ 77
+TILE_ICE        equ 78
 UNI_TILES       equ 80          ; from here up, the universe's own (its file's `tiles` line); never solid
 PORTAL_TILES    equ 116         ; and the last twelve are the way out of it, 3 across and 4 down
 PORTAL_W        equ 3
@@ -81,6 +84,9 @@ tile_flags:
         db TILEF_SOLID+TILEF_BELT_R
         db TILEF_SOLID+TILEF_BELT_L
         ds 2,0                  ; 72, 73
-        ds TILE_COUNT-74,0      ; the curtain, and everything a universe brings
+        ds 2,0                  ; the curtain, a Treble
+        ds 2,TILEF_CLIMB+TILEF_ESC_DOWN+TILEF_ESC_UP ; a chimney
+        db TILEF_SOLID+TILEF_ICE ; ice
+        ds TILE_COUNT-79,0      ; and everything a universe brings
 tile_flags_end:
         assert tile_flags_end-tile_flags == TILE_COUNT, "one tile_flags entry per tile"

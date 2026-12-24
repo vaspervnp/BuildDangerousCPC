@@ -156,7 +156,7 @@ class Player:
         taped = self.taped()
         if not self.u.flags(r, x, y + 2) and not self.u.flags(r, x + 1, y + 2):
             return self.step()                          # falling
-        floor = lambda t: all(self.u.cell(t[0], t[1] + d, t[2] + 2) in '=#' for d in (0, 1))
+        floor = lambda t: not self.u.on_ladder(t) and all(self.u.cell(t[0], t[1] + d, t[2] + 2) in '=#' for d in (0, 1))
         if self.v('PORTAL_OPEN') and (not self.args.sweep or not taped):
             goal = lambda t: t == self.u.portal
             if s == self.u.portal:

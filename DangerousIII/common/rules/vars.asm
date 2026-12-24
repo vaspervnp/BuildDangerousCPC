@@ -33,6 +33,7 @@ pl_jump:        defs 1              ; steps of a jump still to go, 0 on the grou
 pl_duck:        defs 1
 pl_uphold:      defs 1              ; up held since a climb: let go before jumping
 pl_belt:        defs 1              ; TILEF_BELT_* under her feet
+pl_rise:        defs 1              ; 1: on her way up a chimney
 pl_slip:        defs 1              ; cells she'd still slide on ice
 belt_dir:       defs 1
 roll_dir:       defs 1              ; TILEF_BELT_R/L while a ship leans, else 0
@@ -127,6 +128,8 @@ hit_timer:      defs 2              ; frames until the ship's hit, or steadies i
 jolt_left:      defs 1              ; ... and that the picture's jolted
 trebles:        defs 1              ; how many there are in this room,
 trebles_due:    defs 1              ; and on their way
+pl_still:       defs 1              ; frames since she last did anything about it
+farce_used:     defs 1              ; 1: in this room
 long_note:      defs 1              ; 1: GP Weird's just begun one (the machine's music says)
 
 TOLD_DOOR       equ 0
@@ -134,3 +137,4 @@ TOLD_DARK       equ 1
 TOLD_LOOK       equ 2
 TOLD_HIT        equ 3
 TOLD_TREBLES    equ 4
+TOLD_MISSED     equ 5

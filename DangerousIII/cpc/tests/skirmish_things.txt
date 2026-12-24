@@ -1,0 +1,46 @@
+; What Star Skirmish has of its own: Norms, who always miss, and the Farce.
+poke people_on 0
+poke calls_on 0
+poke boot_universe 5
+run 5
+; The Farce: the Look, and a trap across the room is live.
+goto 1 7 21 right
+expect farce_used 0
+run 30
+run 1 mark
+expect look_left 0
+expect farce_used 1
+expect danger_live 1
+expect score+1 1
+expect pl_state 0               ; and nothing's happened to her at all
+shot farce
+run 30
+until look_left 250 - 600
+run 1 mark                      ; once a room
+expect danger_live 1
+
+; A Norm. (The thing in the air's put there: he takes his time.)
+poke people_on 1
+poke lt_room 4
+pokew lt_timer 9000
+expect patience 16
+run 20
+poke th_x 14
+poke th_row 21
+poke th_dx 255
+poke th_wait 1
+poke th_hers 0
+poke th_on 1
+run 27                          ; right through where she's standing
+shot misses
+run 40
+expect th_on 0
+expect patience 16
+poke th_x 20
+poke th_row 21
+poke th_dx 255
+poke th_wait 1
+poke th_hers 0
+poke th_on 1
+until th_on 0 right 60          ; but if she moves
+expect patience 15

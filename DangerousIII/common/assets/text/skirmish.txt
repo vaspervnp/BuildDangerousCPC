@@ -1,0 +1,29 @@
+; What's only said in Star Skirmish.
+SS_HANGAR       | Long ago, in a car park far away | Κάποτε, σ' ένα πάρκινγκ μακρινό
+SS_DETENTION    | Cells. Princess Layabout's in. | Κελιά. Η πριγκίπισσα κοιμάται.
+SS_COMPACTOR    | The rubbish compactor. Honestly. | Συμπιεστής σκουπιδιών. Αλήθεια.
+SS_MORTGAGE     | Mortgages. Nobody's ever done. | Στεγαστικά. Κανείς δεν ξόφλησε.
+SS_CANTEEN      | Hans Duet's on. Both of him. | Παίζει ο Χανς Ντουέτο. Κι οι δυο
+SS_TRENCH       | The trench. Two metres wide. | Το χαντάκι. Δύο μέτρα φαρδύ.
+SS_CUT          | A light sabre. More of a trim. | Φωτόσπαθο. Λίγο στις άκρες.
+SS_SQUASH       | It really is a compactor. | Όντως είναι συμπιεστής.
+SS_DROWN        | Something down there has a leg. | Κάτι εκεί κάτω έχει πόδι.
+SS_SUCK         | Straight to the reactor. Hm. | Κατευθείαν στον αντιδραστήρα.
+SS_CARD         | 'Heavy breathing. The boiler.' | 'Βαριά ανάσα. Ο λέβητας. Θ.'
+; Who's in
+LOCAL           | 'I am your husband.' 'No.' | 'Είμαι ο άντρας σου.' 'Όχι.'
+FIX             | 'I find your traps disturbing.' | 'Με ενοχλούν οι παγίδες σου.'
+NORM            | A Norm. They're all called Norm. | Ένας Νορμ. Όλοι Νορμ τους λένε.
+WADER           | Dark Wader: 'Your rent is late.' | Γουέιντερ: 'Χρωστάς ενοίκιο.'
+YODEL           | Yodel: 'Backwards, I yodel.' | Γιόντελ: 'Ανάποδα μιλώ εγώ.'
+DUKE            | Duke Jaywalker. He never looks. | Ο Ντουκ. Ποτέ δεν κοιτάζει.
+CALL_Q1         | There's somebody breathing | Κάποιος ανασαίνει στη
+CALL_Q2         | on the line. | γραμμή.
+CALL_GOOD       | It's the landlord. | Ο σπιτονοικοκύρης.
+CALL_BAD        | I think it's Thanos. | Λες να 'ναι ο Θάνος;
+CALL_YES1       | Tell him to see somebody | Πες του να το κοιτάξει
+CALL_YES2       | about it. | κάποιος.
+CALL_NO1        | He's alive? | Ζει;
+CALL_NO2        | Oh dear. Oh dear. | Αχ. Αχ, αχ.
+CALL_NO3        | Let me sit down. No, not | Να κάτσω. Όχι, όχι σε
+CALL_NO4        | there. I'll get the chair. | αυτή. Να φέρω την άλλη.

@@ -19,13 +19,13 @@ FIX             | 'I've fixed it. In 1997.' | 'Το έφτιαξα. Το 1997.'
 DOCTOR          | 'Doctor-' 'What?' 'Doctor What.' | 'Ο Δόκτωρ;' 'Τι;' 'Ο Δόκτωρ Τι.'
 DULLEK          | 'E-LAB-OR-ATE!' It hates stairs. | 'Ε-ΞΗ-ΓΗ-ΣΟΥ!' Μισεί τις σκάλες.
 ANGEL           | A statue. Don't turn round. | Ένα άγαλμα. Μη γυρίσεις πλάτη.
-CALL_Q1         | You rang me tomorrow. | Με πήρες αύριο τηλέφωνο.
-CALL_Q2         | What was it about? | Τι ήθελες;
-CALL_GOOD       | I'll ring and tell you. | Θα σε πάρω να σου πω.
-CALL_BAD        | When, mother? | Πότε, μαμά;
-CALL_YES1       | Good. I was out anyway. | Καλά. Έλειπα κιόλας.
-CALL_YES2       | You never answered. | Δεν απάντησα ποτέ.
-CALL_NO1        | Tomorrow. At ten. Well, I     | Αύριο. Στις δέκα. Δηλαδή
-CALL_NO2        | say ten. It'll have been | λέω δέκα. Θα ήταν
-CALL_NO3        | nearer to half past. Your | κοντά δέκα και μισή. Ο
-CALL_NO4        | father will have been asleep. | πατέρας σου θα κοιμόταν.
+CALL_Q1         | What time is it there? | Τι ώρα είναι εκεί;
+CALL_Q2         | I don't like to ring late. | Δε θέλω να παίρνω αργά.
+CALL_GOOD       | All of them. | Όλες.
+CALL_BAD        | Ask me yesterday. | Ρώτα με χτες.
+CALL_YES1       | Then I'll have called | Τότε θα έχω ήδη
+CALL_YES2       | already. Goodbye, dear. | τηλεφωνήσει. Γεια σου.
+CALL_NO1        | I did. You were rude. | Σε ρώτησα. Ήσουν αγενής.
+CALL_NO2        | You said, and I quote | Είπες, και το μεταφέρω
+CALL_NO3        | 'ask me tomorrow'. So. | 'ρώτα με αύριο'. Λοιπόν.
+CALL_NO4        | It's tomorrow. I'm asking. | Αύριο είναι. Ρωτάω.

@@ -1,6 +1,6 @@
 ; ---------------------------------------------------------------- what's wrong with this universe
-; Three things that go on by themselves, by UH_RULES: time that hiccups, a ship that's being shot at, and
-; Trebles. (Lights out is in extras.asm, the Snap in local.asm.)
+; By UH_RULES: time that hiccups, a ship that's being shot at, Trebles, a transporter, Norm Troopers and the
+; Farce. (Lights out is in extras.asm, the Snap in local.asm.)
 
 ; The test harness pokes this to 0 for scripts that need things to stay as they are.
 twists_on:      db 1
@@ -21,6 +21,19 @@ twists_start:
 
 ; Every frame, before she moves.
 twists_update:
+        ld hl,pl_still              ; how long since she moved, jumped or ducked
+        ld a,(keys)
+        and #0f
+        ld b,a
+        ld a,(pl_jump)
+        or b
+        jr z,.idle
+        ld (hl),0
+        jr .counted
+.idle:  inc (hl)
+        jr nz,.counted
+        dec (hl)
+.counted:
         ld hl,jolt_left             ; whatever else is going on
         ld a,(hl)
         or a
@@ -476,3 +489,105 @@ bag_first:
         ret z
         ld a,STR_BAG_FIRST
         jp caption_show
+
+; ---------------------------------------------------------------- Norm Troopers
+; They always miss (RULE_MISS). Stand still, and it goes straight past her; dodge, and she may just get in
+; the way. Out: carry if this one has missed. Preserves DE; trashes AF,HL.
+STILL_FOR       equ 8               ; frames that count as standing still
+
+norm_misses:
+        ld a,(UNI_ADDR+UH_RULES)
+        and RULE_MISS
+        ret z
+        ld a,(pl_still)
+        cp STILL_FOR
+        ccf
+        ret nc
+        ld hl,told
+        bit TOLD_MISSED,(hl)
+        scf
+        ret nz
+        set TOLD_MISSED,(hl)
+        push de
+        ld a,STR_MISSED
+        call caption_show
+        pop de
+        scf
+        ret
+
+; ---------------------------------------------------------------- the Farce
+; May it be with her (RULE_FARCE): the Look also takes the tape off a trap, the nearest there is ahead of
+; her on her storey, however far. Once each time she's in a room. Out: carry if it has. Trashes everything.
+farce:
+        ld a,(UNI_ADDR+UH_RULES)
+        and RULE_FARCE
+        ret z
+        ld a,(farce_used)
+        or a
+        ret nz
+        ld ix,(room_traps)
+        ld b,(ix+0)
+        inc ix
+        ld c,MAP_W+1                ; how far the best is,
+        ld hl,0                     ; and which
+        inc b
+        jr .next
+.look:  push bc
+        ld a,(ix+TRAP_STATE)
+        or a
+        jr nz,.no
+        ld a,(ix+TRAP_TYPE)
+        cp TRAP_REAL
+        jr nc,.no
+        ld a,(pl_y)
+        sub REACH_UP
+        ld b,a
+        ld a,(ix+TRAP_ROW)
+        sub b
+        cp REACH_H
+        jr nc,.no
+        ld a,(pl_x)
+        ld b,a
+        ld a,(ix+TRAP_X)
+        sub b                       ; to her right
+        ld b,a
+        ld a,(pl_dir)
+        or a
+        ld a,b
+        jr z,.ahead
+        ld a,1
+        sub b
+.ahead: cp c                        ; (behind her is more than any)
+        jr nc,.no
+        pop bc
+        ld c,a
+        push bc
+        push ix
+        pop hl
+.no:    pop bc
+        ld de,TRAP_SIZE
+        add ix,de
+.next:  djnz .look
+        ld a,h
+        or l
+        ret z
+        push hl
+        pop ix
+        ld a,1
+        ld (farce_used),a
+        ld (ix+TRAP_STATE),TRAP_LIVE
+        ld e,(ix+TRAP_X)
+        ld d,(ix+TRAP_ROW)
+        push ix
+        call draw_cell
+        call people_draw
+        pop ix
+        ld a,(ix+TRAP_TYPE)
+        call sfx_trap
+        ld a,STR_FARCE
+        push ix
+        call caption_show
+        pop ix
+        call trap_sprung
+        scf
+        ret

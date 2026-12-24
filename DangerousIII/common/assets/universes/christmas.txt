@@ -1,0 +1,27 @@
+; Christmas: the North Pole, closed for safety reasons.
+;             xm_roof
+;   xm_post   xm_workshop   xm_sleigh
+;             xm_kitchen    xm_stables       (the workshop's joined to the roof and the kitchen by chimneys)
+room xm_roof      XM_ROOF      down=xm_workshop
+room xm_post      XM_POST      right=xm_workshop
+room xm_workshop  XM_WORKSHOP  up=xm_roof       down=xm_kitchen   left=xm_post     right=xm_sleigh
+room xm_sleigh    XM_SLEIGH    left=xm_workshop  down=xm_stables
+room xm_kitchen   XM_KITCHEN   up=xm_workshop   right=xm_stables
+room xm_stables   XM_STABLES   left=xm_kitchen  up=xm_sleigh
+start xm_stables 25 21
+portal xm_roof 27 7 mansion
+breath 230
+stay 6
+palette red
+music christmas
+call top
+people elf:throws santa:talks claus:talks reindeer:talks
+says bite XM_BITE
+says fire XM_FIRE
+says catapult XM_CATAPULT
+says ice XM_ICE
+says card XM_CARD
+; 1-6 a tree; 7 8 presents; 9 a stocking; 0 a i j l O S Y a sleigh; - hay; | a stall; ( ) a fire; : a candy
+; cane; ? H toys; Q post; & pigeonholes; ^ a drift; , _ somebody, out of snow; ~ baubles; % biscuits; @ ' NO!;
+; " a wreath
+tiles 1234567890aijlOSY-|():?HQ&^,_~%@'"

@@ -24,7 +24,8 @@ FLOORS = (7, 14, 21)                                    # the rows they're usual
 # Tile flags (common/rules/tiles.asm) by room character; out of the play area is solid.
 SOLID, CLIMB, STAIR_R, STAIR_L, ESC_UP, ESC_DOWN = 1, 2, 4, 8, 16, 32
 FLAGS = {'=': SOLID, '#': SOLID, '<': SOLID, '>': SOLID, '`': SOLID,
-         '[': CLIMB, ']': CLIMB, '{': CLIMB | ESC_DOWN, '}': CLIMB | ESC_DOWN, '/': STAIR_R, '\\': STAIR_L,
+         '[': CLIMB, ']': CLIMB, '{': CLIMB | ESC_DOWN, '}': CLIMB | ESC_DOWN, '≈': SOLID,
+         '╟': CLIMB | ESC_DOWN | ESC_UP, '╢': CLIMB | ESC_DOWN | ESC_UP, '/': STAIR_R, '\\': STAIR_L,
          'u': STAIR_R | ESC_UP, 'U': STAIR_L | ESC_UP, 'n': STAIR_R | ESC_DOWN, 'N': STAIR_L | ESC_DOWN}
 
 # Costs in frames: a step is STEP_DELAY+1, a fall row FALL_DELAY+1; a room takes about eight to draw.
@@ -79,6 +80,15 @@ class Universe:
         if not self.flags(r, x, y + 2) & self.flags(r, x + 1, y + 2) & CLIMB:
             return None
         return (r, x, y + 1), False
+
+    def up_climb(self, s):
+        """A step up a ladder, the same way."""
+        r, x, y = s
+        if y == HUD_ROWS:
+            return ((self.exits[r]['up'], x, MAP_H - 2), True) if 'up' in self.exits[r] else None
+        if (self.flags(r, x, y - 1) | self.flags(r, x + 1, y - 1)) & SOLID:
+            return None
+        return (r, x, y - 1), False
 
     def door(self, s):
         """The small portal she'd go through with UP here, or None: (where to)."""
@@ -165,13 +175,17 @@ class Universe:
             if self.door(s):
                 return self.door(s), True
             m = self.stair_up(s)
-            if m or not self.on_ladder(s) or self.pole(s):
+            if m or not self.on_ladder(s):
                 return m
-            if y == HUD_ROWS:
-                return ((ex['up'], x, MAP_H - 2), True) if 'up' in ex else None
-            if (self.flags(r, x, y - 1) | self.flags(r, x + 1, y - 1)) & SOLID:
-                return None
-            return (r, x, y - 1), False
+            if not self.pole(s):
+                return self.up_climb(s)
+            changed = False                         # a chimney: all the way, or nothing
+            while self.on_ladder(s) and self.flags(s[0], s[1], s[2] + 1) & ESC_UP:
+                m = self.up_climb(s)
+                if not m:
+                    break
+                s, changed = m[0], changed or m[1]
+            return (s, changed) if s != (r, x, y) else None
         if key == 'down':
             m = self.stair_down(s)
             if m:
@@ -300,7 +314,7 @@ def main(argv):
     need = sum(t[3] < REAL_TRAPS for t in taped)
     need -= need // 4
     # A trap is tried standing still: on a floor that isn't going anywhere, not half way up a flight.
-    floor = lambda t: all(u.cell(t[0], t[1] + d, t[2] + 2) in '=#' for d in (0, 1))
+    floor = lambda t: not u.on_ladder(t) and all(u.cell(t[0], t[1] + d, t[2] + 2) in '=#' for d in (0, 1))
     real = lambda ts: sum(t[3] < REAL_TRAPS for t in ts)
     while taped or left or s != u.portal:
         at = s

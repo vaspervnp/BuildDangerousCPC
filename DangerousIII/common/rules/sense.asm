@@ -10,6 +10,8 @@ sense_update:
         ld a,(pl_state)
         ld hl,pl_jump
         or (hl)
+        ld hl,pl_onladder           ; (SPACE does nothing on one)
+        or (hl)
         jr nz,sense_hide
         ld a,(pl_y)
         cp HUD_ROWS+1               ; room for it

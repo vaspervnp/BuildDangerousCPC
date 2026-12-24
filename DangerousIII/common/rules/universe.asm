@@ -30,12 +30,16 @@ RULE_BACK       equ 4               ; time hiccups (twists.asm)
 RULE_HIT        equ 8               ; the ship's hit
 RULE_TREBLES    equ 16              ; there are Trebles
 RULE_BAG        equ 32              ; the small portals send her handbag first (extras.asm)
+RULE_MISS       equ 64              ; they can't hit her while she stands still (twists.asm)
+RULE_FARCE      equ 128             ; the Look sets off a trap (twists.asm)
 
 UNI_MANSION     equ 0               ; UNIVERSES in convert.py
 UNI_BC          equ 1
 UNI_MARTEL      equ 2
 UNI_WHAT        equ 3
 UNI_TRIP        equ 4
+UNI_SKIRMISH    equ 5
+UNI_CHRISTMAS   equ 6
 
 NO_EXIT         equ #ff
 EXIT_LEFT       equ 0
@@ -129,6 +133,8 @@ room_change:
         ld (pl_act),a
         call people_init
         call trebles_enter
+        xor a
+        ld (farce_used),a
         ld de,(pl_x)
         ld (old_xy),de
         call people_draw

@@ -80,6 +80,8 @@ acts_update:
         pop bc
         djnz .look
         call people_draw
+        call farce
+        ret c
         ld hl,told
         bit TOLD_LOOK,(hl)
         ret nz

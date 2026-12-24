@@ -481,4 +481,4 @@ sfx_trap:
 
 trap_sfx:
         dw sfx_zap, sfx_bite, sfx_drown, sfx_head, sfx_cut, sfx_impale, sfx_squash
-        dw sfx_fire, sfx_ice, sfx_poison, sfx_suck, sfx_catapult, sfx_no, sfx_open
+        dw sfx_fire, sfx_ice, sfx_poison, sfx_suck, sfx_catapult, sfx_no, sfx_open, sfx_open

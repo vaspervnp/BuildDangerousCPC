@@ -287,6 +287,10 @@ def tiles():
     c[22:28] = [[r[x:x + 8] for r in door[y:y + 8]] for y in (0, 8, 16) for x in (0, 8)]
     c += [grid("OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO")]    # 74 ! curtain
     c.append(grid("KKKKKKKK KKKKKKKK KKWOKOKK KOOOWOWK OWOOOOOO OOWOOWOO OWOOOOWO KOOWOOOK"))      # 75: a Treble
+    c += [grid(t) for t in (
+        "KWWWWWWW KWOKKKKK KWWWWWWW KWKKWOKK KWWWWWWW KWOKKKKK KWWWWWWW KWKKWOKK",                 # 76: a chimney
+        "WWWWWWWK KKWOKKWK WWWWWWWK KKKKWOWK WWWWWWWK KKWOKKWK WWWWWWWK KKKKWOWK",
+        "WWWWWWWW WWWWWWWW WKWWWKWW WWWWWWWW KWWKWWKW KWWKKWKW KKWKKKKW KKKKKKKW")]               # 78: ice
     save('tiles', c)
 
 
@@ -500,6 +504,95 @@ def trip():
     save('tiles_trip', c)
 
 
+def skirmish():
+    """The Debt Star, and what it says at the beginning."""
+    crawl = [['K'] * 40 for _ in range(24)]
+    y, n = 23, 0
+    for size, gap in ((3, 2), (3, 2), (3, 1), (2, 1), (2, 1), (1, 1), (1, 0)):          # away into the distance
+        for k in range(size):
+            half = 5 + (y - k) * 14 // 23
+            for x in range(20 - half, 20 + half):
+                if (x * 5 // max(1, size + 1) + n * 3) % 7 not in (0, 3) or size == 1:
+                    crawl[y - k][x] = 'O' if size > 1 or (x + n) % 2 else 'K'
+                if size == 3 and k == 1 and (x + n) % 3 == 0:
+                    crawl[y - k][x] = 'K'
+        y -= size + gap
+        n += 1
+    fighter = grid("""WWKKKKKKKKKKKKWW WKKKKKKKKKKKKKKW WKKKKKKKKKKKKKKW WKKKKKBBBBKKKKKW WKKKKBWWWWBKKKKW WKKKBWWKKWWBKKKW
+                      WWWWBWKOOKWBWWWW WBBBBWKOOKWBBBBW WWWWBWWKKWWBWWWW WKKKKBWWWWBKKKKW WKKKKKBBBBKKKKKW WKKKKKKKKKKKKKKW
+                      WKKKKKKKKKKKKKKW WWKKKKKKKKKKKKWW KKKKKKKKKKKKKKKK KKKKKKKKKKKKKKKK""")
+    star = []
+    for y in range(16):
+        row = ''
+        for x in range(16):
+            c = 'K'
+            if ell(x, y, 8, 8, 7.8, 7.8) <= 1:
+                c = 'B' if (x * 3 + y * 5) % 11 else 'W'
+                if y == 8:
+                    c = 'K'
+                if ell(x, y, 5, 4.5, 2.6, 2.6) <= 1:
+                    c = 'W' if ell(x, y, 5, 4.5, 1.4, 1.4) > 1 else 'K'
+            row += c
+        star.append(row)
+    sign = grid("""WWWWWWWWWWWWWWWWWWWWWWWW WKKKKKKKKKKKKKKKKKKKKKKW WKOOKKOOOKOOKKOOOKKOKKKW WKOKOKOKKKOKOKKOKKKOKKKW
+                   WKOKOKOOKKOOKKKOKKKOKKKW WKOKOKOKKKOKOKKOKKKKKKKW WKOOKKOOOKOOKKKOKKKOKKKW WWWWWWWWWWWWWWWWWWWWWWWW""")
+    junk = grid("""KKKKKKWWKKKKKKKK KKOOKWBWKKKKWWKK KOWOOWWKKKBBWWBK KOOOOKKWWBBWBBBB KKOOBBWOOWBBBWBB WWKBBBBOWOWKBBBW
+                   WBWWBBOOOOBWWBOO WWWWWBBOOBBWWWOW""")
+    c = two([''.join(r) for r in crawl]) + two(fighter) + two(star)                 # 123456789 0aijlO; ():?; HQSY
+    c += two(grid("""WWWWWWWW WBBBBBBW WBBBBBBW WBWWWWBW WBWKKWBW WBWKKWBW WBWWWWBW WBBBBBBW
+                     WBBBBBBW WBBBBOBW WBBBBOBW WBBBBBBW WBBBBBBW WBBBBBBW WBBBBBBW WWWWWWWW"""))      # , & a cell
+    c += two(junk)                                                                 # ^ ~ rubbish
+    c += [grid(t) for t in (
+        "BBBKKKKK BWWBBKKK BWWWWWBK BWWBBKKK BBBKKKKK BWWBBKKK BWWWWWBK BWWBBKKK",      # | teeth
+        "KKKKKKKK KKKKKKKK KWWWWWWK KKWWWWKK KKKBBKKK KKKBBKKK KKKBBKKK KKBBBBKK")]     # _ a stool
+    c += two(sign)                                                                 # % ' " DEBT
+    c += [grid(t) for t in (
+        "BBBBBBBB BWWBBKKB BWWBBKKB BBBBBBBB BKKKBWBB BKKKBWBB BBBBBOBB BBBBBBBB",      # - what a trench is made of
+        "BBBBBBBB BKBWWWWB BKBWWWWB BKBBBBBB BBBKKKKB BOBKKKKB BBBKKKKB BBBBBBBB")]     # @ and more of it
+    save('tiles_skirmish', c)
+
+
+def christmas():
+    """The North Pole. Pen 2 is red here, so everything blue is red."""
+    tree = grid("""KKKKKKKOOKKKKKKK KKKKKKOOOOKKKKKK KKKKKKKOOKKKKKKK KKKKKKKWWKKKKKKK KKKKKKWWWWKKKKKK KKKKKKWBWWKKKKKK
+                   KKKKKWWWWWWKKKKK KKKKWWWWWOWWKKKK KKKKKKWWWWKKKKKK KKKKKWWWWWWKKKKK KKKKWWOWWWWWKKKK KKKWWWWWWWBWWKKK
+                   KKWWWWWWWWWWWWKK KKKKKWWWWWWKKKKK KKKKWWWWBWWWKKKK KKKWWBWWWWWWWKKK KKWWWWWWWWWOWWKK KWWWWWOWWWWWWWWK
+                   WWWWWWWWWWWWWWWW KKKKKKKOOKKKKKKK KKKKKKKOOKKKKKKK KKKKKBBBBBBKKKKK KKKKKBBBBBBKKKKK KKKKKKBBBBKKKKKK""")
+    sleigh = grid("""KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK KWWKKKKKKKKKKKKKKKKKKKKKKKKKWWKK KWBBKKKKKKKKKKKKKKKKKKKKKKKKBBWK
+                     KWBBBKKKKKKKKKKKKKKKKKKKKKKBBBWK KKWBBBBKKKKKKKKKKKKKKKKKKBBBBWKK KKWBBBBBBBBBKKKKKKKKKBBBBBBBWKKK KKWBBBBBBBBBBBBBBBBBBBBBBBBWKKKK
+                     KKWBOOBBOOBBOOBBOOBBOOBBBWWKKKKK KKKWBBBBBBBBBBBBBBBBBBBBWKKKKKKK KKKKWWWWWWWWWWWWWWWWWWWWKKKKKWKK KKKKKKOKKKKKKKKKKKKKOKKKKKKKKOKK
+                     KKKKKKOKKKKKKKKKKKKKOKKKKKKKOOKK KKWWWWWWWWWWWWWWWWWWWWWWWWWWOKKK KKKOOOOOOOOOOOOOOOOOOOOOOOOOKKKK KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK""")
+    fire = grid("""WWWWWWWWWWWWWWWW BBBBBBBBBBBBBBBB BWBKKKKKKKKKKBWB BBBKKKKOKKKKKBBB BWBKKOKOOKKKKBWB BBBKKOOWOKOKKBBB
+                   BWBKOOWWOOOKKBWB BBBWWWWWWWWWWBBB""")
+    man = grid("""KKBBBBKK KKBBBBKK KBBBBBBK KKWWWWKK KWKWWKWK KWWOOWWK KWWWWWWK KKWWWWKK
+                  KWWWWWWK WWWKWWWW WWWWWWWW WWWKWWWW WWWWWWWW WWWKWWWW WWWWWWWW KWWWWWWK""")
+    shut = grid("""WWWWWWWWWWWWWWWW WBBBBBBBBBBBBBBW WBWWBWWBWWWBWWBW WBWWWWWBWBWBWWBW WBWBWWWBWBWBWWBW WBWBBWWBWWWBBBBW
+                   WBBBBBBBBBBBWWBW WWWWWWWWWWWWWWWW""")
+    c = two(tree) + [grid(t) for t in (                                              # 123456 a tree
+        "KKWKKWKK KKKWWKKK BBBWWBBB BBBWWBBB WWWWWWWW BBBWWBBB BBBWWBBB BBBWWBBB",      # 7 a present
+        "KKKKKKKK KKKKBKBK KKKKKBKK OOOOOBOO OWOWOBOW BBBBBBBB OWOWOBOW OOOOOBOO",      # 8 another
+        "KWWWWKKK KWWWWKKK KBBBBKKK KBBBBKKK KBBBBKKK KBBBBBKK KKBBBBBK KKKBBBKK")]     # 9 a stocking
+    c += two(sleigh)                                                                   # 0aij lOSY
+    c += [grid(t) for t in (
+        "KKKKKKKK KKOKKOKK OKKOOKOK KOOKOOKO OKOOKOOK OOKOOKOO KOOKOOKO OOOOOOOO",      # - hay
+        "KWKKKKWK WWWWWWWW KWKKKKWK KWKWWKWK KWKWWKWK KWKKKKWK WWWWWWWW KWKKKKWK")]     # | a stall
+    c += two(fire)                                                                     # ( )
+    c += [grid(t) for t in (
+        "KKWWBKKK KWKKKBKK KBKKKWKK KKKKKWKK KKKKKBKK KKKKKBKK KKKKKWKK KKKKKWKK",      # : a candy cane
+        "KKKKKKKK KKKKKWWK KBBKKWKK KBBBBBBB BBOBBOBB BBBBBBBB KWWKKWWK KWWKKWWK",      # ? a train
+        "KOKKKOKK KOOOOOKK KOKOKOKK KOOKOOKK KKOOOKKK OOOWOOOK KKOOOKKK KOOKOOKK",      # H a bear
+        "KKKOOKKK KKOKKOKK KKWWWWKK KWWWWWWK WWBBBWWW WWWBWWWW WWBBBWWW KWWWWWWK",      # Q a sack of post
+        "OOOOOOOO OWWKOWKO OWWKOWKO OOOOOOOO OKWKOWWO OKWKOWWO OOOOOOOO OWKKOKWO",      # & pigeonholes
+        "KKKKKKKK KKKKKKKK KKKKKKKK KKKWWKKK KWWWWWWK WWWWWWWW WWWWWWWW WWWWWWWW")]     # ^ a drift
+    c += two(man)                                                                      # , _ somebody, out of snow
+    c += [grid(t) for t in (
+        "WKKKKKKW KWWKKWWK KKKWWKKK KBKKKKOK BBBKKOOO KBKKKKOK KKKKKKKK KKKKKKKK",      # ~ baubles
+        "KKKKKKKK KKKKKKKK KKKKKKKK KKKKKKKK KOOKOOKK OWOOOWOK KOOKOOKK WWWWWWWW")]     # % biscuits, for him
+    c += two(shut)                                                                     # @ ' NO!
+    c += [grid("KKWWWWKK KWWOWWWK WWKKKKWW WOKKKKWW WWKKKKOW WWWKKWWW KWBBBBWK KKBKKBKK")]    # " a wreath
+    save('tiles_christmas', c)
+
+
 def swirl(x, y, turns, inward, phase=0.0):
     """Two arms, in three pens, winding in: pen 1-3 at x, y from the middle. Half a turn round it's
     the same again."""
@@ -549,6 +642,8 @@ def everybody():
     save('people_martel', people.martel())
     save('people_what', people.what())
     save('people_trip', people.trip())
+    save('people_skirmish', people.skirmish())
+    save('people_christmas', people.christmas())
     for name, both in people.THINGS.items():
         save('thing_' + name, [grid(t) for t in both])
     face, mouths = people.mother()
@@ -573,6 +668,8 @@ if __name__ == '__main__':
     martel()
     what()
     trip()
+    skirmish()
+    christmas()
     traps()
     everybody()
     portal()

@@ -17,13 +17,13 @@ QUIRK           | Quirk: 'I. Speak. Like. This.' | Κουίρκ: 'Μιλάω. Έ
 SPROCK          | Sprock: 'That hair's illogical.' | Σπροκ: 'Παράλογο μαλλί.'
 MOANS           | 'I'm a doctor, not a doorman!' | 'Γιατρός είμαι, όχι πορτιέρης!'
 JUMPER          | A red jumper. 'I'll go first.' | Κόκκινο πουλόβερ: 'Πάω εγώ.'
-CALL_Q1         | Are you eating properly up | Τρως καθόλου σωστά εκεί
-CALL_Q2         | there? In space? | πάνω; Στο διάστημα;
-CALL_GOOD       | It's all pills, mother. | Χάπια τρώω, μαμά.
-CALL_BAD        | Yes, mother. | Ναι, μαμά.
-CALL_YES1       | Pills! I'll send you a | Χάπια! Θα σου στείλω
-CALL_YES2       | moussaka. By transporter. | μουσακά. Με τηλεμεταφορά.
-CALL_NO1        | You say yes, but you say it | Λες ναι, αλλά το λες με
-CALL_NO2        | in that voice. What did you | εκείνη τη φωνή. Τι έφαγες
-CALL_NO3        | have on Monday? And with it? | τη Δευτέρα; Και τι άλλο;
-CALL_NO4        | And who cooked it? | Και ποιος το μαγείρεψε;
+CALL_Q1         | Is there a nice doctor on | Έχει κανέναν καλό γιατρό
+CALL_Q2         | that ship? | εκείνο το σκάφος;
+CALL_GOOD       | I'm married, mother. | Παντρεμένη είμαι, μαμά.
+CALL_BAD        | He's a doctor, not a- | Είναι γιατρός, όχι-
+CALL_YES1       | Nobody's perfect. | Κανείς δεν είναι τέλειος.
+CALL_YES2       | Neither is he. | Ούτε εκείνος.
+CALL_NO1        | Not a what, dear? | Όχι τι, παιδί μου;
+CALL_NO2        | Take your time. I'll hold. | Με την ησυχία σου. Περιμένω.
+CALL_NO3        | I've got my knitting. | Έχω και το πλεκτό μου.
+CALL_NO4        | It's a long row. | Είναι μεγάλη η σειρά.

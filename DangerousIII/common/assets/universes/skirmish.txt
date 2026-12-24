@@ -1,0 +1,29 @@
+; Star Skirmish: the Debt Star.
+;   ss_mortgage   ss_canteen
+;   ss_detention  ss_hangar
+;   ss_compactor                 and ss_trench, by small portal
+room ss_trench     SS_TRENCH
+room ss_hangar     SS_HANGAR     left=ss_detention  up=ss_canteen
+room ss_detention  SS_DETENTION  right=ss_hangar    up=ss_mortgage   down=ss_compactor
+room ss_compactor  SS_COMPACTOR  up=ss_detention
+room ss_mortgage   SS_MORTGAGE   right=ss_canteen   down=ss_detention
+room ss_canteen    SS_CANTEEN    left=ss_mortgage   down=ss_hangar
+start ss_hangar 5 21
+portal ss_trench 26 7 christmas
+doors ss_compactor 22 7 ss_trench 6 21
+breath 230
+stay 6
+rule miss
+rule farce
+palette grey
+music skirmish
+call bottom
+people norm:throws wader:talks yodel:talks duke:keen
+says cut SS_CUT
+says squash SS_SQUASH
+says drown SS_DROWN
+says suck SS_SUCK
+says card SS_CARD
+; 1-9 0 a i j l O what it says at the beginning; ( ) : ? a fighter; H Q S Y the Debt Star; , & a cell;
+; ^ ~ rubbish; | teeth; _ a stool; % ' " DEBT!; - @ what a trench is made of
+tiles 1234567890aijlO():?HQSY,&^~|_%'"-@

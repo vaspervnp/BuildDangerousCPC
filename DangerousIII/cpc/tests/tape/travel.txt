@@ -1,4 +1,4 @@
-; The mansion, the four others, and the mansion again, one after another off the tape.
+; The mansion, the six others, and the mansion again, one after another off the tape.
 poke people_on 0
 poke calls_on 0
 tape 8
@@ -42,6 +42,26 @@ same universe build/trip.uni
 run 30
 poke cur_room 1
 pokew pl_x #0704
+run 3
+expect portal_at 1
+poke patience 16                ; (squeezing through costs)
+run 1 up
+run 30
+run 1 fire
+same universe build/skirmish.uni
+run 30
+poke cur_room 0
+pokew pl_x #071a
+run 3
+expect portal_at 1
+poke patience 16                ; (squeezing through costs)
+run 1 up
+run 30
+run 1 fire
+same universe build/christmas.uni
+run 30
+poke cur_room 0
+pokew pl_x #071b
 run 3
 expect portal_at 1
 poke patience 16                ; (squeezing through costs)
