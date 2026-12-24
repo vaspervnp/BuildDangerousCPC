@@ -8,10 +8,10 @@ C    := ../common
 CONV := $(PY) $(C)/tools/convert.py
 GFX  := $(C)/assets/gfx
 
-UNIVERSES := mansion bc              # in the order of UNIVERSES in convert.py
+UNIVERSES := mansion bc martel       # in the order of UNIVERSES in convert.py
 UNIFILES  := $(UNIVERSES:%=$(B)/%.uni)
 # In the order they come on the tape, after the game
-TAPE_UNIS := 0 1 0
+TAPE_UNIS := 0 1 2 0
 
 BINS := $(B)/portal.bin $(B)/portal_small.bin $(B)/vignettes.bin $(B)/acts.bin $(B)/traps.bin $(B)/mother.bin $(B)/mother_mouths.bin $(B)/vortex.bin $(B)/tiles.bin $(B)/font.bin $(B)/tasha.bin $(B)/duck.bin $(B)/weird.bin $(B)/mouths.bin $(B)/eyes.bin
 ASMS := $(B)/strings.asm
@@ -34,7 +34,7 @@ $(B)/tasha.bin: $(GFX)/tasha.png $(C)/tools/convert.py | $(B)
 $(B)/duck.bin $(B)/acts.bin $(B)/vignettes.bin $(UNIVERSES:%=$(B)/people_%.bin): $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
 	$(CONV) sprites $< $@
 
-$(B)/traps.bin: $(GFX)/traps.png $(C)/tools/convert.py | $(B)
+$(B)/traps.bin $(UNIVERSES:%=$(B)/thing_%.bin): $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
 	$(CONV) sprites8 $< $@
 
 $(B)/weird.bin: W := 64
@@ -59,7 +59,7 @@ $(UNIVERSES:%=$(B)/text_%.asm): $(B)/text_%.asm: $(C)/assets/text/%.txt $(GFX)/f
 $(UNIVERSES:%=$(B)/tune_%.asm): $(B)/tune_%.asm: $(C)/assets/music.txt $(C)/tools/music.py | $(B)
 	$(PY) $(C)/tools/music.py $< $@ $*
 
-$(UNIFILES): $(B)/%.uni: $(B)/%.asm $(B)/text_%.asm $(B)/tune_%.asm $(B)/tiles_%.bin $(B)/people_%.bin src/layout.asm tools/packuni.py
+$(UNIFILES): $(B)/%.uni: $(B)/%.asm $(B)/text_%.asm $(B)/tune_%.asm $(B)/tiles_%.bin $(B)/people_%.bin $(B)/thing_%.bin src/layout.asm tools/packuni.py
 	$(PY) tools/packuni.py $* $(B)
 
 $(B)/rv.bin: $(wildcard src/*.asm) $(wildcard $(C)/rules/*.asm) $(BINS) $(ASMS)

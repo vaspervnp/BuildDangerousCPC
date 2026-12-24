@@ -19,11 +19,14 @@ P_HOW           equ 8               ; HOW_*
 P_OUT           equ 9               ; ... for this much longer, in 2 frames
 P_TIMER         equ 10              ; dw, until the next throw, or a word
 P_SKIP          equ 12              ; the column of a trap that's had them already, or #ff
-P_SIZE          equ 13
+P_ACT           equ 13              ; ACTS_*
+P_SIZE          equ 14
 
-KIND_LOCAL      equ 1               ; and the order of a universe's pictures
-KIND_THROWER    equ 2
-KIND_WALKER     equ 3
+KIND_LOCAL      equ 1               ; the order of a universe's pictures: 2 to 5 are the others
+
+ACTS_LOCAL      equ 0               ; what they do all day: go round after her (local.asm),
+ACTS_THROWS     equ 1               ; throw things at her,
+ACTS_TALKS      equ 2               ; or tell her about it
 
 HOW_WELL        equ 0
 HOW_BUSY        equ 1               ; a thing in the air to throw; or taping something up
@@ -48,14 +51,13 @@ BUMP_REST       equ 300             ; before having another word
 BUMP_FRAMES     equ 60              ; how long she has to listen
 HIT_STUN        equ 28
 
-THING_GFX       equ 32              ; what's thrown: two pictures, after the traps and particles
 THING_SPEED     equ 3               ; frames a cell
 
 SCORE_VICTIM    equ #0200
 SCORE_RETURN    equ #0200
 
-; By kind: frames a step.
-people_pace:    db 0, 10, 14, 12
+; By ACTS_*: frames a step.
+people_pace:    db 10, 14, 12
 
 ; The test harness pokes this to 0 for scripts written without them.
 people_on:      db 1
@@ -113,6 +115,11 @@ people_init:
         jr .next
 .one:   ld a,(hl)                   ; kind, min, max, row
         ld (ix+P_KIND),a
+        push hl
+        call kind_entry
+        ld a,(hl)
+        pop hl
+        ld (ix+P_ACT),a
         inc hl
         ld a,(hl)
         ld (ix+P_MIN),a
@@ -131,6 +138,36 @@ people_init:
         add ix,de
 .next:  djnz .one
         jp local_init
+
+; In: A = kind, 2 to 5. Out: HL = its entry in the universe's header: db ACTS_*, STR_*. Trashes AF,DE.
+kind_entry:
+        sub KIND_LOCAL+1
+        add a,a
+        ld e,a
+        ld d,0
+        ld hl,UNI_ADDR+UH_KINDS
+        add hl,de
+        ret
+
+; Out: Z, and A = STR_*, if IX's kind hasn't spoken in this universe yet. Trashes B,DE,HL.
+kind_speaks:
+        ld b,(ix+P_KIND)
+        ld a,1
+.bit:   rlca
+        djnz .bit
+        ld hl,told_kinds
+        ld b,a
+        and (hl)
+        ret nz
+        ld a,b
+        or (hl)
+        ld (hl),a
+        ld a,(ix+P_KIND)
+        call kind_entry
+        inc hl
+        ld a,(hl)
+        cp a
+        ret
 
 ; At the end of the floor that's further from her, walking her way. In: IX. Trashes AF.
 person_enter:
@@ -283,20 +320,22 @@ person_update:
         ld (ix+P_HOW),HOW_WELL
         cp HOW_BUSY
         jr nz,person_redraw
-        ld a,(ix+P_KIND)
-        cp KIND_THROWER
+        ld a,(ix+P_ACT)
+        cp ACTS_THROWS
         jp z,thing_throw
+        or a                        ; ACTS_LOCAL
+        jp z,local_done
         jr person_redraw
 
 .well:  call person_walk
-        ld a,(ix+P_KIND)
-        cp KIND_LOCAL
+        ld a,(ix+P_ACT)
+        or a                        ; ACTS_LOCAL
         jp z,local_look
         ld c,TRAP_LIVE
         call person_trap            ; oh dear
         jp c,person_caught
-        ld a,(ix+P_KIND)
-        cp KIND_THROWER
+        ld a,(ix+P_ACT)
+        cp ACTS_THROWS
         jp z,person_throws
         jp person_talks
 
@@ -313,7 +352,7 @@ person_redraw:
 person_walk:
         dec (ix+P_STEP)
         ret nz
-        ld e,(ix+P_KIND)
+        ld e,(ix+P_ACT)
         ld d,0
         ld hl,people_pace
         add hl,de
@@ -424,17 +463,13 @@ person_throws:
         ld (ix+P_HOW),HOW_BUSY      ; up it goes: that's the warning
         ld (ix+P_OUT),THROW_WINDUP/2
         call person_redraw
-        ld a,(told)
-        bit TOLD_THROWER,a
+        call kind_speaks
         ret nz
-        set TOLD_THROWER,a
-        ld (told),a
-        ld a,(UNI_ADDR+UH_THROWER)
         jp caption_show
 
 person_busy:                        ; (the Thanos, taping: a thrower just holds it up)
-        ld a,(ix+P_KIND)
-        cp KIND_LOCAL
+        ld a,(ix+P_ACT)
+        or a                        ; ACTS_LOCAL
         jp z,local_busy
         ret
 
@@ -528,8 +563,7 @@ thing_enter:
         or a
         jp z,her_hit
 .draw:  ld a,(th_spin)
-        add a,THING_GFX
-        jp draw_small
+        jp draw_thing
 .gone:  xor a
         ld (th_on),a
         ret
@@ -619,7 +653,10 @@ person_talks:
         ld (pl_wait),a
         ld hl,sfx_talk
         call sfx_play_b
-        ld a,(UNI_ADDR+UH_WALKER)
+        ld a,(ix+P_KIND)            ; every time
+        call kind_entry
+        inc hl
+        ld a,(hl)
         jp caption_show
 
 ; ---------------------------------------------------------------- what she can do about them

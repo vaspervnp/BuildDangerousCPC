@@ -77,7 +77,7 @@ def main(argv):
         sys.exit(f"{src}: no tune called {name}")
     size = 0
     for t in tunes:
-        assert len(t['bass']) == len(t['chords']) in (6, 8), t['name']
+        assert len(t['bass']) == len(t['chords']) in (6, 8, 9) and 'x' not in (t['bass'] + t['chords'])[8::9], t['name']
         pitches = [p for p, _ in t['notes'] if p is not None]
         base = min(pitches) - 1
         if max(pitches) - base > 30:

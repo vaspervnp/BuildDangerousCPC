@@ -25,21 +25,57 @@ portal_turn:
         ld a,(pl_state)
         or a                        ; (busy: she'd be drawn twice, or there's a box over it)
         ret nz
-        ld hl,UNI_ADDR+UH_PORTAL
-        ld a,(cur_room)
-        cp (hl)
-        ret nz
-        ld de,portal_wait
-        ld a,(de)
-        inc a
-        ld (de),a
+        ld hl,portal_wait
+        inc (hl)
+        ld a,(hl)
         cp PORTAL_FRAMES
         ret nz
-        xor a
-        ld (de),a
+        ld (hl),0
+        ld a,(cur_room)
+        ld hl,UNI_ADDR+UH_PORTAL
+        cp (hl)
+        jr nz,.doors
+        inc hl
+        push hl
         ld hl,portal_gfx
         ld b,PORTAL_W*PORTAL_H*16
-.byte:  ld a,(hl)                   ; a pen's low bit is in the high nibble, its high bit in the low
+        call pens_round
+        pop hl
+        ld e,(hl)
+        inc hl
+        ld a,(hl)
+        sub PORTAL_H-2
+        ld d,a
+        ld bc,PORTAL_H*256+PORTAL_W
+        call cells_draw
+        call people_draw            ; anybody may be in front of it
+.doors: ld hl,UNI_ADDR+UH_DOORS     ; and the small ones
+        ld a,(cur_room)
+        cp (hl)
+        jr z,.door
+        inc hl
+        inc hl
+        inc hl
+        cp (hl)
+        ret nz
+.door:  inc hl
+        push hl
+        ld hl,tiles_gfx+DOOR_TILES*16
+        ld b,DOOR_W*DOOR_H*16
+        call pens_round
+        pop hl
+        ld e,(hl)
+        inc hl
+        ld a,(hl)
+        sub DOOR_H-2
+        ld d,a
+        ld bc,DOOR_H*256+DOOR_W
+        call cells_draw
+        jp people_draw
+
+; In: HL = pictures, B = bytes: pen 1 to 2, 2 to 3, 3 to 1. Trashes AF,BC,D,HL.
+pens_round:
+        ld a,(hl)                   ; a pen's low bit is in the high nibble, its high bit in the low
         ld c,a                      ; new low = old high, new high = old low xor old high
         rrca
         rrca
@@ -51,27 +87,24 @@ portal_turn:
         xor d
         ld (hl),a
         inc hl
-        djnz .byte
-        ld hl,UNI_ADDR+UH_PORTAL+1
-        ld e,(hl)
-        inc hl
-        ld a,(hl)
-        sub PORTAL_H-2
-        ld d,a
-        ld c,PORTAL_H
-.row:   ld b,PORTAL_W
+        djnz pens_round
+        ret
+
+; In: D = row, E = col, B = rows, C = columns, of the room to draw again. Trashes everything.
+cells_draw:
+        push bc
+        push de
+        ld b,c
 .cell:  push bc
         call draw_cell
         pop bc
         inc e
         djnz .cell
-        ld a,e
-        sub PORTAL_W
-        ld e,a
+        pop de
+        pop bc
         inc d
-        dec c
-        jr nz,.row
-        jp people_draw              ; anybody may be in front of it
+        djnz cells_draw
+        ret
 
 portal_big:     incbin "build/portal.bin"
 portal_small:   incbin "build/portal_small.bin"

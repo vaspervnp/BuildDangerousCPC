@@ -1,4 +1,4 @@
-; The mansion, BC and the mansion again, one after another off the tape.
+; The mansion, BC, Martel and the mansion again, one after another off the tape.
 poke people_on 0
 poke calls_on 0
 tape 8
@@ -12,8 +12,16 @@ run 30
 run 1 fire
 same universe build/bc.uni
 run 30
-poke cur_room 0
+poke cur_room 1
 pokew pl_x #071a
+run 3
+run 1 up
+run 30
+run 1 fire
+same universe build/martel.uni
+run 30
+poke cur_room 0
+pokew pl_x #0719
 run 3
 run 1 up
 run 30

@@ -19,6 +19,12 @@ TILE_ESC_DN_R   equ 47
 TILE_ESC_DN_L   equ 48
 TILE_BELT_R     equ 70          ; a baggage belt: floor that carries her along
 TILE_BELT_L     equ 71
+TILE_POLE_L     equ 19          ; goes down only
+TILE_POLE_R     equ 20
+TILE_WET        equ 21          ; wet paint: a floor she slides on
+DOOR_TILES      equ 22          ; a small portal, 2 across and 3 down
+DOOR_W          equ 2
+DOOR_H          equ 3
 TILE_CURTAIN    equ 74
 UNI_TILES       equ 80          ; from here up, the universe's own (its file's `tiles` line); never solid
 PORTAL_TILES    equ 116         ; and the last twelve are the way out of it, 3 across and 4 down
@@ -56,7 +62,9 @@ tile_flags:
         db 0                    ; EXIT_B
         db 0                    ; HAT_HALF
         db 0                    ; MISS
-        ds 9,0                  ; DIAL_0..8
+        ds 2,TILEF_CLIMB+TILEF_ESC_DOWN ; the pole
+        db TILEF_SOLID+TILEF_ICE ; wet paint
+        ds 6,0                  ; a small portal
         ds 4,0                  ; STAR, MOON, RIBBON, RIBBON_CUT
         ds 11,0                 ; decor and decoys
         db TILEF_STAIR_R        ; STAIR_R

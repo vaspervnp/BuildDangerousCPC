@@ -364,8 +364,8 @@ The third game's figures are estimates; the slack is there because they'll be wr
 
 As now: text files under `assets/`, turned into assembler by Python tools, and checked as they're converted.
 
-- **Rooms:** the same drawings, 32 wide. New lines: `portal <n> <x> <row>`, `decoy <x> <row>`, `card <x> <row>`, and `local`, for the floor its Thanos walks.
-- **Universes:** the building files, plus `threshold <n>`, `local <name>`, and flags for the special rules.
+- **Rooms:** the same drawings, 32 wide. New lines: `trap decoy` and `trap card`, `local` for the floor its Thanos walks, and one for each person.
+- **Universes:** the building files, plus `portal`, `doors` (the small ones), `people`, `breath`, `stay`, and `rule` for what's special.
 - **Text:** `strings.txt`, English and Greek side by side, one page shared and one per universe. 32 characters at most; the converter refuses more.
 - **Art:** Tasha's 38 vignette frames are new. Her hair is the same in all of them, so it's stamped on by the tool.
 
@@ -396,7 +396,7 @@ Each ends with something that can be played, or at least seen, in Caprice32 as a
 2. **The portal.** Universes loaded separately, from disk and from tape, with the firmware gone. **Done**, with two rooms of BC to go to.
 3. **Reverse.** Tape off, live traps, the danger counter, the threshold, going through short. All twelve vignettes with Tasha. **Done.**
 4. **The mansion**, playable from end to end: the local Thanos, the Look, the handbag, victims, the phone, the breath. **Done, and to be played.** **The decision point:** is it fun? Tune here, before there's content to redo.
-5. **BC**, then **Martel**: the first two complete universes, with their music and their own rules.
+5. **BC**, then **Martel**: the first two complete universes, with their music and their own rules. **Done**, without Bambis.
 6. **Doctor What** and **Star Trip.**
 7. **Star Skirmish** and **Christmas.**
 8. **The finale:** the mansion mirrored, the line-up, all the endings.

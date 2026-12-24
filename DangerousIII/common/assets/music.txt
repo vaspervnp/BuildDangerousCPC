@@ -3,7 +3,8 @@
 ;   tune <name>
 ;   tempo <frames per sixteenth> [faster]      "faster": a little quicker every time round
 ;   bass x...x...     a bar of eighths: where the bass plays (root and fifth in turn),
-;   chords ..x...x.   and where the chords do. Eight of them: 4/4; six: 3/4
+;   chords ..x...x.   and where the chords do. Eight of them: 4/4; six: 3/4; nine: 9/8 (and nothing
+;                     on the ninth)
 ;   <chord> | notes   a bar. Notes: C4.4 is middle C, four sixteenths long (1 2 3 4 6 8 12 16);
 ;                     r.4 a rest; -.4 carries the last note on. # and b as usual.
 
@@ -47,3 +48,18 @@ Ab  | Gb5.4 Gb5.3 F5.1 Gb5.4 C6.4
 Db  | Eb6.4 Db6.4 r.4 Db6.4
 Ebm | Eb5.8 Bb5.4 Ab5.4
 Db  | Db5.8 r.4 Db6.2 C6.2
+
+; Martel: the Ride of the Valkyries, from Die Walkuere. Wagner, 1856. The first four bars are his famous
+; ones, written down from memory; the four after them are ours, taking it up to an E and round again.
+tune martel
+tempo 5
+bass x..x..x..
+chords ..x..x...
+Bm  | B4.3 F#4.1 B4.2 D5.6 B4.6
+Bm  | D5.3 B4.1 D5.2 F#5.6 D5.6
+D   | F#5.3 D5.1 F#5.2 A5.6 A4.6
+D   | D5.3 A4.1 D5.2 F#5.12
+D   | F#5.3 D5.1 F#5.2 A5.6 F#5.6
+A   | A5.3 E5.1 A5.2 C#6.6 A5.6
+A   | C#6.3 A5.1 C#6.2 E6.6 C#6.6
+F#  | A#5.3 F#5.1 A#5.2 C#6.6 r.6

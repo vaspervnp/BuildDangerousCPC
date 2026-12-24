@@ -275,8 +275,16 @@ def tiles():
         13: "KKKKKKKK KKKOOKKK KKKOOKKK KKOKKOKK KKOKKOKK KOOOOOOK KOOKKOOK OOOOOOOO",  # HUD: danger
         49: "OOWWOOWW OOWWOOWW OOWWOOWW OOWWOOWW OOWWOOWW OOWWOOWW OOWWOOWW OOWWOOWW",
     }
+    new.update({
+        19: "KKKKKKWW KKKKKKWO KKKKKKWO KKKKKKWO KKKKKKWO KKKKKKWO KKKKKKWO KKKKKKWW",  # a pole
+        20: "WWKKKKKK BWKKKKKK BWKKKKKK BWKKKKKK BWKKKKKK BWKKKKKK BWKKKKKK WWKKKKKK",
+        21: "WWWWWWWW OWWBWWOW OOWBBWOO OOOBBBOO BBBBBBBB BBBBBBBB KBBKKBBK KBKKKKKK"})  # wet paint
     for i, t in new.items():
         c[i] = grid(t)
+    # a small portal, 16x24
+    door = [''.join('K' if ell(x, y, 8, 13, 8, 11) > 1 or ell(x, y, 8, 13, 1.4, 2) < 1
+                    else 'OBW'[swirl((x + .5 - 8) * 1.37, y + .5 - 13, -1, 3.2)] for x in range(16)) for y in range(24)]
+    c[22:28] = [[r[x:x + 8] for r in door[y:y + 8]] for y in (0, 8, 16) for x in (0, 8)]
     c += [grid("OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO")]    # 74 ! curtain
     save('tiles', c)
 
@@ -351,7 +359,57 @@ def bc():
         "WWWWWWWW WKKKKKKW WKOKKBKW WKKOOKKW WWWWWWWW KKKWWKKK KKWWWWKK KWWWWWWK",      # & its screen
         "WWWWWWWW KKKKKKKK KOOKBBKK KOOKBBKK KOOKBBKK KOOKBBKK KOOKKBKK KKOKKKKK",      # @ towels, his and hers
         "KKKKKKKK KKWWKWWK KWKKWKKW KWKKKKKW KKWKKKWK KKKWKWKK KKKKWKKK KKKKKKKK")]     # , a heart. Robbin' drew it
+    fire = grid("""OOOOOOOOOOOOOOOO WWWWWWWWWWWWWWWW KBBBBBBBBBBBBBBK KBBKKKKOKKKKKBBK KBBKKKOOKOKKKBBK KBBKKOWOOOOKKBBK
+                   KBBKOOWWOWOOKBBK KBBBWWWWWWWWBBBK""")
+    bowl = grid("""KKKKBKKKKBKKKKKK KKKKKBKKKKBKKKKK KKKKBKKKKBKKKKKK OOOOOOOOOOOOOOOO KWWWWWWWWWWWWWWK KKWBBWWBBWWBBWKK
+                   KKKWWWWWWWWWWKKK KKKKKWWWWWWKKKKK""")
+    c += [[r[:8] for r in fire], [r[8:] for r in fire], [r[:8] for r in bowl], [r[8:] for r in bowl]]    # ) " | :
+    c += [grid(t) for t in (
+        "KWWWWWWK KWOOOOWK KOOWWOOK KOWOOWOK KOOWWOOK KWOOOOWK KWWWWWWK KWWWWWWK",      # ' tinned soup
+        "KKKWKKKK KKWBKKKK KKWBKWKK KWWBWBWK KWBBWBBW WWBWBBBW WBBWBBBW WBWBBBBW",      # ? ice, or it's meant to be
+        "KBBBKBBB BKKKBKKK BKKKBKKK KBBBKBBB BKKKBKKK BKKKBKKK KBBBKBBB BKKKBKKK")]     # - padded
     save('tiles_bc', c)
+
+
+def martel():
+    """Earth 42."""
+    machine = grid("""WWWWWWWWWWWWWWWW WOKOKWWWWWWBBBBW WWWWWWWWWWWWWWWW WWWWWBBBBBBWWWWW WWWWBKKKKKKBWWWW WWWBKKOOOOKKBWWW
+                      WWWBKOWWOOOKBWWW WWWBKOWOOBBKBWWW WWWBKOOOBBBKBWWW WWWBKKOBBBKKBWWW WWWWBKKKKKKBWWWW WWWWWBBBBBBWWWWW
+                      WWWWWWWWWWWWWWWW WWWWWWWWWWWWWWWW WBBBBBBBBBBBBBBW WWWWWWWWWWWWWWWW""")
+    vault = grid("""WWWWWWWWWWWWWWWW WBBBBBBBBBBBBBBW WBWWWWWWWWWWWWBW WBWWBBBOOBBBWWBW WBWBBBBOOBBBBWBW WBWBBOBOOBOBBWBW
+                    WBWBBBOWWOBBBWBW WBWOOOWKKWOOOWBW WBWOOOWKKWOOOWBW WBWBBBOWWOBBBWBW WBWBBOBOOBOBBWBW WBWBBBBOOBBBBWBW
+                    WBWWBBBOOBBBWWBW WBWWWWWWWWWWWWBW WBBBBBBBBBBBBBBW WWWWWWWWWWWWWWWW""")
+    screen = grid("""WWWWWWWWWWWWWWWWWWWWWWWW WKKKKKKKKKKKKKKKKKKKKKKW WKBBBKBKBKBBBKKKKKKKKKKW WKKBKKBKBKBKKKKKKKKKKKKW
+                     WKKBKKBBBKBBKKKKKKKKKKKW WKKBKKBKBKBKKKKKKKKKKKKW WKKBKKBKBKBBBKKKKKKKKKKW WKKKKKKKKKKKKKKKKKKKKKKW
+                     WKKKKKKKKOOOKOKKOKOOKKKW WKKKKKKKKOKKKOOKOKOKOKKW WKKKKKKKKOOKKOKOOKOKOKKW WKKKKKKKKOKKKOKKOKOKOKKW
+                     WKKKKKKKKOOOKOKKOKOOKOOW WKKKKKKKKKKKKKKKKKKKKOOW WWWWWWWWWWWWWWWWWWWWWWWW KKKKKKKKKKKKKKKKKKKKKKKK""")
+    sign = grid("""WWWWWWWWWWWWWWWW WBBBBBBBBBBBBBBW WBWBBWBBBWWWBBBW WBWBBWBBWBBBWBBW WBWWWWBBBBWWBBBW WBBBBWBBBWBBBBBW
+                   WBBBBWBBWWWWWBBW WWWWWWWWWWWWWWWW""")
+    two = lambda g: [[r[x:x + 8] for r in g[y:y + 8]] for y in range(0, len(g), 8) for x in range(0, len(g[0]), 8)]
+    c = [grid(t) for t in (
+        "BBBBBBBB BWWBBWWB BWWBBWWB BBBBBBBB BBBBBBBB BWWBBWWB BWWBBWWB BBBBBBBB",       # H Starch Tower
+        "BBBBBBBB BOOBBWWB BOOBBWWB BBBBBBBB BBBBBBBB BWWBBOOB BWWBBOOB BBBBBBBB",       # a ... working late
+        "KKKKKKKK KKKKKWWW KKKWWWWW KKWWWWWW KWWWWWWW WWWWWWWW KWWBBWWW KKKKKKKK",       # ( a cloud
+        "KKKKKKKK WWKKKKKK WWWWKKKK WWWWWWKK WWWWWWWK WWWWWWWW WWBBWWWK KKKKKKKK")]      # )
+    c += two(machine)                                                                        # 1234 a washing machine
+    c += [grid(t) for t in (
+        "BBBBBBBB KWKKKKWK WWWWWWWW WKWOOWKW KKWOOWKK KKWWWWKK KKWWWWKK KKKKKKKK",       # 5 on the line: a shirt
+        "BBBBBBBB KOKKKKOK KOOOOOOK KOOOOOOK KOOKKOOK KOOKKOOK KOOKKOOK KKKKKKKK",       # 6 pants, worn outside
+        "BBBBBBBB KWKKWKKK KWKKWKKK KWWKWWKK KKWWKWWK KKKKKKKK KKKKKKKK KKKKKKKK",       # 7 socks
+        "WWWWWWWW WOOOOOOW WOWWWWOW WOWOOOOW WOWWWWOW WOOOOWOW WOWWWWOW WWWWWWWW",       # 8 starch
+        "KWWWWWWK KKWOOWKK KKOOOOKK KKOWWOKK KKOOOOKK KKKOOKKK KKKOKKKK KKKKKKKK",       # 0 what keeps the board up
+        "OWBKOWBK OWBKOWBK OWBKOWBK OWBKOWBK OWBKOWBK OWBKOWBK OWBKOWBK OWBKOWBK",       # Q the rainbow, in our colours
+        "KKKKKKKK KWWWWWWK WKKKKKKW WOOOOOOW WWOOWWWW WWWOWWWW KWWWWWWK KWWWWWWK",       # % a pot of it
+        "WWWWWWWW WOOKKOOW WOKOOKOW WOOKOOOW WWWWWWWW KKKWWKKK KKKWWKKK KKWWWWKK")]      # & wet
+    c += two(sign)                                                                           # @ ~ Earth 42
+    c += two(vault)                                                                          # Y _ i j the vault
+    c += [grid(t) for t in (
+        "WWWWWWWW WBBWWBBW WBOWWBOW WBBWWBBW WWWWWWWW WBBWWBBW WBOWWBOW WWWWWWWW",       # | deposit boxes
+        "KKKKKKKK KKKKKKKK KKKOOOKK KKOWOOOK KKKKKKKK OOOKKOOO WOOOOWOO KKKKKKKK",       # , gold
+        "KKOOOKKK KOOOOOKK KOOOOOKK KOOOOOKK KOOOOOKK WWWWWWWK WOOOOOWK KWKKKWKK")]      # l a seat
+    c += two(screen)                                                                         # ^ ? : ' " - the end
+    c += [grid("KKWWWKKK KWWWWWKK KWKWKWKK KWWWWWKK KKWWWKKK WWWWWWWK WKWWWKWK WWWWWWWW")]    # O somebody, in marble
+    save('tiles_martel', c)
 
 
 # ------------------------------------------------------------------ portals
@@ -398,13 +456,12 @@ def vortex():
     save('vortex', [rows])
 
 
-PROGRAMME = ("........ .OOOOOO. OWWWWWWO WWBBBBWW WWBBBBWW OWWWWWWO .OOOOOO. ........",
-             "...OO... ..WWWO.. ..WBWO.. ..WBWO.. ..WBWO.. ..WBWO.. ..WWWO.. ...OO...")
-
-
 def everybody():
     save('people_mansion', people.mansion())
     save('people_bc', people.bc())
+    save('people_martel', people.martel())
+    for name, both in people.THINGS.items():
+        save('thing_' + name, [grid(t) for t in both])
     face, mouths = people.mother()
     save('mother', [face])
     save('mother_mouths', mouths)
@@ -412,7 +469,7 @@ def everybody():
 
 def traps():
     """Each trap taped and live; and what flies about when one goes off, the last game's."""
-    save('traps', disasters.traps() + sheet('hazards', 8)[34:42] + [grid(t) for t in PROGRAMME])
+    save('traps', disasters.traps() + sheet('hazards', 8)[34:42])
 
 
 def font():
@@ -424,6 +481,7 @@ if __name__ == '__main__':
     tiles()
     mansion()
     bc()
+    martel()
     traps()
     everybody()
     portal()

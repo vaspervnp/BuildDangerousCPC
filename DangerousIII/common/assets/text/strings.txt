@@ -17,7 +17,7 @@ OPEN            | Dangerous enough! It's open. | Αρκετά επικίνδυν
 SHORT           | 0 short. UP: squeeze through it. | 0 λείπουν. ΠΑΝΩ: στριμώξου.
 TIGHT           | A tight fit. Mind the curlers. | Στενά. Πρόσεχε τα μπικουτί.
 SWEEP           | Not a safe thing left. Lovely. | Τίποτα ασφαλές πια. Τέλεια.
-NO_CURLERS      | No curlers left. I can't go out. | Τέλος τα μπικουτί. Πού να βγω;
+NO_CURLERS      | No curlers. I can't go out. | Τέλος τα μπικουτί. Τι ντροπή!
 ; What she thinks of each trap
 BITE            | The ferret. It gets everywhere. | Το κουνάβι. Είναι παντού.
 ZAP             | Shocking. The hair held. | Σοκ. Το μαλλί κρατάει.
@@ -52,3 +52,9 @@ LIVE            | Live traps | Παγίδες
 LEFT            | Breath left | Ανάσα
 BONUS           | Bonus | Μπόνους
 GO              | SPACE: into the vortex | SPACE: μέσα στη δίνη
+; What only some universes have
+DOOR            | A small portal. UP. To where? | Μια μικρή πύλη. ΠΑΝΩ. Για πού;
+DECOY           | It's a chair. He taped a chair. | Μια καρέκλα. Έδεσε μια καρέκλα.
+DARK            | Power cut. Follow the orange. | Διακοπή. Ακολούθα το πορτοκαλί.
+GLOVE           | An oven glove. Six magnets. Oh. | Γάντι φούρνου. Έξι μαγνητάκια.
+SNAP            | Snap. Half of it's safe. Again. | Σναπ. Τα μισά ασφαλή. Πάλι.

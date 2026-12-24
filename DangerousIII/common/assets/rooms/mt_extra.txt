@@ -1,0 +1,31 @@
+; A room that comes after the end. There's always one more. Nobody knows when to leave.
+################################
+#                   L          #
+# ^?:                          #
+# '"-                          #
+#                              #
+#                              #
+#  llll           lll          #
+#=============/================#
+#   L        /                 #
+#           /    ^?:           #
+#          /     '"-           #
+#         /                    #
+#        /                     #
+#  ll   /       lllll      p   #
+#===============\==============#
+#                \         L   #
+#   ^?:           \            #
+#   '"-            \           #
+#                   \          #
+#                    \         #
+#  lllll  lll         \   p    #
+#==============================#
+trap ice 24 11
+trap card 11 6
+trap decoy 24 20
+local 2 28 20
+local 16 28 13
+local 15 21 6
+bulk 16 26 13
+ironing 2 14 20

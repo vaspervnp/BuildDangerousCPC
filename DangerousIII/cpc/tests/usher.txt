@@ -11,8 +11,8 @@ goto 0 5 7 left
 goto 2 13 21 up
 goto 2 25 21 right 900
 goto 2 24 21 left 900
-expect people+13 2
-until people+21 1 - 900         ; up it goes
+expect people+14 2
+until people+22 1 - 900         ; up it goes
 until th_on 1 - 60
 shot thrown
 poke th_row 22                  ; low
@@ -34,7 +34,7 @@ poke score+1 0
 until th_x 20 - 100
 run 1 fire                      ; the bag, when it is close
 until th_hers 1 - 14
-until people+21 3 - 100         ; return to sender
+until people+22 3 - 100         ; return to sender
 expect score+1 2
 expect patience 15
 shot returned

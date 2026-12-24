@@ -5,11 +5,16 @@
 ; knows: he sets it off, and then he tapes it up. When she isn't in the room he does the same with one,
 ; just as he leaves.
 ; The Look stops him, and so does a handbag: whatever he was in the middle of is off.
+;
+; In Martel (RULE_SNAP) he has an oven glove. A little after he's come into a room with two live traps
+; or more in it, he raises it; three seconds later half of them are safe.
 
 LT_WARN         equ 90              ; frames of boots before he comes in
 LT_BOOT         equ 15              ; frames a boot
 FIX_TIME        equ 45              ; in 2 frames, for the whole job
 FIX_TAPE        equ 15              ; ... and the tape goes on with this much left
+SNAP_FIRST      equ 90              ; frames in the room before the glove goes up
+SNAP_TIME       equ 75              ; in 2 frames, that it's up
 
 ; When she arrives in the universe: he's in the last room.
 local_start:
@@ -96,11 +101,21 @@ local_appear:
         ld (ix+P_HOW),HOW_WELL
         call person_enter
         ld (ix+P_KIND),KIND_LOCAL
-        ld a,(told)
-        bit TOLD_LOCAL,a
+        ld (ix+P_ACT),ACTS_LOCAL
+        xor a
+        ld (lt_glove),a
+        ld a,(UNI_ADDR+UH_RULES)
+        and RULE_SNAP
+        jr z,.meet
+        ld a,SNAP_FIRST
+        ld (lt_snap),a
+        jr .glove
+.meet:  xor a
+        ld (lt_snap),a
+.glove: ld hl,told_kinds
+        bit KIND_LOCAL,(hl)
         ret nz
-        set TOLD_LOCAL,a
-        ld (told),a
+        set KIND_LOCAL,(hl)
         ld a,(UNI_ADDR+UH_LOCAL)
         jp caption_show
 
@@ -205,6 +220,26 @@ local_move:
 
 ; In the room, on his feet: is there anything live at hand? In: IX.
 local_look:
+        ld hl,lt_snap
+        ld a,(hl)
+        or a
+        jr z,.trap
+        dec (hl)
+        jr nz,.trap
+        call live_here              ; is it worth it?
+        cp 2
+        jr c,.trap
+        ld a,1
+        ld (lt_glove),a
+        ld (ix+P_HOW),HOW_BUSY
+        ld (ix+P_OUT),SNAP_TIME
+        ld hl,sfx_glove
+        call sfx_play
+        call person_redraw
+        ld a,STR_GLOVE
+        jp caption_show
+.trap:  xor a
+        ld (lt_glove),a
         ld (ix+P_SKIP),#ff
         ld c,TRAP_LIVE
         call person_trap
@@ -218,7 +253,74 @@ local_look:
         ld (ix+P_OUT),FIX_TIME
         jp person_redraw
 
+; What he was busy with is over: person_update.
+local_done:
+        ld a,(lt_glove)
+        or a
+        jp z,person_redraw
+        xor a
+        ld (lt_glove),a
+        push ix
+        call person_redraw
+        ld hl,sfx_snap
+        call sfx_play
+        call live_here              ; half of them, and half a one's a whole one
+        inc a
+        srl a
+        ld b,a
+        ld hl,(room_traps)
+        inc hl
+.look:  push bc
+.next:  inc hl
+        inc hl
+        inc hl
+        ld a,(hl)
+        inc hl
+        cp TRAP_LIVE
+        jr nz,.next                 ; (there are that many: it was counted)
+        push hl
+        ld bc,-TRAP_SIZE
+        add hl,bc
+        push hl
+        call trap_tape
+        pop hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        call draw_cell
+        pop hl
+        pop bc
+        djnz .look
+        call people_draw
+        pop ix
+        ld a,STR_SNAP
+        jp caption_show
+
+; Out: A = how many live traps there are in this room. Trashes BC,DE,HL.
+live_here:
+        ld hl,(room_traps)
+        ld b,(hl)
+        inc hl
+        inc hl
+        inc hl
+        inc hl
+        ld de,TRAP_SIZE
+        ld c,0
+        inc b
+        jr .next
+.look:  ld a,(hl)
+        cp TRAP_LIVE
+        jr nz,.no
+        inc c
+.no:    add hl,de
+.next:  djnz .look
+        ld a,c
+        ret
+
 local_busy:
+        ld a,(lt_glove)
+        or a
+        ret nz
         ld a,(ix+P_OUT)
         cp FIX_TAPE
         ret nz

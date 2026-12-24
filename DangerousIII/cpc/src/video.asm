@@ -35,6 +35,8 @@ video_init:
 ; Pen order must match PENS in common/tools/convert.py
 ink_table:
         db INK_BLACK, INK_ORANGE, INK_SKYBLUE, INK_BRWHITE
+dark_table:                     ; what the Bath Signal lights up, and a hint of the rest
+        db INK_BLACK, INK_ORANGE, INK_BLACK, #44
 black_table:
         db INK_BLACK, INK_BLACK, INK_BLACK, INK_BLACK
 
@@ -44,6 +46,10 @@ set_walls:
         ; fall through
 
 palette_normal:
+        ld a,(dark)             ; the power's off (rules/extras.asm)
+        or a
+        ld hl,dark_table
+        jr nz,palette_set
         ld hl,ink_table
         jr palette_set
 palette_black:
@@ -287,6 +293,16 @@ draw_sprite16:
         pop de
         dec d
         ret
+
+; What this universe throws. In: A = 0 or 1: which way up; D = row, E = col. Preserves DE; trashes
+; AF,BC,HL.
+draw_thing:
+        ld hl,(UNI_ADDR+UH_THING)
+        or a
+        jp z,draw_sprite8
+        ld bc,24
+        add hl,bc
+        jp draw_sprite8
 
 ; A trap (type * 2, + 1 if it's live) or a particle. In: A = which, D = row, E = col. Preserves DE;
 ; trashes AF,BC,HL.

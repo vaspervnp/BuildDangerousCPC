@@ -1,4 +1,4 @@
-; To BC and back, with everything going wrong that can on a disk.
+; To BC, Martel and back, with everything going wrong that can on a disk.
 poke people_on 0
 poke calls_on 0
 run 5
@@ -15,16 +15,29 @@ run 1 up
 run 30
 run 1 fire
 same universe build/bc.uni
-expect cur_room 1
-expect pl_x 3
+expect cur_room 2
+expect pl_x 16
 expect pl_y 21
-expect breath_left 130
+expect breath_left 230
 expect portal_at 0
 run 30
 psgon 10                        ; a new tune
 shot bc_cave
-poke cur_room 0
+poke cur_room 1
 pokew pl_x #071b                ; the other cell of it
+run 3
+expect portal_at 1
+run 1 up
+run 30
+run 1 fire
+same universe build/martel.uni
+expect cur_room 1
+expect pl_x 4
+expect breath_left 44            ; (300)
+run 20
+shot martel
+poke cur_room 0
+pokew pl_x #0719
 run 3
 expect portal_at 1
 run 1 up
@@ -38,6 +51,7 @@ shot back
 poke cur_room 3                 ; and with no disk in: it says so, and waits for SPACE
 pokew pl_x #071a
 run 3
+poke patience 16                ; (she squeezed through four times: it costs)
 disk out 6
 run 1 up
 run 30

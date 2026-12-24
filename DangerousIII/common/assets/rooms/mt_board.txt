@@ -1,0 +1,28 @@
+; Between the tower and the bridge: the flying ironing board, both of them. Mind the gaps.
+                                
+            ()                  
+   ()                      ()   
+                   ()           
+                                
+                                
+                                
+=====  <<<<<<<  <<<<<<<<\=======
+        0    0  0     0  \      
+  ()                      \     
+            ()             \    
+                  ()        \   
+                             \  
+                              \ 
+=======/>>>>>>>>  >>>>>>>>======
+      /  0     0  0     0       
+     /        ()                
+    /     HaH        HHa        
+   /      HHH        HaH        
+  /       HaH   aH   HHH        
+ /        HHH   HH   aHH   yz   
+================================
+trap head 3 3
+trap catapult 28 20
+local 9 26 20
+local 25 28 6
+sore 9 25 20

@@ -21,7 +21,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(os.path.join(HERE, '..'))
 sys.path[:0] = [os.path.join(HERE, '../../common/tools')]
-from route import SOLID, Universe                                          # noqa: E402
+from route import Universe                                          # noqa: E402
 from convert import UNIVERSES                                              # noqa: E402
 sys.path.append(os.path.join(HERE, '../../../tools'))
 import cpcmedia                                                            # noqa: E402
@@ -66,7 +66,7 @@ class Player:
     def taped(self):
         """Traps with their tape on, as route.py has them. (She knows about those in rooms she's seen.)"""
         out = set()
-        base = self.syms['UNIVERSE'] + 26 + 4
+        base = self.syms['UNIVERSE'] + 41 + 4
         i = 0
         for r in range(len(self.u.names)):
             at = self.c.peek(base + 7 * r) | self.c.peek(base + 7 * r + 1) << 8
@@ -78,7 +78,7 @@ class Player:
 
     def people(self):
         for k in range(3):
-            p = [self.v('PEOPLE', 13 * k + i) for i in range(13)]
+            p = [self.v('PEOPLE', 14 * k + i) for i in range(14)]
             if p[0]:
                 yield p
 
@@ -113,7 +113,7 @@ class Player:
         self.step(n=self.rng.randrange(60, 160))
         if self.v('PL_STATE') != 3:
             return
-        want = 0 if self.v('UNIVERSE', 23) else 1
+        want = 0 if self.v('UNIVERSE', 31) else 1
         if self.rng.random() > .35 + .6 * self.args.head:
             want ^= 1
         if self.v('CALL_CHOICE') != want:
@@ -156,7 +156,7 @@ class Player:
         taped = self.taped()
         if not self.u.flags(r, x, y + 2) and not self.u.flags(r, x + 1, y + 2):
             return self.step()                          # falling
-        floor = lambda t: all(self.u.flags(t[0], t[1] + d, t[2] + 2) & SOLID for d in (0, 1))
+        floor = lambda t: all(self.u.cell(t[0], t[1] + d, t[2] + 2) in '=#' for d in (0, 1))
         if self.v('PORTAL_OPEN') and (not self.args.sweep or not taped):
             goal = lambda t: t == self.u.portal
             if s == self.u.portal:
@@ -179,6 +179,8 @@ class Player:
         found = self.u.path_to(s, goal)
         if not found or not found[1]:
             return self.step()
+        if found[1][0][0] == 'up' and self.u.door(s):
+            return self.tap('up')
         self.step(found[1][0][0])
 
 

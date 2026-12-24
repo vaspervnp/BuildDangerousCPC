@@ -1,14 +1,14 @@
-; Everybody else: the patient, the usher, the locum. Slot 0 of `people` is the locum's, 13 bytes each:
-; kind, x, y, min, max, dir, anim, step, how, out, timer (2), skip.
+; Everybody else: the patient, the usher, the locum. Slot 0 of `people` is the locum's, 14 bytes each:
+; kind, x, y, min, max, dir, anim, step, how, out, timer (2), skip, acts.
 poke calls_on 0
 run 5
 expect lt_room 3                ; he starts in the last room
 expect people 0
-expect people+13 3              ; and a patient's in this one
-expect people+26 0
+expect people+14 3              ; and a patient's in this one
+expect people+28 0
 
 goto 0 11 21 right              ; the patient has something to say
-until people+21 1 - 400
+until people+22 1 - 400
 expect pl_state 0
 shot talks
 run 40 right                    ; and she has to hear it out
@@ -16,40 +16,40 @@ expect pl_x 11
 run 40
 run 1 fire                      ; the handbag
 expect pl_act 1
-expect people+21 3
+expect people+22 3
 run 20
 expect pl_act 0
-expect people+21 3
-until people+21 0 - 400         ; six seconds on the floor
+expect people+22 3
+until people+22 0 - 400         ; six seconds on the floor
 
 run 1 mark                      ; the Look
-expect people+21 2
+expect people+22 2
 expect look_left 0
 run 100
-expect people+21 2
+expect people+22 2
 run 1 mark                      ; not again yet
 expect pl_act 0
-until people+21 0 - 150
+until people+22 0 - 150
 until look_left 250 - 400
 
 ; A live trap in the patient's way.
 goto 0 18 21 right 1000
 run 2
-until people+14 24 - 900        ; (when they're out of the way)
+until people+15 24 - 900        ; (when they're out of the way)
 run 1 fire
 until pl_state 0 - 400
 expect danger_live 1
-until people+21 4 left 900
+until people+22 4 left 900
 expect score+1 3                ; 100 for the trap, 200 for the patient
 expect danger_live 1            ; it's still live
 shot victim
-until people+21 0 - 500
+until people+22 0 - 500
 run 300
 expect score+1 3                ; once bitten
 
 ; The locum, coming in upstairs, where there's a live one.
 poke room_map 0
-poke people+13 0
+poke people+14 0
 poke lt_room 0
 poke lt_from 1
 poke lt_min 2

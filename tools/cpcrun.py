@@ -21,6 +21,8 @@ Script lines (';' starts a comment):
   psg <reg> <value>             assert a PSG (AY) register's current value
   psgon <reg>                   assert a PSG volume register is non-zero (something plays)
   same <addr> <file>            assert the bytes at addr are the file's
+  shown <sheet.png> <n> <col> <row> [mirror]   assert the nth picture (as square as the sheet is
+                                high) of the sheet is on the screen, its top left at that cell (what's see-through may be anything)
   disk out <s> | bad <n>        take the disk out, put it back in s seconds, and press SPACE; or have
                                 the next n reads fail
   tape <n>                      wind the tape to its nth record (0: the first)
@@ -382,6 +384,26 @@ class CPC:
                         px[x + 1, y * 2 + dy] = rgb
         img.save(path)
 
+    def not_shown(self, sheet, n, col, row, mirror=False):
+        """How many of a picture's pixels aren't on the screen at this cell, by pen: the sheets
+        are drawn in black, orange, blue and white, pens 0 to 3."""
+        pens = {(0, 0, 0): 0, (255, 128, 0): 1, (0, 128, 255): 2, (255, 255, 255): 3}
+        pic = Image.open(sheet).convert('RGBA')
+        size = pic.height
+        pic = pic.crop((n * size, 0, n * size + size, size))
+        if mirror:
+            pic = pic.transpose(Image.FLIP_LEFT_RIGHT)
+        base = ((self.crtc[12] & 0x30) << 10) | ((self.crtc[12] & 0x03) << 9) | (self.crtc[13] << 1)
+        wrong = 0
+        for y in range(size):
+            for x in range(size):
+                *rgb, alpha = pic.getpixel((x, y))
+                if alpha:
+                    sy, sx = row * 8 + y, col * 8 + x
+                    b = self.m.memory[(base & 0xC000) | ((base + (sy >> 3) * 80 + (sx >> 2)) & 0x7FF) | ((sy & 7) << 11)]
+                    wrong += PIXELS[b][sx & 3] != pens[tuple(rgb)]
+        return wrong
+
 
 def render_wav(log, end_t, path, rate=22050):
     """Play back PSG register writes through a simple AY-3-8912 model."""
@@ -537,6 +559,10 @@ def main():
             failures += bool(wrong)
             print(f"ok   {st[1]} = {st[2]}, {len(want)} bytes" if not wrong else
                   f"FAIL {st[1]} isn't {st[2]}: {len(wrong)} bytes differ, from +{wrong[0]}")
+        elif cmd == 'shown':
+            wrong = cpc.not_shown(st[1], int(st[2]), int(st[3]), int(st[4]), 'mirror' in st[5:])
+            failures += bool(wrong)
+            print(f"{'FAIL' if wrong else 'ok  '} {' '.join(st)}" + (f": {wrong} pixels aren't" if wrong else ''))
         elif cmd == 'disk':
             if st[1] == 'bad':
                 cpc.disk.broken = int(st[2])

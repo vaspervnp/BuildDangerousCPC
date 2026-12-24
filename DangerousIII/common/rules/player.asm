@@ -65,9 +65,19 @@ player_update:
         inc d                   ; feet row: hanging on a ladder?
         call flags_pair
         and b
+        ld c,a
         and TILEF_CLIMB
         ld (pl_onladder),a
-        jr nz,.input
+        jr z,.foot
+        bit 5,c                 ; TILEF_ESC_DOWN: a pole. There's only one way on a pole
+        jr z,.input
+        call try_down
+        jp c,.slid
+        xor a                   ; the bottom of it: it's just a floor
+        ld (pl_onladder),a
+        ld de,(pl_x)
+        inc d
+.foot:
         inc d                   ; row under the feet: solid under either foot,
         call flags_pair         ; or the top of a ladder under both
         ld c,a
@@ -103,6 +113,10 @@ player_update:
         ld (pl_climb),a
         ld a,ESC_DELAY
         jp .walk_pose
+.slid:  ld a,1                  ; down she goes
+        ld (pl_climb),a
+        ld a,ESC_DELAY
+        jp .moved
 .fall:  dec d                   ; nothing: fall one row
         ld a,d
         ld (pl_y),a

@@ -52,6 +52,8 @@ score_then:     defs 3              ; what it was when she arrived
 no_bonus:       defs 1              ; GP Weird's had to breathe in
 told_space:     defs 1
 told:           defs 1              ; what's been said once: a bit each, TOLD_*
+told_kinds:     defs 1              ; who's spoken in this universe: a bit for each KIND_*
+cards:          defs 1              ; the postcards she has: a bit for each UNI_*
 
 sense_on:       defs 1
 sense_tick:     defs 1
@@ -85,6 +87,8 @@ lt_min:         defs 1              ; lt_min, lt_max, lt_y: his floor there
 lt_max:         defs 1
 lt_y:           defs 1
 lt_trap:        defs 2              ; what he's working on
+lt_snap:        defs 1              ; frames until the glove goes up, 0 if it won't
+lt_glove:       defs 1              ; 1: it's up
 lt_shut:        defs 1              ; that last one shut the way out
 
 pl_act:         defs 1              ; ACT_*
@@ -107,6 +111,9 @@ call_choice:    defs 1
 call_mouth:     defs 1
 call_happy:     defs 1
 
-TOLD_THROWER    equ 0
-TOLD_LOCAL      equ 1
+dark:           defs 1              ; 1: the power's off
+dark_timer:     defs 2
+
+TOLD_DOOR       equ 0
+TOLD_DARK       equ 1
 TOLD_LOOK       equ 2

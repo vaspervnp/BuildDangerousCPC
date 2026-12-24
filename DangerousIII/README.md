@@ -4,11 +4,11 @@
 
 ## Status
 
-**Milestone 4 of 10: the mansion, from one end to the other.** Tasha takes the tape off GP Weird's twelve traps while the locum, a Thanos in a white coat, goes from room to room taping them up again. An usher throws programmes, a patient wants a word about their knee, and her mother rings. She has the Look, a handbag, and as long as GP Weird can hold her breath. Then there's a safety report, and BC: two of its five rooms, with the Dark Inspector, Robbin' and Souperman.
+**Milestone 5 of 10: BC and Martel, all of them.** Tasha goes from the mansion to Goth Town, five rooms where the power keeps failing, and from there to Earth 42, six rooms, where the local Thanos has an oven glove. Martel's portal goes back to the mansion until there's somewhere else to go. Everyone in each place has something to say, throw or both, and Thanos has left a postcard in each.
 
-This is the decision point in the [plan](planCPC.md): is it fun? Please play it.
+Milestone 4's question is still open: is it fun? Please play it.
 
-Still to come: decoys, postcards, small portals and Bambis, the other universes, a title, a loading picture and an ending. Out of breath or out of curlers, it's the same universe again. Runs in Caprice32 as a CPC 464.
+Still to come: Bambis, the other four universes, a title, a loading picture and an ending. Out of breath or out of curlers, it's the same universe again. Runs in Caprice32 as a CPC 464.
 
 ## Build
 
@@ -21,14 +21,14 @@ From `cpc/`:
 
 It needs what the first two do: rasm, iDSK, Python 3 with Pillow and z80.
 
-Keys, for now: the arrows or a joystick (up climbs, goes through a portal, or jumps where there's neither; down ducks), SPACE or Fire to swing the handbag at whoever's in front of her, or else to take the tape off a trap (there's a "?" when one's in reach), M or Fire 2 for the Look, L for the language, S for the music, ESC for an interval.
+Keys, for now: the arrows or a joystick (up climbs, goes through a portal, large or small, or jumps where there's neither; down ducks, or takes a ladder or a pole), SPACE or Fire to swing the handbag at whoever's in front of her, or else to take the tape off a trap (there's a "?" when one's in reach), M or Fire 2 for the Look, L for the language, S for the music, ESC for an interval.
 
 ## Where things are
 
 | | |
 |---|---|
 | `common/assets` | Pictures, rooms, universes, text, music. Nothing about any one machine, except that the pictures have four colours |
-| `common/rules` | The game, in Z80, never touching the hardware: rooms, universes, Tasha's moves, the breath, traps, vignettes, the danger, everybody else, the telephone, the cards. The Spectrum's version will use the same files. What they ask of a machine is listed at the top of [main.asm](cpc/src/main.asm) |
+| `common/rules` | The game, in Z80, never touching the hardware: rooms, universes, Tasha's moves, the breath, traps, vignettes, the danger, everybody else, the telephone, the cards, small portals and the dark. The Spectrum's version will use the same files. What they ask of a machine is listed at the top of [main.asm](cpc/src/main.asm) |
 | `common/tools` | `convert.py` (all of that into data), `art.py` (draws the pictures; `disasters.py` has the traps and what they do to her, `people.py` everybody else), `music.py`, `route.py` (can everything be reached and set off, in the time there is?) |
 | `cpc/src` | The CPC: screen, sound, keys, text, HUD, the panel; the vortex (`travel.asm`), and the readers, `disk.asm` and `tape.asm` |
 | `cpc/tools` | `packuni.py`: a universe into one packed file; `play.py`: plays the game, to see how hard it is |
@@ -41,10 +41,28 @@ A room is 32×22 cells, a width all three machines have. The CPC's other eight c
 The game is one file. Each universe is another, `universe.0` and so on: its rooms, tiles, words and tune, packed. It's unpacked to #9000, where there's room for 10K, one at a time. By then the firmware is gone, so the readers are our own.
 
 - **Disk:** AMSDOS's DATA format. Files are found by name, so the disk can be copied file by file. A sector that won't read is tried six times.
-- **Tape:** 2000 baud, a record for each universe, in the order she visits them: the mansion, BC, the mansion again. How long a bit is gets measured on each leader. Records for other universes are passed over.
+- **Tape:** 2000 baud, a record for each universe, in the order she visits them: the mansion, BC, Martel, the mansion again. How long a bit is gets measured on each leader. Records for other universes are passed over.
 - Everything has a checksum. If something's wrong, she's told, and can put the disk back or rewind.
 
 ## Log
+
+### Milestone 5: BC and Martel
+
+- **BC** has its manor, asylum and Fortress of Soup. **Lights out** is a change of inks: the walls go black, white goes dark blue, and orange stays, so what can be seen is the floors, her hair, and tape. It lasts under five seconds, every twelve to seventeen. The Bath Pole takes her from the manor to the bottom of the cave without stopping, and doesn't take her up.
+- **Martel** has six rooms, wet paint on the rainbow bridge (she slides), and **the Snap.** Two seconds after its Thanos walks in on two or more live traps, the oven glove goes up; three seconds later half of them are safe. The Look stops it, and so does the handbag: there's a test for each.
+- **What a universe may have** is in its file: who's there and whether they throw or talk (`people`, up to four kinds), `rule dark` or `rule snap`, and a pair of small portals (`doors`). Rooms may have two things that look like traps and aren't: a decoy, which is a chair, and a postcard, worth 500 points and pinned to the curtain under GP Weird. Neither counts towards the danger.
+- **The music** for Martel is the *Ride of the Valkyries*, Wagner, 1856. There was no score to be had that could be read by machine, so the famous four bars are **from memory and haven't been checked against one**. The four after them are ours. `music.py` does 9/8 now.
+- **How hard it is,** by `play.py`, 16 games each:
+
+| Breath left | Hopeless | Average | Expert | Average, going for the clean sweep |
+|---|---|---|---|---|
+| BC, of 230 | 43 | 62 | 81 | 11 of 16 needed the second breath |
+| Martel, of 300 | 42 | 66 | 84 | 11 of 16 needed the second breath |
+
+  Everybody got out of both. Hardly anyone needed a second breath just for that: 1 of 48 in BC, 4 of 48 in Martel.
+
+- **The harness** can check that a picture is really on the screen (`shown`). It was needed: for a while every route test passed with a bar of soap where Tasha should have been.
+- **Memory:** 25.6K of the 36K; BC and Martel are 5.5K and 5.6K of their 10K.
 
 ### Milestone 4: the mansion, with people in it
 

@@ -35,14 +35,14 @@ run 30
 run 1 fire
 same universe build/bc.uni
 expect patience 14              ; eight halves gone, six back for getting there
-expect danger_all 8
-expect danger_need 6
+expect danger_all 12
+expect danger_need 9
 expect danger_live 0
 expect score_then+1 1
 
-poke patience 3                 ; six short with a curler and a half: that's that
+poke patience 3                 ; nine short with a curler and a half: that's that
 poke score+1 9
-poke cur_room 0
+poke cur_room 1
 pokew pl_x #071a
 run 3
 run 1 up
@@ -55,30 +55,31 @@ expect pl_x 26
 run 1 fire
 expect pl_state 0               ; once more, from where she came in, with what she had
 expect universe 1
-expect cur_room 1
-expect pl_x 3
+expect cur_room 2
+expect pl_x 16
 expect patience 16
 expect score+1 1
 
-poke danger_live 5              ; the sixth opens it
-goto 1 6 21 right
+poke danger_live 8              ; the ninth opens it
+goto 2 9 21 left
 run 2
 run 1 fire
 until pl_state 0 - 400
-expect danger_live 6
+expect danger_live 9
 expect portal_open 1
-psgon 8
+run 2
+psgon 8                         ; and it's heard
 poke breath_frames 50
 pokew breath_left 123
-poke danger_live 8              ; and with everything live there's a thousand in it
-poke cur_room 0
+poke danger_live 12             ; and with everything live there's a thousand in it
+poke cur_room 1
 pokew pl_x #071a
 run 3
 shot open
 run 1 up
 run 30
 run 1 fire
-same universe build/mansion.uni
+same universe build/martel.uni
 expect report_bonus #22         ; 1230 and 1000
 expect report_bonus+1 #30
 expect score+1 #24              ; on top of 200

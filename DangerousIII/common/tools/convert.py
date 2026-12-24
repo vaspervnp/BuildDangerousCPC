@@ -38,6 +38,7 @@ ROOM_LEGEND = {
     'B': 63, 'E': 64, 'W': 65, 'V': 66,         # bookcase top/bottom, water cooler top/bottom
     'R': 67, 'M': 68, 'J': 69,                  # reception desk left/middle/right
     '>': 70, '<': 71,                           # baggage belts: floor that moves right / left
+    '{': 19, '}': 20, '`': 21,                  # a pole, which goes down only; wet paint
     '!': 74,                                    # curtain
 }
 
@@ -45,9 +46,15 @@ ROOM_LEGEND = {
 # are the portal's.
 UNI_TILES, PORTAL_TILES = 80, 116
 PORTAL_W, PORTAL_H = 3, 4
+DOOR_TILES, DOOR_W, DOOR_H = 22, 2, 3       # the small ones (DOOR_* in common/rules/tiles.asm)
 
 # In the order they're numbered: universe.0, universe.1... on the disk.
-UNIVERSES = ['mansion', 'bc']
+UNIVERSES = ['mansion', 'bc', 'martel']
+
+# What somebody does all day (ACTS_* in common/rules/people.asm), and what's special about a universe
+# (RULE_*).
+ACTS = {'throws': 1, 'talks': 2}
+RULES = {'dark': 1, 'snap': 2}
 
 # Building palettes: hardware ink for pen 2 (walls, windows... and Thanos's suit).
 PALETTES = {'skyblue': 0x57, 'green': 0x56, 'mauve': 0x5D, 'cyan': 0x5B, 'paleblue': 0x5F,
@@ -57,7 +64,9 @@ HUD_ROWS = 2
 
 # Trap names used in room files; the order is that of trap_types in common/rules/traps.asm.
 HAZARD_TYPES = ['electric', 'bite', 'drown', 'head', 'cut', 'impale', 'squash', 'fire', 'ice',
-                'poison', 'suck', 'catapult']
+                'poison', 'suck', 'catapult',
+                'decoy', 'card']        # these two aren't: furniture he's taped up, and a postcard
+REAL_TRAPS = 12
 
 # Glyph order of assets/gfx/font.png (see FONT in tools/art/gen_placeholder_art.lua).
 FONT_CHARS = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?:;-'/ΓΔΘΛΞΠΣΦΨΩ"
@@ -190,21 +199,20 @@ def room_lines(data, cells):
     return [f"        db {len(data)}"] + db_lines(data) + packed_cells(cells)
 
 
-def load_room(src, legend=ROOM_LEGEND):
+def load_room(src, legend=ROOM_LEGEND, people=()):
     """Room text -> (grid of chars, tiles row by row, the rest of its data): how many traps and (x, row,
     type, state) for each; how many floors the universe's Thanos may take and (min, max, row) for each;
     how many other people and (kind, min, max, row) for each.
 
       trap <type> <x> <row>            (row within the room, 0-21)
       local <xmin> <xmax> <feet row>   a floor for the Thanos (1-3 of them; feet 20 on the ground floor)
-      thrower <xmin> <xmax> <feet row>
-      walker <xmin> <xmax> <feet row>  (two people at the most)"""
+      <who> <xmin> <xmax> <feet row>   one of the universe's `people` (two of them at the most)"""
     lines = open(src, encoding='utf-8').read().split('\n')
     lines = [l for l in lines if not l.startswith(';')]
     hazard_lines = [l for l in lines if l.startswith('trap ')]
     local_lines = [l for l in lines if l.startswith('local ')]
-    people_lines = [l for l in lines if l.startswith(('thrower ', 'walker '))]
-    lines = [l for l in lines if not l.startswith(('trap ', 'local ', 'thrower ', 'walker '))]
+    people_lines = [l for l in lines if l.split(' ')[0] in people]
+    lines = [l for l in lines if not l.startswith(('trap ', 'local ')) and l not in people_lines]
     while lines and lines[-1] == '':
         lines.pop()
     if len(lines) != ROOM_H:
@@ -239,7 +247,7 @@ def load_room(src, legend=ROOM_LEGEND):
         out += beat(src, lines, l)
     out.append(len(people_lines))
     for l in people_lines:
-        out.append({'thrower': 2, 'walker': 3}[l.split()[0]])       # KIND_* in common/rules/people.asm
+        out.append(2 + people.index(l.split()[0]))      # KIND_* in common/rules/people.asm
         out += beat(src, lines, l)
     return lines, cells, out
 
@@ -260,8 +268,8 @@ def beat(src, lines, line):
     return bytes((xmin, xmax, feet - 1 + HUD_ROWS))
 
 
-SOLID_CHARS = '=#<>'
-LADDER_CHARS = '[]'
+SOLID_CHARS = '=#<>`'
+LADDER_CHARS = '[]{}'
 STAIR_DX = {'/': 1, '\\': -1}                 # stairs that can cross into the room above
 DIRS = ['left', 'right', 'up', 'down']
 OPPOSITE = {'left': 'right', 'right': 'left', 'up': 'down', 'down': 'up'}
@@ -280,6 +288,11 @@ def parse_universe(src):
                              magenta, sand, red
       music <tune>           from common/assets/music.txt
       stay <seconds>         how long its Thanos stays in a room, and up to five more (2-30)
+      people <name>:throws|talks ...     everybody else, in the order of their pictures (four at the most):
+                             in a room, <name> <min> <max> <row>; what they say is the string NAME
+      doors <room> <x> <screen row> <room> <x> <screen row>      a pair of small portals, where she
+                             stands in them: two cells wide, three high
+      rule dark|snap         what's special here
       call top|bottom        where the right answer to her mother is (text: CALL_Q1 and nine more lines)
       says <type> <STRING_ID>     what she thinks of a kind of trap here, if it isn't the usual
       tiles <characters>     what the tiles in common/assets/gfx/tiles_<universe>.png are in its rooms
@@ -287,7 +300,7 @@ def parse_universe(src):
                              three cells wide, four high
 
     Rooms are common/assets/rooms/<name>.txt, beside the universe's own folder."""
-    u = dict(rooms=[], links={}, says={}, start=None, breath=300, palette='skyblue', music=None, portal=None, opinions={}, call=None, stay=10)
+    u = dict(rooms=[], links={}, says={}, start=None, breath=300, palette='skyblue', music=None, portal=None, opinions={}, call=None, stay=10, people=[], doors=None, rules=0)
     legend = dict(ROOM_LEGEND)
     for n, line in enumerate(open(src, encoding='utf-8'), 1):
         parts = line.split(';', 1)[0].split()
@@ -311,6 +324,12 @@ def parse_universe(src):
             u['palette'] = parts[1]
         elif parts[0] == 'music' and len(parts) == 2:
             u['music'] = parts[1]
+        elif parts[0] == 'people' and 1 < len(parts) < 6 and all(w.partition(':')[2] in ACTS for w in parts[1:]):
+            u['people'] = [tuple(w.split(':')) for w in parts[1:]]
+        elif parts[0] == 'doors' and len(parts) == 7:
+            u['doors'] = [(parts[k], int(parts[k + 1]), int(parts[k + 2])) for k in (1, 4)]
+        elif parts[0] == 'rule' and len(parts) == 2 and parts[1] in RULES:
+            u['rules'] |= RULES[parts[1]]
         elif parts[0] == 'stay' and len(parts) == 2 and 2 <= int(parts[1]) <= 30:
             u['stay'] = int(parts[1])
         elif parts[0] == 'call' and parts[1:] in (['top'], ['bottom']):
@@ -333,22 +352,24 @@ def parse_universe(src):
             or not u['portal'] or u['portal'][0] not in u['rooms'] or u['call'] is None:
         sys.exit(f"{src}: needs rooms, music, a call, and start and portal lines naming one of the rooms")
     folder = os.path.join(os.path.dirname(src), '../rooms')
-    u['loaded'] = {r: load_room(f"{folder}/{r}.txt", legend) for r in u['rooms']}
+    u['loaded'] = {r: load_room(f"{folder}/{r}.txt", legend, [w for w, _ in u['people']]) for r in u['rooms']}
     check_joins(src, u['links'], u['loaded'])
-    count = sum(data[0] for _, _, data in u['loaded'].values())
+    count = sum(data[3 + 4 * i] < REAL_TRAPS for _, _, data in u['loaded'].values() for i in range(data[0]))
     if not 4 <= count <= 12:
         sys.exit(f"{src}: {count} traps; a stop has 4 to 12")
-    room, x, y, _ = u['portal']
-    grid, cells, _ = u['loaded'][room]
-    top = y + 1 - HUD_ROWS - (PORTAL_H - 1)             # her feet are on row y+1
-    if not (0 <= x <= ROOM_W - PORTAL_W and 0 <= top and top + PORTAL_H < ROOM_H
-            and all(c in SOLID_CHARS for c in grid[top + PORTAL_H][x:x + PORTAL_W])):
-        sys.exit(f"{src}: the portal needs a floor to stand on, in the room")
-    for i in range(PORTAL_W * PORTAL_H):
-        px, py = x + i % PORTAL_W, top + i // PORTAL_W
-        if grid[py][px] in SOLID_CHARS + LADDER_CHARS + '/\\':
-            sys.exit(f"{src}: the portal is on top of {grid[py][px]!r}")
-        cells[py * ROOM_W + px] = PORTAL_TILES + i
+    stamps = [u['portal'][:3] + (PORTAL_W, PORTAL_H, PORTAL_TILES)]
+    stamps += [d + (DOOR_W, DOOR_H, DOOR_TILES) for d in u['doors'] or ()]
+    for room, x, y, w, h, tiles in stamps:
+        grid, cells, _ = u['loaded'][room]
+        top = y + 1 - HUD_ROWS - (h - 1)                # her feet are on row y+1
+        if not (0 <= x <= ROOM_W - w and 0 <= top and top + h < ROOM_H
+                and all(c in SOLID_CHARS for c in grid[top + h][x:x + w])):
+            sys.exit(f"{src}: a portal needs a floor to stand on: {room} {x} {y}")
+        for i in range(w * h):
+            px, py = x + i % w, top + i // w
+            if grid[py][px] in SOLID_CHARS + LADDER_CHARS + '/\\':
+                sys.exit(f"{src}: the portal in {room} is on top of {grid[py][px]!r}")
+            cells[py * ROOM_W + px] = tiles + i
     return u
 
 
@@ -405,10 +426,15 @@ def convert_universe(src, dst):
            f"   ; the portal: room, x, row, to {portal[3]}",
            f"        dw {u['breath']}   ; seconds of breath",
            f"        db #{PALETTES[u['palette']]:02x}   ; pen 2",
-           "        dw uni_says, uni_people",
-           "        db STR_LOCAL, STR_FIX, STR_THROWER, STR_WALKER",
+           "        dw uni_says, uni_people, uni_thing",
+           "        db STR_LOCAL, STR_FIX",
+           "        db " + ', '.join([f"{ACTS[act]}, STR_{who.upper()}" for who, act in u['people']]
+                                  + ["0, 0"] * (4 - len(u['people']))) + "   ; the others",
            f"        db STR_CALL_Q1, {u['call']}",
            f"        dw {50 * u['stay']}   ; the Thanos stays",
+           f"        db {u['rules']}   ; what's special",
+           "        db " + (', '.join(f"{rooms.index(r)}, {x}, {y}" for r, x, y in u['doors']) if u['doors']
+                            else "#ff, 0, 0, #ff, 0, 0") + "   ; small portals",
            f"        db {len(rooms)}, {rooms.index(start[0])}, {start[1]}, {start[2]}   ; rooms, start room, x, row"]
     for i, r in enumerate(rooms):
         ex = [rooms.index(u['links'][r][d]) if d in u['links'][r] else NO_EXIT for d in DIRS]
@@ -463,8 +489,8 @@ def convert_text(src, dst, font_png, own=False):
         ids = [r[0] for r in rows]
         call = ['CALL_' + x for x in ('Q1', 'Q2', 'GOOD', 'BAD', 'YES1', 'YES2', 'NO1', 'NO2', 'NO3', 'NO4')]
         at = ids.index('CALL_Q1') if 'CALL_Q1' in ids else 0
-        if ids[at:at + 10] != call or not {'LOCAL', 'FIX', 'THROWER', 'WALKER'} <= set(ids):
-            sys.exit(f"{src}: needs LOCAL, FIX, THROWER, WALKER, and in this order {', '.join(call)}")
+        if ids[at:at + 10] != call or not {'LOCAL', 'FIX'} <= set(ids):
+            sys.exit(f"{src}: needs LOCAL, FIX, and in this order {', '.join(call)}")
     first, prefix = (TEXT_UNI, 'uni_') if own else (0, '')
     head = [f"; Generated by common/tools/convert.py from {src}. Do not edit.", ""]
     out = head if own else head + [

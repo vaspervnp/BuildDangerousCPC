@@ -15,6 +15,9 @@
 ;   get_string, print_str, print_centered, print_char, print_small, print_number, print_bcd,
 ;   print_bcd_zeros: see text.asm
 ;   panel_who, panel_mother, panel_look     whose portrait; her mother's mouth; the Look
+;   draw_thing      A = 0 or 1: what this universe throws, one way up or the other, D = row, E = col
+;   palette_normal  the colours, by `dark` as well
+;   panel_cards     she has another postcard
 ;   draw_small      A = a trap's picture, or a particle's, D = row, E = col
 ;   draw_sense      A = 0 or not: a "?" over her head, in one colour or another
 ;   set_fx, jolt    A = FX_*, or 0; A = 0, or not
@@ -77,6 +80,8 @@ main_loop:
         or a
         jr nz,.panel
         call portal_update
+        call doors_update
+        call dark_update
         call acts_update
         call phone_check
         call player_update
@@ -145,6 +150,7 @@ boot_universe:  db UNI_MANSION      ; the test harness pokes this
         include "../common/rules/acts.asm"
         include "../common/rules/phone.asm"
         include "../common/rules/cards.asm"
+        include "../common/rules/extras.asm"
 
         include "build/strings.asm"
 

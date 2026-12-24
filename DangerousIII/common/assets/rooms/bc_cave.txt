@@ -1,33 +1,33 @@
-; The Bath Cave, under the manor (but above it, the plumbing being what it is).
-###########################[]###
-# 9  9   9       9  9   9  []  #
-#           ^              []  #
-#        P          ^      []  #
-#                          []  #
-#               ,     %%%% []  #
-#         BB    RMJ   &%&% []  #
-#=====\========================#
-# 9    \       9  9    9     9 #
-#       \                      #
-#  L     \       ^             #
-#         \         @       @  #
-#          \    SY_     SY_    #
-# be        \   ijl 0   ijl  p #
-#===================/==========#
-#  9    9   9      /   9    9  #
-#                 /      ~~    #
-#    P    ^      /             #
-#               /           @  #
-#              /        SY_    #
-#     0  yz   /         ijl 0 0#
+; The Bath Cave, under the manor. There's a pole down to it. The ladder's for coming back.
+#{}########################[]###
+#{}  9   9       9  9   9  []  #
+#{}         ^              []  #
+#{}      P          ^      []  #
+#{}                        []  #
+#{}             ,     %%%% []  #
+#{}       BB    RMJ   &%&% []  #
+#{}===\========================#
+#{}    \       9  9    9     9 #
+#{}     \                      #
+#{} L    \       ^             #
+#{}       \         @       @  #
+#{}        \    SY_     SY_    #
+#{} be      \   ijl 0   ijl  p #
+#{}=================/==========#
+#{}9    9   9      /   9    9  #
+#{}               /      ~~    #
+#{}  P    ^      /             #
+#{}             /           @  #
+#{}            /        SY_    #
+#{}   0  yz   /         ijl 0 0#
 #==============================#
 trap drown 19 11
 trap fire 8 20
-trap impale 3 13
+trap impale 5 13
 trap suck 13 4
-trap poison 20 6
+trap decoy 20 6
 local 2 28 20
-local 2 28 13
+local 3 28 13
 local 8 24 6
-thrower 8 24 6
-walker 16 28 20
+bathman 8 24 6
+souperman 16 28 20

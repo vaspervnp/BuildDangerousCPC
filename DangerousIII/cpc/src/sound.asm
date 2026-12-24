@@ -312,6 +312,21 @@ sfx_hangup:     db 2 : dw 0 : db 0, 3, #0e
                 db 5 : dw 0 : db 0, 0, #00
                 db 14 : dw 140 : db 0, 0, #0a
                 db 0
+sfx_door:       db 14 : dw 400 : db -24, 0, #0c ; whoop
+                db 0
+sfx_power:      db 3 : dw 0 : db 0, 2, #0f      ; clunk, and a sag
+                db 30 : dw 200 : db 12, 0, #3b
+                db 0
+sfx_light:      db 3 : dw 0 : db 0, 2, #0e
+                db 6 : dw 80 : db 0, 0, #1a
+                db 0
+sfx_glove:      db 60 : dw 800 : db -6, 0, #0c  ; it's gathering
+                db 60 : dw 440 : db -3, 0, #0d
+                db 0
+sfx_snap:       db 2 : dw 0 : db 0, 1, #0f      ; click
+                db 4 : dw 0 : db 0, 0, #00
+                db 50 : dw 900 : db 10, 20, #4f
+                db 0
 sfx_over:       db 14 : dw 319 : db 1, 0, #0c   ; wah, wah, wah, wahhh
                 db 3 : dw 0 : db 0, 0, #00
                 db 14 : dw 338 : db 1, 0, #0c
@@ -460,4 +475,4 @@ sfx_trap:
 
 trap_sfx:
         dw sfx_zap, sfx_bite, sfx_drown, sfx_head, sfx_cut, sfx_impale, sfx_squash
-        dw sfx_fire, sfx_ice, sfx_poison, sfx_suck, sfx_catapult
+        dw sfx_fire, sfx_ice, sfx_poison, sfx_suck, sfx_catapult, sfx_no, sfx_open

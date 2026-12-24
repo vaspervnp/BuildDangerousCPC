@@ -27,5 +27,4 @@ trap bite 20 5
 local 2 24 20
 local 1 28 13
 local 15 20 6
-thrower 18 28 13
-walker 3 14 20
+robbin 18 28 13

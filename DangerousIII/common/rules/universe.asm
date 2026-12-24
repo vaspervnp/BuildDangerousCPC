@@ -11,19 +11,25 @@ UH_PORTAL       equ 7               ; db room, x, row she stands on in it, where
 UH_BREATH       equ 11              ; dw seconds
 UH_WALLS        equ 13              ; db pen 2's ink, or whatever colours the walls
 UH_SAYS         equ 14              ; dw her own words for traps here (traps.asm)
-UH_PEOPLE       equ 16              ; dw their pictures (people.asm)
-UH_LOCAL        equ 18              ; db STR_*: who he is; what he says, taping; what the one who
-UH_FIX          equ 19              ; throws says, and the one who doesn't
-UH_THROWER      equ 20
-UH_WALKER       equ 21
-UH_CALL         equ 22              ; db STR_*: her mother's first line; 1 if the right answer's on top
-UH_STAY         equ 24              ; dw frames: how long he stays in a room, at least
-UH_ROOMS        equ 26              ; db how many, the first, x and row in it; then a record each:
+UH_PEOPLE       equ 16              ; dw their pictures (people.asm), its Thanos first
+UH_THING        equ 18              ; dw what they throw, two pictures
+UH_LOCAL        equ 20              ; db STR_*: who its Thanos is; what he says, taping
+UH_FIX          equ 21
+UH_KINDS        equ 22              ; the other four kinds of people: db ACT_*, STR_* each
+UH_CALL         equ 30              ; db STR_*: her mother's first line; 1 if the right answer's on top
+UH_STAY         equ 32              ; dw frames: how long its Thanos stays in a room, at least
+UH_RULES        equ 34              ; db RULE_*
+UH_DOORS        equ 35              ; the small portals: db room, x, row, twice; or #ff
+UH_ROOMS        equ 41              ; db how many, the first, x and row in it; then a record each:
                                     ; dw its data, db exit left, right, up, down (a room, or
                                     ; NO_EXIT), db STR_*: said the first time she walks in
 
+RULE_DARK       equ 1               ; the power goes, now and then (extras.asm)
+RULE_SNAP       equ 2               ; its Thanos can do half a room at once (local.asm)
+
 UNI_MANSION     equ 0               ; UNIVERSES in convert.py
 UNI_BC          equ 1
+UNI_MARTEL      equ 2
 
 NO_EXIT         equ #ff
 EXIT_LEFT       equ 0
@@ -38,6 +44,8 @@ CURLERS_BACK    equ 6               ; halves, for getting to the next one
 ; In: A = UNI_*, C = STR_*, what's said on the way. Off she goes, and there she is.
 universe_go:
         call travel
+        xor a                       ; nobody here's said anything yet
+        ld (told_kinds),a
         ld a,CURLERS_BACK
         call patience_gain
         ld hl,score
@@ -75,6 +83,7 @@ universe_start:
         call danger_start
         call local_start
         call phone_start
+        call dark_start
         ld a,(uni_start)
         ; fall through
 

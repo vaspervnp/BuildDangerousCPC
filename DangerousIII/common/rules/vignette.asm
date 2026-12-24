@@ -39,14 +39,14 @@ L2              equ #c0
 L1              equ #e0
 
 ; Particle sprites: in the sheet after the traps
-P_SPARK         equ 24
-P_BUBBLE        equ 25
-P_FLAME         equ 26
-P_SMOKE         equ 27
-P_STAR          equ 28
-P_SHARD         equ 29
-P_SKULL         equ 30
-P_FEATHER       equ 31
+P_SPARK         equ 32
+P_BUBBLE        equ 33
+P_FLAME         equ 34
+P_SMOKE         equ 35
+P_STAR          equ 36
+P_SHARD         equ 37
+P_SKULL         equ 38
+P_FEATHER       equ 39
 
 ; Where the two particles of each pattern go: dx, dy, dx, dy from her top-left cell
 particle_spots:
@@ -92,7 +92,10 @@ VF_CAT_A        equ 33              ; crouch
 VF_CAT_B        equ 34              ; launched
 VF_CAT_D        equ 35              ; landed, plaster and feathers
 
-; (Bright flashes: three in a second at the most, and they don't go on.)
+; (Bright flashes: three in a second at the most, and they don't go on.)VF_READ         equ 36              ; a postcard
+
+VF_READ         equ 36              ; a postcard
+
 vig_electric:
         db P_SPARK
         db VF_ZAP_A+P1, 3, FX_FLASH+SHAKE, 0
@@ -316,6 +319,16 @@ vig_catapult:                       ; up through every floor above, then back do
         db VF_CAT_D, 40, FX_NONE, 0
         db VIG_END
 
+vig_decoy:                          ; she sits on it. It's a chair
+        db 0
+        db VF_IMP_A, 80, FX_NONE, 0
+        db VIG_END
+
+vig_card:
+        db 0
+        db VF_READ, 100, FX_NONE, 0
+        db VIG_END
+
 ; In: IX = the trap. Off comes the tape.
 vig_start:
         call sense_hide         ; the "?" first: the vignette draws over it
@@ -481,11 +494,31 @@ vig_update:
         ld a,PS_WALK
         ld (pl_state),a
         ld ix,(vig_trap)
-        ld (ix+TRAP_STATE),TRAP_LIVE
+        ld a,TRAP_LIVE
+        ld b,(ix+TRAP_TYPE)
+        bit 2,b                     ; (TRAP_REAL up: 12 and 13)
+        jr z,.state
+        bit 3,b
+        jr z,.state
+        ld a,TRAP_DONE
+.state: ld (ix+TRAP_STATE),a
         ld e,(ix+TRAP_X)
         ld d,(ix+TRAP_ROW)
+        push ix
         call draw_cell
         call people_draw
+        pop ix
+        ld a,(ix+TRAP_TYPE)
+        cp TRAP_DECOY
+        ret z
+        jr c,.real
+        call card_bit               ; one for the collection
+        or e
+        ld (hl),a
+        call panel_cards
+        ld de,SCORE_CARD
+        jp score_add
+.real:
         ld de,SCORE_TRAP
         call score_add
         ld hl,danger_live

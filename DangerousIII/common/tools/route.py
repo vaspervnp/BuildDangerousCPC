@@ -16,14 +16,15 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from convert import HUD_ROWS, ROOM_H, ROOM_W, UNIVERSES, parse_universe                # noqa: E402
+from convert import HUD_ROWS, REAL_TRAPS, ROOM_H, ROOM_W, UNIVERSES, parse_universe                # noqa: E402
 
 MAP_W, MAP_H = ROOM_W, ROOM_H + HUD_ROWS
 FLOORS = (7, 14, 21)                                    # the rows they're usually on, in a room
 
 # Tile flags (common/rules/tiles.asm) by room character; out of the play area is solid.
 SOLID, CLIMB, STAIR_R, STAIR_L, ESC_UP, ESC_DOWN = 1, 2, 4, 8, 16, 32
-FLAGS = {'=': SOLID, '#': SOLID, '<': SOLID, '>': SOLID, '[': CLIMB, ']': CLIMB, '/': STAIR_R, '\\': STAIR_L,
+FLAGS = {'=': SOLID, '#': SOLID, '<': SOLID, '>': SOLID, '`': SOLID,
+         '[': CLIMB, ']': CLIMB, '{': CLIMB | ESC_DOWN, '}': CLIMB | ESC_DOWN, '/': STAIR_R, '\\': STAIR_L,
          'u': STAIR_R | ESC_UP, 'U': STAIR_L | ESC_UP, 'n': STAIR_R | ESC_DOWN, 'N': STAIR_L | ESC_DOWN}
 
 # Costs in frames: a step is STEP_DELAY+1, a fall row FALL_DELAY+1; a room takes about eight to draw.
@@ -50,6 +51,8 @@ class Universe:
             self.traps += [(r, data[1 + 4 * i], data[2 + 4 * i], data[3 + 4 * i]) for i in range(data[0])]
         room, x, y, self.to = u['portal']
         self.portal = (self.names.index(room), x, y)
+        doors = [(self.names.index(r), x, y) for r, x, y in u['doors'] or ()]
+        self.doors = dict(zip(doors, doors[::-1]))
 
     def cell(self, r, x, y):
         if not (HUD_ROWS <= y < MAP_H and 0 <= x < MAP_W):
@@ -64,12 +67,34 @@ class Universe:
         r, x, y = s
         return self.flags(r, x, y + 1) & self.flags(r, x + 1, y + 1) & CLIMB
 
+    def pole(self, s):
+        r, x, y = s
+        return self.flags(r, x, y + 1) & self.flags(r, x + 1, y + 1) & ESC_DOWN
+
+    def down_climb(self, s):
+        """A step down a ladder, or a pole: where to, and whether that's another room."""
+        r, x, y = s
+        if y == MAP_H - 2:
+            return ((self.exits[r]['down'], x, HUD_ROWS), True) if self.on_ladder(s) and 'down' in self.exits[r] else None
+        if not self.flags(r, x, y + 2) & self.flags(r, x + 1, y + 2) & CLIMB:
+            return None
+        return (r, x, y + 1), False
+
+    def door(self, s):
+        """The small portal she'd go through with UP here, or None: (where to)."""
+        for d, to in self.doors.items():
+            if d[0] == s[0] and d[2] == s[2] and abs(d[1] - s[1]) <= 1:
+                return to
+
     def support(self, s):
         """What holds her up at a step frame: 'floor', 'stair' (mid-flight: input moves),
         'escalator' (carried), or None (falls)."""
         r, x, y = s
-        if self.on_ladder(s):
-            return 'floor'
+        if self.on_ladder(s) & CLIMB:
+            if self.pole(s) and self.down_climb(s):
+                return 'pole'
+            if not self.pole(s):
+                return 'floor'
         b, c = self.flags(r, x, y + 2), self.flags(r, x + 1, y + 2)
         if b & c & CLIMB or (b | c) & SOLID:
             return 'floor'
@@ -137,8 +162,10 @@ class Universe:
         ex = self.exits[r]
         st = self.stair_flags(s)
         if key == 'up':
+            if self.door(s):
+                return self.door(s), True
             m = self.stair_up(s)
-            if m or not self.on_ladder(s):
+            if m or not self.on_ladder(s) or self.pole(s):
                 return m
             if y == HUD_ROWS:
                 return ((ex['up'], x, MAP_H - 2), True) if 'up' in ex else None
@@ -149,11 +176,7 @@ class Universe:
             m = self.stair_down(s)
             if m:
                 return m
-            if y == MAP_H - 2:
-                return ((ex['down'], x, HUD_ROWS), True) if self.on_ladder(s) and 'down' in ex else None
-            if not self.flags(r, x, y + 2) & self.flags(r, x + 1, y + 2) & CLIMB:
-                return None
-            return (r, x, y + 1), False
+            return self.down_climb(s)
         if key == 'left':
             if st & STAIR_R:
                 return self.stair_down(s)
@@ -185,7 +208,8 @@ class Universe:
                 s = (s[0], s[1], s[2] + 1)
                 frames += FALL
                 continue
-            m = self.stair_up(s) if self.stair_flags(s) & ESC_UP else self.stair_down(s)
+            m = self.down_climb(s) if how == 'pole' else \
+                self.stair_up(s) if self.stair_flags(s) & ESC_UP else self.stair_down(s)
             if not m:
                 return s, frames            # stuck at a broken escalator: the planner avoids it
             s = m[0]
@@ -273,21 +297,28 @@ def main(argv):
     if lonely:
         sys.exit(f"{argv[1]}: nobody can reach {lonely}")
     s, left, taped, frames, body, seen = u.start, set(storeys), set(u.traps), 0, [], set()
-    need = len(taped) - len(taped) // 4
-    # A trap is tried standing still, on a floor; not half way up a flight.
-    floor = lambda t: all(u.flags(t[0], t[1] + d, t[2] + 2) & SOLID for d in (0, 1))
+    need = sum(t[3] < REAL_TRAPS for t in taped)
+    need -= need // 4
+    # A trap is tried standing still: on a floor that isn't going anywhere, not half way up a flight.
+    floor = lambda t: all(u.cell(t[0], t[1] + d, t[2] + 2) in '=#' for d in (0, 1))
+    real = lambda ts: sum(t[3] < REAL_TRAPS for t in ts)
     while taped or left or s != u.portal:
+        at = s
         s, path, cost = u.path_to(s, lambda t: (floor(t) and u.in_reach(t, taped)) or (t[0], t[2]) in left
                                   if taped or left else t == u.portal)
         left.discard((s[0], s[2]))
         frames += cost
         i = 0
         while i < len(path):                            # hold each key for as long as it's the one
-            key = path[i][0]
-            while i + 1 < len(path) and path[i + 1][0] == key:
-                i += 1
-            r, x, y = path[i][1]
-            body.append(f"goto {r} {x} {y} {key}")
+            key, before = path[i][0], path[i - 1][1] if i else at
+            if key == 'up' and u.door(before):          # (a tap: it's a jump, otherwise)
+                r, x, y = path[i][1]
+                body += ["run 2", "run 1 up", f"expect cur_room {r}", f"expect pl_x {x}"]
+            else:
+                while i + 1 < len(path) and path[i + 1][0] == key and not (key == 'up' and u.door(path[i][1])):
+                    i += 1
+                r, x, y = path[i][1]
+                body.append(f"goto {r} {x} {y} {key}")
             if r not in seen:
                 seen.add(r)
                 body.append(f"shot {label}_{u.names[r]}")
@@ -295,15 +326,15 @@ def main(argv):
         t = u.in_reach(s, taped) if floor(s) else None
         if t:
             taped.discard(t)
-            live = len(u.traps) - len(taped)
+            live = real(u.traps) - real(taped)
             frames += VIGNETTE
             body += ["run 2", "run 1 fire", "expect pl_state 1", "until pl_state 0 - 400", f"expect danger_live {live}",
                      f"expect portal_open {int(live >= need)}"]
     if frames / 50 > u.breath * .75:
         sys.exit(f"{argv[1]}: everything takes {frames / 50:.0f} s, and there are only {u.breath}")
     out = [f"; Generated by common/tools/route.py from common/assets/universes/{label}.txt. Do not edit.",
-           f"; Every storey of its {len(u.names)} rooms, all {len(u.traps)} traps, and out: about {frames / 50:.0f} s, of {u.breath} s of breath.",
-           "poke people_on 0", "poke calls_on 0", f"poke boot_universe {UNIVERSES.index(label)}", "run 5"] + body \
+           f"; Every storey of its {len(u.names)} rooms, all {len(u.traps)} traps (or what looks like one), and out: about {frames / 50:.0f} s, of {u.breath} s of breath.",
+           "poke people_on 0", "poke calls_on 0", "poke ice_slide 0", f"poke boot_universe {UNIVERSES.index(label)}", "run 5"] + body \
         + ["run 3", "expect portal_at 1", f"expect danger_need {need}", f"shot {label}_portal", "run 1 up", "run 30", f"shot {label}_report", "run 1 fire", f"expect universe {UNIVERSES.index(u.to)}"]
     open(argv[2], 'w').write('\n'.join(out) + '\n')
     print(f"{argv[2]}: {len(steps)} places to stand, all with a way back; {len(storeys)} storeys and {len(u.traps)} traps in "

@@ -1,0 +1,29 @@
+; Martel, Earth 42.
+;   mt_laundry   mt_board   mt_bridge
+;   mt_foyer                mt_vault       mt_extra: by the small portal
+room mt_extra    MT_EXTRA
+room mt_foyer    MT_FOYER    up=mt_laundry
+room mt_laundry  MT_LAUNDRY  down=mt_foyer   right=mt_board
+room mt_board    MT_BOARD    left=mt_laundry  right=mt_bridge
+room mt_bridge   MT_BRIDGE   left=mt_board   down=mt_vault
+room mt_vault    MT_VAULT    up=mt_bridge
+start mt_foyer 4 21
+portal mt_extra 25 7 mansion
+doors mt_vault 10 21 mt_extra 28 21
+breath 300
+stay 6
+rule snap
+palette mauve
+music martel
+call bottom
+people ironing:talks bulk:talks sore:talks erica:throws
+says squash MT_SQUASH
+says drown MT_DROWN
+says fire MT_FIRE
+says poison MT_POISON
+says card MT_CARD
+; H a the tower, and somebody working late; ( ) a cloud; 1-4 a washing machine; 5 6 7 the line: a
+; shirt, pants, socks; 8 starch; 0 what keeps the board up; Q the rainbow; % a pot of it; & WET;
+; @ ~ Earth 42; Y _ i j the vault; | deposit boxes; , gold; l a seat; ^ ? : ' " - THE END; O somebody,
+; in marble
+tiles Ha()123456780Q%&@~Y_ij|,l^?:'"-O

@@ -9,10 +9,14 @@ TRAP_ROW        equ 1
 TRAP_TYPE       equ 2               ; HAZARD_TYPES in convert.py
 TRAP_STATE      equ 3
 TRAP_SIZE       equ 4
-TRAP_KINDS      equ 12
+TRAP_KINDS      equ 14
+TRAP_REAL       equ 12              ; from here up they aren't:
+TRAP_DECOY      equ 12              ; something he's taped up that was only ever furniture
+TRAP_CARD       equ 13              ; a postcard
 
 TRAP_TAPED      equ 0
 TRAP_LIVE       equ 1
+TRAP_DONE       equ 3               ; a decoy without its tape; a card, taken
 
 ; Reach: within one column of her, on the storey she's on.
 REACH_LEFT      equ 1
@@ -21,6 +25,7 @@ REACH_UP        equ 4
 REACH_H         equ 6
 
 SCORE_TRAP      equ #0100           ; BCD
+SCORE_CARD      equ #0500
 SCORE_SWEEP     equ #1000           ; for going with everything live
 
 ; By type: dw its vignette, db her opinion (STR_*).
@@ -50,6 +55,10 @@ trap_types:
         db STR_SUCK
         dw vig_catapult
         db STR_CATAPULT
+        dw vig_decoy
+        db STR_DECOY
+        dw vig_card
+        db STR_DECOY                ; (every universe with a card has its own words for it)
 trap_types_end:
         assert trap_types_end-trap_types == TRAPT_SIZE*TRAP_KINDS, "trap_types must have one entry per type"
 
@@ -132,10 +141,12 @@ traps_draw:
 trap_draw:
         inc hl
         inc hl
-        ld a,(hl)
-        add a,a                     ; two pictures each: taped, live
+        ld b,(hl)
         inc hl
-        add a,(hl)
+        ld a,(hl)                   ; two pictures each: taped, live (or done)
+        and 1
+        add a,b
+        add a,b
         jp draw_small
 
 ; Out: carry, and IX = the first trap in reach with its tape still on. Trashes AF,BC,DE.
@@ -186,15 +197,29 @@ danger_start:
         ld l,a
         inc hl                      ; past the length
         ld b,(hl)
-        ld a,b
-        ld de,TRAP_STATE+1
-        add hl,de
-        ld e,TRAP_SIZE
+        inc hl
+        ld c,0
         inc b
         jr .next
-.trap:  ld (hl),TRAP_TAPED
-        add hl,de
+.trap:  inc hl
+        inc hl
+        ld a,(hl)
+        inc hl
+        ld (hl),TRAP_TAPED
+        cp TRAP_REAL
+        jr nc,.not
+        inc c
+.not:   cp TRAP_CARD                ; she may have that already
+        jr nz,.got
+        push hl
+        call card_bit
+        pop hl
+        and e
+        jr z,.got
+        ld (hl),TRAP_DONE
+.got:   inc hl
 .next:  djnz .trap
+        ld a,c
         pop bc
         add a,c
         ld c,a
@@ -280,3 +305,18 @@ patience_gain:
         ld a,PATIENCE_MAX
 .ok:    ld (hl),a
         jp hud_draw_curlers
+
+; ---------------------------------------------------------------- postcards
+; Out: A = this universe's bit, E = the ones she has (`cards`). Trashes HL.
+card_bit:
+        ld a,(UNI_ADDR+UH_ID)
+        ld e,a
+        ld a,#80                    ; (the mansion's would be bit 7: it hasn't one)
+        inc e
+.bit:   dec e
+        jr z,.got
+        rlca
+        jr .bit
+.got:   ld hl,cards
+        ld e,(hl)
+        ret

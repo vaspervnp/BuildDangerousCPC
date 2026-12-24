@@ -1,0 +1,30 @@
+; The rainbow bridge. Closed for repainting; it takes a week to do the red.
+                               #
+   ()                          #
+                    ()         #
+          ()                   #
+                            () #
+         %                     #
+         %%   &   %            #
+=====  ===================/=   #
+            QQQ          /     #
+   ()       QQQ         /      #
+            QQQ        /       #
+            QQQ       /        #
+            QQQ      /         #
+ &          QQQ     /        %&#
+===```````````````\``````````==#
+        QQQ        \           #
+        QQQ         \          #
+        QQQ          \         #
+        QQQ           \        #
+    %   QQQ            \       #
+   %%%  QQQ  &          \      #
+===========================[]==#
+trap poison 2 12
+trap electric 24 5
+trap decoy 16 20
+local 2 25 20
+local 8 26 6
+erica 3 28 13
+sore 2 16 20

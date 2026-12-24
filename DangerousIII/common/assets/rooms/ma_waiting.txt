@@ -28,4 +28,4 @@ trap head 21 1
 local 14 28 20
 local 2 14 13
 local 13 28 6
-walker 12 26 20
+patient 12 26 20

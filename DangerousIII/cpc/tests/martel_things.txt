@@ -1,0 +1,64 @@
+; What Martel has of its own: the Snap, wet paint.
+poke people_on 0
+poke calls_on 0
+poke boot_universe 2
+run 5
+poke cur_room 5                 ; (through the small portal and back, to be put in a room properly)
+pokew pl_x #1509
+run 2
+run 1 up
+expect cur_room 0
+run 3
+run 1 up
+expect cur_room 5
+expect pl_x 10
+goto 5 18 21 right              ; two live ones, here in the vault
+run 2
+run 1 fire
+until pl_state 0 - 400
+expect danger_live 1
+goto 5 3 21 left
+goto 5 10 14 up
+goto 5 24 14 right
+goto 5 17 7 up
+goto 5 16 7 left
+run 2
+run 1 fire
+until pl_state 0 - 400
+expect danger_live 2
+goto 5 10 7 left
+
+poke people_on 1                ; in he comes, a floor down
+poke lt_room 5
+poke lt_from 1
+poke lt_min 4
+poke lt_max 20
+poke lt_y 14
+pokew lt_timer 9000
+poke lt_arrive 10
+until people 1 - 60
+until people+8 1 - 200
+expect lt_glove 1               ; the glove
+run 5
+shot glove
+until lt_glove 0 - 170
+expect danger_live 1            ; half of them
+expect people+8 0
+shot snap
+run 200
+expect danger_live 1            ; once a visit
+
+; The wet paint on the bridge: she goes on a bit.
+poke people_on 0
+goto 5 27 7 right
+goto 4 27 21 up
+goto 4 24 21 left
+goto 4 17 14 up
+run 40
+goto 4 12 14 left
+expect ice_slide 4
+run 60
+expect pl_x 8
+goto 4 20 14 right 100
+run 1 down
+run 30

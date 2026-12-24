@@ -6,8 +6,8 @@ MA_CONSERVATORY | The conservatory. It was glass.  | Το ωδείο. Γυάλι
 ; Who's in
 LOCAL           | The locum. Same face, white coat | Ο αναπληρωτής. Ίδια φάτσα.
 FIX             | 'Someone could get hurt.' | 'Κάποιος μπορεί να χτυπήσει.'
-THROWER         | 'Programmes! Catch!' | 'Προγράμματα! Πιάστε!'
-WALKER          | 'Are you next? It's my knee...' | 'Εσείς είστε; Για το γόνατο...'
+USHER           | 'Programmes! Catch!' | 'Προγράμματα! Πιάστε!'
+PATIENT         | 'Are you next? It's my knee...' | 'Εσείς είστε; Για το γόνατο...'
 CALL_Q1         | It's your mother. Who's that | Η μητέρα σου είμαι. Ποιος
 CALL_Q2         | screaming? | ουρλιάζει έτσι;
 CALL_GOOD       | The doctor. Bye, mother. | Η γιατρός. Γεια, μαμά.

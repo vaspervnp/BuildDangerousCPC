@@ -253,6 +253,8 @@ OOWWWWWWWWWWWWOO
 .....OO.OO......
 """.split(), over=[(1, 9, "W W . W W W"), (13, 9, "W W . W W W")]),
         frame(SITTING, (0, 5), [(12, 2, PLASTER), (0, 6, ".W. WWW .W.")]),
+        # reading a postcard
+        frame(STAND, over=[(9, 9, "WWWWWW WBBWOW WWWWWW WBBBWW WWWWWW")]),
     ]
 
 
@@ -295,6 +297,13 @@ TRAPS = [
     # catapult: a cable, and what it holds down
     ("...OO... ...WW... ...OO... ...WW... ...OO... .OWWWWO. BBBBBBBB BWBBBBWB",
      "...WW... ...W.W.. ....W... ...W..W. ..W.W... .WWWWWW. BBBBBBBB BWBBBBWB"),
+    # not a trap: a chair, taped up and not
+    ("WO....O. W.O..O.. W..OO... WWWOOWWW WWOWWOWW WO.WW.OW W..WW..W W......W",
+     "WW...... WW...... WW...... WWWWWWWW WWWWWWWW W..WW..W W..WW..W W......W"),
+    # nor is this: a postcard; and where it was
+    ("........ WWWWWWWW WBBWWOOW WBBWWOOW WWWWWWWW WBBBBWWW WWWWWWWW ........", "........ " * 8),
+    ("........ " * 8, "........ " * 8),        # (room for two more: the particles start at 32)
+    ("........ " * 8, "........ " * 8),
 ]
 
 

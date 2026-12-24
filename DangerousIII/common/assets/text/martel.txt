@@ -1,0 +1,29 @@
+; What's only said in Martel.
+MT_FOYER        | Earth 42. Starch Tower. | Γη 42. Ο Πύργος Κόλλας.
+MT_LAUNDRY      | The laundry. Capes on Mondays. | Το πλυσταριό. Κάπες τη Δευτέρα.
+MT_BOARD        | The flying ironing board. Hot. | Ιπτάμενη σιδερώστρα. Φυσικά.
+MT_BRIDGE       | The rainbow bridge. Wet paint. | Το ουράνιο τόξο. Βάφεται.
+MT_VAULT        | The vault. Mostly magnets. | Το θησαυροφυλάκιο. Μαγνητάκια.
+MT_EXTRA        | The end. No, wait. One more. | Τέλος. Όχι, στάσου. Έχει κι άλλο
+MT_SQUASH       | A trouser press. I'm trousers. | Πρέσα για παντελόνια. Κι εμένα.
+MT_DROWN        | Forty degrees, short spin. | Στους σαράντα, σύντομο στύψιμο.
+MT_FIRE         | Crease-resistant. I wasn't. | Ατσαλάκωτο. Εγώ όχι.
+MT_POISON       | Wet paint. It did say so. | Φρεσκοβαμμένο. Το έγραφε.
+MT_CARD         | 'Cool and quiet. Potatoes. Th.' | 'Δροσιά, ησυχία. Πατάτες. Θ.'
+; Who's in
+LOCAL           | Large. Purple. Not hers. | Μεγάλος. Μωβ. Όχι ο δικός της.
+FIX             | 'As all things should be.' | 'Όπως πρέπει να είναι όλα.'
+IRONING         | Ironing Man: 'Starch with it?' | Σιδερένιος: 'Να βάλω κόλλα;'
+BULK            | 'BULK BUY! THREE FOR TWO!' | 'ΧΥΜΑ ΦΤΗΝΟ! ΤΡΙΑ ΣΤΑ ΔΥΟ!'
+SORE            | Sore: 'Lift with your knees.' | 'Ποτέ μη σηκώνεις με τη μέση.'
+ERICA           | Captain Erica. That's a frisbee. | Κάπτεν Έρικα. Φρίσμπι είναι.
+CALL_Q1         | The news says Thanos wiped | Λένε πως ο Θάνος εξαφάνισε
+CALL_Q2         | out half of everyone. | τους μισούς.
+CALL_GOOD       | A different Thanos. | Άλλος Θάνος.
+CALL_BAD        | Which half? | Ποιους μισούς;
+CALL_YES1       | Pity. I'd begun to respect | Κρίμα. Είχα αρχίσει να τον
+CALL_YES2       | him. | εκτιμώ.
+CALL_NO1        | Not ours. I checked. I'll | Όχι τους δικούς μας. Θα σου
+CALL_NO2        | read you the list. | διαβάσω τη λίστα.
+CALL_NO3        | Aaron. Abel. Abigail, both. | Ααρών. Άβελ. Αβιγαία, κι οι
+CALL_NO4        | Abner. Are you writing? | δύο. Αβραάμ. Γράφεις;

@@ -1,0 +1,83 @@
+; What BC has of its own: the dark, the pole, a decoy, a small portal, a postcard.
+poke people_on 0
+poke calls_on 0
+poke boot_universe 1
+run 5
+shown ../common/assets/gfx/tasha.png 0 16 21        ; that's her
+expect dark 0
+pokew dark_timer 3
+run 5
+expect dark 1                   ; clunk
+shot dark
+goto 2 9 21 left                ; she can still walk about in it
+until dark 0 - 300              ; and it's never for long
+shot light
+
+goto 2 13 21 right
+goto 2 20 14 up
+goto 2 12 14 left
+goto 2 5 7 up
+goto 2 18 7 right
+expect *room_traps+20 0
+run 2
+run 1 fire                      ; a chair. He's taped up a chair
+expect pl_state 1
+run 60
+shot decoy
+until pl_state 0 - 400
+expect danger_live 0
+expect score+1 0
+expect *room_traps+20 3
+shown ../common/assets/gfx/traps.png 25 20 8            ; without its tape
+run 5
+run 1 fire                      ; and there's nothing more to do to it
+expect pl_state 0
+run 30
+
+goto 2 27 7 right               ; the ladder, to the manor
+goto 3 27 21 up
+goto 3 1 21 left                ; and the pole: once she's on it, there's no stopping
+run 2
+run 8 down
+until cur_room 2 - 100
+until pl_y 21 - 400
+expect pl_x 1
+run 60 up                       ; and not up again: she can jump, that's all
+run 60
+expect cur_room 2
+expect pl_y 21
+goto 2 4 21 right
+
+poke cur_room 4                 ; the small portal in the asylum
+pokew pl_x #071b
+run 3
+shot door
+run 1 up
+expect cur_room 0
+expect pl_x 22
+expect pl_y 7
+expect pl_jump 0
+run 20 up                       ; UP has to be let go of before it's a jump, or the way back
+expect cur_room 0
+expect pl_y 7
+run 5
+shot fortress
+goto 0 24 7 right
+run 2
+expect cards 0
+shown ../common/assets/gfx/traps.png 26 26 8
+run 1 fire                      ; a postcard
+run 60
+shot card
+until pl_state 0 - 400
+expect cards 1
+expect score+1 5
+expect danger_live 0
+run 5
+shown ../common/assets/gfx/traps.png 26 33 22           ; pinned to the curtain
+shot card_kept
+goto 0 22 7 left
+run 2
+run 1 up                        ; and back
+expect cur_room 4
+expect pl_x 27

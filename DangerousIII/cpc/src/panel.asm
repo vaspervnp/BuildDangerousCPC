@@ -5,7 +5,7 @@
 ;   row 12      the stage she's on
 ;   rows 14-16  her breath: a bar, and the seconds
 ;   rows 18-19  the Look: how far it's been worked up
-;   rows 21-23  the curtain (postcards, when there are any)
+;   rows 21-23  the curtain, and the postcards pinned to it
 ; She sings the tune: her mouth opens with every note of it, wider the higher it is, and at the
 ; top she shuts her eyes. As the breath goes she turns blue in the face, from the neck up: whatever's
 ; white in bytes BLUE_FROM to BLUE_TO of her picture goes to pen 2, which is blue here, and
@@ -22,6 +22,8 @@ BAR_ROW         equ 15
 SECONDS_ROW     equ 16
 LOOK_ROW        equ 18
 CURTAIN_ROW     equ 21
+CARDS_ROW       equ 22
+CARD_GFX        equ 26              ; in the sheet with the traps
 
 MOUTH_X         equ 5               ; bytes (art.py MOUTH, EYES)
 MOUTH_Y         equ 40
@@ -163,6 +165,26 @@ panel_tiles:
         pop af
         jr .tile
 .done:  pop af
+        ret
+
+; The postcards she has: `cards`, a bit for each universe but the mansion.
+panel_cards:
+        ld a,(cards)
+        ld d,CARDS_ROW
+        ld e,PANEL_COL+1
+        ld b,6
+.card:  rrca
+        push af
+        jr nc,.next
+        push bc
+        ld a,TILE_BLACK
+        call draw_tile_at
+        ld a,CARD_GFX
+        call draw_small
+        pop bc
+.next:  pop af
+        inc e
+        djnz .card
         ret
 
 ; Every frame: what her mouth and her eyes should be doing. They're redrawn if that has changed.
