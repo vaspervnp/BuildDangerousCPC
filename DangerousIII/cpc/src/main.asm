@@ -9,11 +9,19 @@
 ;   room_draw       the whole room, from its map
 ;   set_walls       A = a universe's colour
 ;   travel          A = UNI_*: fetch it, to UNI_ADDR, and make a show of it
+;   draw_frame      A = VF_* (vignette.asm), D = row, E = col
+;   draw_small      A = a trap's picture, or a particle's, D = row, E = col
+;   draw_sense      A = 0 or not: a "?" over her head, in one colour or another
+;   set_fx, jolt    A = FX_*, or 0; A = 0, or not
+;   portal_shape    danger_short may have changed: the way out as big as it should be
+;   hud_draw_danger, hud_draw_curlers, hud_draw_score     that has changed: show it
+;   score_add       DE = BCD
+;   sfx_trap        A = a kind of trap: play its sound
 ;   panel_breath    breath_left or breath_part has changed: show it
 ;   caption_show    A = STR_*
 ;   music_start     HL = the tune, in the universe's file
-;   sfx_play, sfx_play_b    HL = an effect: sfx_step, sfx_jump, sfx_hum, sfx_gasp
-; and the bits of `keys` (input.asm KEY_UP, _DOWN, _LEFT, _RIGHT: 0 to 3).
+;   sfx_play, sfx_play_b    HL = an effect: sfx_step, sfx_jump, sfx_hum, sfx_gasp, sfx_open, sfx_curler
+; and the bits of `keys` (input.asm KEY_UP, _DOWN, _LEFT, _RIGHT, _FIRE: 0 to 4).
 
         include "layout.asm"
         org LOAD_ADDR
@@ -41,8 +49,8 @@ start:
         call sound_init
         call hud_init
         call panel_init
-        call portal_init
         ld a,(boot_universe)
+        ld c,STR_TRAVEL
         call universe_go
 
 main_loop:
@@ -60,7 +68,9 @@ main_loop:
         or a
         jr nz,.panel
         call portal_update
+        call traps_update
         call player_update
+        call sense_update
         call portal_turn
         call breath_update
         call hud_update
@@ -113,6 +123,9 @@ boot_universe:  db UNI_MANSION      ; the test harness pokes this
         include "../common/rules/universe.asm"
         include "../common/rules/player.asm"
         include "../common/rules/breath.asm"
+        include "../common/rules/traps.asm"
+        include "../common/rules/vignette.asm"
+        include "../common/rules/sense.asm"
 
         include "build/strings.asm"
 
@@ -120,6 +133,8 @@ tiles_gfx:      incbin "build/tiles.bin"
 font_gfx:       incbin "build/font.bin"
 tasha_gfx:      incbin "build/tasha.bin"
                 incbin "build/duck.bin"
+                incbin "build/vignettes.bin"
+traps_gfx:      incbin "build/traps.bin"
 weird_gfx:      incbin "build/weird.bin"
 mouths_gfx:     incbin "build/mouths.bin"
 eyes_gfx:       incbin "build/eyes.bin"

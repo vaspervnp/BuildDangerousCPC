@@ -1,3 +1,7 @@
 ; What's only said in BC.
 BC_ROOF         | Goth Town. The lights cost extra | Γκοθ Τάουν. Το φως πληρώνεται.
 BC_CAVE         | The Bath Cave. Mind the duck. | Το Μπάνιο-Σπήλαιο. Πρόσεχε.
+BC_ZAP          | The Bath Signal. I'm the bulb. | Το Σήμα. Η λάμπα ήμουν εγώ.
+BC_BITE         | A bat. It was after the hair. | Νυχτερίδα. Ήθελε το μαλλί.
+BC_DROWN        | Somebody left the bath running. | Κάποιος ξέχασε ανοιχτή τη βρύση.
+BC_POISON       | Bubble bath. Not for drinking. | Αφρόλουτρο. Δεν πίνεται.

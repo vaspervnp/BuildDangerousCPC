@@ -13,7 +13,7 @@ UNIFILES  := $(UNIVERSES:%=$(B)/%.uni)
 # In the order they come on the tape, after the game
 TAPE_UNIS := 0 1 0
 
-BINS := $(B)/portal.bin $(B)/vortex.bin $(B)/tiles.bin $(B)/font.bin $(B)/tasha.bin $(B)/duck.bin $(B)/weird.bin $(B)/mouths.bin $(B)/eyes.bin
+BINS := $(B)/portal.bin $(B)/portal_small.bin $(B)/vignettes.bin $(B)/traps.bin $(B)/vortex.bin $(B)/tiles.bin $(B)/font.bin $(B)/tasha.bin $(B)/duck.bin $(B)/weird.bin $(B)/mouths.bin $(B)/eyes.bin
 ASMS := $(B)/strings.asm
 
 all: $(B)/rv.dsk $(B)/rv.cdt
@@ -25,14 +25,17 @@ $(B):
 art:
 	$(PY) $(C)/tools/art.py
 
-$(B)/tiles.bin $(B)/font.bin $(B)/portal.bin $(UNIVERSES:%=$(B)/tiles_%.bin): $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
+$(B)/tiles.bin $(B)/font.bin $(B)/portal.bin $(B)/portal_small.bin $(UNIVERSES:%=$(B)/tiles_%.bin): $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
 	$(CONV) tiles $< $@
 
 $(B)/tasha.bin: $(GFX)/tasha.png $(C)/tools/convert.py | $(B)
 	$(CONV) sprites $< $@ --mirror
 
-$(B)/duck.bin: $(GFX)/duck.png $(C)/tools/convert.py | $(B)
+$(B)/duck.bin $(B)/vignettes.bin: $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
 	$(CONV) sprites $< $@
+
+$(B)/traps.bin: $(GFX)/traps.png $(C)/tools/convert.py | $(B)
+	$(CONV) sprites8 $< $@
 
 $(B)/weird.bin: W := 64
 $(B)/mouths.bin: W := 24

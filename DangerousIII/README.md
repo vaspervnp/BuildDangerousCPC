@@ -4,7 +4,9 @@
 
 ## Status
 
-**Milestone 2 of 10: the portal.** Tasha walks, climbs, jumps and ducks through the four rooms of GP Weird's mansion, goes through the portal at the top of the conservatory, and comes out in BC, which has two of its five rooms; and back again. Each universe is loaded as she gets there, from disk or tape. GP Weird sings in the panel. Nothing can go wrong yet: no traps, the portals are always open, and when her breath runs out she takes another. Runs in Caprice32 as a CPC 464, from disk and from tape, and as a 6128 from disk.
+**Milestone 3 of 10: in reverse.** GP Weird's mansion has twelve taped-up traps, one of each kind, and BC has eight, in the two of its five rooms there are. SPACE takes the tape off one, and Tasha finds out whether it works. When three quarters of them are live the portal opens; she can squeeze through sooner, for half a curler a trap. Then it's on to the other universe, loaded from disk or tape, and back.
+
+Still to come: anybody else. There's no local Thanos to tape things up again, no Look, no handbag, and when GP Weird's breath runs out she takes another. With no curlers left Tasha starts the same universe again. Runs in Caprice32 as a CPC 464.
 
 ## Build
 
@@ -16,15 +18,15 @@ From `cpc/`:
 
 It needs what the first two do: rasm, iDSK, Python 3 with Pillow and z80.
 
-Keys, for now: the arrows or a joystick (up climbs, goes through a portal, or jumps where there's neither; down ducks), L for the language, S for the music, ESC for an interval.
+Keys, for now: the arrows or a joystick (up climbs, goes through a portal, or jumps where there's neither; down ducks), SPACE or Fire to take the tape off a trap (there's a "?" when one's in reach), L for the language, S for the music, ESC for an interval.
 
 ## Where things are
 
 | | |
 |---|---|
 | `common/assets` | Pictures, rooms, universes, text, music. Nothing about any one machine, except that the pictures have four colours |
-| `common/rules` | The game, in Z80, never touching the hardware: rooms, universes, Tasha's moves, the breath. The Spectrum's version will use the same files. What they ask of a machine is listed at the top of [main.asm](cpc/src/main.asm) |
-| `common/tools` | `convert.py` (all of that into data), `art.py` (draws the pictures), `music.py`, `route.py` (can every universe be walked, and back?) |
+| `common/rules` | The game, in Z80, never touching the hardware: rooms, universes, Tasha's moves, the breath, traps, vignettes, the danger. The Spectrum's version will use the same files. What they ask of a machine is listed at the top of [main.asm](cpc/src/main.asm) |
+| `common/tools` | `convert.py` (all of that into data), `art.py` (draws the pictures; `disasters.py` has the traps and what they do to her), `music.py`, `route.py` (can everything be reached and set off, in the time there is?) |
 | `cpc/src` | The CPC: screen, sound, keys, text, HUD, the panel; the vortex (`travel.asm`), and the readers, `disk.asm` and `tape.asm` |
 | `cpc/tools` | `packuni.py`: a universe into one packed file |
 | `cpc/tests` | Scripts for the first game's `tools/cpcrun.py` |
@@ -40,6 +42,15 @@ The game is one file. Each universe is another, `universe.0` and so on: its room
 - Everything has a checksum. If something's wrong, she's told, and can put the disk back or rewind.
 
 ## Log
+
+### Milestone 3: in reverse
+
+- **Twelve disasters,** 36 new frames of Tasha. Her hair isn't in the drawings: `disasters.py` stamps it on each, always the same. It's the one thing nothing happens to.
+- **Traps** have two pictures each, taped and live. The tape, or a padlock, is always orange: orange is what comes off. What she says is the same everywhere unless a universe has its own words for it (`says` in its file); BC has four.
+- **The danger** is in the top line, orange until it's enough and white after that. The portal is half its size until then. Leaving with everything live is worth 1000 points, and getting to the next universe gives three curlers back.
+- **Fewer flashes.** The last two games flashed the whole screen up to eight times a second for electricity and fire. This one doesn't go over three.
+- **`route.py`** now plans a tour of every trap as well as every storey, and the real game has to follow it, trap by trap, with the portal opening when it says so. A perfect run takes 66 seconds in the mansion, of 240, and 46 in BC, of 200. That's generous, but nobody is in the way yet.
+- **Memory:** 18.8K of the 36K.
 
 ### Milestone 2: the portal
 

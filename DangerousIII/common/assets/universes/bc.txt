@@ -8,6 +8,10 @@ portal bc_roof 26 7 mansion
 breath 200
 palette paleblue
 music bc
+says electric BC_ZAP
+says bite BC_BITE
+says drown BC_DROWN
+says poison BC_POISON
 ; H a tower block, and with somebody up; O Q their tops; ( the moon; ^ a bat; ~ drips; 1-4 the
 ; Bath Signal; 5-8 its searchlight; S Y _ i j l the Bath; 9 a stalactite; 0 a duck; % the Bath
 ; Computer; & its screen; @ towels, his and hers; , a heart (Robbin' drew it)

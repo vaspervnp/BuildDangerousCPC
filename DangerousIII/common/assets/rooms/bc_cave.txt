@@ -21,3 +21,8 @@
 #              /        SY_    #
 #     0  yz   /         ijl 0 0#
 #==============================#
+trap drown 19 11
+trap fire 8 20
+trap impale 3 13
+trap suck 13 4
+trap poison 20 6

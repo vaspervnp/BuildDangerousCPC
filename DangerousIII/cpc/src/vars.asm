@@ -28,6 +28,7 @@ portal_wait:    defs 1
 
 media:          defs 1              ; travel.asm: MEDIA_*
 tr_id:          defs 1              ; where to
+tr_says:        defs 1
 tr_count:       defs 1
 tr_phase:       defs 1
 tr_inks:        defs 5

@@ -1,7 +1,7 @@
 ; ---------------------------------------------------------------- room
 ; The room map: 32 cells across, which is all a Spectrum has, and 24 down. Rows 0-1 are the HUD's,
 ; rows 2-23 the room. A room's data (convert.py load_room): a length, that many bytes - its trap
-; list, then who walks about in it - and its tiles, packed (ZX0). Cells holding a trap have bit 7
+; list (traps.asm), then who walks about in it - and its tiles, packed (ZX0). Cells holding a trap have bit 7
 ; set.
 
 MAP_W           equ 32
@@ -13,11 +13,11 @@ room_load:
         ld c,(hl)
         ld b,0
         inc hl
-        ld (room_hazards),hl
+        ld (room_traps),hl
         add hl,bc
         ld de,room_map+MAP_W*HUD_ROWS
         call unpack
-        ld hl,(room_hazards)
+        ld hl,(room_traps)
         ld b,(hl)
         inc hl
         ld a,b

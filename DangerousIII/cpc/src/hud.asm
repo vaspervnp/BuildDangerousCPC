@@ -1,12 +1,13 @@
 ; ---------------------------------------------------------------- HUD (rows 0-1, over the room)
-; Row 0: curlers (Tasha's patience, two units to each), and the score.
+; Row 0: curlers (Tasha's patience, two units to each), the danger (traps live, of how many), and the
+; score.
 ; Row 1: what somebody says, typed out a few characters a frame, and gone after CAPTION_FRAMES.
-; (How much danger there is goes between the two, once there is any: milestone 3.)
 
 CURLERS         equ 8
 PATIENCE_MAX    equ 2*CURLERS
 HUD_ROW         equ 0
 CURLER_COL      equ 0
+DANGER_COL      equ 11
 SCORE_COL       equ 24
 CAPTION_ROW     equ 1
 CAPTION_FRAMES  equ 150
@@ -52,6 +53,74 @@ hud_draw_curlers:
         cp CURLER_COL+CURLERS
         jr nz,.one
         ret
+
+; The danger: orange until it's enough to open the way out, then white.
+hud_draw_danger:
+        ld d,HUD_ROW
+        ld e,DANGER_COL
+        ld a,TILE_DANGER
+        call draw_tile_at
+        ld b,6                  ; room for " 12/12", from its other end if it's less
+.blank: inc e
+        push bc
+        xor a
+        call draw_tile_at
+        pop bc
+        djnz .blank
+        ld e,DANGER_COL+2
+        call danger_short
+        or a
+        ld c,PEN1_MASK
+        jr nz,.pen
+        ld c,PEN3_MASK
+.pen:   ld a,(danger_live)
+        call .number
+        ld a,GLYPH_SLASH
+        call print_char
+        inc e
+        ld a,(danger_all)
+.number:                        ; In: A = 0-99
+        ld b,GLYPH_0-1
+.tens:  inc b
+        sub 10
+        jr nc,.tens
+        add a,10+GLYPH_0
+        ld l,a
+        ld a,b
+        cp GLYPH_0
+        jr z,.unit
+        call print_char
+        inc e
+.unit:  ld a,l
+        call print_char
+        inc e
+        ret
+
+; In: DE = BCD amount 0-9999. Stops at 999999. Trashes AF,BC,DE,HL.
+score_add:
+        ld hl,score+2
+        ld a,(hl)
+        add a,e
+        daa
+        ld (hl),a
+        dec hl
+        ld a,(hl)
+        adc a,d
+        daa
+        ld (hl),a
+        dec hl
+        ld a,(hl)
+        adc a,0
+        daa
+        ld (hl),a
+        jp nc,hud_draw_score
+        ld a,#99
+        ld (hl),a
+        inc hl
+        ld (hl),a
+        inc hl
+        ld (hl),a
+        jp hud_draw_score
 
 ; In: A = STR_*. It appears over the next frames.
 caption_show:

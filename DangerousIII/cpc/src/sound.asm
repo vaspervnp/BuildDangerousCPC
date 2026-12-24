@@ -255,3 +255,122 @@ sfx_jump:       db 8 : dw 300 : db -28, 0, #1c  ; boing
 sfx_gasp:       db 45 : dw 0 : db 0, 12, #06    ; in it goes
                 db 12 : dw 0 : db 0, 6, #0b
                 db 0
+sfx_open:       db 4 : dw 119 : db 0, 0, #0c    ; up it goes
+                db 4 : dw 95 : db 0, 0, #0c
+                db 4 : dw 80 : db 0, 0, #0c
+                db 24 : dw 60 : db -1, 0, #2d
+                db 0
+sfx_curler:     db 3 : dw 0 : db 0, 2, #0f      ; ping: there goes one
+                db 14 : dw 50 : db 6, 0, #1d
+                db 0
+
+; traps, by kind, roughly following each vignette's beats
+sfx_zap:        db 3 : dw 40 : db 0, 1, #0f     ; buzz...
+                db 3 : dw 70 : db 0, 0, #0e
+                db 3 : dw 40 : db 0, 1, #0f
+                db 3 : dw 70 : db 0, 0, #0e
+                db 3 : dw 40 : db 0, 1, #0f
+                db 3 : dw 70 : db 0, 0, #0e
+                db 3 : dw 40 : db 0, 1, #0f
+                db 24 : dw 0 : db 0, 2, #2c     ; ...crackle
+                db 0
+sfx_bite:       db 3 : dw 0 : db 0, 6, #0f      ; snap
+                db 5 : dw 0 : db 0, 0, #00
+                db 3 : dw 0 : db 0, 6, #0f      ; snap
+                db 5 : dw 0 : db 0, 0, #00
+                db 3 : dw 0 : db 0, 6, #0f      ; snap
+                db 6 : dw 0 : db 0, 0, #00
+                db 14 : dw 45 : db 3, 0, #2e    ; yelp
+                db 0
+sfx_drown:      db 14 : dw 0 : db 0, 5, #2f     ; splash
+                db 2 : dw 120 : db -12, 0, #0b  ; bubbles
+                db 4 : dw 0 : db 0, 0, #00
+                db 2 : dw 90 : db -9, 0, #0a
+                db 3 : dw 0 : db 0, 0, #00
+                db 2 : dw 150 : db -12, 0, #0b
+                db 5 : dw 0 : db 0, 0, #00
+                db 2 : dw 100 : db -10, 0, #0a
+                db 3 : dw 0 : db 0, 0, #00
+                db 2 : dw 130 : db -12, 0, #0a
+                db 18 : dw 380 : db 8, 0, #2c   ; glug
+                db 0
+sfx_head:       db 2 : dw 0 : db 0, 3, #0f      ; clonk
+                db 16 : dw 160 : db 14, 0, #1f  ; bonnng
+                db 6 : dw 0 : db 0, 0, #00
+                db 4 : dw 45 : db 0, 0, #09     ; tweet tweet
+                db 4 : dw 0 : db 0, 0, #00
+                db 4 : dw 40 : db 0, 0, #09
+                db 4 : dw 0 : db 0, 0, #00
+                db 4 : dw 45 : db 0, 0, #09
+                db 4 : dw 0 : db 0, 0, #00
+                db 4 : dw 40 : db 0, 0, #09
+                db 0
+sfx_cut:        db 10 : dw 0 : db 0, 12, #08    ; doors rush in
+                db 3 : dw 0 : db 0, 1, #0f      ; slam
+                db 24 : dw 70 : db 0, 0, #2d    ; clanng
+                db 0
+sfx_impale:     db 6 : dw 0 : db 0, 4, #0b      ; pfff
+                db 4 : dw 0 : db 0, 0, #00
+                db 20 : dw 300 : db -13, 0, #1f ; boinng up
+                db 0
+sfx_squash:     db 18 : dw 0 : db 0, 31, #0c    ; walls rumble in
+                db 6 : dw 0 : db 0, 20, #0f     ; crunch
+                db 10 : dw 0 : db 0, 0, #00
+                db 14 : dw 260 : db -16, 0, #1d ; spring back
+                db 0
+sfx_fire:       db 30 : dw 0 : db 0, 28, #2f    ; whoomp
+                db 2 : dw 0 : db 0, 4, #09      ; crackles
+                db 4 : dw 0 : db 0, 0, #00
+                db 2 : dw 0 : db 0, 6, #08
+                db 3 : dw 0 : db 0, 0, #00
+                db 2 : dw 0 : db 0, 4, #09
+                db 5 : dw 0 : db 0, 0, #00
+                db 2 : dw 0 : db 0, 5, #08
+                db 0
+sfx_ice:        db 3 : dw 40 : db 0, 0, #0b     ; frost shimmer
+                db 3 : dw 50 : db 0, 0, #0a
+                db 3 : dw 36 : db 0, 0, #0b
+                db 3 : dw 45 : db 0, 0, #0a
+                db 3 : dw 33 : db 0, 0, #0b
+                db 14 : dw 0 : db 0, 0, #00
+                db 4 : dw 0 : db 0, 2, #0f      ; crack
+                db 3 : dw 0 : db 0, 0, #00
+                db 10 : dw 0 : db 0, 3, #1e     ; shatter
+                db 2 : dw 30 : db 0, 0, #0a     ; tinkle
+                db 2 : dw 38 : db 0, 0, #09
+                db 2 : dw 27 : db 0, 0, #08
+                db 0
+sfx_poison:     db 6 : dw 200 : db 0, 0, #0b    ; wobble
+                db 6 : dw 240 : db 0, 0, #0b
+                db 6 : dw 200 : db 0, 0, #0b
+                db 6 : dw 240 : db 0, 0, #0b
+                db 36 : dw 160 : db 6, 0, #3c   ; deflate
+                db 0
+sfx_suck:       db 30 : dw 400 : db -11, 6, #0c ; vacuum winds up
+                db 3 : dw 0 : db 0, 1, #0f      ; thwop
+                db 20 : dw 0 : db 0, 0, #00
+                db 24 : dw 40 : db 3, 0, #3c    ; falling whistle
+                db 6 : dw 0 : db 0, 25, #1f     ; thud
+                db 0
+sfx_catapult:   db 6 : dw 500 : db 0, 0, #09    ; creak
+                db 8 : dw 300 : db -30, 0, #0f  ; sproing
+                db 30 : dw 30 : db 2, 0, #3c    ; up... and down
+                db 12 : dw 0 : db 0, 20, #1f    ; crash
+                db 0
+
+; In: A = kind of trap (HAZARD_TYPES in convert.py). Trashes AF,DE,HL.
+sfx_trap:
+        add a,a
+        ld l,a
+        ld h,0
+        ld de,trap_sfx
+        add hl,de
+        ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
+        jp sfx_play
+
+trap_sfx:
+        dw sfx_zap, sfx_bite, sfx_drown, sfx_head, sfx_cut, sfx_impale, sfx_squash
+        dw sfx_fire, sfx_ice, sfx_poison, sfx_suck, sfx_catapult

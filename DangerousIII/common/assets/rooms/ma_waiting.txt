@@ -21,3 +21,7 @@
 #.D......../....................
 #.d..&.p../...yzyzyz..RMJ..yz.p.
 #===============================
+trap electric 20 18
+trap impale 5 13
+trap cut 12 11
+trap head 21 1

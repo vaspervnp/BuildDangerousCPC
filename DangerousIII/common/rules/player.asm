@@ -18,6 +18,8 @@ PF_CLIMB        equ 2
 PF_DUCK         equ 8
 
 PS_WALK         equ 0
+PS_VIGNETTE     equ 1           ; finding out whether a trap works (vignette.asm)
+PS_OVER         equ 2           ; out of curlers (universe.asm)
 
 ; Position comes from universe_start; she is drawn when her first room is.
 player_init:
@@ -34,7 +36,11 @@ player_init:
 player_update:
         ld a,(pl_state)
         or a
-        ret nz                  ; (PS_WALK is the only one so far)
+        jr z,.walk
+        dec a
+        jp z,vig_update
+        jp over_update
+.walk:
         ld a,(pl_wait)
         or a
         jr z,.act

@@ -11,6 +11,7 @@ Re-running overwrites the PNGs: change the pictures here.
 import math
 import os
 from PIL import Image
+import disasters
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.join(HERE, '../../../DangerousII/assets/gfx')
@@ -112,6 +113,7 @@ DUCK = ['.' * 16] * 5 + grid("""
 def tasha():
     save('tasha', [WALK, STEP, CLIMB, mirror(CLIMB)])
     save('duck', [DUCK])
+    save('vignettes', disasters.disasters())
 
 
 # ------------------------------------------------------------------ GP Weird
@@ -341,7 +343,14 @@ def portal():
             c = 'OBW'[swirl((x + .5 - 12) * 1.33, y + .5 - 16, 1, 3.2)]
             row += 'K' if e > 1 or ell(x, y, 12, 16, 2, 2.6) < 1 else c
         rows.append(row)
-    save('portal', [[r[x:x + 8] for r in rows[y:y + 8]] for y in range(0, 32, 8) for x in range(0, 24, 8)])
+    cells = lambda rows: [[r[x:x + 8] for r in rows[y:y + 8]] for y in range(0, 32, 8) for x in range(0, 24, 8)]
+    save('portal', cells(rows))
+    # and before it's dangerous enough: half the size, down by the floor
+    small = [['K'] * 24 for _ in range(32)]
+    for y in range(16):
+        for x in range(12):
+            small[15 + y][6 + x] = rows[2 * y + (y < 8)][2 * x + (x < 6)]
+    save('portal_small', cells([''.join(r) for r in small]))
 
 
 VORTEX_W, VORTEX_H = 128, 88            # in dots of 2x2 pixels: the whole room
@@ -360,6 +369,11 @@ def vortex():
     save('vortex', [rows])
 
 
+def traps():
+    """Each trap taped and live; and what flies about when one goes off, the last game's."""
+    save('traps', disasters.traps() + sheet('hazards', 8)[34:42])
+
+
 def font():
     save('font', sheet('font', 8))
 
@@ -369,6 +383,7 @@ if __name__ == '__main__':
     tiles()
     mansion()
     bc()
+    traps()
     portal()
     vortex()
     font()

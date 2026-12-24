@@ -2,7 +2,7 @@
 ; Zeroed at the start.
 
 room_map:       defs MAP_W*MAP_H
-room_hazards:   defs 2              ; -> the trap list in this room's data
+room_traps:     defs 2              ; -> the trap list in this room's data
 cur_room:       defs 1
 cur_exits:      defs 4              ; left, right, up, down
 cur_says:       defs 1              ; STR_*
@@ -43,3 +43,23 @@ breath_left:    defs 2
 breath_frames:  defs 1
 breath_part:    defs 1              ; of BREATH_PARTS
 breath_gasp:    defs 1              ; frames of breathing in still to go
+
+danger_all:     defs 1              ; traps in this universe
+danger_need:    defs 1              ; live ones that it takes to open the way out
+danger_live:    defs 1              ; and that there are
+portal_open:    defs 1
+score_then:     defs 3              ; what it was when she arrived
+over_timer:     defs 1
+told_space:     defs 1
+
+sense_on:       defs 1
+sense_tick:     defs 1
+sense_xy:       defs 2
+
+vig_trap:       defs 2
+vig_ptr:        defs 2
+vig_timer:      defs 1
+vig_particle:   defs 1
+vig_col:        defs 1              ; vig_col, vig_row: where she was drawn last
+vig_row:        defs 1
+vig_spots:      defs 4              ; col, row twice: where the particles were; row #ff: nowhere

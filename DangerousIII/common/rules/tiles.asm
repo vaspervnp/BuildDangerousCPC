@@ -10,6 +10,7 @@ TILE_LADDER_R   equ 5
 TILE_CURLER     equ 11          ; HUD: her patience, two to a curler
 TILE_CURLER_LOST equ 12
 TILE_CURLER_HALF equ 17
+TILE_DANGER     equ 13
 TILE_STAIR_R    equ 43          ; one step of a flight rising to the right
 TILE_STAIR_L    equ 44          ; ... rising to the left
 TILE_ESC_UP_R   equ 45          ; water slides (escalators): carry her up / down by themselves

@@ -4,9 +4,28 @@ PANEL_NAME      | GP Weird | Παραξένη
 PANEL_BREATH    | Breath | Ανάσα
 GASP            | GP Weird snatches another breath | Η Παραξένη παίρνει ανάσα.
 PAUSED          | Interval. ESC: go on | Διάλειμμα. ESC: συνέχεια
-PORTAL          | A portal. UP goes through it. | Μια πύλη. ΠΑΝΩ για να μπεις.
+PORTAL          | The way out. UP goes through it. | Η έξοδος. ΠΑΝΩ για να μπεις.
 TRAVEL          | Hold on to your curlers. | Κράτα γερά τα μπικουτί σου.
 NO_DISK         | Lost. Is the disk in? SPACE | Χαθήκαμε. Έχει δισκέτα; SPACE
 NO_TAPE         | Is the tape playing? | Παίζει η κασέτα;
 WRONG_TAPE      | Not that one. Rewind the tape. | Όχι αυτό. Γύρνα πίσω την κασέτα.
 BAD_TAPE        | A wrong note. Rewind a little. | Παραφωνία. Γύρνα λίγο πίσω.
+SPACE           | SPACE: take the tape off it. | SPACE: βγάλε την ταινία.
+OPEN            | Dangerous enough! It's open. | Αρκετά επικίνδυνα! Άνοιξε.
+SHORT           | 0 short. UP: squeeze through it. | 0 λείπουν. ΠΑΝΩ: στριμώξου.
+TIGHT           | A tight fit. Mind the curlers. | Στενά. Πρόσεχε τα μπικουτί.
+SWEEP           | Not a safe thing left. Lovely. | Τίποτα ασφαλές πια. Τέλεια.
+NO_CURLERS      | No curlers left. I can't go out. | Τέλος τα μπικουτί. Πού να βγω;
+; What she thinks of each trap
+BITE            | The ferret. It gets everywhere. | Το κουνάβι. Είναι παντού.
+ZAP             | Shocking. The hair held. | Σοκ. Το μαλλί κρατάει.
+DROWN           | Wash and set. Mostly wash. | Λούσιμο, χτένισμα. Λούσιμο.
+HEAD            | The hair broke its fall. | Το μαλλί έκοψε την πτώση.
+CUT             | A trim, I said. Just a trim. | Λίγο στις άκρες, είπα. Λίγο.
+IMPALE          | Found my missing hairpins. | Να πού ήταν οι φουρκέτες μου.
+SQUASH          | Slimming. I'll take two. | Αδυνατίζει. Θα πάρω δύο.
+FIRE            | Overdone. Like his toast. | Παραψήθηκα. Σαν το τοστ του.
+ICE             | My mother sends her regards. | Χαιρετίσματα απ' τη μαμά μου.
+POISON          | I know that smell. His socks. | Την ξέρω. Οι κάλτσες του.
+SUCK            | It took my bag. It gave it back. | Πήρε την τσάντα. Την έφερε.
+CATAPULT        | Nice view. No sign of him. | Ωραία θέα. Πουθενά αυτός.

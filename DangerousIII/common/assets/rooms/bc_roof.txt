@@ -21,3 +21,6 @@ aHH HH*         \    Haa H   HHa
 HaH*aH           \ * aHH H   HaH
 HHH HH  be        \  HHa H   HHa
 ===========================[]===
+trap electric 12 19
+trap catapult 16 13
+trap bite 20 5

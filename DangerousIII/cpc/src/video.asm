@@ -147,8 +147,13 @@ tile_gfx:
 draw_cell:
         call map_addr
         ld a,(hl)
-        and #7f                 ; (bit 7: a trap. Milestone 3)
-        ; fall through
+        bit 7,a                 ; a trap over it?
+        jr z,draw_tile_at
+        and #7f
+        call draw_tile_at
+        call trap_find
+        ret nc
+        jp trap_draw
 
 ; Draw tile A at D=row, E=col. Preserves DE; trashes AF,BC,HL.
 draw_tile_at:
@@ -229,6 +234,11 @@ room_draw:
         jp nz,.row
         ret
 
+; Tasha in trouble. In: A = VF_* (rules/vignette.asm), D = row, E = col. Trashes AF,BC,HL.
+draw_frame:
+        add a,PF_DUCK+1         ; (they come after the others)
+        ; fall through
+
 ; Tasha. In: A = PF_* (rules/player.asm), D = row, E = col. Trashes AF,BC,HL.
 draw_player:
         ld l,a                  ; * 96
@@ -266,6 +276,22 @@ draw_sprite16:
         pop de
         dec d
         ret
+
+; A trap (type * 2, + 1 if it's live) or a particle. In: A = which, D = row, E = col. Preserves DE;
+; trashes AF,BC,HL.
+draw_small:
+        ld l,a                  ; * 24
+        ld h,0
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        ld b,h
+        ld c,l
+        add hl,hl
+        add hl,bc
+        ld bc,traps_gfx
+        add hl,bc
+        ; fall through
 
 ; Masked 8x8 sprite at cell D=row, E=col.
 ; In: HL = frame (8 lines of mask,data,data). Preserves DE; trashes AF,BC,HL.
@@ -353,3 +379,76 @@ rowi = 0
         dw SCREEN + rowi*SCR_ROW_BYTES
 rowi = rowi + 1
         rend
+
+SHAKE_OFFSET    equ 40          ; CRTC start + one character row: the picture jumps up
+
+; The screen jumps, or not. In: A = 0: the picture where it belongs, else jolted up a character row (CRTC R13). Trashes AF,BC.
+jolt:
+        or a
+        jr z,.set
+        ld a,SHAKE_OFFSET
+.set:   ld bc,#bc0d
+        out (c),c
+        inc b
+        out (c),a
+        ret
+
+fx_inks:                        ; pen 0 by FX_*: as it is, flash, bright red, blue, green, pastel cyan, grey
+        db INK_BLACK, INK_BRWHITE, #4c, #44, #56, #5b, #40
+
+; In: A = FX_* (rules/vignette.asm). Trashes AF,BC,HL.
+set_fx:
+        ld hl,fx_inks
+        add a,l
+        ld l,a
+        adc a,h
+        sub l
+        ld h,a
+        ld a,(hl)
+        jp set_pen0
+
+; The "?" over her head (rules/sense.asm). In: A = 0: white, else orange; sense_xy.
+draw_sense:
+        or a
+        ld c,PEN3_MASK
+        jr z,.pen
+        ld c,PEN1_MASK
+.pen:   ld de,(sense_xy)
+        call cell_addr
+        inc hl                  ; from the middle of the left cell
+        ld de,sense_gfx
+        ld b,8
+.line:  push hl
+        ld a,2
+.byte:  push af
+        ld a,(de)               ; screen AND mask, OR data in the pen
+        and (hl)
+        inc de
+        ld (hl),a
+        ld a,(de)
+        and c
+        or (hl)
+        ld (hl),a
+        inc de
+        inc hl
+        pop af
+        dec a
+        jr nz,.byte
+        pop hl
+        ld a,h
+        add a,#08
+        ld h,a
+        djnz .line
+        ret
+
+; Masked, in pen 3; two bytes = 8 pixels a line:
+;   oo####oo  o##oo##o  ooooo##o  ..oo##oo  ..o##oo.  ..oooo..  ..o##o..  ..oooo..
+sense_gfx:
+        db #00,#33,#00,#cc
+        db #00,#66,#00,#66
+        db #00,#00,#00,#66
+        db #cc,#00,#00,#cc
+        db #cc,#11,#11,#88
+        db #cc,#00,#33,#00
+        db #cc,#11,#33,#88
+        db #cc,#00,#33,#00

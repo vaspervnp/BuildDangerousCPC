@@ -4,8 +4,17 @@
 
 PORTAL_FRAMES   equ 6               ; per third of a turn, or what looks like one
 
-portal_init:
-        ld hl,portal_start
+; It's as big as the place is dangerous (rules/traps.asm).
+portal_shape:
+        call danger_short
+        ld hl,portal_big
+        ld b,1
+        or a
+        jr z,.open
+        ld hl,portal_small
+        ld b,0
+.open:  ld a,b
+        ld (portal_open),a
         ld de,portal_gfx
         ld bc,PORTAL_W*PORTAL_H*16
         ldir
@@ -13,6 +22,9 @@ portal_init:
 
 ; Every frame.
 portal_turn:
+        ld a,(pl_state)
+        cp PS_VIGNETTE              ; (she'd be drawn twice)
+        ret z
         ld hl,UNI_ADDR+UH_PORTAL
         ld a,(cur_room)
         cp (hl)
@@ -61,4 +73,5 @@ portal_turn:
         jr nz,.row
         jp player_draw              ; she may be in front of it
 
-portal_start:   incbin "build/portal.bin"
+portal_big:     incbin "build/portal.bin"
+portal_small:   incbin "build/portal_small.bin"

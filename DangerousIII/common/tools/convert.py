@@ -55,7 +55,7 @@ PALETTES = {'skyblue': 0x57, 'green': 0x56, 'mauve': 0x5D, 'cyan': 0x5B, 'palebl
 ROOM_W, ROOM_H = 32, 22
 HUD_ROWS = 2
 
-# Trap names used in room files. (Nothing comes of them yet: milestone 3.)
+# Trap names used in room files; the order is that of trap_types in common/rules/traps.asm.
 HAZARD_TYPES = ['electric', 'bite', 'drown', 'head', 'cut', 'impale', 'squash', 'fire', 'ice',
                 'poison', 'suck', 'catapult']
 
@@ -191,22 +191,23 @@ def room_lines(data, cells):
 
 
 def load_room(src, legend=ROOM_LEGEND):
-    """Room text -> (grid of chars, tiles row by row, the rest of its data): the hazard count and (x, row, type, state) per hazard, then the owner's nephew: 0, or 1 and
+    """Room text -> (grid of chars, tiles row by row, the rest of its data): how many traps and (x, row,
+    type, state) for each, then the owner's nephew: 0, or 1 and
     (x, top row, xmin, xmax) - he paces xmin..xmax on one floor - then, the same way, one of
     the fun team, who throws things along his floor, and Tasha, for when she is in.
 
-      hazard <type> <x> <row>          (row within the room, 0-21)
+      trap <type> <x> <row>            (row within the room, 0-21)
       nephew <xmin> <xmax> <feet row>  (the row his feet are on: 20 on the ground floor)
       worker <xmin> <xmax> <feet row>
       owner <xmin> <xmax> <feet row>   (instead of a worker: re-arms traps he passes)
       tasha <xmin> <xmax> <feet row>   (without one she never comes into the room)"""
     lines = open(src, encoding='utf-8').read().split('\n')
     lines = [l for l in lines if not l.startswith(';')]
-    hazard_lines = [l for l in lines if l.startswith('hazard ')]
+    hazard_lines = [l for l in lines if l.startswith('trap ')]
     nephew_lines = [l for l in lines if l.startswith('nephew ')]
     worker_lines = [l for l in lines if l.startswith(('worker ', 'owner '))]
     tasha_lines = [l for l in lines if l.startswith('tasha ')]
-    lines = [l for l in lines if not l.startswith(('hazard ', 'nephew ', 'worker ', 'owner ', 'tasha '))]
+    lines = [l for l in lines if not l.startswith(('trap ', 'nephew ', 'worker ', 'owner ', 'tasha '))]
     while lines and lines[-1] == '':
         lines.pop()
     if len(lines) != ROOM_H:
@@ -221,16 +222,16 @@ def load_room(src, legend=ROOM_LEGEND):
             cells.append(legend[ch])
     out = bytearray()
 
-    # hazard <type> <x> <row>   (row counted within the room, 0-21)
+    # trap <type> <x> <row>
     out.append(len(hazard_lines))
     seen = set()
     for l in hazard_lines:
         parts = l.split()
         if len(parts) != 4 or parts[1] not in HAZARD_TYPES:
-            sys.exit(f"{src}: bad hazard line {l!r} (types: {', '.join(HAZARD_TYPES)})")
+            sys.exit(f"{src}: bad trap line {l!r} (types: {', '.join(HAZARD_TYPES)})")
         x, y = int(parts[2]), int(parts[3])
         if not (0 <= x < ROOM_W and 0 <= y < ROOM_H) or (x, y) in seen:
-            sys.exit(f"{src}: hazard position out of range or duplicated: {l!r}")
+            sys.exit(f"{src}: trap position out of range or duplicated: {l!r}")
         seen.add((x, y))
         out += bytes((x, y + HUD_ROWS, HAZARD_TYPES.index(parts[1]), 0))
 
@@ -289,12 +290,13 @@ def parse_universe(src):
       palette <name>         wall colour (pen 2): skyblue (default), green, mauve, cyan, paleblue,
                              magenta, sand, red
       music <tune>           from common/assets/music.txt
+      says <type> <STRING_ID>     what she thinks of a kind of trap here, if it isn't the usual
       tiles <characters>     what the tiles in common/assets/gfx/tiles_<universe>.png are in its rooms
       portal <room> <x> <screen row> <universe>     the way out, where she stands in it, and to where:
                              three cells wide, four high
 
     Rooms are common/assets/rooms/<name>.txt, beside the universe's own folder."""
-    u = dict(rooms=[], links={}, says={}, start=None, breath=300, palette='skyblue', music=None, portal=None)
+    u = dict(rooms=[], links={}, says={}, start=None, breath=300, palette='skyblue', music=None, portal=None, opinions={})
     legend = dict(ROOM_LEGEND)
     for n, line in enumerate(open(src, encoding='utf-8'), 1):
         parts = line.split(';', 1)[0].split()
@@ -318,6 +320,8 @@ def parse_universe(src):
             u['palette'] = parts[1]
         elif parts[0] == 'music' and len(parts) == 2:
             u['music'] = parts[1]
+        elif parts[0] == 'says' and len(parts) == 3 and parts[1] in HAZARD_TYPES:
+            u['opinions'][HAZARD_TYPES.index(parts[1])] = parts[2]
         elif parts[0] == 'tiles' and len(parts) == 2:
             for i, ch in enumerate(parts[1]):
                 if ch in legend:
@@ -336,6 +340,9 @@ def parse_universe(src):
     folder = os.path.join(os.path.dirname(src), '../rooms')
     u['loaded'] = {r: load_room(f"{folder}/{r}.txt", legend) for r in u['rooms']}
     check_joins(src, u['links'], u['loaded'])
+    count = sum(data[0] for _, _, data in u['loaded'].values())
+    if not 4 <= count <= 12:
+        sys.exit(f"{src}: {count} traps; a stop has 4 to 12")
     room, x, y, _ = u['portal']
     grid, cells, _ = u['loaded'][room]
     top = y + 1 - HUD_ROWS - (PORTAL_H - 1)             # her feet are on row y+1
@@ -403,11 +410,14 @@ def convert_universe(src, dst):
            f"   ; the portal: room, x, row, to {portal[3]}",
            f"        dw {u['breath']}   ; seconds of breath",
            f"        db #{PALETTES[u['palette']]:02x}   ; pen 2",
+           "        dw uni_says",
            f"        db {len(rooms)}, {rooms.index(start[0])}, {start[1]}, {start[2]}   ; rooms, start room, x, row"]
     for i, r in enumerate(rooms):
         ex = [rooms.index(u['links'][r][d]) if d in u['links'][r] else NO_EXIT for d in DIRS]
         out.append(f"        dw uni_room_{i}")
         out.append(f"        db {', '.join(map(str, ex))}, STR_{u['says'][r]}   ; {r}: left right up down")
+    out.append("uni_says:")
+    out += [f"        db {t}, STR_{sid}   ; {HAZARD_TYPES[t]}" for t, sid in u['opinions'].items()] + ["        db #ff"]
     for i, r in enumerate(rooms):
         _, cells, data = u['loaded'][r]
         out.append(f"uni_room_{i}:   ; {r}")

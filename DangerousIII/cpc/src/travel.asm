@@ -25,9 +25,11 @@ TR_PACE         equ 100             ; the inks go round this often, in 2 ms: slo
 HOLD_PERIOD     equ 45              ; her note: F6
 HOLD_VOL        equ 9
 
-; In: A = UNI_*. Out: it's at UNI_ADDR. Trashes everything.
+; In: A = UNI_*, C = STR_*: what's said on the way. Out: it's at UNI_ADDR. Trashes everything.
 travel:
         ld (tr_id),a
+        ld a,c
+        ld (tr_says),a
         di
         call music_stop
         call sound_init
@@ -54,7 +56,7 @@ travel:
         ld (tr_phase),a
         ld a,TR_PACE
         ld (tr_count),a
-        ld a,STR_TRAVEL
+        ld a,(tr_says)
         call tr_say
 .load:  ld a,(media)
         or a

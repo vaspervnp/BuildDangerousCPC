@@ -1,0 +1,75 @@
+; Tape, danger, and what it costs to leave too soon.
+run 5
+expect danger_live 0
+expect portal_open 0
+run 1 fire                      ; nothing in reach: nothing
+expect pl_state 0
+goto 0 18 21 right
+run 3
+expect sense_on 1               ; "?"
+expect told_space 1
+run 1 fire
+expect pl_state 1
+expect sense_on 0
+run 10 right+up                 ; no walking out of it
+expect pl_x 18
+until pl_state 0 - 400
+expect danger_live 1
+expect score+1 1                ; 100 points
+run 3
+expect sense_on 0
+run 1 fire                      ; it's done
+expect pl_state 0
+poke cur_room 3                 ; the way out, eight short
+pokew pl_x #071a
+run 3
+expect portal_at 1
+expect caption_buf 35           ; "8 short"
+run 2
+shot short
+expect patience 16
+run 1 up
+same universe build/bc.uni
+expect patience 14              ; eight halves gone, six back for getting there
+expect danger_all 8
+expect danger_need 6
+expect danger_live 0
+expect score_then+1 1
+
+poke patience 3                 ; six short with a curler and a half: that's that
+poke score+1 9
+poke cur_room 0
+pokew pl_x #071a
+run 3
+run 1 up
+expect universe 1
+expect pl_state 2
+expect patience 0
+run 60 left
+shot no_curlers
+expect pl_x 26
+run 145
+expect pl_state 0               ; once more, from where she came in, with what she had
+expect universe 1
+expect cur_room 1
+expect pl_x 3
+expect patience 16
+expect score+1 1
+
+poke danger_live 5              ; the sixth opens it
+goto 1 6 21 right
+run 2
+run 1 fire
+until pl_state 0 - 400
+expect danger_live 6
+expect portal_open 1
+psgon 8
+poke danger_live 8              ; and with everything live there's a thousand in it
+poke cur_room 0
+pokew pl_x #071a
+run 3
+shot open
+run 1 up
+same universe build/mansion.uni
+expect score+1 18
+expect patience 16

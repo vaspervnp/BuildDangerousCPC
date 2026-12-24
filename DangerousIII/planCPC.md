@@ -392,7 +392,7 @@ Each ends with something that can be played, or at least seen, in Caprice32 as a
 
 1. **The room.** The engine copied; 32×22 rooms; Tasha walks, climbs, jumps and ducks; the panel, with GP Weird singing. **Done:** see the [README](README.md).
 2. **The portal.** Universes loaded separately, from disk and from tape, with the firmware gone. **Done**, with two rooms of BC to go to.
-3. **Reverse.** Tape off, live traps, the danger counter, the threshold, going through short. All twelve vignettes with Tasha.
+3. **Reverse.** Tape off, live traps, the danger counter, the threshold, going through short. All twelve vignettes with Tasha. **Done.**
 4. **The mansion**, playable from end to end: the local Thanos, the Look, the handbag, victims, the phone, the breath. **The decision point:** is it fun? Tune here, before there's content to redo.
 5. **BC**, then **Martel**: the first two complete universes, with their music and their own rules.
 6. **Doctor What** and **Star Trip.**
