@@ -17,7 +17,7 @@ The taglines of the first two were "On duty" and "On holiday". The subtitle come
 
 ## In short
 
-Thanos has vanished into a vortex opened by **GP Wierd, the sorcerer soprano**. You are **Tasha**, his wife of 313 years, and you are going to get him back.
+Thanos has vanished into a vortex opened by **GP Weird, the sorcerer soprano**. You are **Tasha**, his wife of 313 years, and you are going to get him back.
 
 Portals only open where there is danger. But every universe has its own Thanos, every one of them is an inspector, and they have all made everything safe. So Tasha has to do her husband's life's work **in reverse**: find what's been taped up, padlocked and signed off, and make it dangerous again.
 
@@ -43,7 +43,7 @@ In the first game the captions were his report to the office. In the second they
 
 Tasha has wanted a night at the opera since 1791, when Thanos spent the première of *The Magic Flute* under the stage, inspecting it.
 
-So on Tuesday (it's always Tuesday) they go to the mansion of **GP Wierd**. He's a doctor. Not a surgeon: a general practitioner, ten minutes each, take a number. He also bends the fabric of reality with his voice.
+So on Tuesday (it's always Tuesday) they go to the mansion of **GP Weird**. She's a doctor. Not a surgeon: a general practitioner, ten minutes each, take a number. She also bends the fabric of reality with her voice.
 
 > — Sorcerer supreme?
 > — *Soprano.*
@@ -54,9 +54,9 @@ There are ninety seats and two people. Thanos looks up.
 
 > — That chandelier isn't up to it.
 > — Shh.
-> — If he goes above a B flat…
+> — If she goes above a B flat…
 
-GP Wierd takes a breath, and hits the high C. The chandelier comes down. The windows go out. A vortex opens in row F, under seat 13, and takes Thanos, his hat and his programme.
+GP Weird takes a breath, and hits the high C. The chandelier comes down. The windows go out. A vortex opens in row F, under seat 13, and takes Thanos, his hat and his programme.
 
 > — That has never happened before!
 > — Your high C?
@@ -64,7 +64,7 @@ GP Wierd takes a breath, and hits the high C. The chandelier comes down. The win
 
 ### The way back
 
-The vortex has scattered portals all over the mansion, each to another universe. GP Wierd can hold them open for as long as he can hold a note. He is very proud of how long that is. It isn't forever.
+The vortex has scattered portals all over the mansion, each to another universe. GP Weird can hold them open for as long as she can hold a note. She is very proud of how long that is. It isn't forever.
 
 And they open only where there's danger, which is the difficulty. *Every* universe has a Thanos. And wherever there's a Thanos, there's none left.
 
@@ -82,9 +82,9 @@ In every universe there's also a **postcard**, in his handwriting. That's how sh
 
 ### The finale
 
-She comes back out in GP Wierd's mansion, the wrong way round: left is right, and the soprano is down to his last breath. All the Thanoses are there, in a row, in the same hard hat. Their costumes are in the cloakroom.
+Tasha comes back out in GP Weird's mansion, the wrong way round: left is right, and the soprano is down to her last breath. All the Thanoses are there, in a row, in the same hard hat. Their costumes are in the cloakroom.
 
-Seven inspectors, and one face between them. She walks down the line and gives each of them **the Look**.
+Seven inspectors, and one face between them. Tasha walks down the line and gives each of them **the Look**.
 
 Six don't move a muscle. On the seventh, at the corner of the mouth, **one pixel** goes up.
 
@@ -107,16 +107,16 @@ They all said so, if you knew. *No stars. One bulb. 40 watts.* She'd read that o
 
 ### The ovation
 
-And GP Wierd finally has an audience: everybody from six universes, in ninety seats. He sings. When he finishes, for the first time in his career, the whole house rises to its feet as one.
+And GP Weird finally has an audience: everybody from six universes, in ninety seats. She sings. When she finishes, for the first time in her career, the whole house rises to its feet as one.
 
-It was the chairs. She'd tested the chairs.
+It was the chairs. Tasha had tested the chairs.
 
 ## The characters
 
 | | Who they are | In the game |
 |---|---|---|
 | **Tasha** (Τασία) | Immortal, 313 years married, not in the mood. Hair, sunglasses, handbag. | The player. |
-| **GP Wierd** (Παθολόγος Παραξένης) | The sorcerer soprano. Goatee, cape, waiting room. It's spelt like that: nobody has dared. Wears the Dressing Gown of Levitation, which goes out without him. | The clock. He's in the panel beside the picture, holding a note, going slowly purple. |
+| **GP Weird** (Παθολόγος Παραξένη) | The sorcerer soprano. White streaks in her hair, stethoscope, high collar, waiting room. Wears the Dressing Gown of Levitation, which goes out without her. | The clock. She's in the panel beside the picture, holding a note, going slowly purple. |
 | **Thanos** (Θάνος) | Missing. | Postcards. |
 | **The other Thanoses** | One per universe. Same face, other hat. | Walk from room to room making things safe. *"Someone could get hurt."* |
 | **Mrs Eternia** (Κυρία Αιωνία) | Tasha's mother. Came for the weekend, in 1890. | Phones. Has the number in every universe. |
@@ -129,9 +129,9 @@ It was the chairs. She'd tested the chairs.
 
 ## The universes
 
-Everything is parody: our own names, our own drawings, no logos, no borrowed tunes. **The music is opera**, since GP Wierd is providing it, and every piece is long out of copyright.
+Everything is parody: our own names, our own drawings, no logos, no borrowed tunes. **The music is opera**, since GP Weird is providing it, and every piece is long out of copyright.
 
-### 0. GP Wierd's mansion — 4 rooms
+### 0. GP Weird's mansion — 4 rooms
 *Take a number.* The waiting room, the surgery, the library, and the conservatory, which is both kinds: a music room made of glass. It was. The tutorial.
 **Music:** the Queen of the Night's aria, *The Magic Flute* (Mozart).
 
@@ -168,7 +168,7 @@ Everything is parody: our own names, our own drawings, no logos, no borrowed tun
 - **Who's here:** Captain **Quirk**, who. Speaks. Like this; Mr **Sprock**, who's logical about it; Dr **Moans** (*"I'm a doctor, not a doorman!"*); Mr **Scotch**, who cannae; and the **Red Jumpers**, who won't be needing a return ticket.
 - **Rooms:** the bridge, the transporter room, sick bay, engineering, the shuttle bay, a planet that looks like a quarry.
 - **Its Thanos:** has a goatee. It means he's evil. He's evil about ladders.
-- **The twist in play:** the ship is hit, and everybody **throws themselves to one side**, whether it leans or not. **Red Jumpers** walk into live traps of their own accord. The transporter is quick, but her handbag gets there first. And the **Trebles**, small, round and furry, double every time GP Wierd holds a long note.
+- **The twist in play:** the ship is hit, and everybody **throws themselves to one side**, whether it leans or not. **Red Jumpers** walk into live traps of their own accord. The transporter is quick, but her handbag gets there first. And the **Trebles**, small, round and furry, double every time GP Weird holds a long note.
 - **Postcard:** *No stars. One bulb. 40 watts. Th.*
 - **Music:** *The Flying Dutchman*, the overture (Wagner): a ship that can never stop.
 
@@ -192,7 +192,7 @@ Everything is parody: our own names, our own drawings, no logos, no borrowed tun
 - **Music:** the Evening Prayer, *Hansel and Gretel* (Humperdinck).
 
 ### 7. The mansion, reversed — 5 rooms
-The same four rooms, mirrored, and the concert hall. Everybody she's met is in it. When GP Wierd runs flat, so do the controls: left is right. Then the row of Thanoses.
+The same four rooms, mirrored, and the concert hall. Everybody she's met is in it. When GP Weird runs flat, so do the controls: left is right. Then the row of Thanoses.
 **Music:** *La donna è mobile* (Verdi), which is also the tune on the title screen. The woman is mobile.
 
 ## The twelve traps
@@ -243,12 +243,12 @@ Two answers; the right one gets her off the line. One call for each universe.
   - *Christmas:* One day a year he's out. It's a good day.
 
   Then: *Somewhere, in a cellar, a man posts a card.* Fire tries again from the line-up.
-- **Out of breath.** GP Wierd runs out, the portal shuts, and she's got a lovely new home. *"The schools are good."*
+- **Out of breath.** GP Weird runs out, the portal shuts, and Tasha has a lovely new home. *"The schools are good."*
 - **Out of curlers.** *She's not saving anybody looking like this.*
 
 **After the credits.** Monday, at the office. The new mayor comes round: the one with the beard. It's windy. He's holding it on with his hand.
 
-*Dangerous IV: **Vote Dangerous**. We mean it this time.*
+*Dangerous IV: **Vote Dangerous**. Promise.*
 
 ---
 
@@ -266,7 +266,7 @@ Side-on rooms, one screen each, stairs, jump and duck, a "?" when something is i
 8. **Curlers**: her patience, eight of them, in halves. Lost to hits and short measures. Three come back between universes.
 9. **Decoys.** He tapes up things that were only ever furniture. *"It's a chair. He taped a chair."* Two seconds gone.
 
-**The clock** is GP Wierd's breath: 240 to 400 seconds a stop. He's always on the screen, holding the note, his face filling up with colour. When he's empty: with half the traps live he snatches another breath and she goes on without bonuses; with fewer, it's over. In the last thirty seconds the note wobbles, and the music with it.
+**The clock** is GP Weird's breath: 240 to 400 seconds a stop. She's always on the screen, holding the note, her face filling up with colour. When she's empty: with half the traps live she snatches another breath and Tasha goes on without bonuses; with fewer, it's over. In the last thirty seconds the note wobbles, and the music with it.
 
 **Controls:** as in *Relax Dangerous* (arrows or QAOP, SPACE, M, S, L, ESC; joystick with one or two buttons), with M now the Look.
 
@@ -302,14 +302,14 @@ Its engine, copied and changed, as it was itself from the first. Much of "revers
 
 A Spectrum's screen is 32 cells wide; a CPC's and a C64's are 40. Rooms get drawn once for all three, so they have to fit the Spectrum: **32×22 cells**.
 
-The CPC has eight columns left over, and they go to the star. **GP Wierd stands in a panel down the right-hand side**, for the whole game, singing.
+The CPC has eight columns left over, and they go to the star. **GP Weird stands in a panel down the right-hand side**, for the whole game, singing.
 
 ```
  0                               32      39
 +--------------------------------+--------+
 | curlers  danger 7/12  score    |        |  row 0
 | what somebody says             | GP     |  row 1
-+--------------------------------+ WIERD  |
++--------------------------------+ WEIRD  |
 |                                |        |
 |                                | (sings,|
 |       the room, 32 x 22        |  and   |
@@ -324,7 +324,7 @@ The CPC has eight columns left over, and they go to the star. **GP Wierd stands 
 +-----------------------------------------+
 ```
 
-On the phone, Mrs Eternia takes over the panel. In the line-up it shows, in close-up, whichever Thanos she's looking at: that's where the one pixel can be seen. The C64 can do the same; the Spectrum puts a small GP Wierd in its top rows.
+On the phone, Mrs Eternia takes over the panel. In the line-up it shows, in close-up, whichever Thanos Tasha is looking at: that's where the one pixel can be seen. The C64 can do the same; the Spectrum puts a small GP Weird in its top rows.
 
 Rooms were 40×23. Three storeys of seven rows still fit in 22, with one row of solid floor fewer at the bottom. Flights of stairs that carry on into the room below rely on that row, so this is the first thing to prove (milestone 1). It also fixes every line of text at **32 characters**, not 40.
 
@@ -390,7 +390,7 @@ The same way as the first two, with nobody at the keyboard: `cpcrun.py` runs scr
 
 Each ends with something that can be played, or at least seen, in Caprice32 as a CPC 464.
 
-1. **The room.** The engine copied; 32×22 rooms; Tasha walks, climbs, jumps and ducks; the panel, with GP Wierd singing.
+1. **The room.** The engine copied; 32×22 rooms; Tasha walks, climbs, jumps and ducks; the panel, with GP Weird singing.
 2. **The portal.** Universes loaded separately, from disk and from tape, with the firmware gone.
 3. **Reverse.** Tape off, live traps, the danger counter, the threshold, going through short. All twelve vignettes with Tasha.
 4. **The mansion**, playable from end to end: the local Thanos, the Look, the handbag, victims, the phone, the breath. **The decision point:** is it fun? Tune here, before there's content to redo.
@@ -409,9 +409,10 @@ Each ends with something that can be played, or at least seen, in Caprice32 as a
 - **Parody.** The names and pictures are ours, and stay at a distance from the originals: no logos, no real names in the game, on the box or in the video's title.
 - **Text at 32 characters.** Greek runs longer than English. The captions above already fit.
 
-## To decide
+## Decided
 
-1. **Rooms 32 wide**, with GP Wierd in the panel. It's what makes three machines affordable, and the plan assumes it. The alternative is 40 wide on the CPC and C64, and every room drawn again for the Spectrum.
-2. **The name**: "GP Wierd", as you wrote it, with the spelling turned into a joke. If you meant "Weird", it's one line to change.
-3. **GP Wierd is a man who sings soprano** here. It could as well be a woman.
-4. **The other five Thanoses and the purple one** are the heart of the joke. If you'd rather Tasha followed *her* Thanos from universe to universe, the line-up goes, and so does the cellar.
+1. **Rooms are 32 wide**, one set for all three machines, with GP Weird in the panel on the CPC.
+2. **GP Weird**, spelt like that.
+3. **She's a woman.**
+4. **A different Thanos in every universe**, and the row of them at the end.
+5. ***Vote Dangerous* is the fourth game.** *Relax Dangerous* still calls it the third, which is what the title screen's joke is about; the ending of this one puts it right.
