@@ -333,6 +333,12 @@ sfx_back:       db 40 : dw 900 : db -20, 0, #0d ; everything, the wrong way roun
 sfx_hit:        db 4 : dw 0 : db 0, 31, #0f     ; boom, and it goes on
                 db 40 : dw 1400 : db 20, 28, #3f
                 db 0
+sfx_flat:       db 30 : dw 120 : db 3, 0, #0d   ; oh dear
+                db 30 : dw 210 : db 5, 0, #1c
+                db 0
+sfx_crowd:      db 100 : dw 0 : db 0, 6, #0c    ; ninety people
+                db 100 : dw 0 : db 0, 9, #7d
+                db 0
 sfx_over:       db 14 : dw 319 : db 1, 0, #0c   ; wah, wah, wah, wahhh
                 db 3 : dw 0 : db 0, 0, #00
                 db 14 : dw 338 : db 1, 0, #0c

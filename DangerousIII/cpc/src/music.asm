@@ -124,6 +124,17 @@ music_tick:
         ld d,a
         ld hl,(mus_mper)
         add hl,de
+        ld a,(flat)             ; a semitone out, near enough (rules/twists.asm)
+        or a
+        jr z,.true
+        ld d,h
+        ld e,l
+        ld b,4
+.sag:   srl d
+        rr e
+        djnz .sag
+        add hl,de
+.true:
         ld a,(mus_mvol)
         ld c,0
         call .voice             ; the tune

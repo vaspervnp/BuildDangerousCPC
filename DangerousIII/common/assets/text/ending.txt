@@ -1,0 +1,66 @@
+; The line-up and the endings. 30 characters at most, but for the first, which is a caption.
+EN_HELLO        | Seven. One's hers. M: the Look | Επτά. Ένας δικός της. Μ: Βλέμμα
+ASK1            | Is it him? | Αυτός είναι;
+ASK2            | SPACE: take him home. | SPACE: τον παίρνω σπίτι.
+ASK3            | M: no. Look again. | Μ: όχι. Ξανακοίτα.
+; It is
+YES1            | There you are. | Εδώ είσαι.
+YES2            | Where have you been? | Πού ήσουν;
+YES3            | Out. For some air. | Έξω. Να πάρω αέρα.
+CEL1            | He never left the building. | Δεν έφυγε ποτέ από το κτίριο.
+CEL2            | The vortex was perfectly real. | Η δίνη ήταν αληθινή.
+CEL3            | It went to the cellar. | Πήγαινε στο υπόγειο.
+CEL4            | It was damp. It had a boiler. | Είχε υγρασία. Κι έναν λέβητα.
+CEL5            | One bulb. Forty watts. | Μια λάμπα. Σαράντα βατ.
+CEL6            | He's had a lovely evening. | Πέρασε υπέροχα.
+CEL7            | The only way out was the size | Η μόνη έξοδος ήταν όσο μια
+CEL8            | of a letter box. | σχισμή για γράμματα.
+CEL9            | So he sent postcards. | Οπότε έστελνε κάρτες.
+SIX1            | I have been through | Πέρασα μέσα από
+SIX2            | SIX UNIVERSES. | ΕΞΙ ΣΥΜΠΑΝΤΑ.
+SIX3            | Were they safe? | Ήταν ασφαλή;
+SIX4            | They were when I got there. | Ήταν. Μέχρι που ήρθα.
+OV1             | And GP Weird has an audience. | Κι η Παραξένη έχει κοινό.
+OV2             | Six universes, | Έξι σύμπαντα,
+OV3             | in ninety seats. | σε ενενήντα θέσεις.
+OV4             | She sings. | Τραγουδάει.
+OV5             | And when she finishes, | Κι όταν τελειώνει,
+OV6             | the whole house rises | όλη η αίθουσα σηκώνεται
+OV7             | to its feet, as one. | όρθια, σαν ένας άνθρωπος.
+OV8             | It was the chairs. | Οι καρέκλες ήταν.
+OV9             | Tasha had tested the chairs. | Τις είχε δοκιμάσει η Τασία.
+HOME1           | Home. It's Tuesday. | Σπίτι. Είναι Τρίτη.
+HOME2           | There's one more. By hand. | Έχει άλλη μία. Ιδιοχείρως.
+HOME3           | 'Wish you were here. Th.' | 'Μακάρι να ήσουν εδώ. Θ.'
+HAIR1           | Then, in the street light, | Και τότε, κάτω απ' το φως,
+HAIR2           | one hair falls out of place. | μια τρίχα φεύγει απ' τη θέση.
+HAIR3           | He notices. He says nothing. | Τη βλέπει. Δε λέει τίποτα.
+; It isn't
+NO_BC1          | He broods on the sofa. | Μελαγχολεί στον καναπέ.
+NO_BC2          | It's an improvement. | Πάλι καλά.
+NO_MT1          | He does the washing-up. | Πλένει τα πιάτα.
+NO_MT2          | Half of it. | Τα μισά.
+NO_WH1          | She's his fourteenth wife. | Είναι η δέκατη τέταρτη.
+NO_WH2          | She's all of them. | Είναι κι οι δεκατέσσερις.
+NO_ST1          | He's evil. | Είναι κακός.
+NO_ST2          | He puts the seat down. | Κατεβάζει το καπάκι.
+NO_SS1          | The breathing. Every night. | Η ανάσα. Κάθε βράδυ.
+NO_SS2          | The breathing. | Η ανάσα.
+NO_XM1          | One day a year he's out. | Μια μέρα τον χρόνο λείπει.
+NO_XM2          | It's a good day. | Είναι καλή μέρα.
+POST1           | Somewhere, in a cellar, | Κάπου, σ' ένα υπόγειο,
+POST2           | a man posts a card. | κάποιος ρίχνει μια κάρτα.
+; And after that
+CR1             | REVERSE DANGEROUS | REVERSE DANGEROUS
+CR2             | Till Death Do Us Portal | Πύλη να μας χωρίσει
+CR3             | Sung by GP Weird. All of it. | Τραγούδησε η Παραξένη. Όλα.
+CR4             | Mozart, Strauss, Wagner, | Μότσαρτ, Στράους, Βάγκνερ,
+CR5             | Offenbach, Gounod, Humperdinck | Όφενμπαχ, Γκουνό, Χούμπερντινκ
+CR6             | and Verdi. | και Βέρντι.
+MAY1            | Monday. At the office. | Δευτέρα. Στο γραφείο.
+MAY2            | The new mayor comes round. | Περνάει ο νέος δήμαρχος.
+MAY3            | The one with the beard. | Αυτός με τα γένια.
+MAY4            | It's windy. | Φυσάει.
+MAY5            | He's holding it on. | Τα κρατάει με το χέρι.
+MAY6            | DANGEROUS IV: VOTE DANGEROUS | DANGEROUS IV: VOTE DANGEROUS
+MAY7            | Promise. | Το υποσχόμαστε.

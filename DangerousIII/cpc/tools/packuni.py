@@ -3,7 +3,7 @@
 UNI_ADDR; packs it; and puts in front what src/travel.asm wants to know.
 
   packuni.py NAME BUILD          BUILD/NAME.asm, text_NAME.asm, tune_NAME.asm, tiles_NAME.bin,
-                                 people_NAME.bin, thing_NAME.bin
+                                 people_NAME.bin, thing_NAME.bin; ../common/assets/scenes_NAME.asm, if there is
                                  -> BUILD/disk/universe.<n>, BUILD/NAME.uni (as it is unpacked)
 
 Checks that it fits, and that unpacking it from UNI_END downwards never catches up with itself.
@@ -83,6 +83,9 @@ def main(argv):
     with open(src, 'w') as f:
         f.write(f"        org #{start:x}\n        include \"{build}/{name}.asm\"\n        include \"{build}/tune_{name}.asm\"\n"
                 f"        include \"{build}/text_{name}.asm\"\nuni_tiles equ $-{16 * UNI_TILES}\n        incbin \"{build}/tiles_{name}.bin\"\nuni_people:     incbin \"{build}/people_{name}.bin\"\nuni_thing:      incbin \"{build}/thing_{name}.bin\"\n")
+        scenes = os.path.join(HERE, f'../../common/assets/scenes_{name}.asm')
+        if os.path.exists(scenes):
+            f.write(f"        include \"{os.path.relpath(scenes)}\"\n")
     rasm(src, raw)
     whole = open(raw, 'rb').read()
     with open(f"{build}/pack.asm", 'w') as f:

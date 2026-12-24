@@ -40,6 +40,8 @@ UNI_WHAT        equ 3
 UNI_TRIP        equ 4
 UNI_SKIRMISH    equ 5
 UNI_CHRISTMAS   equ 6
+UNI_FINALE      equ 7               ; the mansion, reversed
+UNI_ENDING      equ 8               ; the line-up, and how it ends: not a place to play in (ending.asm)
 
 NO_EXIT         equ #ff
 EXIT_LEFT       equ 0
@@ -90,6 +92,9 @@ universe_start:
         ld (look_left),a
         call panel_look
         call breath_start
+        ld a,(UNI_ADDR+UH_ID)
+        cp UNI_ENDING
+        jp z,ending_start
         call danger_start
         call local_start
         call phone_start
@@ -214,6 +219,8 @@ portal_update:
         ld a,STR_SWEEP              ; not a safe thing left in the place
         jp report
 .squeeze:
+        ld a,1                      ; (somebody will remember)
+        ld (was_short),a
         ld a,b
         call patience_lose
         ld a,STR_NO_CURLERS

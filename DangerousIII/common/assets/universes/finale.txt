@@ -1,0 +1,20 @@
+; GP Weird's mansion, the other way round, and the concert hall.
+;   fi_conservatory   fi_library
+;   fi_surgery        fi_waiting     fi_hall
+room fi_conservatory  FI_CONSERVATORY  right=fi_library   down=fi_surgery
+room fi_library       FI_LIBRARY       left=fi_conservatory  down=fi_waiting
+room fi_surgery       FI_SURGERY       right=fi_waiting   up=fi_conservatory
+room fi_waiting       FI_WAITING       left=fi_surgery    up=fi_library   right=fi_hall
+room fi_hall          FI_HALL          left=fi_waiting
+start fi_conservatory 4 7
+portal fi_hall 24 7 ending
+breath 225
+stay 6
+rule miss
+palette magenta
+music finale
+call top
+people norm:throws bulk:talks angel:creeps jumper:keen
+says catapult FI_CATAPULT
+; What the mansion has, each tile turned round; ? ' " the audience; - footlights
+tiles ()1234567890%&:~@^,|iQSY_j?'"-

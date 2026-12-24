@@ -181,4 +181,4 @@ run 1 up
 run 30
 shot christmas_report
 run 1 fire
-expect universe 0
+expect universe 7

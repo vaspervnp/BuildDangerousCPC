@@ -1,0 +1,13 @@
+; The line-up, and the endings: rooms for common/assets/scenes_ending.asm, in the order it knows them by.
+scenes
+room en_lineup  EN_HELLO
+room en_cellar  EN_HELLO
+room en_hall    EN_HELLO
+room en_street  EN_HELLO
+room en_office  EN_HELLO
+start en_lineup 3 21
+palette skyblue
+music ending
+; 1-6 the boiler; 7 the bulb; 8 the letter box; 9 postcards; 0 a drip; - pipes; l i a street light; ~
+; footlights; @ a music stand; a H j O a poster; ( ) a chandelier
+tiles 1234567890-li~@aHjO()

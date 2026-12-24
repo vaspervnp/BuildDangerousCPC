@@ -361,7 +361,7 @@ class CPC:
     def resolve(self, expr, syms):
         deref = expr.startswith('*')
         name, _, off = expr.lstrip('*').partition('+')
-        addr = syms[name.upper()]
+        addr = int(name[1:], 16) if name.startswith('#') else syms[name.upper()]
         if deref:
             addr = self.peek(addr) | (self.peek(addr + 1) << 8)
         return addr + (int(off) if off else 0)

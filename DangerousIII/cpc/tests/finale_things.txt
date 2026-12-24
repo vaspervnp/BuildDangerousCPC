@@ -1,0 +1,38 @@
+; What the mansion, reversed, has of its own: GP Weird runs flat, and left is right.
+poke people_on 0
+poke calls_on 0
+poke boot_universe 7
+run 60
+expect flat 0
+pokew flat_timer 3
+run 5
+expect flat 1
+shot finale_flat
+run 40
+expect pl_x 4
+run 20 right                    ; right is left
+expect pl_dir 1
+until pl_x 1 right 60
+run 10 left
+expect pl_dir 0
+pokew flat_timer 2
+run 5
+expect flat 0                   ; found it
+until pl_x 4 right 100
+expect pl_dir 0
+until pl_x 2 left 100
+expect pl_dir 1
+; Out of breath: another go, in tune
+pokew flat_timer 3
+run 5
+expect flat 1
+pokew breath_left 1
+run 60
+expect pl_state 2
+shot finale_over
+run 30
+run 1 fire
+run 5
+expect pl_state 0
+expect flat 0
+expect cur_room 0

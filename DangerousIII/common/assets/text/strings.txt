@@ -69,3 +69,9 @@ FARCE           | The Farce is with her. | Η Φάρσα είναι μαζί τ�
 LETTER1         | 1712. 'Dear Santa, | 1712. 'Αγαπητέ Άγιε Βασίλη,
 LETTER2         | a husband, please. I'm not fussy | έναν άντρα. Ό,τι να 'ναι.
 LETTER3         | Tasha.' Stamped: DELIVERED. | Τασία.' Σφραγίδα: ΠΑΡΑΔΟΘΗΚΕ.
+; The last act
+FLAT            | She's flat. Left is right now. | Φαλτσάρει. Αριστερά ίσον δεξιά.
+GO_STAGE        | SPACE: onto the stage | SPACE: στη σκηνή
+NO_BREATH2      | A new home. Good schools. | Νέο σπίτι. Καλά σχολεία.
+NO_CURLERS2     | Not looking like this. | Όχι σ' αυτή την κατάσταση.
+PANEL_HIM       | Thanos? | Θάνος;

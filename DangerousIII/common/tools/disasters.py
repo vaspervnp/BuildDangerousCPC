@@ -305,7 +305,8 @@ TRAPS = [
     # nor this: a letter, stamped; and open
     ("........ WWWWWWWW WWBBBBWW WBWWWWOW WBWWWWWW WWBBBBWW WWWWWWWW ........",
      "WWWWWWK. WBBBBWW. WWWWWWW. WBBBWWW. WWWWWWW. WBBBBWW. WWWWOWW. WWWWWWW."),
-    ("........ " * 8, "........ " * 8),        # (room for one more: the particles start at 32)
+    # and one of her hairs. (The particles start at 32: there's no room for any more)
+    ("........ ........ ........ ........ .......O ........ ........ ........", "........ " * 8),
 ]
 
 

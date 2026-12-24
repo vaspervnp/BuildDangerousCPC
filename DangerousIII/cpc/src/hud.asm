@@ -54,6 +54,19 @@ hud_draw_curlers:
         jr nz,.one
         ret
 
+; No danger: there's nothing left to be dangerous.
+hud_no_danger:
+        ld d,HUD_ROW
+        ld e,DANGER_COL
+        ld b,7
+.blank: push bc
+        xor a
+        call draw_tile_at
+        pop bc
+        inc e
+        djnz .blank
+        ret
+
 ; The danger: orange until it's enough to open the way out, then white.
 hud_draw_danger:
         ld d,HUD_ROW

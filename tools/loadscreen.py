@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Loading screen: a full-colour 16:10 picture -> Amstrad CPC Mode 0 (160x200, 16 inks).
+"""Loading screen: a full-colour 16:10 picture -> Amstrad CPC Mode 0 (160x200, 16 inks) or 1 (320x200, 4).
 
   loadscreen.py IN.png|jpg SCREEN.BIN LOADER.BAS [--preview OUT.png] [--dither ordered|fs]
                 [--crop x0,y0,x1,y1] [--inks a,b,...] [--saturation f] [--contrast f]
                 [--inks-out INKS.BIN] [--splash NOTE.TXT] [--loader ADDR] [--touchup FILE]
+                [--mode 1] [--strength f] [--sharpen n]
 
 Scales to 160x200 (Mode 0 pixels are twice as wide), picks the 16 of the CPC's 27 colours
 that fit the picture best (black always kept for pen 0, the border), dithers with
@@ -16,6 +17,8 @@ its 16 inks read off the note's table), for 10 seconds or until Space, then the 
 screen and the game as usual.
 --loader leaves the rest to a machine code loader, LOADER.BIN at ADDR (the second game's: a
 RUN"GAME that then takes a second to unpack itself would spend it on a blank screen).
+--mode 1: twice as sharp, and only four inks, so pick them (--inks). LOADER.BAS then shows the
+picture until SPACE: there's no game with one yet.
 --touchup changes pixels by hand once the picture is 160x200 (see touchup).
 """
 import argparse
@@ -94,6 +97,25 @@ def dither_ordered(img, inks, spread=40):
             p = [v + t * spread for v in img.getpixel((x, y))]
             out[y][x] = min(range(len(pal)), key=lambda i: dist(p, pal[i]))
     return out
+
+
+def encode1(pens):
+    """320x200 pens -> 16384 bytes of Mode 1 screen at #C000."""
+    scr = bytearray(16384)
+    for y in range(200):
+        base = (y >> 3) * 80 + (y & 7) * 2048
+        for x in range(320):
+            p = pens[y][x]
+            scr[base + (x >> 2)] |= ((p & 1) << 7 | (p >> 1) << 3) >> (x & 3)
+    return scr
+
+
+def loader1(inks):
+    """A BASIC program that shows a Mode 1 picture by itself."""
+    lines = ["10 MODE 1:BORDER 0", "20 " + ":".join(f"INK {p},{c}" for p, c in enumerate(inks)),
+             '30 LOAD"SCREEN.BIN",&C000', f"40 IF INKEY({KEY_SPACE})<>0 THEN 40",
+             '50 WHILE INKEY$<>"":WEND:MODE 1']
+    return ("\r\n".join(lines) + "\r\n").encode('ascii') + b"\x1a"
 
 
 def encode(pens):
@@ -204,6 +226,9 @@ def main():
     ap.add_argument('screen')
     ap.add_argument('basic')
     ap.add_argument('--preview')
+    ap.add_argument('--mode', type=int, choices=(0, 1), default=0)
+    ap.add_argument('--strength', type=float, default=0.7, help='of --dither fs')
+    ap.add_argument('--sharpen', type=int, default=60)
     ap.add_argument('--dither', choices=('ordered', 'fs'), default='ordered')
     ap.add_argument('--saturation', type=float, default=1.35)
     ap.add_argument('--contrast', type=float, default=1.15)
@@ -217,45 +242,46 @@ def main():
     ap.add_argument('--inks', help='the 16 firmware colours to use (comma-separated), '
                                    'instead of picking them; 0 first')
     args = ap.parse_args()
+    width, count = ((160, 16), (320, 4))[args.mode]
     im = Image.open(args.src).convert('RGB')
     if args.crop:
         im = im.crop(tuple(int(v) for v in args.crop.split(',')))
     w, h = im.size
     if abs(w / h - 1.6) > 0.1:
         raise SystemExit(f"{args.src}: {w}x{h} is too far from 16:10 to stretch; --crop it")
-    half = im.resize((160, 200), Image.LANCZOS)     # Mode 0: half the width, same height
+    half = im.resize((width, 200), Image.LANCZOS)     # Mode 0: half the width, same height
     # the CPC's inks are saturated: lift a dark, hazy picture towards them
     half = ImageEnhance.Color(half).enhance(args.saturation)
     half = ImageEnhance.Contrast(half).enhance(args.contrast)
-    half = half.filter(ImageFilter.UnsharpMask(radius=1, percent=60, threshold=2))
+    half = half.filter(ImageFilter.UnsharpMask(radius=1, percent=args.sharpen, threshold=2))
     if args.inks:
         inks = [int(v) for v in args.inks.split(',')]
-        if len(inks) != 16 or inks[0] != 0 or len(set(inks)) != 16 or not all(0 <= i < 27 for i in inks):
-            raise SystemExit("--inks: 16 different colours 0-26, black (0) first")
+        if len(inks) != count or inks[0] != 0 or len(set(inks)) != count or not all(0 <= i < 27 for i in inks):
+            raise SystemExit(f"--inks: {count} different colours 0-26, black (0) first")
     else:
-        inks = pick_inks([half.getpixel((x, y)) for y in range(200) for x in range(160)])
-    pens = dither_ordered(half, inks) if args.dither == 'ordered' else dither(half, inks)
+        inks = pick_inks([half.getpixel((x, y)) for y in range(200) for x in range(width)], count)
+    pens = dither_ordered(half, inks) if args.dither == 'ordered' else dither(half, inks, args.strength)
     if args.touchup:
         touchup(args.touchup, pens, inks)
-    open(args.screen, 'wb').write(encode(pens))
+    open(args.screen, 'wb').write((encode, encode1)[args.mode](pens))
     splash = None
     if args.splash:
         import os
         name = os.path.splitext(os.path.basename(args.splash))[0].upper() + '.SCR'
         splash = (name, splash_inks(args.splash))
-    open(args.basic, 'wb').write(loader(inks, splash, args.loader))
+    open(args.basic, 'wb').write(loader1(inks) if args.mode else loader(inks, splash, args.loader))
     if args.inks_out:
         open(args.inks_out, 'wb').write(bytes(inks))
     if args.preview:
         pv = Image.new('RGB', (640, 400))
         for y in range(200):
-            for x in range(160):
+            for x in range(width):
                 c = CPC[inks[pens[y][x]]]
-                for dx in range(4):
-                    pv.putpixel((x * 4 + dx, y * 2), c)
-                    pv.putpixel((x * 4 + dx, y * 2 + 1), c)
+                for dx in range(640 // width):
+                    pv.putpixel((x * (640 // width) + dx, y * 2), c)
+                    pv.putpixel((x * (640 // width) + dx, y * 2 + 1), c)
         pv.save(args.preview)
-    print(f"{args.screen}: Mode 0, inks {inks}")
+    print(f"{args.screen}: Mode {args.mode}, inks {inks}")
 
 
 if __name__ == '__main__':

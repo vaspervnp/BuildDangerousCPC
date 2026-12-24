@@ -4,11 +4,19 @@
 
 ## Status
 
-**Milestone 7 of 10: Star Skirmish and Christmas.** All seven places are there, one after another: the mansion, Goth Town, Earth 42, the TARDY, the USS *Free Enterprise*, the Debt Star and the North Pole. That's 41 rooms and 84 traps. The North Pole's portal leads back to the mansion, which isn't reversed yet: that's the finale, and it's next.
+**Milestone 8 of 10: the finale.** It can be played from the beginning to the end: the mansion, Goth Town, Earth 42, the TARDY, the USS *Free Enterprise*, the Debt Star, the North Pole, the mansion the wrong way round, and then seven men in a row, one of whom is hers. That's 46 rooms and 96 traps, and an ending for whichever she takes home.
 
 Milestone 4's question is still open: is it fun? Please play it.
 
-Still to come: Bambis, the finale and the endings, a title and a loading picture. Out of breath or out of curlers, it's the same universe again. Runs in Caprice32 as a CPC 464.
+Still missing:
+
+- **Bambis.** He's in the plan, in every universe, and not in the program at all.
+- **A title and a menu.** The program starts in the waiting room, and after the ending it's back there. The plan's opening joke (VOTE goes into a vortex, REVERSE comes out) belongs here.
+- **The beginning of the story:** the recital, the high C and the vortex aren't shown.
+- **The loading picture** is made, but the game doesn't show it yet.
+- **128K:** nothing's kept in the extra memory yet; every universe is loaded when she gets there.
+
+Out of breath or out of curlers, it's the same universe again. Runs in Caprice32 as a CPC 464.
 
 ## Build
 
@@ -28,7 +36,7 @@ Keys, for now: the arrows or a joystick (up climbs, goes through a portal, large
 | | |
 |---|---|
 | `common/assets` | Pictures, rooms, universes, text, music. Nothing about any one machine, except that the pictures have four colours |
-| `common/rules` | The game, in Z80, never touching the hardware: rooms, universes, Tasha's moves, the breath, traps, vignettes, the danger, everybody else, the telephone, the cards, small portals and the dark, and what else is wrong with each universe (`twists.asm`). The Spectrum's version will use the same files. What they ask of a machine is listed at the top of [main.asm](cpc/src/main.asm) |
+| `common/rules` | The game, in Z80, never touching the hardware: rooms, universes, Tasha's moves, the breath, traps, vignettes, the danger, everybody else, the telephone, the cards, small portals and the dark, what else is wrong with each universe (`twists.asm`), and the line-up and the endings (`ending.asm`, which plays the scripts in `common/assets/scenes_ending.asm`). The Spectrum's version will use the same files. What they ask of a machine is listed at the top of [main.asm](cpc/src/main.asm) |
 | `common/tools` | `convert.py` (all of that into data), `art.py` (draws the pictures; `disasters.py` has the traps and what they do to her, `people.py` everybody else), `music.py`, `route.py` (can everything be reached and set off, in the time there is?) |
 | `cpc/src` | The CPC: screen, sound, keys, text, HUD, the panel; the vortex (`travel.asm`), and the readers, `disk.asm` and `tape.asm` |
 | `cpc/tools` | `packuni.py`: a universe into one packed file; `play.py`: plays the game, to see how hard it is |
@@ -41,10 +49,29 @@ A room is 32×22 cells, a width all three machines have. The CPC's other eight c
 The game is one file. Each universe is another, `universe.0` and so on: its rooms, tiles, words and tune, packed. It's unpacked to #9000, where there's room for 10K, one at a time. By then the firmware is gone, so the readers are our own.
 
 - **Disk:** AMSDOS's DATA format. Files are found by name, so the disk can be copied file by file. A sector that won't read is tried six times.
-- **Tape:** 2000 baud, a record for each universe, in the order she visits them: the mansion, BC, Martel, Doctor What, Star Trip, Star Skirmish, Christmas, the mansion again. How long a bit is gets measured on each leader. Records for other universes are passed over.
+- **Tape:** 2000 baud, a record for each universe, in the order she visits them: the mansion, BC, Martel, Doctor What, Star Trip, Star Skirmish, Christmas, the mansion reversed, the ending, the mansion again. How long a bit is gets measured on each leader. Records for other universes are passed over.
 - Everything has a checksum. If something's wrong, she's told, and can put the disk back or rewind.
+- **The loading picture** is in `loadscreen/`: the user's illustration with only the title left on it, in Mode 1 (black, white, orange, mauve), by the first game's `tools/loadscreen.py --mode 1`. `make.sh` there makes a disk that shows it: RUN"REVERSE. Seen in Caprice32 as a 6128.
 
 ## Log
+
+### Milestone 8: the finale
+
+- **The mansion, reversed:** the four rooms, mirrored, with their traps in other places, and the concert hall, where every seat's taken. Norms, the Bulk, an Angel and a Red Jumper have come over from their own universes. The plan was to have the program mirror the rooms, to save space; but each universe is a file of its own and there's room in it, so they're mirrored beforehand, and the program is none the wiser.
+- **GP Weird runs flat,** every 16 to 26 seconds, for five and a half. The tune sags by about a semitone, everything in magenta goes green, and left is right.
+- **The line-up** is a universe to the loader, and none to the game: rooms, words, people and a script. Seven inspectors in the same hard hat, dealt at random. Whoever she's nearest to is in the panel, four times the size. M is the Look. On hers, after a moment, the pixel goes: the same one as at the end of *Relax Dangerous*. SPACE takes him home, once she's sure.
+- **The endings,** all of the plan's: his cellar, the ovation, home; the seventh postcard if she has the other six; the hair, if she never once squeezed through a portal that wasn't open; a card for each of the six wrong ones, and then back to the line, where everybody's still in the same place. Then who wrote the music, Monday at the office, and a new game.
+- **Out of breath** and **out of curlers** have the plan's second line as well.
+- **The music:** *La donna e mobile* (*Rigoletto*, Verdi, 1851), the whole tune but one repeat, from John Chambers's [transcription](http://trillian.mit.edu/~jc/music/abc/Italy/song/LaDonnaEMobile_F.abc), an octave up. The accompaniment is ours.
+- **How hard it is,** by `play.py`, 16 games each. It takes up to a second and a half to notice that left is right, or isn't any more:
+
+| Breath left | Hopeless | Average | Expert | Average, going for the clean sweep |
+|---|---|---|---|---|
+| The mansion, reversed, of 225 | 46 | 49 | 83 | 11 of 16 needed the second breath |
+
+  Everybody got out. With 200 seconds, as the mansion has, all 16 clean sweeps came down to the last second or past it, so there are 225.
+
+- **Memory:** 28.8K of the 36K. The ending is the biggest file, 6.4K of its 10K. The disk has 54K on it, of 178K.
 
 ### Milestone 7: Star Skirmish and Christmas
 

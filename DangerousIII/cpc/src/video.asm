@@ -12,6 +12,7 @@ INK_ORANGE      equ #4e
 INK_SKYBLUE     equ #57
 INK_BRWHITE     equ #4b
 INK_RED         equ #4c
+FLAT_WALLS      equ #56             ; the walls, when GP Weird's flat: green
 PEN2_INK        equ 2               ; in ink_table: the walls'
 
 video_init:

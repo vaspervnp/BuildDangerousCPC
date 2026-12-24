@@ -9,7 +9,7 @@ room xm_sleigh    XM_SLEIGH    left=xm_workshop  down=xm_stables
 room xm_kitchen   XM_KITCHEN   up=xm_workshop   right=xm_stables
 room xm_stables   XM_STABLES   left=xm_kitchen  up=xm_sleigh
 start xm_stables 25 21
-portal xm_roof 27 7 mansion
+portal xm_roof 27 7 finale
 breath 230
 stay 6
 palette red

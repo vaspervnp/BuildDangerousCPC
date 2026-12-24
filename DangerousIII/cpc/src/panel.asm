@@ -104,13 +104,42 @@ panel_word:
         pop bc
         jp print_str
 
+; One pixel of him: he's a sprite, four times the size, so it's a byte across and four lines down.
+; In: A = 1: gone up, 0: as he always is. Trashes AF,BC,DE,HL.
+SMILE_X         equ 11              ; in the sprite (common/tools/people.py THANOS). The same one as at the
+SMILE_Y         equ 7               ; end of Relax Dangerous
+HIM_TOP         equ 8               ; lines over him in the picture
+
+panel_smile:
+        or a
+        ld a,#f0                    ; pen 1
+        jr z,.pen
+        xor a
+.pen:   push af
+        ld d,FACE_ROW+((HIM_TOP+SMILE_Y*4)>>3)
+        ld e,PANEL_COL+(SMILE_X>>1)
+        call cell_addr
+        ld de,#2000+(SMILE_X&1)       ; the lower half of that cell
+        add hl,de
+        pop af
+        ld b,4
+        ld de,#0800
+.line:  ld (hl),a
+        add hl,de
+        djnz .line
+        ret
+
 ; Whose face it is.
 panel_name:
         ld a,(gw_away)
         or a
         ld a,STR_PANEL_NAME
         jr z,.who
+        ld a,(gw_away)
+        dec a
         ld a,STR_PANEL_MOTHER
+        jr z,.who
+        ld a,STR_PANEL_HIM
 .who:   ld d,0
         ld c,PEN1_MASK
         jr panel_word
@@ -122,6 +151,9 @@ panel_who:
         ld hl,weird_gfx
         jr z,.face
         ld hl,mother_gfx
+        dec a
+        jr z,.face
+        ld hl,(UNI_ADDR+UH_THING)   ; Thanos, whichever he is: the ending has him there
 .face:  ld de,0
         ld bc,FACE_LINES*256+FACE_BYTES
         call face_blit
@@ -186,6 +218,12 @@ panel_cards:
         inc e
         djnz .card
         ret
+
+; The curtain, with nothing on it.
+panel_clear_cards:
+        ld d,CARDS_ROW
+        ld a,TILE_CURTAIN
+        jp panel_tiles
 
 ; Every frame: what her mouth and her eyes should be doing. They're redrawn if that has changed.
 panel_update:
@@ -362,6 +400,15 @@ panel_breath:
         ld d,BAR_ROW
         call panel_bar
         jr panel_blue
+
+; No clock: neither the bar nor the seconds.
+panel_no_breath:
+        ld d,SECONDS_ROW
+        ld a,TILE_BLACK
+        call panel_tiles
+        ld d,BAR_ROW
+        ld c,0
+        jr panel_bar
 
 ; A bar right across the panel. In: D = row, C = how much of it: 64 pixels, one a part.
 panel_bar:

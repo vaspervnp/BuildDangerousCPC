@@ -132,9 +132,23 @@ pl_still:       defs 1              ; frames since she last did anything about i
 farce_used:     defs 1              ; 1: in this room
 long_note:      defs 1              ; 1: GP Weird's just begun one (the machine's music says)
 
+flat:           defs 1              ; 1: GP Weird's flat, and left is right
+flat_timer:     defs 2
+was_short:      defs 1              ; 1: she's squeezed through a portal, once at least
+end_on:         defs 1              ; 0: walking along the line; 1: end_ptr is saying what happens
+end_ptr:        defs 2
+end_wait:       defs 1              ; in 2 frames
+end_page:       defs 1              ; 1: there's something to read, 2: something to answer
+end_box:        defs 1              ; 1: the box is open
+end_crowd:      defs 1              ; the row the audience is on
+line_who:       defs 7              ; from the left: whose Thanos each is. UNI_*, or 0: hers
+line_at:        defs 1              ; who she's in front of, 0 to 6, or #ff
+line_timer:     defs 1              ; frames since the Look, counted down
+
 TOLD_DOOR       equ 0
 TOLD_DARK       equ 1
 TOLD_LOOK       equ 2
 TOLD_HIT        equ 3
 TOLD_TREBLES    equ 4
 TOLD_MISSED     equ 5
+TOLD_FLAT       equ 6

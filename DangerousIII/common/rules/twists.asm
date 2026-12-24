@@ -16,7 +16,11 @@ twists_start:
         ld hl,0
         ld (back_trap),hl
         call jolt                   ; (A = 0)
+        ld (flat),a
         call back_next
+        ld a,(UNI_ADDR+UH_ID)
+        cp UNI_FINALE
+        call z,flat_next
         jp hit_next
 
 ; Every frame, before she moves.
@@ -48,6 +52,9 @@ twists_update:
         ld a,(pl_state)
         or a
         ret nz
+        ld a,(UNI_ADDR+UH_ID)
+        cp UNI_FINALE
+        jp z,flat_update
         ld a,(UNI_ADDR+UH_RULES)
         bit 2,a                     ; RULE_BACK
         jr nz,back_update
@@ -591,3 +598,69 @@ farce:
         call trap_sprung
         scf
         ret
+
+; ---------------------------------------------------------------- GP Weird runs flat
+; Only in the mansion, reversed. She's been holding that note since the beginning. Now and then it sags
+; (the machine's music looks at `flat`), and left is right until she's found it again.
+FLAT_GAP        equ 800             ; frames in tune, and up to 511 more
+FLAT_TIME       equ 280
+
+flat_next:
+        call rand
+        and 1
+        ld h,a
+        push hl
+        call rand
+        pop hl
+        ld l,a
+        ld de,FLAT_GAP
+        add hl,de
+        ld (flat_timer),hl
+        ret
+
+flat_update:
+        ld hl,(flat_timer)
+        dec hl
+        ld (flat_timer),hl
+        ld a,h
+        or l
+        jr z,.change
+        ld a,(flat)
+        or a
+        ret z
+        ld a,(keys)                 ; KEY_LEFT, KEY_RIGHT: bits 2 and 3
+        ld b,a
+        and %11110011
+        ld c,a
+        ld a,b
+        rlca
+        and 8
+        or c
+        ld c,a
+        ld a,b
+        rrca
+        and 4
+        or c
+        ld (keys),a
+        ret
+.change:
+        ld hl,flat
+        ld a,(hl)
+        xor 1
+        ld (hl),a
+        jr z,.found
+        ld hl,FLAT_TIME
+        ld (flat_timer),hl
+        ld a,FLAT_WALLS
+        call set_walls
+        ld hl,sfx_flat
+        call sfx_play
+        ld hl,told
+        bit TOLD_FLAT,(hl)
+        ret nz
+        set TOLD_FLAT,(hl)
+        ld a,STR_FLAT
+        jp caption_show
+.found: ld a,(UNI_ADDR+UH_WALLS)
+        call set_walls
+        jr flat_next

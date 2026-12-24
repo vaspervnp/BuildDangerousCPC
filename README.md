@@ -10,7 +10,7 @@ Bilingual: **English (default) and Greek**, toggled with **L** from the main men
 - [plan.md](plan.md) — technical plan: memory budget, sprite specs (16×16 characters, 8×8 hazard "tells"), room/level data format, game systems, content pipeline, build milestones.
 - [DangerousII.md](DangerousII.md) / [DangerousII_en.md](DangerousII_en.md) — the story of the next game in the series, *Relax Dangerous*, in Greek and English.
 - [DangerousII/](DangerousII/README.md) — that game: all six stops and the finale are playable, on disk, on tape, for Windows and for Linux, with manuals in [English](DangerousII/manual.pdf) and [Greek](DangerousII/manual_gr.pdf).
-- [DangerousIII/planCPC.md](DangerousIII/planCPC.md) — the third, *Reverse Dangerous: Till Death Do Us Portal*: the scenario, and the plan for the CPC. [Begun](DangerousIII/README.md): the mansion can be played from one end to the other: Tasha takes the tape off its traps, and a Thanos in a white coat puts it back. After it come all the other six: BC, Martel, Doctor What, Star Trip, Star Skirmish and Christmas.
+- [DangerousIII/planCPC.md](DangerousIII/planCPC.md) — the third, *Reverse Dangerous: Till Death Do Us Portal*: the scenario, and the plan for the CPC. [Begun](DangerousIII/README.md): the mansion can be played from one end to the other: Tasha takes the tape off its traps, and a Thanos in a white coat puts it back. After it come all the other six: BC, Martel, Doctor What, Star Trip, Star Skirmish and Christmas; then the mansion again, back to front, and the endings.
 
 ## Status
 
@@ -97,7 +97,7 @@ Runs the game headless on an emulated Z80 (`tools/cpcrun.py`) once per script in
 | `assets/text/strings.txt` | Every in-game string, `ID \| English \| Greek`. |
 | `tools/cpcgfx.py` | PNG → CPC Mode 1 tiles / masked sprites, building + room text → `build/bld_*.asm`, strings → `build/strings.asm`. |
 | `tools/cpcrun.py` | Headless CPC test harness. `--wav file` renders what the AY played. |
-| `tools/loadscreen.py` | Loading screen: a 16:10 picture → Mode 0 (16 of the 27 inks, picked or given with `--inks`; Bayer or Floyd–Steinberg dithering; `--preview`) + the BASIC loader `BD.BAS`. |
+| `tools/loadscreen.py` | Loading screen: a 16:10 picture → Mode 0, or with `--mode 1` Mode 1 in four inks (16 of the 27 inks, picked or given with `--inks`; Bayer or Floyd–Steinberg dithering; `--preview`) + the BASIC loader `BD.BAS`. |
 | `tools/art/gen_loadscreen.lua` | Aseprite script that paints the loading screen (`assets/gfx/loadscreen.png`). |
 | `tools/cap32.sh` | Runs the disk in Caprice32. |
 | `tools/route.py` | Route planner: plans a clean run through a building and writes it as a harness script. |

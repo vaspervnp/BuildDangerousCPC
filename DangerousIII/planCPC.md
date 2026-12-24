@@ -297,7 +297,7 @@ Its engine, copied and changed, as it was itself from the first. Much of "revers
 | Left is right | `curse.asm` | As it is |
 | Ice, snowballs | `player.asm`, `roll.asm` | As they are |
 | Phone | `phone.asm` | Another face, six new calls |
-| Mansion reversed | room loader | Draws a room mirrored: no new room data |
+| Mansion reversed | the mansion's rooms | Mirrored beforehand, in a file of their own; the program doesn't know |
 | Portals, the breath, the Snap, Angels, the five-second rewind, victims, the line-up | | **New** |
 
 ## One screen for three machines
@@ -399,7 +399,7 @@ Each ends with something that can be played, or at least seen, in Caprice32 as a
 5. **BC**, then **Martel**: the first two complete universes, with their music and their own rules. **Done**, without Bambis.
 6. **Doctor What** and **Star Trip.** **Done**, Trebles and all, without Bambis.
 7. **Star Skirmish** and **Christmas.** **Done**, without Bambis.
-8. **The finale:** the mansion mirrored, the line-up, all the endings.
+8. **The finale:** the mansion mirrored, the line-up, all the endings. **Done.**
 9. **The title, the loading picture, the text in both languages** gone over together, and the difficulty.
 10. **Out of the door:** disk, tape, Windows, Linux, manuals, videos. The tools for these exist.
 

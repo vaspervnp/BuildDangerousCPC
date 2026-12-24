@@ -120,8 +120,17 @@ game_over:
         ld hl,sfx_over
         call sfx_play
         pop af
-        ld d,CARD_ROW+2
+        push af
+        ld d,CARD_ROW+1
         ld c,PEN1_MASK
+        call card_line
+        pop af
+        cp STR_NO_BREATH
+        ld a,STR_NO_BREATH2
+        jr z,.more
+        ld a,STR_NO_CURLERS2
+.more:  ld d,CARD_ROW+3
+        ld c,PEN2_MASK
         call card_line
         ld a,STR_SCORE
         ld d,CARD_ROW+5
@@ -208,8 +217,12 @@ report:
         ld hl,report_bonus
         ld b,2
         call print_bcd
+        ld a,(UNI_ADDR+UH_PORTAL+3)
+        cp UNI_ENDING
+        ld a,STR_GO_STAGE
+        jr z,.where
         ld a,STR_GO
-        ld d,CARD_ROW+7
+.where: ld d,CARD_ROW+7
         ld c,PEN3_MASK
         jp card_line
 

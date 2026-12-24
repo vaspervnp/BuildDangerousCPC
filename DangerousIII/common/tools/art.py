@@ -329,6 +329,7 @@ def mansion():
     c += [[r[x:x + 8] for r in pic[y:y + 8]] for y in (0, 8) for x in (0, 8)]                 # Q S Y _
     c += [grid("KKOOOKKK KOOOOOKK KOBOBOKK KOOOOOKK KOBOBOKK WOOOOOWK WOOOOOWK KWKKKWKK")]    # j a seat
     save('tiles_mansion', c)
+    return c
 
 
 
@@ -593,6 +594,41 @@ def christmas():
     save('tiles_christmas', c)
 
 
+def finale():
+    """The mansion again, seen from the other side; and its concert hall, full."""
+    c = [mirror(t) for t in mansion()]
+    c += [grid(t) for t in (
+        "KKBBBKKK KBBBBBKK KOKOKOKK KOOOOOKK KKOKOKKK OWWWWWOK OWWWWWOK KWKKKWKK",      # ? ' " the audience
+        "KKKKKKKK KKWWWKKK KWWWWWKK KWKWKWKK KWWWWWKK OOWWWOOK OBBBBBOK KWKKKWKK",
+        "KBKKKBKK KBBBBBKK KBWBWBKK KBBBBBKK KKBKBKKK OBBBBBOK OBBBBBOK KWKKKWKK",
+        "KKKKKKKK KKKKKKKK KKKKKKKK KKKKKKKK KKKOOKKK KKOWWOKK KOWWWWOK WWWWWWWW")]     # - footlights
+    save('tiles_finale', c)
+
+
+def ending():
+    """The cellar, the street and the office."""
+    boiler = grid("""KKKKKKWWWWKKKKKK KKKKKKWBBWKKKKKK KKKKKKWBBWKKKKKK KKWWWWWWWWWWWWKK KWWBBBBBBBBBBWWK KWBBBBBBBBBBBBWK
+                     KWBBWWWWWWWWBBWK KWBBWKOKKKKWBBWK KWBBWKOOKKKWBBWK KWBBWKKOKKKWBBWK KWBBWWWWWWWWBBWK KWBBBBBBBBBBBBWK
+                     KWBWBBBBBBBBWBWK KWBBBBBBBBBBBBWK KWBBKKKKKKKKBBWK KWBBKKOKKOKKBBWK KWBBKOOOOOOKBBWK KWBBKOWOOWOKBBWK
+                     KWBBKKKKKKKKBBWK KWBBBBBBBBBBBBWK KWWWWWWWWWWWWWWK KKWWKKKKKKKKWWKK KKWWKKKKKKKKWWKK KWWWKKKKKKKKWWWK""")
+    vote = grid("""WWWWWWWWWWWWWWWW WBBBBBBBBBBBBBBW WBWBWBWWBWWWWWBW WBWBWWBBWBBWBBBW WBWBWWBBWBBWWBBW WBBWBBWWBBBWBBBW
+                   WBBBBBBBBBBBWWBW WWWWWWWWWWWWWWWW WWWWWKKKKKWWWWWW WWWWWOKOKOWWWWWW WWWWWOOOOOWWWWWW WWWWBBBBBBBWWWWW
+                   WWWWBBBKBBBWWWWW WWWWWBBBBBWWWWWW WWWWWWBBBWWWWWWW WWWWWWWWWWWWWWWW""")
+    c = two(boiler) + [grid(t) for t in (                                                     # 123456
+        "KKKWWKKK KKKWWKKK KKWBBWKK KKOOOOKK KOOWWOOK KOOWWOOK KKOOOOKK KKKKKKKK",      # 7 a bulb: forty watts
+        "WWWWWWWW WKKKKKKW WKBBBBKW WKKKKKKW WWWWWWWW WWWWWWWW WWWWWWWW WWWWWWWW",      # 8 a letter box, from below
+        "KKKKKKKK KKKKKKKK KKKKKKKK KKKKKKKK KWWWWWWK KWBBWOWK WWWWWWWW WBBBWOOW",      # 9 postcards, to post
+        "KKKBKKKK KKKBKKKK KKKKKKKK KKKBKKKK KKBWBKKK KKKBKKKK KKKKKKKK KKKKKKKK",      # 0 a drip
+        "KKKKKKKK WWWWWWWW BBBBBBBB WWWWWWWW KKKKKKKK WWWWWWWW BBBBBBBB WWWWWWWW",      # - pipes
+        "KWWWWWWK WOOOOOOW WOWWWWOW WOWWWWOW WOOOOOOW KWWWWWWK KKKWWKKK KKKWWKKK",      # l a street light
+        "KKKWWKKK KKKWWKKK KKKWWKKK KKKWWKKK KKKWWKKK KKKWWKKK KKKWWKKK KKKWWKKK",      # i and its post
+        "KKKKKKKK KKKKKKKK KKKKKKKK KKKKKKKK KKKOOKKK KKOWWOKK KOWWWWOK WWWWWWWW",      # ~ footlights
+        "KWWWWWWK KWKWKWWK KWWWWWWK KKKWWKKK KKKWWKKK KKKWWKKK KKKWWKKK KKWWWWKK")]     # @ a music stand
+    c += two(vote)                                                                            # a H j O a poster
+    c += mansion()[:2]                                                                        # ( ) a chandelier
+    save('tiles_ending', c)
+
+
 def swirl(x, y, turns, inward, phase=0.0):
     """Two arms, in three pens, winding in: pen 1-3 at x, y from the middle. Half a turn round it's
     the same again."""
@@ -644,6 +680,10 @@ def everybody():
     save('people_trip', people.trip())
     save('people_skirmish', people.skirmish())
     save('people_christmas', people.christmas())
+    save('people_finale', people.finale())
+    save('people_ending', people.ending())
+    save('thing_ending', [people.close_up()])
+    people.THINGS['finale'] = people.THINGS['skirmish']
     for name, both in people.THINGS.items():
         save('thing_' + name, [grid(t) for t in both])
     face, mouths = people.mother()
@@ -670,6 +710,8 @@ if __name__ == '__main__':
     trip()
     skirmish()
     christmas()
+    finale()
+    ending()
     traps()
     everybody()
     portal()

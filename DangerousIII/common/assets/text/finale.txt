@@ -1,0 +1,24 @@
+; What's only said in the mansion, reversed.
+FI_CONSERVATORY | The mansion. It's back to front. | Η έπαυλη. Από την ανάποδη.
+FI_LIBRARY      | The library. Now it's a yrarbil. | Βιβλιοθήκη. Τώρα ηκηθοιλβιβ.
+FI_SURGERY      | The surgery. Mind the other leg. | Το ιατρείο. Το άλλο πόδι.
+FI_WAITING      | The waiting room. 99, 98, 97... | Αίθουσα αναμονής. 99, 98, 97...
+FI_HALL         | The concert hall. Row F's full. | Η αίθουσα. Η σειρά ΣΤ γεμάτη.
+FI_CATAPULT     | A seat in the gods. Briefly. | Θέση στον εξώστη. Για λίγο.
+; Who's in
+LOCAL           | The locum. He never went home. | Ο αναπληρωτής. Δεν έφυγε ποτέ.
+FIX             | 'Someone could get hurt.' | 'Κάποιος μπορεί να χτυπήσει.'
+NORM            | A Norm. He missed his stop. | Ένας Νορμ. Έχασε τη στάση του.
+BULK            | 'BULK EARLY! BULK SIT IN FRONT!' | 'ΧΥΜΑ ΝΩΡΙΣ! ΧΥΜΑ ΜΠΡΟΣΤΑ!'
+ANGEL           | An Angel. She's here for Row F. | Ένας Άγγελος. Για τη σειρά ΣΤ.
+JUMPER          | 'I'll try the seat first.' | 'Να δοκιμάσω εγώ τη θέση;'
+CALL_Q1         | You sound as if you're | Ακούγεσαι σαν να στέκεσαι
+CALL_Q2         | standing on your head. | με το κεφάλι κάτω.
+CALL_GOOD       | It's the line, mother. | Η γραμμή φταίει, μαμά.
+CALL_BAD        | Left is right here. | Εδώ δεξιά είναι αριστερά.
+CALL_YES1       | It was always the line. | Πάντα η γραμμή φταίει.
+CALL_YES2       | Your father blamed it too. | Κι ο πατέρας σου έτσι έλεγε.
+CALL_NO1        | I've been saying so for | Εγώ το λέω εδώ και
+CALL_NO2        | years. About your cousin. | χρόνια. Για τον ξάδερφό σου.
+CALL_NO3        | He parks like that. | Έτσι παρκάρει.
+CALL_NO4        | Last week, on a cat. | Την Τρίτη, πάνω σε γάτα.

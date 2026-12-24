@@ -42,6 +42,7 @@ class Player:
         self.c.poke(self.syms['BOOT_UNIVERSE'], UNIVERSES.index(args.universe))
         self.frames = 0
         self.known, self.think, self.goal = set(), 60, None
+        self.flat = self.flat_for = 0
         self.seen_thing = None
         self.hits = self.retaped = self.victims = 0
         self.log = []
@@ -50,8 +51,14 @@ class Player:
         return self.c.peek(self.syms[name] + off)
 
     def step(self, *keys, n=1):
-        self.c.set_keys(keys)
         for _ in range(n):
+            # GP Weird's flat, or not any more: left is right. It takes her up to a second and a half to notice
+            self.flat_for = self.flat_for + 1 if self.v('FLAT') == self.flat else 0
+            self.flat = self.v('FLAT')
+            if self.flat ^ (self.flat_for < 75 * (1.1 - self.args.head)) and (self.flat or self.flat_for < self.frames):
+                self.c.set_keys([{'left': 'right', 'right': 'left'}.get(k, k) for k in keys])
+            else:
+                self.c.set_keys(keys)
             live, patience = self.v('DANGER_LIVE'), self.v('PATIENCE')
             self.c.run_frames(1)
             self.frames += 1
@@ -192,7 +199,7 @@ def game(job):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--games', type=int, default=24)
-    ap.add_argument('--universe', default='mansion', choices=UNIVERSES)
+    ap.add_argument('--universe', default='mansion', choices=[u for u in UNIVERSES if u != 'ending'])
     ap.add_argument('--hands', type=float, default=.6)
     ap.add_argument('--head', type=float, default=.6)
     ap.add_argument('--sweep', action='store_true', help="doesn't leave until everything's live")

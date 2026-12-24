@@ -17,7 +17,11 @@
 ;   panel_who, panel_mother, panel_look     whose portrait; her mother's mouth; the Look
 ;   draw_thing      A = 0 or 1: what this universe throws, one way up or the other, D = row, E = col
 ;   palette_normal  the colours, by `dark` as well
-;   panel_cards     she has another postcard
+;   panel_cards     she has another postcard; panel_clear_cards: she has none
+;   hud_no_danger   the danger's not shown
+;   panel_no_breath the clock's not shown
+;   panel_smile     A = 0 or 1: one pixel of Thanos's face (panel_who 2)
+;   FLAT_WALLS      a colour for set_walls
 ;   draw_small      A = a trap's picture, or a particle's, D = row, E = col
 ;   draw_sense      A = 0 or not: a "?" over her head, in one colour or another
 ;   set_fx, jolt    A = FX_*, or 0; A = 0, or not
@@ -28,6 +32,7 @@
 ;   panel_breath    breath_left or breath_part has changed: show it
 ;   caption_show    A = STR_*
 ;   caption_clear
+;   caption_timer   frames until the caption goes
 ;   music_start     HL = the tune, in the universe's file
 ;   sfx_play, sfx_play_b    HL = an effect: sfx_step, sfx_jump, sfx_hum, sfx_gasp, sfx_open, sfx_curler and so on
 ;   long_note       (a variable) set to 1 whenever her tune comes to a long one
@@ -80,6 +85,9 @@ main_loop:
         ld a,(paused)
         or a
         jr nz,.panel
+        ld a,(UNI_ADDR+UH_ID)
+        cp UNI_ENDING
+        jr z,.ending
         call portal_update
         call doors_update
         call dark_update
@@ -94,6 +102,10 @@ main_loop:
         call hud_update
 .panel: call panel_update
         jr main_loop
+.ending:
+        call ending_update
+        call hud_update
+        jr .panel
 
 ; L: the other language.
 language:
@@ -154,6 +166,7 @@ boot_universe:  db UNI_MANSION      ; the test harness pokes this
         include "../common/rules/cards.asm"
         include "../common/rules/extras.asm"
         include "../common/rules/twists.asm"
+        include "../common/rules/ending.asm"
 
         include "build/strings.asm"
 

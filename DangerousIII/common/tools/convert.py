@@ -50,7 +50,7 @@ PORTAL_W, PORTAL_H = 3, 4
 DOOR_TILES, DOOR_W, DOOR_H = 22, 2, 3       # the small ones (DOOR_* in common/rules/tiles.asm)
 
 # In the order they're numbered: universe.0, universe.1... on the disk.
-UNIVERSES = ['mansion', 'bc', 'martel', 'what', 'trip', 'skirmish', 'christmas']
+UNIVERSES = ['mansion', 'bc', 'martel', 'what', 'trip', 'skirmish', 'christmas', 'finale', 'ending']
 
 # What somebody does all day (ACTS_* in common/rules/people.asm), and what's special about a universe
 # (RULE_*).
@@ -200,7 +200,7 @@ def room_lines(data, cells):
     return [f"        db {len(data)}"] + db_lines(data) + packed_cells(cells)
 
 
-def load_room(src, legend=ROOM_LEGEND, people=()):
+def load_room(src, legend=ROOM_LEGEND, people=(), stage=False):
     """Room text -> (grid of chars, tiles row by row, the rest of its data): how many traps and (x, row,
     type, state) for each; how many floors the universe's Thanos may take and (min, max, row) for each;
     how many other people and (kind, min, max, row) for each.
@@ -241,7 +241,7 @@ def load_room(src, legend=ROOM_LEGEND, people=()):
         seen.add((x, y))
         out += bytes((x, y + HUD_ROWS, HAZARD_TYPES.index(parts[1]), 0))
 
-    if not 1 <= len(local_lines) <= 3 or len(people_lines) > 2:
+    if not (stage or 1 <= len(local_lines) <= 3) or len(people_lines) > 2:
         sys.exit(f"{src}: needs one to three `local` floors, and has room for two people")
     out.append(len(local_lines))
     for l in local_lines:
@@ -295,6 +295,8 @@ def parse_universe(src):
                              stands in them: two cells wide, three high
       rule dark|snap|back|hit|trebles|bag|miss|farce     what's special here (RULE_* in common/rules/universe.asm);
                              as many lines as it takes
+      scenes                 it isn't a universe but the ending: rooms for its scripts, without traps, ways
+                             out or anybody in them (common/rules/ending.asm)
       call top|bottom        where the right answer to her mother is (text: CALL_Q1 and nine more lines)
       says <type> <STRING_ID>     what she thinks of a kind of trap here, if it isn't the usual
       tiles <characters>     what the tiles in common/assets/gfx/tiles_<universe>.png are in its rooms
@@ -302,7 +304,7 @@ def parse_universe(src):
                              three cells wide, four high
 
     Rooms are common/assets/rooms/<name>.txt, beside the universe's own folder."""
-    u = dict(rooms=[], links={}, says={}, start=None, breath=300, palette='skyblue', music=None, portal=None, opinions={}, call=None, stay=10, people=[], doors=None, rules=0)
+    u = dict(rooms=[], links={}, says={}, start=None, breath=300, palette='skyblue', music=None, portal=None, opinions={}, call=None, stay=10, people=[], doors=None, rules=0, scenes=False)
     legend = dict(ROOM_LEGEND)
     for n, line in enumerate(open(src, encoding='utf-8'), 1):
         parts = line.split(';', 1)[0].split()
@@ -332,6 +334,8 @@ def parse_universe(src):
             u['doors'] = [(parts[k], int(parts[k + 1]), int(parts[k + 2])) for k in (1, 4)]
         elif parts[0] == 'rule' and len(parts) == 2 and parts[1] in RULES:
             u['rules'] |= RULES[parts[1]]
+        elif parts == ['scenes']:
+            u['scenes'] = True
         elif parts[0] == 'stay' and len(parts) == 2 and 2 <= int(parts[1]) <= 30:
             u['stay'] = int(parts[1])
         elif parts[0] == 'call' and parts[1:] in (['top'], ['bottom']):
@@ -351,15 +355,15 @@ def parse_universe(src):
         else:
             sys.exit(f"{src}:{n}: what is {line.strip()!r}")
     if not u['rooms'] or not u['start'] or u['start'][0] not in u['rooms'] or not u['music'] \
-            or not u['portal'] or u['portal'][0] not in u['rooms'] or u['call'] is None:
+            or (not u['scenes'] and (not u['portal'] or u['portal'][0] not in u['rooms'] or u['call'] is None)):
         sys.exit(f"{src}: needs rooms, music, a call, and start and portal lines naming one of the rooms")
     folder = os.path.join(os.path.dirname(src), '../rooms')
-    u['loaded'] = {r: load_room(f"{folder}/{r}.txt", legend, [w for w, _ in u['people']]) for r in u['rooms']}
+    u['loaded'] = {r: load_room(f"{folder}/{r}.txt", legend, [w for w, _ in u['people']], u['scenes']) for r in u['rooms']}
     check_joins(src, u['links'], u['loaded'])
     count = sum(data[3 + 4 * i] < REAL_TRAPS for _, _, data in u['loaded'].values() for i in range(data[0]))
-    if not 4 <= count <= 12:
+    if not 4 <= count <= 12 and not (u['scenes'] and not count):
         sys.exit(f"{src}: {count} traps; a stop has 4 to 12")
-    stamps = [u['portal'][:3] + (PORTAL_W, PORTAL_H, PORTAL_TILES)]
+    stamps = [u['portal'][:3] + (PORTAL_W, PORTAL_H, PORTAL_TILES)] if u['portal'] else []
     stamps += [d + (DOOR_W, DOOR_H, DOOR_TILES) for d in u['doors'] or ()]
     for room, x, y, w, h, tiles in stamps:
         grid, cells, _ = u['loaded'][room]
@@ -425,14 +429,14 @@ def convert_universe(src, dst):
            f"        db {UNIVERSES.index(name)}   ; {name}",
            "        dw uni_tune, uni_tiles, uni_text",
            f"        db {rooms.index(portal[0])}, {portal[1]}, {portal[2]}, {UNIVERSES.index(portal[3])}"
-           f"   ; the portal: room, x, row, to {portal[3]}",
+           f"   ; the portal: room, x, row, to {portal[3]}" if portal else "        db #ff, 0, 0, 0   ; no way out",
            f"        dw {u['breath']}   ; seconds of breath",
            f"        db #{PALETTES[u['palette']]:02x}   ; pen 2",
            "        dw uni_says, uni_people, uni_thing",
-           "        db STR_LOCAL, STR_FIX",
+           "        db STR_LOCAL, STR_FIX" if not u['scenes'] else "        db 0, 0",
            "        db " + ', '.join([f"{ACTS[act]}, STR_{who.upper()}" for who, act in u['people']]
                                   + ["0, 0"] * (4 - len(u['people']))) + "   ; the others",
-           f"        db STR_CALL_Q1, {u['call']}",
+           f"        db STR_CALL_Q1, {u['call']}" if not u['scenes'] else "        db 0, 0",
            f"        dw {50 * u['stay']}   ; the Thanos stays",
            f"        db {u['rules']}   ; what's special",
            "        db " + (', '.join(f"{rooms.index(r)}, {x}, {y}" for r, x, y in u['doors']) if u['doors']
@@ -442,8 +446,9 @@ def convert_universe(src, dst):
         ex = [rooms.index(u['links'][r][d]) if d in u['links'][r] else NO_EXIT for d in DIRS]
         out.append(f"        dw uni_room_{i}")
         out.append(f"        db {', '.join(map(str, ex))}, STR_{u['says'][r]}   ; {r}: left right up down")
-    out.append("uni_says:")
-    out += [f"        db {t}, STR_{sid}   ; {HAZARD_TYPES[t]}" for t, sid in u['opinions'].items()] + ["        db #ff"]
+    if not u['scenes']:                 # (its scripts are there instead: assets/scenes_<name>.asm)
+        out.append("uni_says:")
+        out += [f"        db {t}, STR_{sid}   ; {HAZARD_TYPES[t]}" for t, sid in u['opinions'].items()] + ["        db #ff"]
     for i, r in enumerate(rooms):
         _, cells, data = u['loaded'][r]
         out.append(f"uni_room_{i}:   ; {r}")
@@ -491,7 +496,7 @@ def convert_text(src, dst, font_png, own=False):
         ids = [r[0] for r in rows]
         call = ['CALL_' + x for x in ('Q1', 'Q2', 'GOOD', 'BAD', 'YES1', 'YES2', 'NO1', 'NO2', 'NO3', 'NO4')]
         at = ids.index('CALL_Q1') if 'CALL_Q1' in ids else 0
-        if ids[at:at + 10] != call or not {'LOCAL', 'FIX'} <= set(ids):
+        if 'EN_HELLO' not in ids and (ids[at:at + 10] != call or not {'LOCAL', 'FIX'} <= set(ids)):
             sys.exit(f"{src}: needs LOCAL, FIX, and in this order {', '.join(call)}")
     first, prefix = (TEXT_UNI, 'uni_') if own else (0, '')
     head = [f"; Generated by common/tools/convert.py from {src}. Do not edit.", ""]
