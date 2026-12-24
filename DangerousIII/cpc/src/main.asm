@@ -8,16 +8,17 @@
 ;   draw_player     A = PF_*, D = row, E = col
 ;   room_draw       the whole room, from its map
 ;   set_walls       A = a universe's colour
+;   travel          A = UNI_*: fetch it, to UNI_ADDR, and make a show of it
 ;   panel_breath    breath_left or breath_part has changed: show it
 ;   caption_show    A = STR_*
-;   music_start     A = TUNE_*
+;   music_start     HL = the tune, in the universe's file
 ;   sfx_play, sfx_play_b    HL = an effect: sfx_step, sfx_jump, sfx_hum, sfx_gasp
 ; and the bits of `keys` (input.asm KEY_UP, _DOWN, _LEFT, _RIGHT: 0 to 3).
 
-LOAD_ADDR       equ #0040
-VARS_ADDR       equ #b800
+        include "layout.asm"
         org LOAD_ADDR
 
+; In: IXL = MEDIA_*, IXH = the drive: where this came from, and the universes will.
 start:
         di
         ld sp,#c000
@@ -32,13 +33,17 @@ start:
         ld bc,vars_end-vars_start-1
         ld (hl),0
         ldir
+        ld a,ixl
+        ld (media),a
+        ld a,ixh
+        ld (fdc_drive),a
         call video_init             ; also pages out the ROMs, so #0038 now reads our RAM
         call sound_init
         call hud_init
         call panel_init
-        ld hl,(boot_universe)
-        call universe_start
-        ei
+        call portal_init
+        ld a,(boot_universe)
+        call universe_go
 
 main_loop:
         call wait_vbl
@@ -54,7 +59,9 @@ main_loop:
         ld a,(paused)
         or a
         jr nz,.panel
+        call portal_update
         call player_update
+        call portal_turn
         call breath_update
         call hud_update
 .panel: call panel_update
@@ -87,13 +94,17 @@ interval:
         ld c,PEN2_MASK
         jp print_centered
 
-boot_universe:  dw uni_mansion      ; the test harness pokes this
+boot_universe:  db UNI_MANSION      ; the test harness pokes this
 
         include "video.asm"
         include "input.asm"
         include "text.asm"
         include "hud.asm"
         include "panel.asm"
+        include "portal.asm"
+        include "travel.asm"
+        include "disk.asm"
+        include "tape.asm"
         include "sound.asm"
         include "music.asm"
 
@@ -104,7 +115,6 @@ boot_universe:  dw uni_mansion      ; the test harness pokes this
         include "../common/rules/breath.asm"
 
         include "build/strings.asm"
-        include "build/mansion.asm"
 
 tiles_gfx:      incbin "build/tiles.bin"
 font_gfx:       incbin "build/font.bin"
@@ -115,9 +125,11 @@ mouths_gfx:     incbin "build/mouths.bin"
 eyes_gfx:       incbin "build/eyes.bin"
 
 code_end:
-        assert code_end <= VARS_ADDR, "the game runs into its variables"
+        assert code_end <= UNI_ADDR, "the game runs into the universes"
 
         nocode
+        org UNI_ADDR
+universe:                           ; (for the tests)
         org VARS_ADDR
 vars_start:
         include "../common/rules/vars.asm"

@@ -1,0 +1,3 @@
+; What's only said in BC.
+BC_ROOF         | Goth Town. The lights cost extra | Γκοθ Τάουν. Το φως πληρώνεται.
+BC_CAVE         | The Bath Cave. Mind the duck. | Το Μπάνιο-Σπήλαιο. Πρόσεχε.

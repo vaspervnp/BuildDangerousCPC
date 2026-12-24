@@ -1,4 +1,4 @@
-; The tunes (common/tools/music.py), in TUNE_* order. It's all opera, and it's all GP Weird's: her mouth
+; The tunes (common/tools/music.py): each goes in the file of the universe that asks for it. It's all opera, and it's all GP Weird's: her mouth
 ; opens with the melody (cpc/src/panel.asm).
 ;   tune <name>
 ;   tempo <frames per sixteenth> [faster]      "faster": a little quicker every time round
@@ -24,3 +24,26 @@ Bb | F5.2 F5.2 F5.2 F5.2 Bb5.2 Bb5.2 Bb5.2 Bb5.2
 F  | A5.2 C6.2 F6.4 C6.2 A5.2 F5.4
 C  | G5.2 G5.2 A5.2 A5.2 Bb5.2 G5.2 E5.2 G5.2
 F  | F5.8 r.4 C5.2 C5.2
+
+; BC: Prince Orlofsky's song, Ich lade gern mir Gaeste ein, from Die Fledermaus (The Bat), Johann
+; Strauss, 1874: the refrain, "chacun a son gout". His notes, an octave up, without the grace notes; the
+; chords are the piano's. Read from Adriane C. Fox's edition on Mutopia (2178, CC BY-SA 4.0), after
+; the one of 1875.
+tune bc
+tempo 6
+bass x...x...
+chords ..x...x.
+Bbm | Bb5.4 Bb5.3 A5.1 Bb5.4 r.2 F5.2
+Bbm | Bb5.4 Bb5.4 r.4 Db6.2 C6.2
+Bbm | Bb5.4 F5.4 Bb5.4 C6.4
+Ab  | Ab5.12 Bb5.2 C6.2
+Ab  | Ab5.4 Bb5.2 C6.2 Ab5.4 Bb5.2 C6.2
+Ab  | Ab5.12 Bb5.2 Ab5.2
+Ab  | Gb5.4 Gb5.3 F5.1 Gb5.4 C6.4
+Db  | Eb6.4 Db6.4 r.4 Db6.4
+Ab  | Eb5.8 Bb5.4 Ab5.4
+Db  | F5.4 r.8 Bb5.2 Ab5.2
+Ab  | Gb5.4 Gb5.3 F5.1 Gb5.4 C6.4
+Db  | Eb6.4 Db6.4 r.4 Db6.4
+Ebm | Eb5.8 Bb5.4 Ab5.4
+Db  | Db5.8 r.4 Db6.2 C6.2

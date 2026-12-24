@@ -142,10 +142,10 @@ Everything is parody: our own names, our own drawings, no logos, no borrowed tun
 - **Its Thanos:** the Dark Inspector. *"I work alone." "I can see why."*
 - **The twist in play:** **lights out.** The power goes for a few seconds at a time, and only what's lit by the Bath Signal can be seen. The Bath Pole goes down only.
 - **Postcard:** *Arrived. Dark. Damp. Safe. Th.*
-- **Music:** *Die Fledermaus*, the overture (Strauss). It means The Bat.
+- **Music:** *Die Fledermaus* (Strauss): Prince Orlofsky's song, *chacun à son goût*. It means The Bat.
 
 ### 2. Martel — 6 rooms
-*Everyone here is a hero. Nobody does the washing-up.*
+*Everyone here is a hero. Nobody does the washing-up.* Martel has a lot of Earths, numbered. Tasha arrives on **Earth 42**. *"Why 42?" "Nobody here remembers the question."*
 - **Who's here:** **Ironing Man**, crease-resistant, of Starch Tower; **the Bulk**, who buys in it; **Sore**, god of back pain, who shouldn't have lifted that hammer; **Captain Erica**.
 - **Rooms:** the foyer and laundry of Starch Tower, the flying ironing board, the rainbow bridge (closed for repainting), the vault, and a room that comes after the results, because here there's always one more scene.
 - **Its Thanos:** the big purple one. When Tasha says who she's looking for, the whole street lies down on the floor.
@@ -352,9 +352,9 @@ What *Relax Dangerous* really uses, measured from its build, and the plan:
 The third game's figures are estimates; the slack is there because they'll be wrong. If it survives, it goes on a guest's portrait in each universe.
 
 **Loading.** The game starts with the engine and the mansion. After that, going through a portal is what loads the next universe: a packed file of about 5.5K. While it loads the vortex turns.
-- *Disk:* about two seconds, with a small sector reader of our own, since the firmware is gone by then.
-- *Tape:* about 25 seconds, at the speed *Relax Dangerous* loads now. The universes are on the tape in order, and the mansion again at the end.
-- *128K:* all read at the start, from disk; no waiting afterwards.
+- *Disk:* a little over two seconds, measured with a file that size, with a small sector reader of our own, since the firmware is gone by then.
+- *Tape:* about 27 seconds, at the speed *Relax Dangerous* loads now. The universes are on the tape in order, and the mansion again at the end.
+- *128K:* all read at the start, from disk; no waiting afterwards. (Not yet: worth doing once there are more than two.)
 
 *Relax Dangerous* loads through the firmware once, and never again. Reading a disk and a tape without it is the biggest technical unknown in the project, so it comes early (milestone 2).
 
@@ -384,14 +384,14 @@ DangerousIII/
 
 ## Testing
 
-The same way as the first two, with nobody at the keyboard: `cpcrun.py` runs scripts and checks the variables, and `route.py` proves that every stop can be finished in time. Its question changes from "can every trap be set off" to "can three quarters be live at once, with a Thanos about". `play.py`, which now plays *Relax Dangerous* from start to finish, will have to learn the Look; it's then also the way to tune the difficulty, over dozens of games a night. Loading is tested in Caprice32, since the harness has no disk or tape.
+The same way as the first two, with nobody at the keyboard: `cpcrun.py` runs scripts and checks the variables, and `route.py` proves that every stop can be finished in time. Its question changes from "can every trap be set off" to "can three quarters be live at once, with a Thanos about". `play.py`, which now plays *Relax Dangerous* from start to finish, will have to learn the Look; it's then also the way to tune the difficulty, over dozens of games a night. Loading is tested in Caprice32, and in the harness, which now has a disk controller and a tape deck to read from, slow, fast and damaged ones too.
 
 ## Milestones
 
 Each ends with something that can be played, or at least seen, in Caprice32 as a CPC 464.
 
 1. **The room.** The engine copied; 32×22 rooms; Tasha walks, climbs, jumps and ducks; the panel, with GP Weird singing. **Done:** see the [README](README.md).
-2. **The portal.** Universes loaded separately, from disk and from tape, with the firmware gone.
+2. **The portal.** Universes loaded separately, from disk and from tape, with the firmware gone. **Done**, with two rooms of BC to go to.
 3. **Reverse.** Tape off, live traps, the danger counter, the threshold, going through short. All twelve vignettes with Tasha.
 4. **The mansion**, playable from end to end: the local Thanos, the Look, the handbag, victims, the phone, the breath. **The decision point:** is it fun? Tune here, before there's content to redo.
 5. **BC**, then **Martel**: the first two complete universes, with their music and their own rules.
@@ -405,7 +405,7 @@ Each ends with something that can be played, or at least seen, in Caprice32 as a
 
 - **Too many ideas.** Every universe has its own rule, on top of the Look, the handbag, portals and victims. Milestone 4 has only the shared ones. The first to go, if it's too much: Trebles, the Farce, decoys.
 - **A Thanos who undoes your work can be annoying rather than funny.** He's slow, he's heard coming, and he never goes back to the room he's just left. How long he stays is a number in the universe's file.
-- **Loading without the firmware.** If the disk reader proves fragile on real drives: keep AMSDOS's memory intact and page the firmware back in to load. That costs about 1.5K of the slack.
+- **Loading without the firmware.** It works in Caprice32 and in the harness; no real machine has seen it yet. If the disk reader proves fragile on real drives: keep AMSDOS's memory intact and page the firmware back in to load. That costs about 1.5K of the slack.
 - **Parody.** The names and pictures are ours, and stay at a distance from the originals: no logos, no real names in the game, on the box or in the video's title.
 - **Text at 32 characters.** Greek runs longer than English. The captions above already fit.
 
@@ -416,3 +416,4 @@ Each ends with something that can be played, or at least seen, in Caprice32 as a
 3. **She's a woman.**
 4. **A different Thanos in every universe**, and the row of them at the end.
 5. ***Vote Dangerous* is the fourth game.** *Relax Dangerous* still calls it the third, which is what the title screen's joke is about; the ending of this one puts it right.
+6. **In Martel, Tasha arrives on Earth 42.**

@@ -10,6 +10,13 @@ PACK_END        equ #bf00           ; the packed game ends here; the unpacker ru
 
         org GAME_ADDR
         di
+        ld ix,1                     ; for the game (main.asm): off a tape
+        ifndef TAPE
+        ld hl,(#be7d)               ; off a disk: AMSDOS's variables start with the drive in use
+        ld a,(hl)
+        ld ixh,a
+        ld ixl,0
+        endif
         ld bc,#7f8c                 ; mode 0, ROMs off
         out (c),c
         ld sp,#c000

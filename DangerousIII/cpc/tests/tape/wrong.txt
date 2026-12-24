@@ -1,0 +1,11 @@
+; Wound back too far, into the middle of the game itself, which it passes over; then it wants BC, and
+; the mansion comes by first.
+tape 6
+run 5
+same universe build/mansion.uni
+tape 8
+pokew pl_x #071a
+poke cur_room 3
+run 3
+run 1 up
+same universe build/bc.uni

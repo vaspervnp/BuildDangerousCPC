@@ -18,9 +18,12 @@ TILE_ESC_DN_R   equ 47
 TILE_ESC_DN_L   equ 48
 TILE_BELT_R     equ 70          ; a baggage belt: floor that carries her along
 TILE_BELT_L     equ 71
-TILE_CURTAIN    equ 76
-; 74-100: the mansion's (see ROOM_LEGEND); never solid
-TILE_COUNT      equ 101
+TILE_CURTAIN    equ 74
+UNI_TILES       equ 80          ; from here up, the universe's own (its file's `tiles` line); never solid
+PORTAL_TILES    equ 116         ; and the last twelve are the way out of it, 3 across and 4 down
+PORTAL_W        equ 3
+PORTAL_H        equ 4
+TILE_COUNT      equ 128
 
 TILEF_SOLID     equ 1
 TILEF_CLIMB     equ 2           ; ladder
@@ -68,6 +71,6 @@ tile_flags:
         db TILEF_SOLID+TILEF_BELT_R
         db TILEF_SOLID+TILEF_BELT_L
         ds 2,0                  ; 72, 73
-        ds 27,0                 ; the mansion
+        ds TILE_COUNT-74,0      ; the curtain, and everything a universe brings
 tile_flags_end:
         assert tile_flags_end-tile_flags == TILE_COUNT, "one tile_flags entry per tile"

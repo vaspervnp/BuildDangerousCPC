@@ -1,7 +1,7 @@
 ; ---------------------------------------------------------------- text
 ; Font glyphs are stored as Mode 1 tiles drawn in pen 3, so printing in pen P is
 ; just AND-ing each byte with that pen's mask. Strings are glyph indices ending in #ff,
-; generated from common/assets/text/strings.txt, packed (convert.py pack_text): a code from TEXT_GLYPHS
+; generated from common/assets/text/*.txt, packed (convert.py pack_text): a code from TEXT_GLYPHS
 ; up stands for two others, in text_pairs, and they may be pairs too. One address per
 ; language and per sixteen strings; the rest are found by counting #ffs.
 
@@ -20,19 +20,37 @@ get_string:
 unpack_string:
         push bc
         push hl
-        ld c,a
+        ld hl,text              ; everybody's, or the universe's own
+        cp TEXT_UNI
+        jr c,.whose
+        ld hl,(UNI_ADDR+UH_TEXT)
+        sub TEXT_UNI
+.whose: ld c,a
+        push hl
+        ld de,4
+        add hl,de
+        ld e,(hl)               ; its pairs
+        inc hl
+        ld d,(hl)
+        ld (text_pairs_at),de
+        pop hl
+        ld a,(lang)
+        or a
+        jr z,.lang
+        inc hl
+        inc hl
+.lang:  ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
+        ld a,c
         and #f0                 ; its sixteen: an address each
         rrca
         rrca
         rrca
         ld e,a
         ld d,0
-        ld hl,strings_en
-        ld a,(lang)
-        or a
-        jr z,.table
-        ld hl,strings_gr
-.table: add hl,de
+        add hl,de
         ld e,(hl)
         inc hl
         ld d,(hl)
@@ -68,15 +86,13 @@ unpack_code:
         ret
 .pair:  push hl
         sub TEXT_GLYPHS
+        push de
         ld l,a
         ld h,0
         add hl,hl
-        ld a,l
-        add a,text_pairs & #ff
-        ld l,a
-        ld a,h
-        adc a,text_pairs >> 8
-        ld h,a
+        ld de,(text_pairs_at)
+        add hl,de
+        pop de
         ld a,(hl)
         inc hl
         call unpack_code

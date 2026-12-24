@@ -71,7 +71,8 @@ screen_clear:
 
 ; Wait for the start of the next vertical sync (PPI port B bit 0).
 wait_vbl:
-        ld b,#f5
+        nop                     ; (once a game loop: where the test harness stops)
+vsync:  ld b,#f5
 .end:   in a,(c)
         rra
         jr c,.end
@@ -123,6 +124,25 @@ clear_row:
         pop de
         ret
 
+; In: A = tile. Out: HL = its picture: everybody's, the universe's, or the portal's, which turns.
+; Trashes AF,BC.
+tile_gfx:
+        ld l,a
+        ld h,0
+        ld bc,tiles_gfx
+        cp UNI_TILES
+        jr c,.add
+        ld bc,portal_gfx-PORTAL_TILES*16
+        cp PORTAL_TILES
+        jr nc,.add
+        ld bc,(UNI_ADDR+UH_TILES)       ; (less UNI_TILES*16 already: tools/packuni.py)
+.add:   add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,bc
+        ret
+
 ; Draw the room-map cell at D=row, E=col. Preserves DE; trashes AF,BC,HL.
 draw_cell:
         call map_addr
@@ -133,14 +153,7 @@ draw_cell:
 ; Draw tile A at D=row, E=col. Preserves DE; trashes AF,BC,HL.
 draw_tile_at:
         push de
-        ld l,a
-        ld h,0
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        ld bc,tiles_gfx
-        add hl,bc
+        call tile_gfx
         push hl
         call cell_addr
         pop de
@@ -181,14 +194,7 @@ room_draw:
         inc hl
         ld (rd_map),hl
         and #7f
-        ld l,a
-        ld h,0
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        add hl,hl
-        ld de,tiles_gfx
-        add hl,de
+        call tile_gfx
         ex de,hl                ; DE = tile
         pop hl
         push hl

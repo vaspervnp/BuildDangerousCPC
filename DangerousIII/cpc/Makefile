@@ -8,10 +8,15 @@ C    := ../common
 CONV := $(PY) $(C)/tools/convert.py
 GFX  := $(C)/assets/gfx
 
-BINS := $(B)/tiles.bin $(B)/font.bin $(B)/tasha.bin $(B)/duck.bin $(B)/weird.bin $(B)/mouths.bin $(B)/eyes.bin
-ASMS := $(B)/strings.asm $(B)/music.asm $(B)/mansion.asm
+UNIVERSES := mansion bc              # in the order of UNIVERSES in convert.py
+UNIFILES  := $(UNIVERSES:%=$(B)/%.uni)
+# In the order they come on the tape, after the game
+TAPE_UNIS := 0 1 0
 
-all: $(B)/rv.dsk
+BINS := $(B)/portal.bin $(B)/vortex.bin $(B)/tiles.bin $(B)/font.bin $(B)/tasha.bin $(B)/duck.bin $(B)/weird.bin $(B)/mouths.bin $(B)/eyes.bin
+ASMS := $(B)/strings.asm
+
+all: $(B)/rv.dsk $(B)/rv.cdt
 
 $(B):
 	mkdir -p $@
@@ -20,7 +25,7 @@ $(B):
 art:
 	$(PY) $(C)/tools/art.py
 
-$(B)/tiles.bin $(B)/font.bin: $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
+$(B)/tiles.bin $(B)/font.bin $(B)/portal.bin $(UNIVERSES:%=$(B)/tiles_%.bin): $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
 	$(CONV) tiles $< $@
 
 $(B)/tasha.bin: $(GFX)/tasha.png $(C)/tools/convert.py | $(B)
@@ -32,42 +37,60 @@ $(B)/duck.bin: $(GFX)/duck.png $(C)/tools/convert.py | $(B)
 $(B)/weird.bin: W := 64
 $(B)/mouths.bin: W := 24
 $(B)/eyes.bin: W := 32
-$(B)/weird.bin $(B)/mouths.bin $(B)/eyes.bin: $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
+$(B)/vortex.bin: W := 128
+$(B)/weird.bin $(B)/mouths.bin $(B)/eyes.bin $(B)/vortex.bin: $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
 	$(CONV) raw $< $@ $(W)
 
 $(B)/strings.asm: $(C)/assets/text/strings.txt $(GFX)/font.png $(C)/tools/convert.py | $(B)
 	$(CONV) text $< $@ $(GFX)/font.png
 
-$(B)/music.asm: $(C)/assets/music.txt $(C)/tools/music.py | $(B)
-	$(PY) $(C)/tools/music.py $< $@
+# A universe: its rooms, its words, its tune, its tiles; and all that as one packed file.
+$(UNIVERSES:%=$(B)/%.asm): $(B)/%.asm: $(C)/assets/universes/%.txt $(wildcard $(C)/assets/rooms/*.txt) $(C)/tools/convert.py | $(B)
+	$(CONV) universe $< $@
 
-$(B)/%.asm: $(C)/assets/universes/%.txt $(wildcard $(C)/assets/rooms/*.txt) $(C)/tools/convert.py | $(B)
-	$(CONV) universe $< $@ uni_$*
+$(UNIVERSES:%=$(B)/text_%.asm): $(B)/text_%.asm: $(C)/assets/text/%.txt $(GFX)/font.png $(C)/tools/convert.py | $(B)
+	$(CONV) text $< $@ $(GFX)/font.png uni
+
+$(UNIVERSES:%=$(B)/tune_%.asm): $(B)/tune_%.asm: $(C)/assets/music.txt $(C)/tools/music.py | $(B)
+	$(PY) $(C)/tools/music.py $< $@ $*
+
+$(UNIFILES): $(B)/%.uni: $(B)/%.asm $(B)/text_%.asm $(B)/tune_%.asm $(B)/tiles_%.bin src/layout.asm tools/packuni.py
+	$(PY) tools/packuni.py $* $(B)
 
 $(B)/rv.bin: $(wildcard src/*.asm) $(wildcard $(C)/rules/*.asm) $(BINS) $(ASMS)
 	$(RASM) src/main.asm -I. -Isrc -I../ -ob $@ -os $(B)/rv.sym -s -sl
 
-# The disk: RUN"RV. The game packed, and what unpacks it.
+# The disk: RUN"RV. The game packed, and what unpacks it; and the universes, as files.
 $(B)/disk/rv.bin: $(B)/rv.bin src/unpack.asm
 	mkdir -p $(B)/disk
 	$(RASM) src/unpack.asm -I. -ob $@ -wc
 	$(PY) ../../DangerousII/tools/checkpack.py $@ $(B)/rv.bin
 
-$(B)/rv.dsk: $(B)/disk/rv.bin
+$(B)/rv.dsk: $(B)/disk/rv.bin $(UNIFILES)
 	rm -f $@
 	$(IDSK) $@ -n
 	$(IDSK) $@ -i $< -t 1 -c 0040 -e 0040
+	cd $(B)/disk && for f in universe.*; do $(IDSK) ../rv.dsk -i $$f -t 2; done
+
+# The tape: RUN"". The game as the firmware saves it, then the universes, in the order she's in them.
+$(B)/tape_rv.bin: $(B)/rv.bin src/unpack.asm
+	$(RASM) src/unpack.asm -I. -DTAPE=1 -ob $@ -wc
+
+$(B)/rv.cdt: $(B)/tape_rv.bin $(UNIFILES) ../../tools/mkcdt.py
+	$(PY) ../../tools/mkcdt.py $@ "DANGEROUS III:$<:0x40" $(foreach n,$(TAPE_UNIS),%$(B)/disk/universe.$(n))
 
 # A walk through every storey of a universe (common/tools/route.py).
 tests/route_%.txt: $(C)/assets/universes/%.txt $(wildcard $(C)/assets/rooms/*.txt) $(C)/tools/route.py $(C)/tools/convert.py
 	$(PY) $(C)/tools/route.py $< $@
 
-# Headless runs of every tests/*.txt; screenshots go to build/shots.
-test: $(B)/rv.bin tests/route_mansion.txt
-	@set -e; for t in tests/*.txt; do \
-	  echo "== $$t"; \
-	  $(PY) ../../tools/cpcrun.py $(B)/rv.bin --sym $(B)/rv.sym --script $$t --out $(B)/shots; \
-	done
+# Headless runs of every tests/*.txt, from the disk; and of tests/tape/*.txt from the tape, on decks that
+# run true, slow and fast. Screenshots go to build/shots.
+RUN := $(PY) ../../tools/cpcrun.py $(B)/rv.bin --sym $(B)/rv.sym --out $(B)/shots
+
+test: all $(UNIVERSES:%=tests/route_%.txt)
+	@set -e; for t in tests/*.txt; do echo "== $$t"; $(RUN) --disk $(B)/rv.dsk --script $$t; done
+	@set -e; for t in tests/tape/*.txt; do for v in 1 0.94 1.06; do echo "== $$t, speed $$v"; \
+	  $(RUN) --tape $(B)/rv.cdt --tape-speed $$v --script $$t; done; done
 
 clean:
 	rm -rf $(B)

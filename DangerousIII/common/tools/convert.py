@@ -8,8 +8,9 @@
                                                 pixels); --mirror appends every frame flipped
   convert.py raw      IN.png OUT.bin W          pictures W wide side by side, unmasked, each a
                                                 line after another
-  convert.py universe IN.txt OUT.asm LABEL      a stop: its rooms, and how they join
-  convert.py text     IN.txt OUT.asm FONT.png   "ID | English | Greek" lines -> string tables
+  convert.py universe IN.txt OUT.asm            a stop: its rooms, and how they join
+  convert.py text     IN.txt OUT.asm FONT.png [uni]   "ID | English | Greek" lines -> string
+                                                tables: everybody's, or (uni) one universe's own
 """
 import collections
 import os
@@ -37,14 +38,16 @@ ROOM_LEGEND = {
     'B': 63, 'E': 64, 'W': 65, 'V': 66,         # bookcase top/bottom, water cooler top/bottom
     'R': 67, 'M': 68, 'J': 69,                  # reception desk left/middle/right
     '>': 70, '<': 71,                           # baggage belts: floor that moves right / left
-    '(': 74, ')': 75, '!': 76,                  # chandelier (2), curtain
-    '1': 77, '2': 78, '3': 79, '4': 80, '5': 81, '6': 82,       # grand piano (3x2)
-    '7': 83, '8': 84, '9': 85, '0': 86,         # eye chart (top/bottom), skeleton (top/bottom)
-    '%': 87, '&': 88, ':': 89, '~': 90,         # red cross, take a number, glass, broken glass
-    '@': 91, '^': 92, ',': 93, '|': 94, 'i': 95,    # music stand, composer (top/bottom), column, candles
-    'Q': 96, 'S': 97, 'Y': 98, '_': 99,         # GP Weird, by GP Weird (2x2)
-    'j': 100,                                   # a seat in the stalls
+    '!': 74,                                    # curtain
 }
+
+# From here up a tile is the universe's own: its `tiles` line gives each a character. The last twelve
+# are the portal's.
+UNI_TILES, PORTAL_TILES = 80, 116
+PORTAL_W, PORTAL_H = 3, 4
+
+# In the order they're numbered: universe.0, universe.1... on the disk.
+UNIVERSES = ['mansion', 'bc']
 
 # Building palettes: hardware ink for pen 2 (walls, windows... and Thanos's suit).
 PALETTES = {'skyblue': 0x57, 'green': 0x56, 'mauve': 0x5D, 'cyan': 0x5B, 'paleblue': 0x5F,
@@ -187,7 +190,7 @@ def room_lines(data, cells):
     return [f"        db {len(data)}"] + db_lines(data) + packed_cells(cells)
 
 
-def load_room(src):
+def load_room(src, legend=ROOM_LEGEND):
     """Room text -> (grid of chars, tiles row by row, the rest of its data): the hazard count and (x, row, type, state) per hazard, then the owner's nephew: 0, or 1 and
     (x, top row, xmin, xmax) - he paces xmin..xmax on one floor - then, the same way, one of
     the fun team, who throws things along his floor, and Tasha, for when she is in.
@@ -213,9 +216,9 @@ def load_room(src):
         if len(line) != ROOM_W:
             sys.exit(f"{src}:{y + 1}: expected {ROOM_W} columns, got {len(line)}")
         for x, ch in enumerate(line):
-            if ch not in ROOM_LEGEND:
+            if ch not in legend:
                 sys.exit(f"{src}:{y + 1}:{x + 1}: unknown tile char {ch!r}")
-            cells.append(ROOM_LEGEND[ch])
+            cells.append(legend[ch])
     out = bytearray()
 
     # hazard <type> <x> <row>   (row counted within the room, 0-21)
@@ -286,9 +289,13 @@ def parse_universe(src):
       palette <name>         wall colour (pen 2): skyblue (default), green, mauve, cyan, paleblue,
                              magenta, sand, red
       music <tune>           from common/assets/music.txt
+      tiles <characters>     what the tiles in common/assets/gfx/tiles_<universe>.png are in its rooms
+      portal <room> <x> <screen row> <universe>     the way out, where she stands in it, and to where:
+                             three cells wide, four high
 
     Rooms are common/assets/rooms/<name>.txt, beside the universe's own folder."""
-    u = dict(rooms=[], links={}, says={}, start=None, breath=300, palette='skyblue', music=None)
+    u = dict(rooms=[], links={}, says={}, start=None, breath=300, palette='skyblue', music=None, portal=None)
+    legend = dict(ROOM_LEGEND)
     for n, line in enumerate(open(src, encoding='utf-8'), 1):
         parts = line.split(';', 1)[0].split()
         if not parts:
@@ -311,13 +318,35 @@ def parse_universe(src):
             u['palette'] = parts[1]
         elif parts[0] == 'music' and len(parts) == 2:
             u['music'] = parts[1]
+        elif parts[0] == 'tiles' and len(parts) == 2:
+            for i, ch in enumerate(parts[1]):
+                if ch in legend:
+                    sys.exit(f"{src}:{n}: {ch!r} is a tile already")
+                legend[ch] = UNI_TILES + i
+            if UNI_TILES + len(parts[1]) > PORTAL_TILES:
+                sys.exit(f"{src}:{n}: {len(parts[1])} tiles, max {PORTAL_TILES - UNI_TILES}")
+            u['tiles'] = len(parts[1])
+        elif parts[0] == 'portal' and len(parts) == 5 and parts[4] in UNIVERSES:
+            u['portal'] = (parts[1], int(parts[2]), int(parts[3]), parts[4])
         else:
             sys.exit(f"{src}:{n}: what is {line.strip()!r}")
-    if not u['rooms'] or not u['start'] or u['start'][0] not in u['rooms'] or not u['music']:
-        sys.exit(f"{src}: needs rooms, music, and a start line naming one of the rooms")
+    if not u['rooms'] or not u['start'] or u['start'][0] not in u['rooms'] or not u['music'] \
+            or not u['portal'] or u['portal'][0] not in u['rooms']:
+        sys.exit(f"{src}: needs rooms, music, and start and portal lines naming one of the rooms")
     folder = os.path.join(os.path.dirname(src), '../rooms')
-    u['loaded'] = {r: load_room(f"{folder}/{r}.txt") for r in u['rooms']}
+    u['loaded'] = {r: load_room(f"{folder}/{r}.txt", legend) for r in u['rooms']}
     check_joins(src, u['links'], u['loaded'])
+    room, x, y, _ = u['portal']
+    grid, cells, _ = u['loaded'][room]
+    top = y + 1 - HUD_ROWS - (PORTAL_H - 1)             # her feet are on row y+1
+    if not (0 <= x <= ROOM_W - PORTAL_W and 0 <= top and top + PORTAL_H < ROOM_H
+            and all(c in SOLID_CHARS for c in grid[top + PORTAL_H][x:x + PORTAL_W])):
+        sys.exit(f"{src}: the portal needs a floor to stand on, in the room")
+    for i in range(PORTAL_W * PORTAL_H):
+        px, py = x + i % PORTAL_W, top + i // PORTAL_W
+        if grid[py][px] in SOLID_CHARS + LADDER_CHARS + '/\\':
+            sys.exit(f"{src}: the portal is on top of {grid[py][px]!r}")
+        cells[py * ROOM_W + px] = PORTAL_TILES + i
     return u
 
 
@@ -361,22 +390,27 @@ def check_joins(src, links, loaded):
                     sys.exit(f"{src}: {a} up={b} needs a ladder or a flight of stairs between them")
 
 
-def convert_universe(src, dst, label):
-    """-> asm: a header, a record a room (its data, 4 exits, what's said), the rooms."""
+def convert_universe(src, dst):
+    """-> asm, for a file that's loaded on its own (cpc/tools/packuni.py): how it starts (UH_* in
+    common/rules/universe.asm), a record a room (its data, 4 exits, what's said), the rooms."""
     u = parse_universe(src)
-    rooms, start = u['rooms'], u['start']
+    rooms, start, portal = u['rooms'], u['start'], u['portal']
+    name = os.path.splitext(os.path.basename(src))[0]
     out = [f"; Generated by common/tools/convert.py from {src}. Do not edit.", "",
-           f"{label}:",
-           f"        db {len(rooms)}, {rooms.index(start[0])}, {start[1]}, {start[2]}   ; rooms, start room, x, row",
+           f"        db {UNIVERSES.index(name)}   ; {name}",
+           "        dw uni_tune, uni_tiles, uni_text",
+           f"        db {rooms.index(portal[0])}, {portal[1]}, {portal[2]}, {UNIVERSES.index(portal[3])}"
+           f"   ; the portal: room, x, row, to {portal[3]}",
            f"        dw {u['breath']}   ; seconds of breath",
-           f"        db #{PALETTES[u['palette']]:02x}, TUNE_{u['music'].upper()}   ; pen 2; the music"]
+           f"        db #{PALETTES[u['palette']]:02x}   ; pen 2",
+           f"        db {len(rooms)}, {rooms.index(start[0])}, {start[1]}, {start[2]}   ; rooms, start room, x, row"]
     for i, r in enumerate(rooms):
         ex = [rooms.index(u['links'][r][d]) if d in u['links'][r] else NO_EXIT for d in DIRS]
-        out.append(f"        dw {label}_{i}")
+        out.append(f"        dw uni_room_{i}")
         out.append(f"        db {', '.join(map(str, ex))}, STR_{u['says'][r]}   ; {r}: left right up down")
     for i, r in enumerate(rooms):
         _, cells, data = u['loaded'][r]
-        out.append(f"{label}_{i}:   ; {r}")
+        out.append(f"uni_room_{i}:   ; {r}")
         out += room_lines(data, cells)
     open(dst, 'w').write('\n'.join(out) + '\n')
     print(f"{dst}: {len(rooms)} rooms")
@@ -396,7 +430,10 @@ def encode_text(s, where):
     return codes
 
 
-def convert_text(src, dst, font_png):
+TEXT_UNI = 128                          # string ids from here up are the universe's own
+
+
+def convert_text(src, dst, font_png, own=False):
     w, _ = Image.open(font_png).size
     if w // 8 != len(FONT_CHARS):
         sys.exit(f"{font_png} has {w // 8} glyphs but FONT_CHARS has {len(FONT_CHARS)}")
@@ -410,24 +447,30 @@ def convert_text(src, dst, font_png):
             sys.exit(f"{src}:{n}: expected 'ID | English | Greek'")
         rows.append((parts[0], encode_text(parts[1], f"{src}:{n} EN"),
                      encode_text(parts[2], f"{src}:{n} GR")))
-    out = [f"; Generated by common/tools/convert.py from {src}. Do not edit.", "",
+    first, prefix = (TEXT_UNI, 'uni_') if own else (0, '')
+    head = [f"; Generated by common/tools/convert.py from {src}. Do not edit.", ""]
+    out = head if own else head + [
            f"GLYPH_0 equ {FONT_CHARS.index('0')}", f"GLYPH_SLASH equ {FONT_CHARS.index('/')}",
            f"GLYPH_DASH equ {FONT_CHARS.index('-')}", ""]
-    if len(rows) > 256:
-        sys.exit(f"{src}: {len(rows)} strings, max 256 (ids are bytes)")
-    out += [f"STR_{sid} equ {i}" for i, (sid, _, _) in enumerate(rows)]
+    if len(rows) > 128:
+        sys.exit(f"{src}: {len(rows)} strings, max 128")
+    out += [f"STR_{sid} equ {first + i}" for i, (sid, _, _) in enumerate(rows)]
     texts = [r[col] for col in (1, 2) for r in rows]
     raw = sum(len(t) + 3 for t in texts)
     packed, pairs = pack_text(texts)
-    out += ["", f"TEXT_MAX equ {TEXT_MAX}", f"TEXT_GLYPHS equ {len(FONT_CHARS)}   ; codes from here up are pairs",
-            "text_pairs:"] + [f"        db {a},{b}" for a, b in pairs]
+    if not own:
+        out += ["", f"TEXT_MAX equ {TEXT_MAX}", f"TEXT_UNI equ {TEXT_UNI}",
+                f"TEXT_GLYPHS equ {len(FONT_CHARS)}   ; codes from here up are pairs"]
+    # where get_string starts from: the strings in English, in Greek, and the pairs
+    out += ["", f"{prefix}text:", f"        dw {prefix}strings_en, {prefix}strings_gr, {prefix}text_pairs",
+            f"{prefix}text_pairs:"] + [f"        db {a},{b}" for a, b in pairs]
     n = len(rows)
     for lang, half in (('en', packed[:n]), ('gr', packed[n:])):
-        out.append(f"\nstrings_{lang}:")
-        out += [f"        dw str_{lang}_{i}" for i in range(0, n, 16)]
+        out.append(f"\n{prefix}strings_{lang}:")
+        out += [f"        dw {prefix}str_{lang}_{i}" for i in range(0, n, 16)]
         for i, t in enumerate(half):
             if i % 16 == 0:
-                out.append(f"str_{lang}_{i}:")
+                out.append(f"{prefix}str_{lang}_{i}:")
             out.append(f"        db {','.join(map(str, t + [255]))}   ; {rows[i][0]}")
     open(dst, 'w').write('\n'.join(out) + '\n')
     size = sum(len(t) + 1 for t in packed) + 2 * len(pairs) + 4 * ((n + 15) // 16)
@@ -467,10 +510,10 @@ def main(argv):
         convert_sprites8(src, dst)
     elif cmd == 'raw' and len(argv) > 4:
         convert_raw(src, dst, int(argv[4]))
-    elif cmd == 'universe' and len(argv) > 4:
-        convert_universe(src, dst, argv[4])
+    elif cmd == 'universe':
+        convert_universe(src, dst)
     elif cmd == 'text' and len(argv) > 4:
-        convert_text(src, dst, argv[4])
+        convert_text(src, dst, argv[4], argv[5:] == ['uni'])
     else:
         sys.exit(__doc__)
 

@@ -20,9 +20,18 @@ Script lines (';' starts a comment):
   print <addr> [count]          print bytes (hex), e.g. the clock left at the end of a run
   psg <reg> <value>             assert a PSG (AY) register's current value
   psgon <reg>                   assert a PSG volume register is non-zero (something plays)
+  same <addr> <file>            assert the bytes at addr are the file's
+  disk out <s> | bad <n>        take the disk out, put it back in s seconds, and press SPACE; or have
+                                the next n reads fail
+  tape <n>                      wind the tape to its nth record (0: the first)
+  tape hole <n> <s> <ms>        wipe so many ms of the nth record, s seconds into it; four seconds
+                                later it's mended, and the tape is wound back to where the record starts
 
 --wav <file> renders everything the PSG played to a WAV (a simple AY model: square tones,
 LFSR noise, logarithmic volumes; no envelopes, which the game doesn't use).
+
+--disk <file.dsk>, --tape <file.cdt>: for a game that reads them by itself (tools/cpcmedia.py).
+With --tape IXL is 1 at the start, otherwise IX is 0. --tape-speed 1.05: a deck that's 5% fast.
 
 --video <file.mp4> records the run at 50 frames a second of emulated time (a frame each
 time the beam would start one, so slow frames and room switches play at their real
@@ -44,6 +53,9 @@ import sys
 
 import z80
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cpcmedia                                                             # noqa: E402
 
 FRAME_T = 79872         # 19968 us/frame at 4 T-states/us (ignores CPC wait-state stretching)
 VSYNC_T = 2048          # 8 scanlines
@@ -120,6 +132,7 @@ class CPC:
         self.nephew_jumped = False
         self.goto_x = None      # the x a goto is heading for (same room)
         self.log = []
+        self.disk = self.tape = None
         self.m.set_output_callback(self.on_out)
         self.m.set_input_callback(self.on_in)
         if self.wait_vbl is not None:
@@ -128,7 +141,16 @@ class CPC:
     def vsync(self):
         return (self.t % FRAME_T) < VSYNC_T
 
+    def now(self):
+        return self.t + SLICE_T - self.m.ticks_to_stop
+
     def on_out(self, addr, val):
+        if self.disk and not addr & 0x0480:
+            if addr & 0x0100:
+                if addr & 1:
+                    self.disk.put(val, self.now())
+            else:
+                self.disk.motor(val & 1, self.now())
         if not addr & 0x8000 and addr & 0x4000:             # Gate Array
             f = val >> 6
             if f == 0:
@@ -148,6 +170,8 @@ class CPC:
             if port == 0:
                 self.ppi_a = val
             elif port == 2:
+                if self.tape and (val ^ self.ppi_c) & 0x10:
+                    self.tape.motor(val & 0x10, self.now())
                 self.ppi_c = val
                 if (val >> 6) == 3:
                     self.psg_reg = self.ppi_a & 0x0F
@@ -156,6 +180,8 @@ class CPC:
                     self.psg_log.append((self.t + SLICE_T - self.m.ticks_to_stop, self.psg_reg, self.ppi_a))
 
     def on_in(self, addr):
+        if self.disk and not addr & 0x0480 and addr & 0x0100:
+            return self.disk.get(self.now()) if addr & 1 else self.disk.status(self.now())
         if not addr & 0x0800:
             port = (addr >> 8) & 3
             if port == 1:
@@ -163,9 +189,13 @@ class CPC:
                 if v and not self.last_vsync_read:      # the rising edge wait_vbl waits for
                     self.vsync_start_t = self.t
                 self.last_vsync_read = v
+                if self.tape and self.tape.level(self.now()):
+                    v |= 0x80
                 return 0x1E | v
             if port == 0 and (self.ppi_c >> 6) == 1 and self.psg_reg == 14:
                 line = self.ppi_c & 0x0F
+                if self.disk and line == 5 and self.disk.space(self.now()):
+                    return self.matrix[5] & 0x7F
                 return self.matrix[line] if line < 10 else 0xFF
         return 0xFF
 
@@ -415,6 +445,9 @@ def main():
     ap.add_argument('--frames', type=int, default=50, help='frames to run when no script')
     ap.add_argument('--wav', help='render what the PSG played to this WAV file')
     ap.add_argument('--video', help='record the run to this video file (needs ffmpeg)')
+    ap.add_argument('--disk')
+    ap.add_argument('--tape')
+    ap.add_argument('--tape-speed', type=float, default=1.0)
     ap.add_argument('--autophone', action='store_true', help="answer Tasha's calls with Fire")
     ap.add_argument('--autododge', action='store_true',
                     help="jump thrown tools, and once over Bambis")
@@ -424,6 +457,11 @@ def main():
     org = int(args.org, 16) if args.org else syms.get('START', 0x1000)
     cpc = CPC(open(args.binary, 'rb').read(), org, syms)
     os.makedirs(args.out, exist_ok=True)
+    if args.disk:
+        cpc.disk = cpcmedia.Disk(args.disk)
+    if args.tape:
+        cpc.tape = cpcmedia.Tape(args.tape, args.tape_speed)
+    cpc.m.ix = 1 if args.tape else 0
     if args.autophone:
         cpc.phone = (syms['PL_STATE'], syms['CALL_STATE'])
     if args.autododge:
@@ -492,6 +530,23 @@ def main():
             ok = got == int(st[2]) if cmd == 'psg' else (got & 15) != 0
             failures += not ok
             print(f"{'ok  ' if ok else 'FAIL'} psg {reg} = {got}" + (f" (expected {st[2]})" if cmd == 'psg' else " (expected sound)"))
+        elif cmd == 'same':
+            addr, want = cpc.resolve(st[1], syms), open(st[2], 'rb').read()
+            got = bytes(cpc.m.memory[addr:addr + len(want)])
+            wrong = [i for i in range(len(want)) if got[i] != want[i]]
+            failures += bool(wrong)
+            print(f"ok   {st[1]} = {st[2]}, {len(want)} bytes" if not wrong else
+                  f"FAIL {st[1]} isn't {st[2]}: {len(wrong)} bytes differ, from +{wrong[0]}")
+        elif cmd == 'disk':
+            if st[1] == 'bad':
+                cpc.disk.broken = int(st[2])
+            else:
+                cpc.disk.back = cpc.now() + int(float(st[2]) * 4e6)
+        elif cmd == 'tape' and st[1] == 'hole':
+            cpc.tape.wipe(int(st[2]), int(float(st[3]) * 4e6), int(st[4]) * 4000)
+        elif cmd == 'tape':
+            cpc.tape.move(cpc.now())
+            cpc.tape.at = max(0, cpc.tape.records[int(st[1])] - 1000)
         elif cmd == 'print':
             addr = cpc.resolve(st[1], syms)
             count = int(st[2]) if len(st) > 2 else 1

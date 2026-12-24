@@ -1,0 +1,17 @@
+; The mansion, BC and the mansion again, one after another off the tape.
+tape 8
+run 5
+same universe build/mansion.uni
+pokew pl_x #071a
+poke cur_room 3
+run 3
+run 1 up
+same universe build/bc.uni
+run 30
+poke cur_room 0
+pokew pl_x #071a
+run 3
+run 1 up
+same universe build/mansion.uni
+run 5
+expect cur_room 0

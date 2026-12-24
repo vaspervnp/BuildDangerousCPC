@@ -2,12 +2,14 @@
 """Write a CPC tape image (.cdt, the TZX format) of binary files, as the CPC firmware
 would have saved them.
 
-  mkcdt.py OUT.cdt [--baud 1000|2000] NAME:FILE:LOAD[:ENTRY] | @FILE ...
+  mkcdt.py OUT.cdt [--baud 1000|2000] NAME:FILE:LOAD[:ENTRY] | @FILE | %FILE ...
 
 Each file is saved as a binary (type 2) with that tape name, load address and entry
 address (default: the load address), in the order given. The first one is what RUN""
 loads. Addresses take #hex, &hex, 0xhex or decimal. @FILE is saved as a single data record,
 with no name, headers or stops, for a loader that reads it with CAS READ: much quicker.
+%FILE is one record too, but for a reader of the game's own (DangerousIII/cpc/src/tape.asm): sync
+byte #55, the bytes, no CRCs, and a gap long enough for a motor to stop and start in.
 
 Firmware tape format: a file is cut into 2K blocks; each block is a header record and a
 data record. A record is a leader of 1-bits, a 0-bit, a sync byte (#2C header, #16 data),
@@ -106,6 +108,11 @@ def main(argv):
             data = open(spec[1:], 'rb').read()
             out += turbo_block(record(0x16, data), baud, RECORD_GAP)
             print(f"{spec[1:]}: {len(data)} bytes, one record")
+            continue
+        if spec[0] == '%':
+            data = open(spec[1:], 'rb').read()
+            out += turbo_block(b'\x55' + data + TRAILER, baud, MOTOR_GAP)
+            print(f"{spec[1:]}: {len(data)} bytes, one record of our own")
             continue
         parts = spec.split(':')
         if len(parts) not in (3, 4):

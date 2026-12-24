@@ -1,0 +1,23 @@
+; The roof of Goth Town, with the Bath Signal. It's always night here. It saves on scenery.
+                                
+    12      ^  **               
+    34    *     *            ( *
+*             *  ^        *     
+*        ^                      
+     *           * *  Q         
+  **        *   p yz  H         
+              ========[]========
+ *                    []        
+ O              ^*    []  O     
+ HH  QO               [] *HHH O 
+ aH  HHH              []  HHa*HH
+ Ha  aHH 56           []  HHH HH
+*HH  HHH 78           []  aHa*HH
+============\===================
+             \           *   QO*
+QO       *    \      QO      HHH
+HHa O          \     HaH O   HHH
+aHH HH*         \    Haa H   HHa
+HaH*aH           \ * aHH H   HaH
+HHH HH  be        \  HHa H   HHa
+===========================[]===

@@ -9,8 +9,8 @@ cur_says:       defs 1              ; STR_*
 
 uni_rooms:      defs 1              ; uni_rooms, uni_start: in the data's order
 uni_start:      defs 1
-uni_room_list:  defs 2
 uni_seen:       defs 1              ; a bit for each room she's been in
+portal_at:      defs 1              ; 1: standing in the way out
 
 keys:           defs 1
 keys_new:       defs 1              ; pressed this frame, not the one before

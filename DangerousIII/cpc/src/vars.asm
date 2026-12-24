@@ -7,6 +7,7 @@ joy_wait:       defs 1              ; input.asm: frames one joystick fire has be
 joy_last:       defs 1
 joy_lock:       defs 1
 bcd_lead:       defs 1
+text_pairs_at:  defs 2              ; text.asm: the pairs of whichever strings it's reading
 text_buf:       defs TEXT_MAX+1
 caption_buf:    defs TEXT_MAX+1
 caption_ptr:    defs 2              ; next character to type, 0 when done
@@ -21,6 +22,22 @@ gw_x:           defs 1              ; gw_x, gw_line and gw_w, gw_lines: in pairs
 gw_line:        defs 1
 gw_w:           defs 1
 gw_lines:       defs 1
+
+portal_gfx:     defs PORTAL_W*PORTAL_H*16   ; portal.asm: its picture, whose pens go round
+portal_wait:    defs 1
+
+media:          defs 1              ; travel.asm: MEDIA_*
+tr_id:          defs 1              ; where to
+tr_count:       defs 1
+tr_phase:       defs 1
+tr_inks:        defs 5
+tr_quiet:       defs 2
+fdc_drive:      defs 1              ; disk.asm
+fdc_track:      defs 1              ; where the head is
+fdc_cmd:        defs 9
+fdc_result:     defs 7
+disk_blocks:    defs 16
+tape_sp:        defs 2              ; tape.asm
 
 snd_voice0:     defs V_SIZE
 snd_voice1:     defs V_SIZE

@@ -1,0 +1,5 @@
+; What's only said in the mansion.
+MA_WAITING      | The waiting room. Take a number. | Αίθουσα αναμονής. Πάρε νούμερο.
+MA_SURGERY      | The surgery. Ten minutes each. | Το ιατρείο. Δέκα λεπτά έκαστος.
+MA_LIBRARY      | The library. Overdue since 1791 | Βιβλιοθήκη. Εκπρόθεσμα του 1791.
+MA_CONSERVATORY | The conservatory. It was glass.  | Το ωδείο. Γυάλινο. Ήταν.

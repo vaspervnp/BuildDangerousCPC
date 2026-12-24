@@ -26,17 +26,8 @@ mus_lengths:    db 1, 2, 3, 4, 6, 8, 12, 16     ; sixteenths (LENGTHS in common/
 
 mus_periods:    dw 956, 902, 851, 804, 758, 716, 676, 638, 602, 568, 536, 506     ; C2 to B2
 
-; In: A = TUNE_*. Trashes AF,DE,HL.
+; In: HL = the tune. Trashes AF,DE,HL.
 music_start:
-        add a,a
-        ld e,a
-        ld d,0
-        ld hl,tunes
-        add hl,de
-        ld a,(hl)
-        inc hl
-        ld h,(hl)
-        ld l,a
         ld (mus_tune),hl
         ld a,(hl)
         and #7f
@@ -303,4 +294,4 @@ note_period:
         rr l
         jr .down
 
-        include "build/music.asm"
+

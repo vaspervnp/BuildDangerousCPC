@@ -4,19 +4,19 @@
 
 ## Status
 
-**Milestone 1 of 10: the room.** Tasha walks, climbs, jumps and ducks through the four rooms of GP Weird's mansion, and GP Weird sings in the panel beside them. Nothing can go wrong yet: no traps, no portals, and when her breath runs out she takes another. Runs in Caprice32 from disk as a CPC 464.
+**Milestone 2 of 10: the portal.** Tasha walks, climbs, jumps and ducks through the four rooms of GP Weird's mansion, goes through the portal at the top of the conservatory, and comes out in BC, which has two of its five rooms; and back again. Each universe is loaded as she gets there, from disk or tape. GP Weird sings in the panel. Nothing can go wrong yet: no traps, the portals are always open, and when her breath runs out she takes another. Runs in Caprice32 as a CPC 464, from disk and from tape, and as a 6128 from disk.
 
 ## Build
 
 From `cpc/`:
 
-    make            # build/rv.dsk: RUN"RV
-    make test       # headless runs of tests/*.txt; screenshots in build/shots
+    make            # build/rv.dsk: RUN"RV; build/rv.cdt, the tape: RUN"" (|TAPE first, with a disc drive)
+    make test       # headless runs of tests/*.txt from the disk, and tests/tape/*.txt from the tape
     make art        # redraw common/assets/gfx, after editing common/tools/art.py
 
 It needs what the first two do: rasm, iDSK, Python 3 with Pillow and z80.
 
-Keys, for now: the arrows or a joystick (up climbs, or jumps where there's nothing to climb; down ducks), L for the language, S for the music, ESC for an interval.
+Keys, for now: the arrows or a joystick (up climbs, goes through a portal, or jumps where there's neither; down ducks), L for the language, S for the music, ESC for an interval.
 
 ## Where things are
 
@@ -25,12 +25,30 @@ Keys, for now: the arrows or a joystick (up climbs, or jumps where there's nothi
 | `common/assets` | Pictures, rooms, universes, text, music. Nothing about any one machine, except that the pictures have four colours |
 | `common/rules` | The game, in Z80, never touching the hardware: rooms, universes, Tasha's moves, the breath. The Spectrum's version will use the same files. What they ask of a machine is listed at the top of [main.asm](cpc/src/main.asm) |
 | `common/tools` | `convert.py` (all of that into data), `art.py` (draws the pictures), `music.py`, `route.py` (can every universe be walked, and back?) |
-| `cpc/src` | The CPC: screen, sound, keys, text, HUD, the panel |
+| `cpc/src` | The CPC: screen, sound, keys, text, HUD, the panel; the vortex (`travel.asm`), and the readers, `disk.asm` and `tape.asm` |
+| `cpc/tools` | `packuni.py`: a universe into one packed file |
 | `cpc/tests` | Scripts for the first game's `tools/cpcrun.py` |
 
 A room is 32×22 cells, a width all three machines have. The CPC's other eight columns are GP Weird's.
 
+## Loading
+
+The game is one file. Each universe is another, `universe.0` and so on: its rooms, tiles, words and tune, packed. It's unpacked to #9000, where there's room for 10K, one at a time. By then the firmware is gone, so the readers are our own.
+
+- **Disk:** AMSDOS's DATA format. Files are found by name, so the disk can be copied file by file. A sector that won't read is tried six times.
+- **Tape:** 2000 baud, a record for each universe, in the order she visits them: the mansion, BC, the mansion again. How long a bit is gets measured on each leader. Records for other universes are passed over.
+- Everything has a checksum. If something's wrong, she's told, and can put the disk back or rewind.
+
 ## Log
+
+### Milestone 2: the portal
+
+- **Both readers work**, in Caprice32 and in the harness. No real CPC has tried them yet.
+- **The vortex** is a spiral in three pens. It's drawn once and turns by the three inks going round, which takes so little time that it goes on between the bytes of a tape. GP Weird holds one long high note meanwhile. The inks change five times a second, so that nothing flashes quickly.
+- **The harness has a disk controller and a tape deck** (`tools/cpcmedia.py`): it loses a byte that isn't fetched within 32 microseconds. The tests take the disk out, spoil sectors, wipe bits of the tape, wind it to the wrong place, and run it 6% slow and fast.
+- **Times**, for a universe of the size the plan expects (5.7K packed, padded for the purpose): 2.3 seconds from disk, 27 from tape. The two there are now are about 1K each.
+- **BC** has its roof, with the Bath Signal, and the Bath Cave, and its tune: Prince Orlofsky's song from *Die Fledermaus*, the refrain, Strauss's notes an octave up and without the grace notes, read from Adriane C. Fox's edition on [Mutopia](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2178) (CC BY-SA 4.0).
+- **Memory:** the game takes 11.3K of the 36K it has. With 128K, every universe could be read at the start; that isn't done yet.
 
 ### Milestone 1: the room
 

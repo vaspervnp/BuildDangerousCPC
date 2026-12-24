@@ -235,6 +235,7 @@ def soprano():
 
 # ------------------------------------------------------------------ tiles (8x8)
 def tiles():
+    """The ones every universe has (ids 0-74)."""
     c = sheet('tiles', 8)[:74]
     new = {
         11: "KKKKKKKK KWOOOOWK WOWOOWOW WOOWWOOW WOOWWOOW WOWOOWOW KWOOOOWK KKKKKKKK",  # HUD: a curler
@@ -245,39 +246,118 @@ def tiles():
     }
     for i, t in new.items():
         c[i] = grid(t)
+    c += [grid("OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO")]    # 74 ! curtain
+    save('tiles', c)
+
+
+# A universe's own: ids from 80 (UNI_TILES), in the order of its file's `tiles` line, whose characters
+# are given here too.
+def mansion():
     lamp = grid("""KKKKKKKWWKKKKKKK KKKKKKKWWKKKKKKK KKOKKKWWWWKKKOKK KWOWKWBWWBWKWOWK
                    KKWWWWWBBWWWWWKK WKKWBWBWWBWBWKKW KWKWKWKWWKWKWKWK KKWKWKKBBKKWKWKK""")
-    c += [[r[:8] for r in lamp], [r[8:] for r in lamp]]                                      # 74-75 ( ) chandelier
-    c += [grid("OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO")]    # 76 ! curtain
+    c = [[r[:8] for r in lamp], [r[8:] for r in lamp]]                                       # ( ) chandelier
     piano = grid("""KKKKKKKKKKKKKKWWKKKKKKKK KKKKKKKKKKKWWWBBWKKKKKKK KKKKKKKKWWWBBBBBBWWKKKKK
                     KKKKKWWWBBBBBBBBBBBWWKKK KKKKWWBBBBBBBBBBBBBBBWKK KKKKWKKWKKKKKKKKKKKKKKWK
                     KKKWKKWKKKKKKKKKKKKKKKWK KWWWWWWWWWWWWWWWWWWWWWWW WBBBBBBBBBBBBBBBBBBBBBBW
                     WWWWWWBBBBBBBBBBBBBBBBBW WKWKWKWBBBBBBBBBBBBBBBBW WWWWWWWWWWWWWWWWWWWWWWWK
                     KWWKKKKKKKKWWKKKKKKWWKKK KWWKKKKKKKKWWKKKKKKWWKKK KWWKKKKKKKKWWKKKKKKWWKKK
                     KOOKKKKKKKKOOKKKKKKOOKKK""")
-    c += [[r[x:x + 8] for r in piano[y:y + 8]] for y in (0, 8) for x in (0, 8, 16)]           # 77-82 1-6 the piano
+    c += [[r[x:x + 8] for r in piano[y:y + 8]] for y in (0, 8) for x in (0, 8, 16)]           # 1-6 the piano
     c += [grid(t) for t in (
-        "WWWWWWWW WKKKKKKW WWKWWWWW WWKKWWWW WWKWWWWW WWKKKKWW WWWWWWWW WKWKKWKW",      # 83 7 eye chart
-        "WWWWWWWW WKWKWKWW WWWWWWWW WKWKWKWW WWWWWWWW WKKWKKWW WWWWWWWW KKKKKKKK",      # 84 8
-        "KKWWWWKK KWKWWKWK KWWKKWWK KKWWWWKK KKKWWKKK KWWWWWWK WKKWWKKW WKWWWWKW",      # 85 9 skeleton
-        "WKKWWKKW KKWWWWKK KKKWWKKK KKWWWWKK KKWKKWKK KKWKKWKK KKWKKWKK KWWKKWWK",      # 86 0
-        "WWWWWWWW WWWOOWWW WWWOOWWW WOOOOOOW WOOOOOOW WWWOOWWW WWWOOWWW WWWWWWWW",      # 87 % red cross
-        "KOOOOOOK KOWWWWOK KOWKKWOK KOOOOOOK KOKKKKOK KOOWWOOK KKKWWKKK KKKWWKKK",      # 88 & take a number
-        "WWWWWWWW WKKKKBKW WKKKBKKW WKKBKKKW WKBKKKBW WBKKKBKW WKKKBKKW WWWWWWWW",      # 89 : a pane of glass
-        "WWWWWWWW WKKWKKKW WKKKWKKW WWWKKWKW WKKWKKWW WKWKWKKW WKWKKWKW WWWWWWWW",      # 90 ~ ... after a high C
-        "KWWWWWWK KWKWKWWK KWWWWWWK KKKWWKKK KKKWWKKK KKKWWKKK KKKWWKKK KKWWWWKK",      # 91 @ music stand
-        "KKWWWWKK KWWWWWWK KWBWWBWK KWWWWWWK KKWBBWKK KKKWWKKK KWWWWWWK WWWWWWWW",      # 92 ^ a composer
-        "KOOOOOOK KKWBWBKK KKWBWBKK KKWBWBKK KKWBWBKK KKWBWBKK KOOOOOOK OOOOOOOO",      # 93 , ... on a plinth
-        "KWBBWBWK KWBBWBWK KWBBWBWK KWBBWBWK KWBBWBWK KWBBWBWK KWBBWBWK KWBBWBWK",      # 94 | column
-        "KKKOKKKK OKKWKKOK WKKWKKWK WWWWWWWK KKKWKKKK KKKWKKKK KKKWKKKK KKWWWKKK")]     # 95 i candles
+        "WWWWWWWW WKKKKKKW WWKWWWWW WWKKWWWW WWKWWWWW WWKKKKWW WWWWWWWW WKWKKWKW",      # 7 eye chart
+        "WWWWWWWW WKWKWKWW WWWWWWWW WKWKWKWW WWWWWWWW WKKWKKWW WWWWWWWW KKKKKKKK",      # 8
+        "KKWWWWKK KWKWWKWK KWWKKWWK KKWWWWKK KKKWWKKK KWWWWWWK WKKWWKKW WKWWWWKW",      # 9 skeleton
+        "WKKWWKKW KKWWWWKK KKKWWKKK KKWWWWKK KKWKKWKK KKWKKWKK KKWKKWKK KWWKKWWK",      # 0
+        "WWWWWWWW WWWOOWWW WWWOOWWW WOOOOOOW WOOOOOOW WWWOOWWW WWWOOWWW WWWWWWWW",      # % red cross
+        "KOOOOOOK KOWWWWOK KOWKKWOK KOOOOOOK KOKKKKOK KOOWWOOK KKKWWKKK KKKWWKKK",      # & take a number
+        "WWWWWWWW WKKKKBKW WKKKBKKW WKKBKKKW WKBKKKBW WBKKKBKW WKKKBKKW WWWWWWWW",      # : a pane of glass
+        "WWWWWWWW WKKWKKKW WKKKWKKW WWWKKWKW WKKWKKWW WKWKWKKW WKWKKWKW WWWWWWWW",      # ~ ... after a high C
+        "KWWWWWWK KWKWKWWK KWWWWWWK KKKWWKKK KKKWWKKK KKKWWKKK KKKWWKKK KKWWWWKK",      # @ music stand
+        "KKWWWWKK KWWWWWWK KWBWWBWK KWWWWWWK KKWBBWKK KKKWWKKK KWWWWWWK WWWWWWWW",      # ^ a composer
+        "KOOOOOOK KKWBWBKK KKWBWBKK KKWBWBKK KKWBWBKK KKWBWBKK KOOOOOOK OOOOOOOO",      # , ... on a plinth
+        "KWBBWBWK KWBBWBWK KWBBWBWK KWBBWBWK KWBBWBWK KWBBWBWK KWBBWBWK KWBBWBWK",      # | column
+        "KKKOKKKK OKKWKKOK WKKWKKWK WWWWWWWK KKKWKKKK KKKWKKKK KKKWKKKK KKWWWKKK")]     # i candles
     # herself, by herself
     pic = grid("""OOOOOOOOOOOOOOOO OKKKKBBBBBBKKKKO OKKKWBBBBBBWKKKO OKKWWBBBBBBWWKKO
                   OKKWBBWWWWBBWKKO OKKWBWWWWWWBWKKO OKKKBWKWWKWBKKKO OKOKBWWWWWWBKOKO
                   OKOOBWWWWWWBOOKO OKOOKWWOOWWKOOKO OKKOOWWOOWWOOKKO OKKOOKWWWWKOOKKO
                   OKKKOOBWWBOOKKKO OKKKOBBOOBBOKKKO OKKKBBBOOBBBKKKO OOOOOOOOOOOOOOOO""")
-    c += [[r[x:x + 8] for r in pic[y:y + 8]] for y in (0, 8) for x in (0, 8)]                 # 96-99 Q S Y _
-    c += [grid("KKOOOKKK KOOOOOKK KOBOBOKK KOOOOOKK KOBOBOKK WOOOOOWK WOOOOOWK KWKKKWKK")]    # 100 j a seat
-    save('tiles', c)
+    c += [[r[x:x + 8] for r in pic[y:y + 8]] for y in (0, 8) for x in (0, 8)]                 # Q S Y _
+    c += [grid("KKOOOKKK KOOOOOKK KOBOBOKK KOOOOOKK KOBOBOKK WOOOOOWK WOOOOOWK KWKKKWKK")]    # j a seat
+    save('tiles_mansion', c)
+
+
+
+def bc():
+    """Goth Town. It's always night; it saves on scenery."""
+    c = [grid(t) for t in (
+        "BBBBBBBB BKKBBKKB BKKBBKKB BBBBBBBB BBBBBBBB BKKBBKKB BKKBBKKB BBBBBBBB",      # H a tower block
+        "BBBBBBBB BOOBBKKB BOOBBKKB BBBBBBBB BBBBBBBB BKKBBOOB BKKBBOOB BBBBBBBB",      # I ... somebody's up
+        "KKKBBKKK KKKBBKKK KKKBBKKK KKBBBBKK KBBBBBBK KBKBBKBK BBBBBBBB BBBBBBBB",      # A its top
+        "KKKKKKKK KKKKKKKK KKKKKKKK KKBKKKKK KBBBKKKK BBBBBKKK BBBBBBBK BBBBBBBB",      # a another
+        "KKWWWWWK KWWWWWKK WWWWWKKK WWWWKKKK WWWWKKKK WWWWWKKK KWWWWWKK KKWWWWWK",      # ( the moon
+        "KKKKKKKK KWKKKKWK KWWKKWWK KWWWWWWK KKWOOWKK KKKWWKKK KKKKKKKK KKKKKKKK",      # ^ a bat
+        "BKKKBKKK KBKBKBKK KKBKKKBK KKKKKKKK KKKKKKKK KKKKKKKK KKKKKKKK KKKKKKKK")]     # ~ bubbles, dripping
+    signal = grid("""KKKKKKKWWKKKKKKK KKKKWWWOOWWWKKKK KKWWOOOOOOOOWWKK KWWOOOOOOOOOOWWK KWOOKKOOOOKKOOWK
+                     WOOOKKOOOOKKOOOW WOOKKKKOOKKKKOOW WOKKKKKKKKKKKKOW WOKKKKKKKKKKKKOW WOKKKKKKKKKKKKOW
+                     WOOKOOKKKKOOKOOW KWOOOOOKKOOOOOWK KWWOOOOKKOOOOWWK KKWWOOOOOOOOWWKK KKKKWWWOOWWWKKKK
+                     KKKKKKKWWKKKKKKK""")                                                         # 1234 the Bath Signal
+    c += [[r[x:x + 8] for r in signal[y:y + 8]] for y in (0, 8) for x in (0, 8)]
+    lamp = grid("""KKKKKKKKKKKKKKWW KKKKKKKKKKKKWWOW KKKKKKKKKKWWOOOW KKKKKKKKWWOOOOOW KKKKKKBBWWOOOOOW
+                   KKKKKBBBBBWWOOOW KKKKBBBBBBBBWWOW KKKKBBBBBBBBBBWW KKKKKBBBBBBBBBBK KKKKKKBBBBBBBBKK
+                   KKKKKKKWWWWWWKKK KKKKKKKKWWWWKKKK KKKKKKKKWWWWKKKK KKKKKKKWWWWWWKKK KKKKKKWWWWWWWWKK
+                   KKKKKWWWWWWWWWWK""")                                                           # 5678 its searchlight
+    c += [[r[x:x + 8] for r in lamp[y:y + 8]] for y in (0, 8) for x in (0, 8)]
+    bath = grid("""KKKKKKKKKKKKKKKKKKKWWWKK KKKKKBKKBBKKKBKKKKWKKKWK KKKBKKBBKKBKBBKBKKWKKKKK KKBKBBKKBBKBKKBBKBWKKKKK
+                   WWWWWWWWWWWWWWWWWWWWWWWW WWWWWWWWWWWWWWWWWWWWWWWW KWBBBBBBBBBBBBBBBBBBBBWK KWWWWWWWKWWKWWWWWWWWWWWK
+                   KWWWWWWWKKKKWWWWWWWWWWWK KWWWWWWKKKKKKWWWWWWWWWWK KKWWWWWWKWWKWWWWWWWWWWKK KKWWWWWWWWWWWWWWWWWWWWKK
+                   KKKWWWWWWWWWWWWWWWWWWKKK KKKKKOOKKKKKKKKKKOOKKKKK KKKKOOOKKKKKKKKKKOOOKKKK KKKKOOKKKKKKKKKKKKOOKKKK""")
+    c += [[r[x:x + 8] for r in bath[y:y + 8]] for y in (0, 8) for x in (0, 8, 16)]          # QSYJjN the Bath
+    c += [grid(t) for t in (
+        "BBBBBBBB BBBBBBBB KBBBBBBK KBBBBBBK KKBBBBKK KKBBBBKK KKKBBKKK KKKBBKKK",      # v stalactite
+        "KKKKKKKK KKKOOOKK KKOOKOOK KOOOOOOO KKOOOWWK WKKOOOKK WOOOOOOK KOOOOOKK",      # i a duck
+        "KWWWWWWK KWOOOOWK KWOBBOWK KWOOOOWK KWWWWWWK KWBWWBWK KWWWWWWK KWWWWWWK",      # % the Bath Computer
+        "WWWWWWWW WKKKKKKW WKOKKBKW WKKOOKKW WWWWWWWW KKKWWKKK KKWWWWKK KWWWWWWK",      # & its screen
+        "WWWWWWWW KKKKKKKK KOOKBBKK KOOKBBKK KOOKBBKK KOOKBBKK KOOKKBKK KKOKKKKK",      # @ towels, his and hers
+        "KKKKKKKK KKWWKWWK KWKKWKKW KWKKKKKW KKWKKKWK KKKWKWKK KKKKWKKK KKKKKKKK")]     # , a heart. Robbin' drew it
+    save('tiles_bc', c)
+
+
+# ------------------------------------------------------------------ portals
+def swirl(x, y, turns, inward, phase=0.0):
+    """Two arms, in three pens, winding in: pen 1-3 at x, y from the middle. Half a turn round it's
+    the same again."""
+    r = math.hypot(x, y)
+    return int(math.floor(3 * turns * math.atan2(y, x) / math.pi + inward * math.log(r + .6) + phase)) % 3
+
+
+def portal():
+    """24x32: the way out. Its pens go round while it's there, so three frames for the price of one."""
+    rows = []
+    for y in range(32):
+        row = ''
+        for x in range(24):
+            e = ell(x, y, 12, 16, 12, 16)
+            c = 'OBW'[swirl((x + .5 - 12) * 1.33, y + .5 - 16, 1, 3.2)]
+            row += 'K' if e > 1 or ell(x, y, 12, 16, 2, 2.6) < 1 else c
+        rows.append(row)
+    save('portal', [[r[x:x + 8] for r in rows[y:y + 8]] for y in range(0, 32, 8) for x in range(0, 24, 8)])
+
+
+VORTEX_W, VORTEX_H = 128, 88            # in dots of 2x2 pixels: the whole room
+
+
+def vortex():
+    """What's between universes. The top half: the bottom is the same upside down (which is why two arms
+    and not three). Bottom line first, since that's how it opens."""
+    rows = []
+    for y in range(VORTEX_H // 2 - 1, -1, -1):
+        row = ''
+        for x in range(VORTEX_W):
+            dx, dy = x + .5 - VORTEX_W / 2, (y + .5 - VORTEX_H / 2) * 1.25
+            row += 'K' if math.hypot(dx, dy) < 3 else 'OBW'[swirl(dx, dy, 1, 5)]
+        rows.append(row)
+    save('vortex', [rows])
 
 
 def font():
@@ -287,5 +367,9 @@ def font():
 if __name__ == '__main__':
     tasha()
     tiles()
+    mansion()
+    bc()
+    portal()
+    vortex()
     font()
     soprano()

@@ -1,0 +1,37 @@
+; To BC and back, with everything going wrong that can on a disk.
+run 5
+same universe build/mansion.uni
+goto 0 9 21 right               ; (up the stairs, to be sure it's only a portal that is one)
+run 3 up
+expect universe 0
+pokew pl_x #071a                ; straight to it: x 26, row 7
+poke cur_room 3
+disk bad 3                      ; three sectors that need reading again
+run 3
+expect portal_at 1
+run 1 up
+same universe build/bc.uni
+expect cur_room 1
+expect pl_x 3
+expect pl_y 21
+expect breath_left 200
+expect portal_at 0
+run 30
+psgon 10                        ; a new tune
+shot bc_cave
+poke cur_room 0
+pokew pl_x #071b                ; the other cell of it
+run 3
+expect portal_at 1
+run 1 up
+same universe build/mansion.uni
+expect cur_room 0
+expect pl_x 4
+run 20
+shot back
+poke cur_room 3                 ; and with no disk in: it says so, and waits for SPACE
+pokew pl_x #071a
+run 3
+disk out 6
+run 1 up
+same universe build/bc.uni
