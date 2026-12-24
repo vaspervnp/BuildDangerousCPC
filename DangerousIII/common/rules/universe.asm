@@ -26,10 +26,16 @@ UH_ROOMS        equ 41              ; db how many, the first, x and row in it; t
 
 RULE_DARK       equ 1               ; the power goes, now and then (extras.asm)
 RULE_SNAP       equ 2               ; its Thanos can do half a room at once (local.asm)
+RULE_BACK       equ 4               ; time hiccups (twists.asm)
+RULE_HIT        equ 8               ; the ship's hit
+RULE_TREBLES    equ 16              ; there are Trebles
+RULE_BAG        equ 32              ; the small portals send her handbag first (extras.asm)
 
 UNI_MANSION     equ 0               ; UNIVERSES in convert.py
 UNI_BC          equ 1
 UNI_MARTEL      equ 2
+UNI_WHAT        equ 3
+UNI_TRIP        equ 4
 
 NO_EXIT         equ #ff
 EXIT_LEFT       equ 0
@@ -84,6 +90,7 @@ universe_start:
         call local_start
         call phone_start
         call dark_start
+        call twists_start
         ld a,(uni_start)
         ; fall through
 
@@ -113,12 +120,15 @@ room_change:
         ld (cur_says),a
         pop hl
         call room_load
+        ld hl,(pl_x)                ; (where an Angel sends her)
+        ld (came_xy),hl
         call room_draw
         call traps_draw
         xor a
         ld (sense_on),a
         ld (pl_act),a
         call people_init
+        call trebles_enter
         ld de,(pl_x)
         ld (old_xy),de
         call people_draw

@@ -30,6 +30,7 @@
 ;   caption_clear
 ;   music_start     HL = the tune, in the universe's file
 ;   sfx_play, sfx_play_b    HL = an effect: sfx_step, sfx_jump, sfx_hum, sfx_gasp, sfx_open, sfx_curler and so on
+;   long_note       (a variable) set to 1 whenever her tune comes to a long one
 ; and the bits of `keys` (input.asm KEY_UP, _DOWN, _LEFT, _RIGHT, _FIRE: 0 to 4).
 
         include "layout.asm"
@@ -82,6 +83,7 @@ main_loop:
         call portal_update
         call doors_update
         call dark_update
+        call twists_update
         call acts_update
         call phone_check
         call player_update
@@ -151,6 +153,7 @@ boot_universe:  db UNI_MANSION      ; the test harness pokes this
         include "../common/rules/phone.asm"
         include "../common/rules/cards.asm"
         include "../common/rules/extras.asm"
+        include "../common/rules/twists.asm"
 
         include "build/strings.asm"
 

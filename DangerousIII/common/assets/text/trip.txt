@@ -1,0 +1,29 @@
+; What's only said in Star Trip.
+ST_BRIDGE       | The bridge. Nobody's steering. | Η γέφυρα. Δεν οδηγεί κανείς.
+ST_TRANSPORTER  | The transporter. Luggage first. | Τηλεμεταφορά. Πρώτα οι αποσκευές
+ST_SICKBAY      | Sick bay. It's mostly red shirts | Αναρρωτήριο. Κόκκινες μπλούζες.
+ST_ENGINE       | Engineering. It cannae be fixed. | Μηχανοστάσιο. Δε φτιάχνεται.
+ST_SHUTTLE      | The shuttle bay. Mind the gap. | Τα διαστημόπλοια. Προσοχή.
+ST_PLANET       | A strange new world. A quarry. | Ένας νέος κόσμος. Νταμάρι.
+ST_SQUASH       | Automatic doors. They don't wait | Αυτόματες πόρτες. Δεν περιμένουν
+ST_FIRE         | Warp six. I'm medium rare. | Ταχύτητα έξι. Μισοψημένη είμαι.
+ST_CATAPULT     | Beamed up. Without the beam. | Με ανέβασε. Χωρίς την ακτίνα.
+ST_POISON       | It's medicine, Jim. Not for me. | Φάρμακο, Τζιμ. Όχι για μένα.
+ST_CARD         | 'No stars. One bulb. 40 watts.' | 'Ούτε άστρα. Μια λάμπα, 40 βατ.'
+; Who's in
+LOCAL           | A goatee. That means he's evil. | Έχει μουσάκι. Άρα είναι κακός.
+FIX             | He taped it. Evilly. | Το έδεσε με ταινία. Μοχθηρά.
+QUIRK           | Quirk: 'I. Speak. Like. This.' | Κουίρκ: 'Μιλάω. Έτσι. Εγώ.'
+SPROCK          | Sprock: 'That hair's illogical.' | Σπροκ: 'Παράλογο μαλλί.'
+MOANS           | 'I'm a doctor, not a doorman!' | 'Γιατρός είμαι, όχι πορτιέρης!'
+JUMPER          | A red jumper. 'I'll go first.' | Κόκκινο πουλόβερ: 'Πάω εγώ.'
+CALL_Q1         | Are you eating properly up | Τρως καθόλου σωστά εκεί
+CALL_Q2         | there? In space? | πάνω; Στο διάστημα;
+CALL_GOOD       | It's all pills, mother. | Χάπια τρώω, μαμά.
+CALL_BAD        | Yes, mother. | Ναι, μαμά.
+CALL_YES1       | Pills! I'll send you a | Χάπια! Θα σου στείλω
+CALL_YES2       | moussaka. By transporter. | μουσακά. Με τηλεμεταφορά.
+CALL_NO1        | You say yes, but you say it | Λες ναι, αλλά το λες με
+CALL_NO2        | in that voice. What did you | εκείνη τη φωνή. Τι έφαγες
+CALL_NO3        | have on Monday? And with it? | τη Δευτέρα; Και τι άλλο;
+CALL_NO4        | And who cooked it? | Και ποιος το μαγείρεψε;

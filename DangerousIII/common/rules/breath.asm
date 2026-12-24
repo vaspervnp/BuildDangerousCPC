@@ -21,6 +21,8 @@ breath_update:
         ld a,(pl_state)             ; (the clock doesn't run while she's reading)
         cp PS_CARD
         ret z
+        cp PS_BACK
+        ret z
         ld hl,breath_gasp           ; filling her lungs
         ld a,(hl)
         or a

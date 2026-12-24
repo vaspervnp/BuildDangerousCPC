@@ -1,0 +1,31 @@
+; Sick bay. The doctor's in. The doctor's cross about it.
+#####[]#########################
+     []       L          L     #
+     []                        #
+     []                        #
+     []    H                   #
+     []                        #
+     []   be         RMJ    p  #
+==================\============#
+                   \           #
+                    \          #
+                     \      H  #
+   H    H             \        #
+                       \       #
+  be   be     78        \  QQQ #
+==================/============#
+                 /   L         #
+                /              #
+               /               #
+   H    H     /                #
+             /                 #
+  be   be   /     Q  QQ        #
+==========================[]===#
+trap poison 24 18
+trap decoy 12 13
+trap cut 20 4
+local 14 28 20
+local 2 16 13
+local 9 16 6
+moans 2 16 13
+jumper 19 28 6

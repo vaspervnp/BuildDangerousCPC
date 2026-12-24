@@ -58,3 +58,9 @@ DECOY           | It's a chair. He taped a chair. | Μια καρέκλα. Έδ�
 DARK            | Power cut. Follow the orange. | Διακοπή. Ακολούθα το πορτοκαλί.
 GLOVE           | An oven glove. Six magnets. Oh. | Γάντι φούρνου. Έξι μαγνητάκια.
 SNAP            | Snap. Half of it's safe. Again. | Σναπ. Τα μισά ασφαλή. Πάλι.
+BACK            | Hiccup. It's five seconds ago. | Λόξιγκας. Πέντε δεύτερα πριν.
+UNDONE          | That trap never happened. | Αυτή η παγίδα δεν έγινε ποτέ.
+SENT            | An Angel. It's a while ago now. | Άγγελος. Σε πήγε λίγο πίσω.
+HIT             | Scotch: 'She cannae take more!' | Σκοτς: 'Δεν αντέχει άλλο!'
+TREBLES         | Trebles. One high note, and two. | Πρίμα. Σε κάθε ψηλή, διπλά.
+BAG_FIRST       | The handbag got there first. | Η τσάντα έφτασε πρώτη.

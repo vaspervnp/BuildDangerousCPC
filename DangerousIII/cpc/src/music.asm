@@ -6,6 +6,7 @@
 ; stops for the interval, and while she fills her lungs. S turns it off, or on.
 
 MEL_VOL         equ 12              ; each starts this loud, and fades: the tune, down to
+NOTE_LONG       equ 8           ; sixteenths: the Trebles are listening (rules/twists.asm)
 MEL_FLOOR       equ 8               ; this
 BASS_VOL        equ 12
 CHORD_VOL       equ 9
@@ -196,8 +197,15 @@ music_step:
         add hl,de
         ld a,(hl)
         ld (mus_len),a
+        cp NOTE_LONG
         ld a,c
-        rrca
+        jr c,.short
+        cp 8                    ; (a rest isn't)
+        jr c,.short
+        ld a,1
+        ld (long_note),a
+        ld a,c
+.short: rrca
         rrca
         rrca
         and #1f

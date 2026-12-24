@@ -3,6 +3,7 @@
 poke people_on 0
 poke calls_on 0
 poke ice_slide 0
+poke twists_on 0
 poke boot_universe 1
 run 5
 goto 2 9 21 left

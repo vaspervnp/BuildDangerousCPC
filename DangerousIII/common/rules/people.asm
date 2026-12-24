@@ -26,7 +26,9 @@ KIND_LOCAL      equ 1               ; the order of a universe's pictures: 2 to 5
 
 ACTS_LOCAL      equ 0               ; what they do all day: go round after her (local.asm),
 ACTS_THROWS     equ 1               ; throw things at her,
-ACTS_TALKS      equ 2               ; or tell her about it
+ACTS_TALKS      equ 2               ; tell her about it;
+ACTS_CREEPS     equ 3               ; come at her, when she isn't looking;
+ACTS_KEEN       equ 4               ; or look for a live trap to walk into
 
 HOW_WELL        equ 0
 HOW_BUSY        equ 1               ; a thing in the air to throw; or taping something up
@@ -57,7 +59,9 @@ SCORE_VICTIM    equ #0200
 SCORE_RETURN    equ #0200
 
 ; By ACTS_*: frames a step.
-people_pace:    db 10, 14, 12
+people_pace:    db 10, 14, 12, 8, 11
+KEEN_PACE       equ 6               ; when there is one
+ROLL_PACE       equ 5               ; with the whole ship helping
 
 ; The test harness pokes this to 0 for scripts written without them.
 people_on:      db 1
@@ -319,15 +323,23 @@ person_update:
         ld a,(ix+P_HOW)
         ld (ix+P_HOW),HOW_WELL
         cp HOW_BUSY
-        jr nz,person_redraw
+        jr nz,.up
         ld a,(ix+P_ACT)
         cp ACTS_THROWS
         jp z,thing_throw
         or a                        ; ACTS_LOCAL
         jp z,local_done
         jr person_redraw
+.up:    ld a,(ix+P_ACT)
+        cp ACTS_KEEN
+        jr nz,person_redraw
+        ld (ix+P_SKIP),#ff          ; there's always another of those
+        jr person_redraw
 
-.well:  call person_walk
+.well:  ld a,(ix+P_ACT)
+        cp ACTS_CREEPS
+        jp z,person_creeps
+        call person_walk
         ld a,(ix+P_ACT)
         or a                        ; ACTS_LOCAL
         jp z,local_look
@@ -337,6 +349,8 @@ person_update:
         ld a,(ix+P_ACT)
         cp ACTS_THROWS
         jp z,person_throws
+        cp ACTS_KEEN
+        ret z
         jp person_talks
 
 ; Where they are, again. In: IX.
@@ -358,7 +372,19 @@ person_walk:
         add hl,de
         ld a,(hl)
         ld (ix+P_STEP),a
-        ld a,(ix+P_ANIM)
+        ld a,(roll_dir)
+        or a
+        jr z,.steady
+        rlca                        ; TILEF_BELT_L: that way, everybody
+        and 1
+        ld (ix+P_DIR),a
+        ld (ix+P_STEP),ROLL_PACE
+        jr .step
+.steady:
+        ld a,(ix+P_ACT)
+        cp ACTS_KEEN
+        call z,keen_look
+.step:  ld a,(ix+P_ANIM)
         xor 1
         ld (ix+P_ANIM),a
         ld e,(ix+P_X)
@@ -378,7 +404,10 @@ person_walk:
         dec a
 .set:   ld (ix+P_X),a
         jr .draw
-.turn:  ld a,(ix+P_DIR)
+.turn:  ld a,(roll_dir)             ; (up against the wall, until it's over)
+        or a
+        jr nz,.draw
+        ld a,(ix+P_DIR)
         xor 1
         ld (ix+P_DIR),a
 .draw:  pop de
@@ -442,7 +471,20 @@ person_caught:
         ld (ix+P_HOW),HOW_CAUGHT
         ld (ix+P_OUT),OUT_TRAP
         call person_redraw
+        ld a,(ix+P_ACT)
+        cp ACTS_KEEN
+        jr nz,.score
+        ld a,(ix+P_TIMER+1)         ; the first is worth something. The others are only the others
+        or a
+        ret nz
+        ld (ix+P_TIMER+1),1
         ld de,SCORE_VICTIM
+        call score_add
+        call kind_speaks
+        jp z,caption_show
+        ld a,STR_VICTIM
+        jp caption_show
+.score: ld de,SCORE_VICTIM
         call score_add
         ld a,STR_VICTIM
         jp caption_show
@@ -658,6 +700,124 @@ person_talks:
         inc hl
         ld a,(hl)
         jp caption_show
+
+; ---------------------------------------------------------------- one who isn't moving. Is it?
+; A Sleeping Angel: on her floor, whenever she's facing the other way, it comes nearer. If it gets to
+; her she's back where she came in, some time ago. One picture for standing still, one for coming.
+person_creeps:
+        ld a,(ix+P_Y)               ; on her floor, or she's over it
+        ld hl,pl_y
+        sub (hl)
+        cp 4
+        jp nc,.still
+        call kind_speaks            ; the first time, she's warned
+        call z,caption_show
+        ld a,(pl_x)                 ; C = 1: she's to its left
+        cp (ix+P_X)
+        sbc a,a
+        and 1
+        ld c,a
+        ld hl,pl_dir
+        xor (hl)
+        jp nz,.still                ; and she's looking
+        dec (ix+P_STEP)
+        ret nz
+        ld a,(people_pace+ACTS_CREEPS)
+        ld (ix+P_STEP),a
+        ld (ix+P_ANIM),1
+        ld (ix+P_DIR),c
+        ld e,(ix+P_X)
+        ld d,(ix+P_Y)
+        ld a,e
+        dec c
+        jr z,.left
+        cp (ix+P_MAX)
+        jr nc,.reach
+        inc a
+        jr .set
+.left:  cp (ix+P_MIN)
+        jr z,.reach
+        jr c,.reach
+        dec a
+.set:   ld (ix+P_X),a
+        push ix
+        call restore_2x2
+        pop ix
+        call people_draw
+        ld c,TRAP_LIVE
+        call person_trap
+        jp c,person_caught
+.reach: ld a,(pl_jump)
+        or a
+        ret nz
+        ld a,(pl_y)
+        cp (ix+P_Y)
+        ret nz
+        ld a,(pl_x)
+        sub (ix+P_X)
+        inc a
+        cp 3
+        ret nc
+        ld hl,(came_xy)             ; back she goes
+        ld (pl_x),hl
+        xor a
+        ld (pl_act),a
+        ld (pl_climb),a
+        ld a,HIT_STUN
+        ld (pl_wait),a
+        call sense_hide
+        ld hl,sfx_back
+        call sfx_play
+        ld a,(cur_room)
+        call room_change
+        ld a,STR_SENT
+        jp caption_show
+.still: ld (ix+P_STEP),4
+        ld a,(ix+P_ANIM)
+        or a
+        ret z
+        ld (ix+P_ANIM),0
+        jp person_redraw
+
+; ---------------------------------------------------------------- one who'll go first
+; A Red Jumper: if there's a live trap along their floor, that's the way they turn. In: IX. Trashes AF,BC,DE,HL.
+keen_look:
+        ld hl,(room_traps)
+        ld b,(hl)
+        inc hl
+        inc b
+        jr .next
+.look:  ld e,(hl)
+        inc hl
+        ld a,(ix+P_Y)
+        inc a
+        sub (hl)
+        inc hl
+        inc hl
+        cp REACH_H
+        jr nc,.no
+        ld a,(hl)
+        cp TRAP_LIVE
+        jr nz,.no
+        ld a,e
+        cp (ix+P_SKIP)
+        jr z,.no
+        cp (ix+P_MIN)
+        jr c,.no
+        ld a,(ix+P_MAX)
+        inc a
+        cp e
+        jr c,.no
+        ld a,e
+        cp (ix+P_X)
+        sbc a,a
+        and 1
+        ld (ix+P_DIR),a
+        ld (ix+P_STEP),KEEN_PACE
+        ret
+.no:    inc hl
+.next:  djnz .look
+        ret
 
 ; ---------------------------------------------------------------- what she can do about them
 ; In: IX = whom, A = OUT_*: down they go.

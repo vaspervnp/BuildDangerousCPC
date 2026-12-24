@@ -23,6 +23,7 @@ PS_WALK         equ 0
 PS_VIGNETTE     equ 1           ; finding out whether a trap works (vignette.asm)
 PS_CARD         equ 2           ; there's something to read (cards.asm)
 PS_PHONE        equ 3           ; her mother (phone.asm)
+PS_BACK         equ 4           ; going the way she came (twists.asm)
 
 ; Position comes from universe_start; she is drawn when her first room is.
 player_init:
@@ -44,7 +45,9 @@ player_update:
         jp z,vig_update
         dec a
         jp z,card_update
-        jp phone_update
+        dec a
+        jp z,phone_update
+        jp back_play
 .walk:
         ld a,(pl_wait)
         or a
@@ -258,7 +261,10 @@ belt_pace:
         jr c,.left
         rlca
         jr c,.right
-.plain: ld a,STEP_DELAY         ; plain floor (or stairs, or ice)
+.plain: call treble_under       ; plain floor (or stairs, or ice)
+        ld a,STEP_DELAY
+        ret nc
+        ld a,TREBLE_DELAY       ; ... or knee deep
         ret
 .right:
         ld a,(pl_dir)           ; running right: 0 with it, 1 against

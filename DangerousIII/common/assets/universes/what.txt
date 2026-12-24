@@ -1,0 +1,31 @@
+; Doctor What: the TARDY, which is bigger on the inside.
+;   wh_last      wh_corridor   wh_next
+;   wh_wardrobe  wh_console    wh_pool
+;   wh_lost                    wh_1791        and a small portal from wh_lost to wh_last
+room wh_console   WH_CONSOLE   up=wh_corridor     left=wh_wardrobe  right=wh_pool
+room wh_corridor  WH_CORRIDOR  down=wh_console    left=wh_last      right=wh_next
+room wh_next      WH_NEXT      left=wh_corridor
+room wh_last      WH_LAST      right=wh_corridor
+room wh_wardrobe  WH_WARDROBE  right=wh_console   down=wh_lost
+room wh_lost      WH_LOST      up=wh_wardrobe
+room wh_pool      WH_POOL      left=wh_console    down=wh_1791
+room wh_1791      WH_1791      up=wh_pool
+start wh_console 6 21
+portal wh_next 26 7 trip
+doors wh_lost 21 21 wh_last 12 7
+breath 250
+stay 6
+rule back
+palette teal
+music what
+call top
+people doctor:talks dullek:throws angel:creeps
+says head WH_HEAD
+says cut WH_CUT
+says ice WH_ICE
+says drown WH_DROWN
+says suck WH_SUCK
+says card WH_CARD
+; 1-6 the TARDY, engaged; 0 a roundel; 7 8 9 a i j the console; ( ) : ? Tuesday; H Q O S lost property;
+; ~ a scarf; ^ a hat; _ - water; Y an umbrella; , a sock; & a candle; | a flag; " a wig; ' this way
+tiles 1234560789aij():?HQOS~^_-Y,&|"'

@@ -1,0 +1,75 @@
+; What Star Trip has of its own: the ship's hit, Trebles, Red Jumpers, and the handbag, which gets there first.
+poke people_on 0
+poke calls_on 0
+poke mus_off 0
+poke boot_universe 4
+run 5
+goto 5 5 21 left
+goto 5 12 21 right
+pokew hit_timer 2
+run 3
+expect jolt_left 6
+run 40
+expect pl_x 7                   ; whether she likes it or not
+expect jolt_left 0
+until roll_dir 0 - 60
+run 30
+expect pl_x 3                   ; and then it's over
+pokew hit_timer 9000
+
+; Trebles: twice as many at every long note.
+goto 4 30 21 left
+run 5
+expect trebles 1
+poke long_note 1
+run 20
+expect trebles 2
+poke long_note 1
+run 40
+expect trebles 4
+poke long_note 1
+run 60
+expect trebles 8
+poke long_note 1
+run 120
+expect trebles 16
+poke long_note 1
+run 20
+expect trebles 16
+shot trebles
+poke room_map+732 75            ; one right in front of her
+run 1 fire                      ; and the handbag
+run 20
+expect room_map+732 0
+shot swept
+
+; Up to the transporter room, and down with it, onto somebody.
+poke twists_on 0
+goto 4 5 21 left 1500
+goto 4 12 14 up
+goto 4 26 14 right 1500
+goto 4 19 7 up
+goto 4 7 7 left 1500
+goto 2 15 21 up
+goto 2 7 21 left
+poke people_on 1
+poke lt_room 1
+pokew lt_timer 9000
+run 1 up
+expect cur_room 0
+expect pl_x 25
+expect people+14 5              ; a Red Jumper,
+expect people+22 3              ; flat out
+shot bag_first
+goto 0 18 21 left
+run 2
+run 1 fire                      ; and now there's a live trap on their floor
+until pl_state 0 - 400
+expect danger_live 1
+goto 0 24 21 right 1500
+until people+22 4 - 900         ; "I'll go first"
+shot jumper
+expect score+1 3
+until people+22 0 - 500
+until people+22 4 - 500         ; there's always another one
+expect score+1 3

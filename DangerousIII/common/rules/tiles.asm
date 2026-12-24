@@ -26,6 +26,7 @@ DOOR_TILES      equ 22          ; a small portal, 2 across and 3 down
 DOOR_W          equ 2
 DOOR_H          equ 3
 TILE_CURTAIN    equ 74
+TILE_TREBLE     equ 75
 UNI_TILES       equ 80          ; from here up, the universe's own (its file's `tiles` line); never solid
 PORTAL_TILES    equ 116         ; and the last twelve are the way out of it, 3 across and 4 down
 PORTAL_W        equ 3

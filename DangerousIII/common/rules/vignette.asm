@@ -519,6 +519,9 @@ vig_update:
         ld de,SCORE_CARD
         jp score_add
 .real:
+        ld (back_trap),ix           ; (if time runs back, this never happened)
+        xor a
+        ld (back_age),a
         ld de,SCORE_TRAP
         call score_add
         ld hl,danger_live

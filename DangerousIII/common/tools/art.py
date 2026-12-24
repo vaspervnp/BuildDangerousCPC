@@ -286,6 +286,7 @@ def tiles():
                     else 'OBW'[swirl((x + .5 - 8) * 1.37, y + .5 - 13, -1, 3.2)] for x in range(16)) for y in range(24)]
     c[22:28] = [[r[x:x + 8] for r in door[y:y + 8]] for y in (0, 8, 16) for x in (0, 8)]
     c += [grid("OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO OOKOOOKO")]    # 74 ! curtain
+    c.append(grid("KKKKKKKK KKKKKKKK KKWOKOKK KOOOWOWK OWOOOOOO OOWOOWOO OWOOOOWO KOOWOOOK"))      # 75: a Treble
     save('tiles', c)
 
 
@@ -413,6 +414,92 @@ def martel():
 
 
 # ------------------------------------------------------------------ portals
+def two(g):
+    """A picture, in tiles, row by row."""
+    assert all(len(r) == len(g[0]) for r in g) and len(g) % 8 == 0 and len(g[0]) % 8 == 0, [len(r) for r in g]
+    return [[r[x:x + 8] for r in g[y:y + 8]] for y in range(0, len(g), 8) for x in range(0, len(g[0]), 8)]
+
+
+def what():
+    """Doctor What's ship, which is bigger on the inside."""
+    box = grid("""KKKKKKKOOKKKKKKK KKBBBBBBBBBBBBKK KBBBBBBBBBBBBBBK KBKWKWWKWKWWKWBK KBKWKWKKWKWKKWBK KBKKWKWWKWKWWKBK
+                  KBBBBBBBBBBBBBBK KBBBBBBBBBBBBBBK KBWWWBWBBWBWWWBK KBWKWBWBBWBWKWBK KBWWWBWBBWBWWWBK KBBBBBBBBBBBBBBK
+                  KBKKKKKBBKKKKKBK KBKBBBKBBKBBBKBK KBKBBBKBBKBBBKBK KBKBBBKBBKBBBKBK KBKKKKKBBKKKKKBK KBBBBBBOOBBBBBBK
+                  KBKKKKKBBKKKKKBK KBKBBBKBBKBBBKBK KBKBBBKBBKBBBKBK KBKKKKKBBKKKKKBK KBBBBBBBBBBBBBBK BBBBBBBBBBBBBBBB""")
+    desk = grid("""KKKKKKKKKWWWWWWKKKKKKKKK KKKKKKKKKWOOOOWKKKKKKKKK KKKKKKKKKWOWWOWKKKKKKKKK KKKKKKKKKWOOOOWKKKKKKKKK
+                   KKKKKKKKKWOWWOWKKKKKKKKK KKKKKKKKKWOOOOWKKKKKKKKK KKKKKKKKKWWWWWWKKKKKKKKK KKKKKWWWWWWWWWWWWWWKKKKK
+                   KKKWWOBBOWWBBWWOBBOWWKKK KKWWOWWOWWOBBOWWWOWWOWKK KWWWWWWWWWWWWWWWWWWWWWWK KBBBBBBBBBBBBBBBBBBBBBBK
+                   KKKKKKBBWBBBBBBWBBKKKKKK KKKKKKBBWBBBBBBWBBKKKKKK KKKKKKBBWBBBBBBWBBKKKKKK KKKKKBBBWBBBBBBWBBBKKKKK""")
+    day = grid("""KWKKWKKWKKWKKWKK WWWWWWWWWWWWWWWK WOOOOOOOOOOOOOWK WWWWWWWWWWWWWWWK WKKKWKWKWKKKWWWK WWKWWKWKWKWWWWWK
+                  WWKWWKWKWKKWWWWK WWKWWKWKWKWWWWWK WWKWWKKKWKKKWWWK WWWWWWWWWWWWWWWK WBWBWBWBWBWBWBWK WWWWWWWWWWWWWWWK
+                  WBWBWOOBWBWBWBWK WWWWWOOWWWWWWWWK WBWBWBWBWBWBWWWK WWWWWWWWWWWWWWWK""")
+    lost = grid("""KKKKKKKKKKKKKKKK KKKKWWKKKKKOOKKK KKKWKKWKKKOKKKKK KKKKKKWKKKOKKKKK KKKKKWKKKKKOKKKK KKWWWWWWWWWWWWKK
+                   KWOOWOOOWOOOWOWK KWWWWWWWWWWWWWWK KWKWWKKWKKWKKKWK KWKWWKKWKWWWKWWK KWKKWKKWWWKWKWWK KWWWWWWWWWWWWWWK
+                   KWOOOWOOWOOOWOWK KWWWWWWWWWWWWWWK KWBBBBBBBBBBBBWK KWWWWWWWWWWWWWWK""")
+    c = two(box) + [grid("KKWWWWKK KWWBBWWK WWBKKBWW WBKKKKBW WBKKKKBW WWBKKBWW KWWBBWWK KKWWWWKK")] + two(desk) + two(day) + two(lost)
+    c += [grid(t) for t in (                             # 123456 the TARDY; 0 a roundel; 789aij; (): ?; HQOS
+        "WWWWWWWW KKOKKBKK KKOKKBKK KKWKKWKK KKOKKBKK KKWKKWKK KKOKKBKK KKOKKBKK",      # ~ scarves
+        "KKKKKKKK KKBBBBKK KKBBBBKK KKOOOOKK KKBBBBKK BBBBBBBB KKKWWKKK KKWWWWKK",      # ^ a hat, on a stand
+        "KKKKKKKK KBKKKBKK BKBKBKBK KKKBKKKB BBBBBBBB BBBBBBBB BBBWWBBB BBBBBBBB",      # _ water: the top of it
+        "BBBBBBBB BWWBBBBB BBBBBBBB BBBBBBWW BBBBBBBB BBBWBBBB BBBBBBBB BBBBBBBB",      # - and the rest
+        "KKKWWKKK KWWBBWWK WBBBBBBW WKBKKBKW KKKKWKKK KKKKWKKK KKKKWKWK KKKKKWKK",      # Y an umbrella
+        "KKKKKKKK KKKKKKKK KKKKKKKK KWWWWKKK KOOOOKKK KWWWWKKK KOOOOWWK KWWWWOOK",      # , a sock. The other one's in 1791
+        "KKKOKKKK KKKOOKKK KKOWOKKK KKKOKKKK KKKWKKKK KKKWKKKK KKKWKKKK KWWWWWKK",      # & a candle
+        "KBBWWOOW KBBWWOOW KBBWWOOW KBBWWOOW KBBWWOOW KWKKKKKK KWKKKKKK KWKKKKKK",      # | a flag
+        "KKWWWWKK KWWWWWWK WWBWWBWW WWWWWWWW WWKKKKWW WWWKKWWW KKKWWKKK KWWWWWWK",      # " a wig, on its stand
+        "WWWWWWWW WKKKKKKW WKOOOKKW WKKOOOKW WKOOOKKW WKKKKKKW WWWWWWWW KKKKKKKK")]     # ' THIS WAY. They all say that
+    save('tiles_what', c)
+
+
+def trip():
+    """The USS Free Enterprise, and a planet that looks like a quarry."""
+    view = ["WWWWWWWWWWWWWWWWWWWWWWWW"]
+    for y in range(1, 15):
+        row = 'W'
+        for x in range(1, 23):
+            ring = ell(x, y, 11, 7.5, 10, 2.6)
+            c = 'O' if ell(x, y, 11, 7.5, 5, 5) <= 1 else 'K'
+            if c == 'O' and y in (4, 10, 11):
+                c = 'W'
+            if .6 < ring <= 1.1 and (y > 7 or c == 'K'):
+                c = 'B'
+            if c == 'K' and (x * 7 + y * 13) % 29 == 0:
+                c = 'W'
+            row += c
+        view.append(row + 'W')
+    view.append("WWWWWWWWWWWWWWWWWWWWWWWW")
+    chair = grid("""KKKKWWWWWKKKKKKK KKKWWBBBWWKKKKKK KKKWBBBBBWKKKKKK KKKWBBBBBWKKKKKK KKKWBBBBBWKKKKKK KKKWBBBBBWKKKKKK
+                    KKKWBBBBBWKKKKKK KKKWBBBBBWKKOKKK KKKWWBBBWWWWWWKK KKKKWWWWWOWOWWKK KKKKBBBBBBBBBBKK KKKKBBBBBBBBBBKK
+                    KKKKKKKWWWKKKKKK KKKKKKKWWWKKKKKK KKKKKWWWWWWWKKKK KKKKWWWWWWWWWKKK""")
+    shuttle = grid("""KKKKKKWWWWWWWWWWWWWWWWWWWWWWKKKK KKKKWWWWWWWWWWWWWWWWWWWWWWWWWKKK KKKWKKKKWWWWWWWWWWWWWWWWWWWWWWKK
+                      KKWWKKKKWWKKKKWWKKKKWWKKKKWWWWKK KKWWKKKKWWKKKKWWKKKKWWKKKKWWWWKK KWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWK
+                      KWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWK WWOOOOOOOOOOOOOOOOOOOOOOOOOOOOWW WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+                      WWWWBKBKBWBKBWBKBWBKBWBWWWWWWWWK KWWWWWWWWWWWWWWWWWWWWWWWWWWWWWKK KKKBBBBBBBBBBBBBBBBBBBBBBBBBBKKK
+                      KKBWWWWWWWWWWWWWWWWWWWWWWWWOOBKK KKBBBBBBBBBBBBBBBBBBBBBBBBBBBBKK KKKKKWWKKKKKKKKKKKKKKKWWKKKKKKKK
+                      KKKKWWWWKKKKKKKKKKKKKWWWWKKKKKKK""")
+    shuttle = [r[:32].ljust(32, 'K') for r in shuttle]
+    rock = grid("""KKKKKKWWWWKKKKKK KKKKWWBWWWWKKKKK KKKWWWWWWBWWKKKK KKWWBWWWWWWWWKKK KKWWWWWBBWWWWWKK KWWWWWBWWWWWBWWK
+                   KWBWWWWWWWBWWWWK WWWWWWWWWBBWWWWK WWWBWWWWWWWWWWWW WWBBWWWBWWWWWBWW WWWWWWWWWWWBBWWW WBWWWWWWBWWWWWWW
+                   WWWWWBWWWWWWWWBW WWWWBBWWWWWBWWWW WWWWWWWWWWWWWWWW BBBBBBBBBBBBBBBB""")
+    c = two(view) + [grid(t) for t in (                                            # 123456 the view
+        "WWWWWWWW WOKBKOKW WKOKBKBW WWWWWWWW WBBBBBBW WBWWWWBW WBWOOWBW WWWWWWWW",      # 7 lights
+        "WWWWWWWW WKOKKKKW WOKOKOOW WKKKOKKW WWWWWWWW BOWBOWBB BBBBBBBB BBBBBBBB")]     # 8 more lights
+    c += two(chair)                                                                           # ( ) : ? the captain's
+    c += [grid(t) for t in (
+        "KKKKKKKK KKKKKKKK KKKKKKKK KKKKKKKK KWWWWWWK WOOOOOOW BWWWWWWB BBBBBBBB",      # _ a pad
+        "KBKKWKKB KKBKKWKK WKKBKKBK KKWKKBKK KBKKWKKB KKBKKWKK WKKBKKBK KKWKKBKK",      # | and the beam
+        "WWWWWWWW WKKKKKKW WKKWKKKW WOWKWOOW WKKKKWKW WKKKKKKW WWWWWWWW KKKWWKKK",      # H a heart, going
+        "KKWWKKKK KKWWKKKK KWOOWKWW KWOOWKWW KWOOWWBB KWOOWWBB KWOOWWBB KWWWWWWW",      # Q bottles
+        "BWOOOOWB BWOWWOWB BWOOOOWB WWWWWWWW BWOOOOWB BWOWWOWB BWOOOOWB WWWWWWWW",      # 0 what makes it go
+        "KKKKKKKK KKKKKKKK WWWWWWWW BBBBBBBB BBBBBBBB WWWWWWWW KKKKKKKK KKKKKKKK")]     # - pipes
+    c += two(shuttle)                                                                         # 9aijlOSY
+    c += two(rock)                                                                            # % & , ~
+    c += [grid(t) for t in (
+        "KKKKKKKK KKKKKKKK KKKKKKKK KKKKKKKK KKWWKKKK KWWBWKKK WWWWWWKK WBWWWBWK",      # ^ a smaller one
+        "WWWWWWWW WOOWOWOW WOWWOWOW WOOWOOOW WWOWOWOW WOOWOWOW WWWWWWWW KKKWWKKK")]     # @ SH... it says QUIET, SHOOTING
+    save('tiles_trip', c)
+
+
 def swirl(x, y, turns, inward, phase=0.0):
     """Two arms, in three pens, winding in: pen 1-3 at x, y from the middle. Half a turn round it's
     the same again."""
@@ -460,6 +547,8 @@ def everybody():
     save('people_mansion', people.mansion())
     save('people_bc', people.bc())
     save('people_martel', people.martel())
+    save('people_what', people.what())
+    save('people_trip', people.trip())
     for name, both in people.THINGS.items():
         save('thing_' + name, [grid(t) for t in both])
     face, mouths = people.mother()
@@ -482,6 +571,8 @@ if __name__ == '__main__':
     mansion()
     bc()
     martel()
+    what()
+    trip()
     traps()
     everybody()
     portal()

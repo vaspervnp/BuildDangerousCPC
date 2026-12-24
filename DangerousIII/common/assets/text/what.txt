@@ -1,0 +1,31 @@
+; What's only said in Doctor What.
+WH_CONSOLE      | The TARDY. Late since 1963. | Η ΑΡΓΩ. Άργησε από το 1963.
+WH_CORRIDOR     | The corridor. The same one. | Ο διάδρομος. Ο ίδιος πάλι.
+WH_NEXT         | Next Tuesday. Very tidy. | Η άλλη Τρίτη. Πεντακάθαρα.
+WH_LAST         | Last Tuesday. I'd just mopped. | Η περασμένη Τρίτη. Σφουγγάριζα.
+WH_WARDROBE     | The wardrobe. It's all scarf. | Η γκαρνταρόμπα. Όλο κασκόλ.
+WH_LOST         | Lost property, of all time. | Απολεσθέντα όλων των εποχών.
+WH_POOL         | The pool. It's in the library. | Η πισίνα. Στη βιβλιοθήκη είναι.
+WH_1791         | 1791. The books are due. | 1791. Λήγουν τα βιβλία.
+WH_HEAD         | It fell on me tomorrow. | Μου έπεσε στο κεφάλι αύριο.
+WH_CUT          | Vive la revolution. Not the hair | Ζήτω η επανάσταση. Όχι το μαλλί.
+WH_ICE          | The ice age. Bring a cardigan. | Εποχή παγετώνων. Θέλει ζακέτα.
+WH_DROWN        | Deep end. Under Poetry. | Στα βαθιά. Κάτω απ' την Ποίηση.
+WH_SUCK         | That was a week in 1974. | Αυτό ήταν μια βδομάδα του 1974.
+WH_CARD         | 'Been here an hour. Or a week.' | 'Είμαι εδώ μια ώρα. Ή βδομάδα.'
+; Who's in
+LOCAL           | Regenerated. Same face. Budget. | Άλλαξε σώμα. Ίδια φάτσα.
+FIX             | 'I've fixed it. In 1997.' | 'Το έφτιαξα. Το 1997.'
+DOCTOR          | 'Doctor-' 'What?' 'Doctor What.' | 'Ο Δόκτωρ;' 'Τι;' 'Ο Δόκτωρ Τι.'
+DULLEK          | 'E-LAB-OR-ATE!' It hates stairs. | 'Ε-ΞΗ-ΓΗ-ΣΟΥ!' Μισεί τις σκάλες.
+ANGEL           | A statue. Don't turn round. | Ένα άγαλμα. Μη γυρίσεις πλάτη.
+CALL_Q1         | You rang me tomorrow. | Με πήρες αύριο τηλέφωνο.
+CALL_Q2         | What was it about? | Τι ήθελες;
+CALL_GOOD       | I'll ring and tell you. | Θα σε πάρω να σου πω.
+CALL_BAD        | When, mother? | Πότε, μαμά;
+CALL_YES1       | Good. I was out anyway. | Καλά. Έλειπα κιόλας.
+CALL_YES2       | You never answered. | Δεν απάντησα ποτέ.
+CALL_NO1        | Tomorrow. At ten. Well, I     | Αύριο. Στις δέκα. Δηλαδή
+CALL_NO2        | say ten. It'll have been | λέω δέκα. Θα ήταν
+CALL_NO3        | nearer to half past. Your | κοντά δέκα και μισή. Ο
+CALL_NO4        | father will have been asleep. | πατέρας σου θα κοιμόταν.

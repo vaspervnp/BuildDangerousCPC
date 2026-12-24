@@ -63,3 +63,49 @@ D   | F#5.3 D5.1 F#5.2 A5.6 F#5.6
 A   | A5.3 E5.1 A5.2 C#6.6 A5.6
 A   | C#6.3 A5.1 C#6.2 E6.6 C#6.6
 F#  | A#5.3 F#5.1 A#5.2 C#6.6 r.6
+
+; Doctor What: the Barcarolle from The Tales of Hoffmann. Offenbach, 1881. "Le temps fuit et sans
+; retour": time flies, and doesn't come back. (It does here.) The first eight bars are the tune as Musica
+; Viva has it in ABC, an octave up; the second eight are ours, a third higher.
+tune what
+tempo 5
+bass x.....
+chords ..x.x.
+C  | E5.8 F5.4
+C  | F5.8 E5.4
+G  | E5.4 D5.4 F5.4
+G  | F5.8 E5.4
+G  | E5.4 D5.4 F5.4
+G  | F5.8 E5.4
+C  | E5.12
+C  | -.4 r.8
+C  | G5.8 A5.4
+C  | A5.8 G5.4
+G  | G5.4 F5.4 A5.4
+G  | A5.8 G5.4
+G  | G5.4 F5.4 A5.4
+G  | A5.8 G5.4
+C  | G5.12
+C  | -.4 r.8
+
+; Star Trip: the Sailors' Chorus from The Flying Dutchman ("Steersman, leave the watch"). Wagner, 1843:
+; a ship that can never stop. From the MIDI file with Project Gutenberg's edition (no. 31963): the top
+; line, without the grace notes.
+tune trip
+tempo 7
+bass x...x...
+chords ..x...x.
+C  | E5.1 D5.1 C5.2 E5.6 D5.2 C5.4
+G  | F5.1 E5.1 D5.2 F5.6 E5.2 D5.4
+C  | G5.3 A5.1 G5.3 A5.1 G5.3 A5.1 G5.1 G4.1 C5.1 E5.1
+G  | F5.1 E5.1 D5.2 E5.1 D5.1 C5.2 D5.1 E5.1 F#5.2 G5.4
+G  | -.4 F#5.8 F5.4
+C  | G5.1 E5.1 C5.1 D5.1 E5.2 D5.2 D5.3 C5.1 C5.4
+C  | G4.1 C5.1 E5.1 D5.1 D5.2 C5.2 B4.1 A5.1 G5.2 G5.4
+C  | G5.1 E5.1 C5.1 D5.1 E5.2 D5.2 D5.3 C5.1 C5.4
+D  | A4.1 C5.1 E5.1 D5.1 C5.3 A4.1 F#4.1 D4.1 F#4.1 A4.1 D5.4
+G  | G4.2 G4.1 G4.1 G5.4 Eb5.1 D5.1 C5.2 D5.4
+G  | G4.2 G4.1 G4.1 G5.4 Eb5.1 D5.1 C5.2 D5.4
+Bb | Bb4.2 Bb4.1 Bb4.1 Bb5.4 G5.1 F5.1 Eb5.2 F5.1 Eb5.1 D5.2
+G  | Eb5.1 D5.1 C5.2 D5.1 C#5.1 D5.2 G5.8
+G  | G5.8 F5.8

@@ -202,9 +202,15 @@ panel_update:
         jr nz,.want
         ld a,(mus_off)              ; without the tune it's one long note
         or a
-        ld b,2
-        jr nz,.want
-        ld a,(mus_pitch)
+        jr z,.tune
+        ld a,(tick)                 ; (a long one every so often, then)
+        and 127
+        jr nz,.hum
+        inc a
+        ld (long_note),a
+.hum:   ld b,2
+        jr .want
+.tune:  ld a,(mus_pitch)
         or a
         ld b,0
         jr z,.want

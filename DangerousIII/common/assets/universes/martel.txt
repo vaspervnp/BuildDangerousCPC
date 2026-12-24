@@ -8,7 +8,7 @@ room mt_board    MT_BOARD    left=mt_laundry  right=mt_bridge
 room mt_bridge   MT_BRIDGE   left=mt_board   down=mt_vault
 room mt_vault    MT_VAULT    up=mt_bridge
 start mt_foyer 4 21
-portal mt_extra 25 7 mansion
+portal mt_extra 25 7 what
 doors mt_vault 10 21 mt_extra 28 21
 breath 300
 stay 6

@@ -163,7 +163,7 @@ Everything is parody: our own names, our own drawings, no logos, no borrowed tun
 - **Its Thanos:** has regenerated thirteen times. Same face. *"It's the budget."* He's been married thirteen times too, to her.
 - **The twist in play:** Dulleks **can't do stairs**. Angels move **only while she's facing the other way**. And now and then the TARDY hiccups, and **five seconds run backwards**: she walks back the way she came, the breath comes back, and a trap she's just set isn't.
 - **Postcard:** *Been here an hour. Or a week. Th.*
-- **Music:** the *Dance of the Hours* (Ponchielli).
+- **Music:** the Barcarolle, *The Tales of Hoffmann* (Offenbach): *"Le temps fuit et sans retour."* It was going to be the *Dance of the Hours*, but there were no notes to be found for it.
 
 ### 4. Star Trip — 6 rooms
 *To boldly go, and ask for directions.* The USS *Free Enterprise*.
@@ -172,7 +172,7 @@ Everything is parody: our own names, our own drawings, no logos, no borrowed tun
 - **Its Thanos:** has a goatee. It means he's evil. He's evil about ladders.
 - **The twist in play:** the ship is hit, and everybody **throws themselves to one side**, whether it leans or not. **Red Jumpers** walk into live traps of their own accord. The transporter is quick, but her handbag gets there first. And the **Trebles**, small, round and furry, double every time GP Weird holds a long note.
 - **Postcard:** *No stars. One bulb. 40 watts. Th.*
-- **Music:** *The Flying Dutchman*, the overture (Wagner): a ship that can never stop.
+- **Music:** *The Flying Dutchman*, the Sailors' Chorus (Wagner): a ship that can never stop.
 
 ### 5. Star Skirmish — 6 rooms
 *A long time ago, in a car park far, far away…* The opening text scrolls away into the distance until nobody can read it, and it was important.
@@ -397,7 +397,7 @@ Each ends with something that can be played, or at least seen, in Caprice32 as a
 3. **Reverse.** Tape off, live traps, the danger counter, the threshold, going through short. All twelve vignettes with Tasha. **Done.**
 4. **The mansion**, playable from end to end: the local Thanos, the Look, the handbag, victims, the phone, the breath. **Done, and to be played.** **The decision point:** is it fun? Tune here, before there's content to redo.
 5. **BC**, then **Martel**: the first two complete universes, with their music and their own rules. **Done**, without Bambis.
-6. **Doctor What** and **Star Trip.**
+6. **Doctor What** and **Star Trip.** **Done**, Trebles and all, without Bambis.
 7. **Star Skirmish** and **Christmas.**
 8. **The finale:** the mansion mirrored, the line-up, all the endings.
 9. **The title, the loading picture, the text in both languages** gone over together, and the difficulty.

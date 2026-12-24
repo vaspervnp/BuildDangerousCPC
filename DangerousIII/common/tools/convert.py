@@ -49,16 +49,16 @@ PORTAL_W, PORTAL_H = 3, 4
 DOOR_TILES, DOOR_W, DOOR_H = 22, 2, 3       # the small ones (DOOR_* in common/rules/tiles.asm)
 
 # In the order they're numbered: universe.0, universe.1... on the disk.
-UNIVERSES = ['mansion', 'bc', 'martel']
+UNIVERSES = ['mansion', 'bc', 'martel', 'what', 'trip']
 
 # What somebody does all day (ACTS_* in common/rules/people.asm), and what's special about a universe
 # (RULE_*).
-ACTS = {'throws': 1, 'talks': 2}
-RULES = {'dark': 1, 'snap': 2}
+ACTS = {'throws': 1, 'talks': 2, 'creeps': 3, 'keen': 4}
+RULES = {'dark': 1, 'snap': 2, 'back': 4, 'hit': 8, 'trebles': 16, 'bag': 32}
 
 # Building palettes: hardware ink for pen 2 (walls, windows... and Thanos's suit).
 PALETTES = {'skyblue': 0x57, 'green': 0x56, 'mauve': 0x5D, 'cyan': 0x5B, 'paleblue': 0x5F,
-            'magenta': 0x4D, 'sand': 0x5E, 'red': 0x4C}
+            'magenta': 0x4D, 'sand': 0x5E, 'red': 0x4C, 'teal': 0x46}
 ROOM_W, ROOM_H = 32, 22
 HUD_ROWS = 2
 
@@ -285,14 +285,15 @@ def parse_universe(src):
       start <room> <x> <screen row>
       breath <seconds>       how long GP Weird can hold it (48-399)
       palette <name>         wall colour (pen 2): skyblue (default), green, mauve, cyan, paleblue,
-                             magenta, sand, red
+                             magenta, sand, red, teal
       music <tune>           from common/assets/music.txt
       stay <seconds>         how long its Thanos stays in a room, and up to five more (2-30)
-      people <name>:throws|talks ...     everybody else, in the order of their pictures (four at the most):
+      people <name>:throws|talks|creeps|keen ...     everybody else, in the order of their pictures (four at the most):
                              in a room, <name> <min> <max> <row>; what they say is the string NAME
       doors <room> <x> <screen row> <room> <x> <screen row>      a pair of small portals, where she
                              stands in them: two cells wide, three high
-      rule dark|snap         what's special here
+      rule dark|snap|back|hit|trebles|bag     what's special here (RULE_* in common/rules/universe.asm);
+                             as many lines as it takes
       call top|bottom        where the right answer to her mother is (text: CALL_Q1 and nine more lines)
       says <type> <STRING_ID>     what she thinks of a kind of trap here, if it isn't the usual
       tiles <characters>     what the tiles in common/assets/gfx/tiles_<universe>.png are in its rooms

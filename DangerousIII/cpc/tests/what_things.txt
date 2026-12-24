@@ -1,0 +1,85 @@
+; What Doctor What has of its own: time that hiccups, and Angels.
+poke people_on 0
+poke calls_on 0
+poke boot_universe 3
+run 5
+pokew back_timer 9000
+goto 0 7 21 right
+goto 0 14 14 up
+goto 0 7 14 left
+run 2
+run 1 fire
+until pl_state 0 - 400
+expect danger_live 1
+goto 0 12 14 right
+run 20
+poke breath_frames 50
+pokew breath_left 200
+pokew back_timer 2
+run 4
+expect pl_state 4
+run 20 right                    ; the keys are no use
+shot back
+until pl_state 0 - 200          ; five seconds ago
+expect pl_x 6                   ; down the stairs, where she began
+expect pl_y 21
+expect breath_left 205
+expect danger_live 0            ; it never happened
+expect score+1 1                ; (but she's kept the points)
+expect *room_traps+8 0
+shot undone
+goto 0 7 21 right
+goto 0 14 14 up
+goto 0 7 14 left                ; it can be done again
+run 2
+run 1 fire
+until pl_state 0 - 400
+expect danger_live 1
+
+; Through a door, backwards.
+goto 0 20 14 right
+goto 0 13 7 up
+goto 0 27 7 right
+goto 1 27 21 up
+goto 1 25 21 left
+expect cur_room 1
+pokew back_timer 2
+run 4
+until pl_state 0 - 300
+expect cur_room 0               ; half way up the stairs
+expect pl_x 13
+expect pl_y 15
+expect danger_live 0            ; and that's gone again as well
+goto 0 14 14 up
+goto 0 20 14 right
+goto 0 13 7 up
+
+; An Angel, on the middle floor of the corridor.
+poke twists_on 0
+poke people_on 1
+poke lt_room 5
+pokew lt_timer 9000
+goto 0 27 7 right 1500
+goto 1 27 21 up
+goto 1 20 21 left
+goto 1 20 14 up
+goto 1 17 14 left
+run 1 left
+run 100
+expect told_kinds 16            ; (she's been told)
+expect people+20 0              ; it isn't moving
+expect people+15 2
+shot angel
+goto 1 19 14 right              ; now she isn't looking
+run 30
+expect people+20 1
+run 1 left                      ; is it?
+run 10
+expect people+20 0
+shot angel_nearer
+run 10
+run 2 right
+until pl_y 22 - 400             ; caught: back where she came in
+expect cur_room 1
+expect pl_x 27
+shot sent

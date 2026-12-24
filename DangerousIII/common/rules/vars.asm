@@ -114,6 +114,23 @@ call_happy:     defs 1
 dark:           defs 1              ; 1: the power's off
 dark_timer:     defs 2
 
+came_xy:        defs 2              ; where she came into this room
+back_timer:     defs 2              ; frames until time hiccups
+back_tick:      defs 1
+back_at:        defs 1              ; where in back_buf the next goes, and how many there are
+back_n:         defs 1
+back_trap:      defs 2              ; the last trap she set off, and how many entries ago
+back_age:       defs 1
+back_buf:       defs BACK_KEPT*4    ; room, x, y, dir
+
+hit_timer:      defs 2              ; frames until the ship's hit, or steadies itself
+jolt_left:      defs 1              ; ... and that the picture's jolted
+trebles:        defs 1              ; how many there are in this room,
+trebles_due:    defs 1              ; and on their way
+long_note:      defs 1              ; 1: GP Weird's just begun one (the machine's music says)
+
 TOLD_DOOR       equ 0
 TOLD_DARK       equ 1
 TOLD_LOOK       equ 2
+TOLD_HIT        equ 3
+TOLD_TREBLES    equ 4

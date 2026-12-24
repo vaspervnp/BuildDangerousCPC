@@ -109,7 +109,7 @@ acts_update:
         add ix,de
         pop bc
         djnz .swing
-        ret
+        jp trebles_sweep
 
 ; In: A = ACT_*, B = frames of it.
 act_start:

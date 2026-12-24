@@ -3,6 +3,7 @@
 poke people_on 0
 poke calls_on 0
 poke ice_slide 0
+poke twists_on 0
 poke boot_universe 2
 run 5
 goto 1 9 21 right
@@ -209,4 +210,4 @@ run 1 up
 run 30
 shot martel_report
 run 1 fire
-expect universe 0
+expect universe 3

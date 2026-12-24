@@ -4,11 +4,11 @@
 
 ## Status
 
-**Milestone 5 of 10: BC and Martel, all of them.** Tasha goes from the mansion to Goth Town, five rooms where the power keeps failing, and from there to Earth 42, six rooms, where the local Thanos has an oven glove. Martel's portal goes back to the mansion until there's somewhere else to go. Everyone in each place has something to say, throw or both, and Thanos has left a postcard in each.
+**Milestone 6 of 10: Doctor What and Star Trip.** That makes five universes of seven: the mansion, Goth Town, Earth 42, the TARDY (eight rooms, bigger on the inside) and the USS *Free Enterprise* (six, one of them a quarry). Star Trip's portal goes back to the mansion until there's somewhere else to go.
 
 Milestone 4's question is still open: is it fun? Please play it.
 
-Still to come: Bambis, the other four universes, a title, a loading picture and an ending. Out of breath or out of curlers, it's the same universe again. Runs in Caprice32 as a CPC 464.
+Still to come: Bambis, Star Skirmish and Christmas, a title, a loading picture and an ending. Out of breath or out of curlers, it's the same universe again. Runs in Caprice32 as a CPC 464.
 
 ## Build
 
@@ -28,7 +28,7 @@ Keys, for now: the arrows or a joystick (up climbs, goes through a portal, large
 | | |
 |---|---|
 | `common/assets` | Pictures, rooms, universes, text, music. Nothing about any one machine, except that the pictures have four colours |
-| `common/rules` | The game, in Z80, never touching the hardware: rooms, universes, Tasha's moves, the breath, traps, vignettes, the danger, everybody else, the telephone, the cards, small portals and the dark. The Spectrum's version will use the same files. What they ask of a machine is listed at the top of [main.asm](cpc/src/main.asm) |
+| `common/rules` | The game, in Z80, never touching the hardware: rooms, universes, Tasha's moves, the breath, traps, vignettes, the danger, everybody else, the telephone, the cards, small portals and the dark, and what else is wrong with each universe (`twists.asm`). The Spectrum's version will use the same files. What they ask of a machine is listed at the top of [main.asm](cpc/src/main.asm) |
 | `common/tools` | `convert.py` (all of that into data), `art.py` (draws the pictures; `disasters.py` has the traps and what they do to her, `people.py` everybody else), `music.py`, `route.py` (can everything be reached and set off, in the time there is?) |
 | `cpc/src` | The CPC: screen, sound, keys, text, HUD, the panel; the vortex (`travel.asm`), and the readers, `disk.asm` and `tape.asm` |
 | `cpc/tools` | `packuni.py`: a universe into one packed file; `play.py`: plays the game, to see how hard it is |
@@ -41,10 +41,31 @@ A room is 32×22 cells, a width all three machines have. The CPC's other eight c
 The game is one file. Each universe is another, `universe.0` and so on: its rooms, tiles, words and tune, packed. It's unpacked to #9000, where there's room for 10K, one at a time. By then the firmware is gone, so the readers are our own.
 
 - **Disk:** AMSDOS's DATA format. Files are found by name, so the disk can be copied file by file. A sector that won't read is tried six times.
-- **Tape:** 2000 baud, a record for each universe, in the order she visits them: the mansion, BC, Martel, the mansion again. How long a bit is gets measured on each leader. Records for other universes are passed over.
+- **Tape:** 2000 baud, a record for each universe, in the order she visits them: the mansion, BC, Martel, Doctor What, Star Trip, the mansion again. How long a bit is gets measured on each leader. Records for other universes are passed over.
 - Everything has a checksum. If something's wrong, she's told, and can put the disk back or rewind.
 
 ## Log
+
+### Milestone 6: Doctor What and Star Trip
+
+- **Time hiccups** in the TARDY. Every 26 to 47 seconds, the last five run backwards: the game keeps where she was, 64 places at four frames each, and walks her through them from the end, through doors and all. The breath comes back, and a trap set off in that time is taped up: it never happened. She keeps the points.
+- **Sleeping Angels** come at her when she's on their floor and facing the other way. One that gets to her sends her back to where she came into the room. They have two pictures: standing still, and what they look like when she isn't looking. Only the player ever sees that one.
+- **Dulleks** can't do stairs. No code was needed: nobody but Tasha can.
+- **The ship is hit** every 13 to 23 seconds, and everybody slides the same way for a second and a half, whether it leans or not. That can take her into the next room.
+- **Trebles.** One to a room, and twice as many whenever GP Weird comes to a long note, up to sixteen. They slow her down; the handbag clears a path. The plan had them as the first to go if it got too much. They stayed.
+- **Red Jumpers** head for any live trap on their floor. The first time is worth points. There's always another one.
+- **The transporter** is a pair of small portals, and her handbag gets there first: whoever's standing on that floor is flat out when she arrives.
+- **The music isn't what the plan said,** because it had to be checked this time. No notes for Ponchielli's *Dance of the Hours* could be found to read. Doctor What has Offenbach's Barcarolle from *The Tales of Hoffmann* instead, whose words are about time flying and not coming back; the notes are from Frank Nordberg's transcription at Musica Viva (in John Chambers's [ABC collection](http://trillian.mit.edu/~jc/music/abc/mirror/musicaviva.com/offenbach-jaques/offenbach-barcarole.abc)), and the second half is ours. Star Trip has *The Flying Dutchman*, as planned, but the Sailors' Chorus and not the overture: the top line of the MIDI file in [Project Gutenberg's edition](https://www.gutenberg.org/ebooks/31963).
+- **How hard it is,** by `play.py`, 16 games each:
+
+| Breath left | Hopeless | Average | Expert | Average, going for the clean sweep |
+|---|---|---|---|---|
+| Doctor What, of 250 | 62 | 75 | 93 | 10 of 16 needed the second breath |
+| Star Trip, of 230 | 53 | 66 | 89 | 9 of 16 needed the second breath |
+
+  Everybody got out of both. (In Doctor What some of the breath comes back, with the hiccups.)
+
+- **Memory:** 27.0K of the 36K; Doctor What and Star Trip are 5.3K and 5.6K of their 10K.
 
 ### Milestone 5: BC and Martel
 

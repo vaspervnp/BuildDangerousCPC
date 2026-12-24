@@ -40,7 +40,8 @@ doors_update:
         ld hl,sfx_door
         call sfx_play
         ld a,c
-        jp room_change
+        call room_change
+        jp bag_first
 ; In: HL -> room, x, row. Out: carry if she's standing in it. Preserves DE,HL. Trashes A,BC.
 .this_one:
         push hl

@@ -1,0 +1,30 @@
+; Star Trip: the USS Free Enterprise.
+;                    st_bridge
+;   st_transporter   st_sickbay
+;   st_engine        st_shuttle        and st_planet, by transporter
+room st_planet       ST_PLANET
+room st_bridge       ST_BRIDGE       down=st_sickbay
+room st_transporter  ST_TRANSPORTER  right=st_sickbay      down=st_engine
+room st_sickbay      ST_SICKBAY      left=st_transporter   up=st_bridge     down=st_shuttle
+room st_engine       ST_ENGINE       up=st_transporter     right=st_shuttle
+room st_shuttle      ST_SHUTTLE      left=st_engine        up=st_sickbay
+start st_shuttle 8 21
+portal st_bridge 4 7 mansion
+doors st_transporter 6 21 st_planet 25 21
+breath 230
+stay 6
+rule hit
+rule trebles
+rule bag
+palette green
+music trip
+call bottom
+people quirk:talks sprock:talks moans:throws jumper:keen
+says squash ST_SQUASH
+says fire ST_FIRE
+says catapult ST_CATAPULT
+says poison ST_POISON
+says card ST_CARD
+; 1-6 the view; 7 8 lights; ( ) : ? the captain's chair; _ | the transporter; H a heart, going; Q
+; bottles; 0 what makes it go; - pipes; 9 a i j l O S Y a shuttle; % & , ~ a rock; ^ a smaller one; @ SH
+tiles 12345678():?_|HQ0-9aijlOSY%&,~^@
