@@ -14,6 +14,7 @@ caption_ptr:    defs 2              ; next character to type, 0 when done
 caption_col:    defs 1
 caption_timer:  defs 1
 
+gw_away:        defs 1              ; panel.asm: 1: it's Mrs Eternia's face, not hers
 gw_mouth:       defs 1              ; panel.asm: which mouth, which eyes
 gw_eyes:        defs 1
 gw_blue:        defs 1              ; the first line of her that's blue
@@ -23,6 +24,7 @@ gw_line:        defs 1
 gw_w:           defs 1
 gw_lines:       defs 1
 
+snd_babble:     defs 13
 portal_gfx:     defs PORTAL_W*PORTAL_H*16   ; portal.asm: its picture, whose pens go round
 portal_wait:    defs 1
 

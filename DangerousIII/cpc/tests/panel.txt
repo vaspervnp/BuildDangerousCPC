@@ -1,4 +1,6 @@
 ; Her mouth goes with the tune; L changes the language, S stops the music, ESC everything.
+poke people_on 0
+poke calls_on 0
 run 20
 expect mus_pitch 41     ; F5, held: half open
 expect gw_mouth 2

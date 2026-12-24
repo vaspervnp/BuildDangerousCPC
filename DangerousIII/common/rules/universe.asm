@@ -11,7 +11,14 @@ UH_PORTAL       equ 7               ; db room, x, row she stands on in it, where
 UH_BREATH       equ 11              ; dw seconds
 UH_WALLS        equ 13              ; db pen 2's ink, or whatever colours the walls
 UH_SAYS         equ 14              ; dw her own words for traps here (traps.asm)
-UH_ROOMS        equ 16              ; db how many, the first, x and row in it; then a record each:
+UH_PEOPLE       equ 16              ; dw their pictures (people.asm)
+UH_LOCAL        equ 18              ; db STR_*: who he is; what he says, taping; what the one who
+UH_FIX          equ 19              ; throws says, and the one who doesn't
+UH_THROWER      equ 20
+UH_WALKER       equ 21
+UH_CALL         equ 22              ; db STR_*: her mother's first line; 1 if the right answer's on top
+UH_STAY         equ 24              ; dw frames: how long he stays in a room, at least
+UH_ROOMS        equ 26              ; db how many, the first, x and row in it; then a record each:
                                     ; dw its data, db exit left, right, up, down (a room, or
                                     ; NO_EXIT), db STR_*: said the first time she walks in
 
@@ -58,8 +65,16 @@ universe_start:
         call player_init
         ld a,1                      ; UP is what brought her: let go of it before jumping
         ld (pl_uphold),a
+        xor a
+        ld (no_bonus),a
+        ld (pl_act),a
+        ld a,LOOK_FULL
+        ld (look_left),a
+        call panel_look
         call breath_start
         call danger_start
+        call local_start
+        call phone_start
         ld a,(uni_start)
         ; fall through
 
@@ -93,9 +108,11 @@ room_change:
         call traps_draw
         xor a
         ld (sense_on),a
+        ld (pl_act),a
+        call people_init
         ld de,(pl_x)
         ld (old_xy),de
-        call player_draw
+        call people_draw
         ld a,(cur_room)             ; here before?
         ld b,a
         inc b
@@ -161,48 +178,20 @@ portal_update:
 .through:
         call danger_short
         or a
-        ld c,STR_TIGHT
+        ld b,a
+        ld a,STR_TIGHT
         jr nz,.squeeze
-        ld c,STR_TRAVEL
         ld a,(danger_live)
         ld hl,danger_all
         cp (hl)
-        jr nz,.go
-        ld de,SCORE_SWEEP           ; not a safe thing left in the place
-        call score_add
-        ld c,STR_SWEEP
-        jr .go
+        ld a,STR_TRAVEL
+        jp nz,report
+        ld a,STR_SWEEP              ; not a safe thing left in the place
+        jp report
 .squeeze:
-        push bc
+        ld a,b
         call patience_lose
-        pop bc
-        jr z,game_over
-.go:    ld a,(UNI_ADDR+UH_PORTAL+3)
-        jp universe_go
-
-; ---------------------------------------------------------------- out of curlers
-OVER_FRAMES     equ 200
-
-game_over:
-        ld a,PS_OVER
-        ld (pl_state),a
-        ld a,OVER_FRAMES
-        ld (over_timer),a
-        call sense_hide
         ld a,STR_NO_CURLERS
-        jp caption_show
-
-; Every frame of it, from player_update. Then another go at the same universe, with the score she
-; came with. (There'll be a choice, and a title to go back to: milestone 4.)
-over_update:
-        ld hl,over_timer
-        dec (hl)
-        ret nz
-        ld hl,score_then
-        ld de,score
-        ld bc,3
-        ldir
-        call hud_draw_score
-        ld a,PATIENCE_MAX
-        call patience_gain
-        jp universe_start
+        jp z,game_over
+        ld a,STR_TIGHT
+        jp report

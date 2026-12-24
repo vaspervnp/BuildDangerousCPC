@@ -10,7 +10,7 @@ Bilingual: **English (default) and Greek**, toggled with **L** from the main men
 - [plan.md](plan.md) — technical plan: memory budget, sprite specs (16×16 characters, 8×8 hazard "tells"), room/level data format, game systems, content pipeline, build milestones.
 - [DangerousII.md](DangerousII.md) / [DangerousII_en.md](DangerousII_en.md) — the story of the next game in the series, *Relax Dangerous*, in Greek and English.
 - [DangerousII/](DangerousII/README.md) — that game: all six stops and the finale are playable, on disk, on tape, for Windows and for Linux, with manuals in [English](DangerousII/manual.pdf) and [Greek](DangerousII/manual_gr.pdf).
-- [DangerousIII/planCPC.md](DangerousIII/planCPC.md) — the third, *Reverse Dangerous: Till Death Do Us Portal*: the scenario, and the plan for the CPC. [Begun](DangerousIII/README.md): in the mansion and two rooms of BC, Tasha takes the tape off traps until the place is dangerous enough for the portal to open.
+- [DangerousIII/planCPC.md](DangerousIII/planCPC.md) — the third, *Reverse Dangerous: Till Death Do Us Portal*: the scenario, and the plan for the CPC. [Begun](DangerousIII/README.md): the mansion can be played from one end to the other: Tasha takes the tape off its traps, and a Thanos in a white coat puts it back.
 
 ## Status
 

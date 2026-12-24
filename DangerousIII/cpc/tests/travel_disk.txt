@@ -1,4 +1,6 @@
 ; To BC and back, with everything going wrong that can on a disk.
+poke people_on 0
+poke calls_on 0
 run 5
 same universe build/mansion.uni
 goto 0 9 21 right               ; (up the stairs, to be sure it's only a portal that is one)
@@ -10,11 +12,13 @@ disk bad 3                      ; three sectors that need reading again
 run 3
 expect portal_at 1
 run 1 up
+run 30
+run 1 fire
 same universe build/bc.uni
 expect cur_room 1
 expect pl_x 3
 expect pl_y 21
-expect breath_left 200
+expect breath_left 130
 expect portal_at 0
 run 30
 psgon 10                        ; a new tune
@@ -24,6 +28,8 @@ pokew pl_x #071b                ; the other cell of it
 run 3
 expect portal_at 1
 run 1 up
+run 30
+run 1 fire
 same universe build/mansion.uni
 expect cur_room 0
 expect pl_x 4
@@ -34,4 +40,6 @@ pokew pl_x #071a
 run 3
 disk out 6
 run 1 up
+run 30
+run 1 fire
 same universe build/bc.uni

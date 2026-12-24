@@ -12,6 +12,7 @@ import math
 import os
 from PIL import Image
 import disasters
+import people
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.join(HERE, '../../../DangerousII/assets/gfx')
@@ -110,9 +111,37 @@ DUCK = ['.' * 16] * 5 + grid("""
 """)
 
 
+# The handbag, swung; and the glasses, lowered: the Look.
+BAG = WALK[:8] + grid("""
+.....WWWWKKW....
+......WWWW...OO.
+....BBBBBBBWWOOO
+...BBWBBBWBWWOOO
+...WBBBBBBB..OOO
+....BWBBBBWB....
+....BBBBWBBB....
+...OOO....OOO...
+""")
+LOOK = WALK[:4] + grid("""
+..OOOOWWWWWO....
+..OOOWWOKWOKW...
+...OOWWWWWWWW...
+....OWKKKKKKK...
+.....WWKKWKK....
+......WWWW......
+....BBBBBBB.....
+...BBWBBBWBB....
+...WBBBBBBBW....
+...WWBWBBWWBOO..
+....BBWWWBBOOOO.
+....OOO..OOO....
+""")
+
+
 def tasha():
     save('tasha', [WALK, STEP, CLIMB, mirror(CLIMB)])
     save('duck', [DUCK])
+    save('acts', [BAG, LOOK, mirror(BAG), mirror(LOOK)])
     save('vignettes', disasters.disasters())
 
 
@@ -369,9 +398,21 @@ def vortex():
     save('vortex', [rows])
 
 
+PROGRAMME = ("........ .OOOOOO. OWWWWWWO WWBBBBWW WWBBBBWW OWWWWWWO .OOOOOO. ........",
+             "...OO... ..WWWO.. ..WBWO.. ..WBWO.. ..WBWO.. ..WBWO.. ..WWWO.. ...OO...")
+
+
+def everybody():
+    save('people_mansion', people.mansion())
+    save('people_bc', people.bc())
+    face, mouths = people.mother()
+    save('mother', [face])
+    save('mother_mouths', mouths)
+
+
 def traps():
     """Each trap taped and live; and what flies about when one goes off, the last game's."""
-    save('traps', disasters.traps() + sheet('hazards', 8)[34:42])
+    save('traps', disasters.traps() + sheet('hazards', 8)[34:42] + [grid(t) for t in PROGRAMME])
 
 
 def font():
@@ -384,6 +425,7 @@ if __name__ == '__main__':
     mansion()
     bc()
     traps()
+    everybody()
     portal()
     vortex()
     font()

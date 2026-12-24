@@ -1,0 +1,40 @@
+; What's thrown, and what comes back. The library, on the usher's floor, face to face.
+poke calls_on 0
+run 5
+poke lt_room 9                  ; (nowhere: not today)
+pokew lt_timer 60000
+goto 0 9 21 right
+goto 0 16 14 up
+goto 0 26 14 right
+goto 0 19 7 up
+goto 0 5 7 left
+goto 2 13 21 up
+goto 2 25 21 right 900
+goto 2 24 21 left 900
+expect people+13 2
+until people+21 1 - 900         ; up it goes
+until th_on 1 - 60
+shot thrown
+poke th_row 22                  ; low
+until th_on 0 - 200             ; and it gets her
+expect patience 15
+expect pl_state 0
+until th_on 1 - 900
+poke th_row 21                  ; high: she ducks
+until th_on 0 down 200
+expect patience 15
+until th_on 1 - 900             ; low: she jumps
+poke th_row 22
+until pl_jump 0 up 1
+until th_on 0 up 200
+until pl_jump 0 - 60
+until th_on 1 - 900
+poke th_row 21
+poke score+1 0
+until th_x 20 - 100
+run 1 fire                      ; the bag, when it is close
+until th_hers 1 - 14
+until people+21 3 - 100         ; return to sender
+expect score+1 2
+expect patience 15
+shot returned

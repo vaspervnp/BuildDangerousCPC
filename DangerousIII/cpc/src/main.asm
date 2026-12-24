@@ -10,6 +10,11 @@
 ;   set_walls       A = a universe's colour
 ;   travel          A = UNI_*: fetch it, to UNI_ADDR, and make a show of it
 ;   draw_frame      A = VF_* (vignette.asm), D = row, E = col
+;   draw_person     A = a frame of whoever's in this universe, D = row, E = col
+;   draw_tile_at    A = TILE_*, D = row, E = col
+;   get_string, print_str, print_centered, print_char, print_small, print_number, print_bcd,
+;   print_bcd_zeros: see text.asm
+;   panel_who, panel_mother, panel_look     whose portrait; her mother's mouth; the Look
 ;   draw_small      A = a trap's picture, or a particle's, D = row, E = col
 ;   draw_sense      A = 0 or not: a "?" over her head, in one colour or another
 ;   set_fx, jolt    A = FX_*, or 0; A = 0, or not
@@ -19,8 +24,9 @@
 ;   sfx_trap        A = a kind of trap: play its sound
 ;   panel_breath    breath_left or breath_part has changed: show it
 ;   caption_show    A = STR_*
+;   caption_clear
 ;   music_start     HL = the tune, in the universe's file
-;   sfx_play, sfx_play_b    HL = an effect: sfx_step, sfx_jump, sfx_hum, sfx_gasp, sfx_open, sfx_curler
+;   sfx_play, sfx_play_b    HL = an effect: sfx_step, sfx_jump, sfx_hum, sfx_gasp, sfx_open, sfx_curler and so on
 ; and the bits of `keys` (input.asm KEY_UP, _DOWN, _LEFT, _RIGHT, _FIRE: 0 to 4).
 
         include "layout.asm"
@@ -45,6 +51,8 @@ start:
         ld (media),a
         ld a,ixh
         ld (fdc_drive),a
+        ld hl,#1790                 ; (rand can't start from nothing)
+        ld (rnd_seed),hl
         call video_init             ; also pages out the ROMs, so #0038 now reads our RAM
         call sound_init
         call hud_init
@@ -55,6 +63,7 @@ start:
 
 main_loop:
         call wait_vbl
+        call rand
         call input_read
         call music_key
         call sound_update
@@ -68,8 +77,10 @@ main_loop:
         or a
         jr nz,.panel
         call portal_update
-        call traps_update
+        call acts_update
+        call phone_check
         call player_update
+        call people_update
         call sense_update
         call portal_turn
         call breath_update
@@ -79,6 +90,9 @@ main_loop:
 
 ; L: the other language.
 language:
+        ld a,(pl_state)             ; (not in the middle of something to read)
+        cp PS_CARD
+        ret nc
         ld a,(lang)
         xor 1
         ld (lang),a
@@ -126,6 +140,11 @@ boot_universe:  db UNI_MANSION      ; the test harness pokes this
         include "../common/rules/traps.asm"
         include "../common/rules/vignette.asm"
         include "../common/rules/sense.asm"
+        include "../common/rules/people.asm"
+        include "../common/rules/local.asm"
+        include "../common/rules/acts.asm"
+        include "../common/rules/phone.asm"
+        include "../common/rules/cards.asm"
 
         include "build/strings.asm"
 
@@ -133,11 +152,14 @@ tiles_gfx:      incbin "build/tiles.bin"
 font_gfx:       incbin "build/font.bin"
 tasha_gfx:      incbin "build/tasha.bin"
                 incbin "build/duck.bin"
+                incbin "build/acts.bin"
                 incbin "build/vignettes.bin"
 traps_gfx:      incbin "build/traps.bin"
 weird_gfx:      incbin "build/weird.bin"
 mouths_gfx:     incbin "build/mouths.bin"
 eyes_gfx:       incbin "build/eyes.bin"
+mother_gfx:     incbin "build/mother.bin"
+mother_mouths_gfx: incbin "build/mother_mouths.bin"
 
 code_end:
         assert code_end <= UNI_ADDR, "the game runs into the universes"

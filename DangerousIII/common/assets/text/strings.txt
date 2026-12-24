@@ -2,6 +2,8 @@
 ; width). What it only says in one is in that one's file.
 PANEL_NAME      | GP Weird | Παραξένη
 PANEL_BREATH    | Breath | Ανάσα
+PANEL_LOOK      | The Look | Βλέμμα
+PANEL_MOTHER    | Mother | Η Μαμά
 GASP            | GP Weird snatches another breath | Η Παραξένη παίρνει ανάσα.
 PAUSED          | Interval. ESC: go on | Διάλειμμα. ESC: συνέχεια
 PORTAL          | The way out. UP goes through it. | Η έξοδος. ΠΑΝΩ για να μπεις.
@@ -29,3 +31,24 @@ ICE             | My mother sends her regards. | Χαιρετίσματα απ' 
 POISON          | I know that smell. His socks. | Την ξέρω. Οι κάλτσες του.
 SUCK            | It took my bag. It gave it back. | Πήρε την τσάντα. Την έφερε.
 CATAPULT        | Nice view. No sign of him. | Ωραία θέα. Πουθενά αυτός.
+; Everybody else
+SHUT            | He's made it safe. It's shrunk. | Το έκανε ασφαλές. Μίκρυνε.
+RIP             | Rrrip. Somewhere, tape. | Χρρρατς. Κάπου, ταινία.
+VICTIM          | It works on other people, too. | Δουλεύει και σε άλλους.
+RETURN          | Return to sender. | Επιστροφή στον αποστολέα.
+OUCH            | Ow. No, the hair's all right. | Αου. Όχι, το μαλλί είναι εντάξει
+LOOK            | The Look. 313 years of practice. | Το Βλέμμα. 313 χρόνια εξάσκηση.
+; On the phone
+RING            | It's ringing. It's her mother. | Χτυπάει. Είναι η μαμά.
+ANSWER          | UP, DOWN and SPACE: | ΠΑΝΩ, ΚΑΤΩ και SPACE:
+CALL_GOOD       | That was quick. For her. | Γρήγορα τελείωσε. Για τη μαμά.
+CALL_BAD        | And that's just the weekday rate | Κι αυτή ήταν η σύντομη εκδοχή.
+; Cards
+NO_BREATH       | GP Weird is out of breath. | Η Παραξένη έμεινε από ανάσα.
+SCORE           | Score | Πόντοι
+AGAIN           | SPACE: once more | SPACE: ξανά
+REPORT          | Safety report | Έκθεση ασφαλείας
+LIVE            | Live traps | Παγίδες
+LEFT            | Breath left | Ανάσα
+BONUS           | Bonus | Μπόνους
+GO              | SPACE: into the vortex | SPACE: μέσα στη δίνη

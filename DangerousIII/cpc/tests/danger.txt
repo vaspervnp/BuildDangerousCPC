@@ -1,4 +1,6 @@
 ; Tape, danger, and what it costs to leave too soon.
+poke people_on 0
+poke calls_on 0
 run 5
 expect danger_live 0
 expect portal_open 0
@@ -29,6 +31,8 @@ run 2
 shot short
 expect patience 16
 run 1 up
+run 30
+run 1 fire
 same universe build/bc.uni
 expect patience 14              ; eight halves gone, six back for getting there
 expect danger_all 8
@@ -45,10 +49,10 @@ run 1 up
 expect universe 1
 expect pl_state 2
 expect patience 0
-run 60 left
+run 30 left                     ; a card
 shot no_curlers
 expect pl_x 26
-run 145
+run 1 fire
 expect pl_state 0               ; once more, from where she came in, with what she had
 expect universe 1
 expect cur_room 1
@@ -64,12 +68,18 @@ until pl_state 0 - 400
 expect danger_live 6
 expect portal_open 1
 psgon 8
+poke breath_frames 50
+pokew breath_left 123
 poke danger_live 8              ; and with everything live there's a thousand in it
 poke cur_room 0
 pokew pl_x #071a
 run 3
 shot open
 run 1 up
+run 30
+run 1 fire
 same universe build/mansion.uni
-expect score+1 18
+expect report_bonus #22         ; 1230 and 1000
+expect report_bonus+1 #30
+expect score+1 #24              ; on top of 200
 expect patience 16

@@ -7,8 +7,10 @@ room ma_library       MA_LIBRARY       right=ma_conservatory  down=ma_waiting
 room ma_conservatory  MA_CONSERVATORY  left=ma_library        down=ma_surgery
 start ma_waiting 4 21
 portal ma_conservatory 26 7 bc
-breath 240
+breath 200
+stay 6
 music mansion
+call bottom
 ; ( ) chandelier; 1-6 the piano; 78 eye chart; 90 skeleton; % red cross; & take a number; : glass,
 ; ~ after a high C; @ music stand; ^ , a composer on a plinth; | column; i candles; Q S Y _ GP
 ; Weird, by GP Weird; j a seat

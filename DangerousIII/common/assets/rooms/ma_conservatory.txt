@@ -23,3 +23,7 @@
 =====================\=========#
 trap drown 21 18
 trap catapult 10 13
+local 8 28 20
+local 2 20 13
+thrower 5 20 13
+walker 17 28 20

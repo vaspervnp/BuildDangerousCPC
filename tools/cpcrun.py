@@ -194,8 +194,8 @@ class CPC:
                 return 0x1E | v
             if port == 0 and (self.ppi_c >> 6) == 1 and self.psg_reg == 14:
                 line = self.ppi_c & 0x0F
-                if self.disk and line == 5 and self.disk.space(self.now()):
-                    return self.matrix[5] & 0x7F
+                if self.disk and self.disk.missed and line == 5:
+                    return self.matrix[5] & 0x7F if self.disk.space(self.now()) else self.matrix[5] | 0x80
                 return self.matrix[line] if line < 10 else 0xFF
         return 0xFF
 

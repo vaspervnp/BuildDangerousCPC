@@ -5,3 +5,18 @@ BC_ZAP          | The Bath Signal. I'm the bulb. | Το Σήμα. Η λάμπα 
 BC_BITE         | A bat. It was after the hair. | Νυχτερίδα. Ήθελε το μαλλί.
 BC_DROWN        | Somebody left the bath running. | Κάποιος ξέχασε ανοιχτή τη βρύση.
 BC_POISON       | Bubble bath. Not for drinking. | Αφρόλουτρο. Δεν πίνεται.
+; Who's in
+LOCAL           | The Dark Inspector. He broods. | Ο Σκοτεινός Επιθεωρητής. Μόνος.
+FIX             | 'I work alone. With tape.' | 'Δουλεύω μόνος. Με ταινία.'
+THROWER         | Robbin'. Mind your handbag. | Ο Ρόμπιν. Την τσάντα σου.
+WALKER          | Souperman: 'Is that a spoon?' | Σούπερμαν: 'Κουτάλι έχεις;'
+CALL_Q1         | It's your mother. Have you | Η μητέρα σου είμαι. Τον
+CALL_Q2         | found him yet? | βρήκες;
+CALL_GOOD       | No, mother. Goodbye. | Όχι, μαμά. Γεια.
+CALL_BAD        | He's a bat now. | Έγινε νυχτερίδα.
+CALL_YES1       | Don't rush, dear. | Μη βιάζεσαι, χρυσό μου.
+CALL_YES2       | Really. | Αλήθεια.
+CALL_NO1        | An improvement. Tell me | Πρόοδος. Για λέγε,
+CALL_NO2        | all about it. | πώς έγινε;
+CALL_NO3        | Does he hang things up now? | Κρεμάει τώρα τα ρούχα του;
+CALL_NO4        | He never used to. In 1802... | Ποτέ δεν τα κρέμαγε. Το 1802

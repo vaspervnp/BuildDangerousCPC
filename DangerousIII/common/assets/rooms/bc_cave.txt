@@ -26,3 +26,8 @@ trap fire 8 20
 trap impale 3 13
 trap suck 13 4
 trap poison 20 6
+local 2 28 20
+local 2 28 13
+local 8 24 6
+thrower 8 24 6
+walker 16 28 20

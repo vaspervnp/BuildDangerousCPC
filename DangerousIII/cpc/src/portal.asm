@@ -23,8 +23,8 @@ portal_shape:
 ; Every frame.
 portal_turn:
         ld a,(pl_state)
-        cp PS_VIGNETTE              ; (she'd be drawn twice)
-        ret z
+        or a                        ; (busy: she'd be drawn twice, or there's a box over it)
+        ret nz
         ld hl,UNI_ADDR+UH_PORTAL
         ld a,(cur_room)
         cp (hl)
@@ -71,7 +71,7 @@ portal_turn:
         inc d
         dec c
         jr nz,.row
-        jp player_draw              ; she may be in front of it
+        jp people_draw              ; anybody may be in front of it
 
 portal_big:     incbin "build/portal.bin"
 portal_small:   incbin "build/portal_small.bin"

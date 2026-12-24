@@ -13,7 +13,7 @@ UNIFILES  := $(UNIVERSES:%=$(B)/%.uni)
 # In the order they come on the tape, after the game
 TAPE_UNIS := 0 1 0
 
-BINS := $(B)/portal.bin $(B)/portal_small.bin $(B)/vignettes.bin $(B)/traps.bin $(B)/vortex.bin $(B)/tiles.bin $(B)/font.bin $(B)/tasha.bin $(B)/duck.bin $(B)/weird.bin $(B)/mouths.bin $(B)/eyes.bin
+BINS := $(B)/portal.bin $(B)/portal_small.bin $(B)/vignettes.bin $(B)/acts.bin $(B)/traps.bin $(B)/mother.bin $(B)/mother_mouths.bin $(B)/vortex.bin $(B)/tiles.bin $(B)/font.bin $(B)/tasha.bin $(B)/duck.bin $(B)/weird.bin $(B)/mouths.bin $(B)/eyes.bin
 ASMS := $(B)/strings.asm
 
 all: $(B)/rv.dsk $(B)/rv.cdt
@@ -31,7 +31,7 @@ $(B)/tiles.bin $(B)/font.bin $(B)/portal.bin $(B)/portal_small.bin $(UNIVERSES:%
 $(B)/tasha.bin: $(GFX)/tasha.png $(C)/tools/convert.py | $(B)
 	$(CONV) sprites $< $@ --mirror
 
-$(B)/duck.bin $(B)/vignettes.bin: $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
+$(B)/duck.bin $(B)/acts.bin $(B)/vignettes.bin $(UNIVERSES:%=$(B)/people_%.bin): $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
 	$(CONV) sprites $< $@
 
 $(B)/traps.bin: $(GFX)/traps.png $(C)/tools/convert.py | $(B)
@@ -41,7 +41,9 @@ $(B)/weird.bin: W := 64
 $(B)/mouths.bin: W := 24
 $(B)/eyes.bin: W := 32
 $(B)/vortex.bin: W := 128
-$(B)/weird.bin $(B)/mouths.bin $(B)/eyes.bin $(B)/vortex.bin: $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
+$(B)/mother.bin: W := 64
+$(B)/mother_mouths.bin: W := 24
+$(B)/weird.bin $(B)/mouths.bin $(B)/eyes.bin $(B)/vortex.bin $(B)/mother.bin $(B)/mother_mouths.bin: $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
 	$(CONV) raw $< $@ $(W)
 
 $(B)/strings.asm: $(C)/assets/text/strings.txt $(GFX)/font.png $(C)/tools/convert.py | $(B)
@@ -57,7 +59,7 @@ $(UNIVERSES:%=$(B)/text_%.asm): $(B)/text_%.asm: $(C)/assets/text/%.txt $(GFX)/f
 $(UNIVERSES:%=$(B)/tune_%.asm): $(B)/tune_%.asm: $(C)/assets/music.txt $(C)/tools/music.py | $(B)
 	$(PY) $(C)/tools/music.py $< $@ $*
 
-$(UNIFILES): $(B)/%.uni: $(B)/%.asm $(B)/text_%.asm $(B)/tune_%.asm $(B)/tiles_%.bin src/layout.asm tools/packuni.py
+$(UNIFILES): $(B)/%.uni: $(B)/%.asm $(B)/text_%.asm $(B)/tune_%.asm $(B)/tiles_%.bin $(B)/people_%.bin src/layout.asm tools/packuni.py
 	$(PY) tools/packuni.py $* $(B)
 
 $(B)/rv.bin: $(wildcard src/*.asm) $(wildcard $(C)/rules/*.asm) $(BINS) $(ASMS)
@@ -95,7 +97,11 @@ test: all $(UNIVERSES:%=tests/route_%.txt)
 	@set -e; for t in tests/tape/*.txt; do for v in 1 0.94 1.06; do echo "== $$t, speed $$v"; \
 	  $(RUN) --tape $(B)/rv.cdt --tape-speed $$v --script $$t; done; done
 
+# How hard is it? (tools/play.py)
+play: all
+	for u in $(UNIVERSES); do for s in 0.1 0.5 0.95; do $(PY) tools/play.py --games 16 --universe $$u --hands $$s --head $$s; done; done
+
 clean:
 	rm -rf $(B)
 
-.PHONY: all art test clean
+.PHONY: all art test play clean

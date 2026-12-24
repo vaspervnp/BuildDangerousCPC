@@ -1,6 +1,6 @@
 ; ---------------------------------------------------------------- the clock: GP Weird's breath
 ; She can hold a note for so long (breath_max, seconds). panel_breath, the machine's, shows how it's
-; going; in the last BREATH_LAST seconds the music wobbles, and hurries.
+; going; when it's gone, so is the way home, unless the place is half dangerous already. In the last BREATH_LAST seconds the music wobbles, and hurries.
 
 FRAMES_PER_SECOND equ 50
 BREATH_LAST     equ 30
@@ -18,6 +18,9 @@ breath_start:
 
 ; Every frame.
 breath_update:
+        ld a,(pl_state)             ; (the clock doesn't run while she's reading)
+        cp PS_CARD
+        ret z
         ld hl,breath_gasp           ; filling her lungs
         ld a,(hl)
         or a
@@ -36,13 +39,25 @@ breath_update:
         ld a,h
         or l
         jr nz,breath_show
-        ld a,GASP_FRAMES            ; (that will be the end of it, once there's something to
-        ld (breath_gasp),a          ; lose: milestone 4)
+        call breath_show
+        ld a,(no_bonus)             ; half of it live, and it's worth another breath, once: but
+        or a                        ; there'll be no bonus
+        ld a,STR_NO_BREATH
+        jp nz,game_over
+        ld a,(danger_live)
+        add a,a
+        ld hl,danger_all
+        cp (hl)
+        ld a,STR_NO_BREATH
+        jp c,game_over
+        ld a,1
+        ld (no_bonus),a
+        ld a,GASP_FRAMES
+        ld (breath_gasp),a
         ld hl,sfx_gasp
         call sfx_play
         ld a,STR_GASP
-        call caption_show
-        ; fall through
+        jp caption_show
 
 ; breath_part = how much is left, of BREATH_PARTS, rounded up. Then the machine shows it.
 breath_show:

@@ -169,21 +169,6 @@ trap_in_reach:
         or a
         ret
 
-; Every frame she's on her feet: SPACE?
-traps_update:
-        ld a,(pl_state)
-        or a
-        ret nz
-        ld a,(pl_jump)
-        or a
-        ret nz
-        ld a,(keys_new)
-        bit 4,a                     ; KEY_FIRE
-        ret z
-        call trap_in_reach
-        ret nc
-        jp vig_start
-
 ; ---------------------------------------------------------------- how dangerous it is
 ; danger_live of danger_all; at danger_need, three quarters of them, the way out opens.
 
@@ -260,7 +245,13 @@ danger_changed:
 .was_open:
         or a
         ret z
-        jp portal_shape
+        call portal_shape           ; he's made it safe again
+        ld a,1
+        ld (lt_shut),a
+        ld hl,sfx_shut
+        call sfx_play
+        ld a,STR_SHUT
+        jp caption_show
 
 ; ---------------------------------------------------------------- her patience
 ; In: A = how many halves of a curler go. Out: Z if that was the last. Trashes everything.

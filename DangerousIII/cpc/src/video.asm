@@ -234,15 +234,26 @@ room_draw:
         jp nz,.row
         ret
 
+; Somebody else. In: A = kind and frame (rules/people.asm person_draw), D = row, E = col. Preserves DE;
+; trashes AF,BC,HL.
+draw_person:
+        ld l,a
+        ld h,0
+        ld bc,(UNI_ADDR+UH_PEOPLE)
+        jr draw_player.times_96
+
 ; Tasha in trouble. In: A = VF_* (rules/vignette.asm), D = row, E = col. Trashes AF,BC,HL.
 draw_frame:
-        add a,PF_DUCK+1         ; (they come after the others)
+        add a,PF_COUNT          ; (they come after the others)
         ; fall through
 
 ; Tasha. In: A = PF_* (rules/player.asm), D = row, E = col. Trashes AF,BC,HL.
 draw_player:
-        ld l,a                  ; * 96
+        ld l,a
         ld h,0
+        ld bc,tasha_gfx
+.times_96:
+        push bc
         add hl,hl
         add hl,hl
         add hl,hl
@@ -252,7 +263,7 @@ draw_player:
         ld c,l
         add hl,hl
         add hl,bc
-        ld bc,tasha_gfx
+        pop bc
         add hl,bc
         ; fall through
 

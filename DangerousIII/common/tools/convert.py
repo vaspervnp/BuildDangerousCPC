@@ -192,22 +192,19 @@ def room_lines(data, cells):
 
 def load_room(src, legend=ROOM_LEGEND):
     """Room text -> (grid of chars, tiles row by row, the rest of its data): how many traps and (x, row,
-    type, state) for each, then the owner's nephew: 0, or 1 and
-    (x, top row, xmin, xmax) - he paces xmin..xmax on one floor - then, the same way, one of
-    the fun team, who throws things along his floor, and Tasha, for when she is in.
+    type, state) for each; how many floors the universe's Thanos may take and (min, max, row) for each;
+    how many other people and (kind, min, max, row) for each.
 
       trap <type> <x> <row>            (row within the room, 0-21)
-      nephew <xmin> <xmax> <feet row>  (the row his feet are on: 20 on the ground floor)
-      worker <xmin> <xmax> <feet row>
-      owner <xmin> <xmax> <feet row>   (instead of a worker: re-arms traps he passes)
-      tasha <xmin> <xmax> <feet row>   (without one she never comes into the room)"""
+      local <xmin> <xmax> <feet row>   a floor for the Thanos (1-3 of them; feet 20 on the ground floor)
+      thrower <xmin> <xmax> <feet row>
+      walker <xmin> <xmax> <feet row>  (two people at the most)"""
     lines = open(src, encoding='utf-8').read().split('\n')
     lines = [l for l in lines if not l.startswith(';')]
     hazard_lines = [l for l in lines if l.startswith('trap ')]
-    nephew_lines = [l for l in lines if l.startswith('nephew ')]
-    worker_lines = [l for l in lines if l.startswith(('worker ', 'owner '))]
-    tasha_lines = [l for l in lines if l.startswith('tasha ')]
-    lines = [l for l in lines if not l.startswith(('trap ', 'nephew ', 'worker ', 'owner ', 'tasha '))]
+    local_lines = [l for l in lines if l.startswith('local ')]
+    people_lines = [l for l in lines if l.startswith(('thrower ', 'walker '))]
+    lines = [l for l in lines if not l.startswith(('trap ', 'local ', 'thrower ', 'walker '))]
     while lines and lines[-1] == '':
         lines.pop()
     if len(lines) != ROOM_H:
@@ -235,40 +232,32 @@ def load_room(src, legend=ROOM_LEGEND):
         seen.add((x, y))
         out += bytes((x, y + HUD_ROWS, HAZARD_TYPES.index(parts[1]), 0))
 
-    if len(nephew_lines) > 1 or len(worker_lines) > 1 or len(tasha_lines) > 1:
-        sys.exit(f"{src}: one nephew, one worker or owner, and one Tasha, per room")
-    if not nephew_lines:
-        out.append(0)
-    else:
-        out += pacer(src, lines, nephew_lines[0], 'nephew', SOLID_CHARS + '/\\uUnN')
-    if not worker_lines:
-        out.append(0)
-    else:
-        who = worker_lines[0].split()[0]
-        out += pacer(src, lines, worker_lines[0], who, SOLID_CHARS, 2 if who == 'owner' else 1)
-    if not tasha_lines:
-        out.append(0)
-    else:
-        out += pacer(src, lines, tasha_lines[0], 'tasha', SOLID_CHARS + '/\\')
+    if not 1 <= len(local_lines) <= 3 or len(people_lines) > 2:
+        sys.exit(f"{src}: needs one to three `local` floors, and has room for two people")
+    out.append(len(local_lines))
+    for l in local_lines:
+        out += beat(src, lines, l)
+    out.append(len(people_lines))
+    for l in people_lines:
+        out.append({'thrower': 2, 'walker': 3}[l.split()[0]])       # KIND_* in common/rules/people.asm
+        out += beat(src, lines, l)
     return lines, cells, out
 
 
-def pacer(src, lines, line, who, floor, kind=1):
-    """<who> <xmin> <xmax> <feet row> -> kind (1; the owner 2), x (from xmin), top row, xmin, xmax: someone
-    who paces xmin..xmax on one floor (xmin = xmax: stands still). `floor`: what may be under
-    his feet."""
+def beat(src, lines, line):
+    """<who> <xmin> <xmax> <feet row> -> xmin, xmax, top row: a floor to walk up and down on."""
     try:
         xmin, xmax, feet = (int(v) for v in line.split()[1:])
     except ValueError:
-        sys.exit(f"{src}: bad {who} line {line!r} ({who} <xmin> <xmax> <feet row>)")
-    if not (0 <= xmin <= xmax <= ROOM_W - 2 and 1 <= feet < ROOM_H - 1):
-        sys.exit(f"{src}: {who} out of range: {line!r}")
+        sys.exit(f"{src}: bad line {line!r} (<who> <xmin> <xmax> <feet row>)")
+    if not (0 <= xmin < xmax <= ROOM_W - 2 and 1 <= feet < ROOM_H - 1):
+        sys.exit(f"{src}: out of range: {line!r}")
     for x in range(xmin, xmax + 2):
-        if lines[feet + 1][x] not in floor:
-            sys.exit(f"{src}: {who}: no floor under column {x}")
+        if lines[feet + 1][x] not in SOLID_CHARS + LADDER_CHARS + '/\\':
+            sys.exit(f"{src}: {line!r}: no floor under column {x}")
         if lines[feet][x] in SOLID_CHARS or lines[feet - 1][x] in SOLID_CHARS:
-            sys.exit(f"{src}: {who}: column {x} is blocked")
-    return bytes((kind, xmin, feet - 1 + HUD_ROWS, xmin, xmax))
+            sys.exit(f"{src}: {line!r}: column {x} is blocked")
+    return bytes((xmin, xmax, feet - 1 + HUD_ROWS))
 
 
 SOLID_CHARS = '=#<>'
@@ -290,13 +279,15 @@ def parse_universe(src):
       palette <name>         wall colour (pen 2): skyblue (default), green, mauve, cyan, paleblue,
                              magenta, sand, red
       music <tune>           from common/assets/music.txt
+      stay <seconds>         how long its Thanos stays in a room, and up to five more (2-30)
+      call top|bottom        where the right answer to her mother is (text: CALL_Q1 and nine more lines)
       says <type> <STRING_ID>     what she thinks of a kind of trap here, if it isn't the usual
       tiles <characters>     what the tiles in common/assets/gfx/tiles_<universe>.png are in its rooms
       portal <room> <x> <screen row> <universe>     the way out, where she stands in it, and to where:
                              three cells wide, four high
 
     Rooms are common/assets/rooms/<name>.txt, beside the universe's own folder."""
-    u = dict(rooms=[], links={}, says={}, start=None, breath=300, palette='skyblue', music=None, portal=None, opinions={})
+    u = dict(rooms=[], links={}, says={}, start=None, breath=300, palette='skyblue', music=None, portal=None, opinions={}, call=None, stay=10)
     legend = dict(ROOM_LEGEND)
     for n, line in enumerate(open(src, encoding='utf-8'), 1):
         parts = line.split(';', 1)[0].split()
@@ -320,6 +311,10 @@ def parse_universe(src):
             u['palette'] = parts[1]
         elif parts[0] == 'music' and len(parts) == 2:
             u['music'] = parts[1]
+        elif parts[0] == 'stay' and len(parts) == 2 and 2 <= int(parts[1]) <= 30:
+            u['stay'] = int(parts[1])
+        elif parts[0] == 'call' and parts[1:] in (['top'], ['bottom']):
+            u['call'] = int(parts[1] == 'top')
         elif parts[0] == 'says' and len(parts) == 3 and parts[1] in HAZARD_TYPES:
             u['opinions'][HAZARD_TYPES.index(parts[1])] = parts[2]
         elif parts[0] == 'tiles' and len(parts) == 2:
@@ -335,8 +330,8 @@ def parse_universe(src):
         else:
             sys.exit(f"{src}:{n}: what is {line.strip()!r}")
     if not u['rooms'] or not u['start'] or u['start'][0] not in u['rooms'] or not u['music'] \
-            or not u['portal'] or u['portal'][0] not in u['rooms']:
-        sys.exit(f"{src}: needs rooms, music, and start and portal lines naming one of the rooms")
+            or not u['portal'] or u['portal'][0] not in u['rooms'] or u['call'] is None:
+        sys.exit(f"{src}: needs rooms, music, a call, and start and portal lines naming one of the rooms")
     folder = os.path.join(os.path.dirname(src), '../rooms')
     u['loaded'] = {r: load_room(f"{folder}/{r}.txt", legend) for r in u['rooms']}
     check_joins(src, u['links'], u['loaded'])
@@ -410,7 +405,10 @@ def convert_universe(src, dst):
            f"   ; the portal: room, x, row, to {portal[3]}",
            f"        dw {u['breath']}   ; seconds of breath",
            f"        db #{PALETTES[u['palette']]:02x}   ; pen 2",
-           "        dw uni_says",
+           "        dw uni_says, uni_people",
+           "        db STR_LOCAL, STR_FIX, STR_THROWER, STR_WALKER",
+           f"        db STR_CALL_Q1, {u['call']}",
+           f"        dw {50 * u['stay']}   ; the Thanos stays",
            f"        db {len(rooms)}, {rooms.index(start[0])}, {start[1]}, {start[2]}   ; rooms, start room, x, row"]
     for i, r in enumerate(rooms):
         ex = [rooms.index(u['links'][r][d]) if d in u['links'][r] else NO_EXIT for d in DIRS]
@@ -455,8 +453,18 @@ def convert_text(src, dst, font_png, own=False):
         parts = [p.strip() for p in line.split('|')]
         if len(parts) != 3:
             sys.exit(f"{src}:{n}: expected 'ID | English | Greek'")
+        most = {'CALL_GOOD': 27, 'CALL_BAD': 27}.get(parts[0], 29 if parts[0].startswith('CALL_') else 32) if own else 32
+        for p in parts[1:]:
+            if len(p) > most:
+                sys.exit(f"{src}:{n}: {len(p)} characters, and there's room for {most}: {p!r}")
         rows.append((parts[0], encode_text(parts[1], f"{src}:{n} EN"),
                      encode_text(parts[2], f"{src}:{n} GR")))
+    if own:
+        ids = [r[0] for r in rows]
+        call = ['CALL_' + x for x in ('Q1', 'Q2', 'GOOD', 'BAD', 'YES1', 'YES2', 'NO1', 'NO2', 'NO3', 'NO4')]
+        at = ids.index('CALL_Q1') if 'CALL_Q1' in ids else 0
+        if ids[at:at + 10] != call or not {'LOCAL', 'FIX', 'THROWER', 'WALKER'} <= set(ids):
+            sys.exit(f"{src}: needs LOCAL, FIX, THROWER, WALKER, and in this order {', '.join(call)}")
     first, prefix = (TEXT_UNI, 'uni_') if own else (0, '')
     head = [f"; Generated by common/tools/convert.py from {src}. Do not edit.", ""]
     out = head if own else head + [

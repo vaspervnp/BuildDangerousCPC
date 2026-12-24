@@ -264,6 +264,93 @@ sfx_curler:     db 3 : dw 0 : db 0, 2, #0f      ; ping: there goes one
                 db 14 : dw 50 : db 6, 0, #1d
                 db 0
 
+sfx_shut:       db 5 : dw 60 : db 0, 0, #0c     ; and down again
+                db 5 : dw 95 : db 0, 0, #0c
+                db 20 : dw 159 : db 2, 0, #2d
+                db 0
+sfx_rip:        db 5 : dw 0 : db 0, 3, #0b      ; tape, coming off a roll
+                db 3 : dw 0 : db 0, 5, #0d
+                db 6 : dw 0 : db 0, 2, #0c
+                db 2 : dw 0 : db 0, 0, #0f
+                db 0
+sfx_boot:       db 3 : dw 1100 : db 40, 22, #1c ; clump
+                db 0
+sfx_throw:      db 10 : dw 0 : db 0, 4, #1a     ; whoosh
+                db 0
+sfx_talk:       db 5 : dw 260 : db 6, 0, #1b    ; and another thing...
+                db 5 : dw 210 : db 6, 0, #1b
+                db 7 : dw 290 : db 6, 0, #1b
+                db 5 : dw 200 : db 6, 0, #1b
+                db 9 : dw 250 : db 8, 0, #1b
+                db 0
+sfx_bag:        db 7 : dw 0 : db 0, 6, #1b      ; swoosh
+                db 0
+sfx_thud:       db 2 : dw 0 : db 0, 12, #0f     ; lipstick, keys, a brick
+                db 10 : dw 700 : db 40, 0, #1e
+                db 0
+sfx_thwack:     db 2 : dw 0 : db 0, 1, #0f
+                db 8 : dw 150 : db -8, 0, #1d
+                db 0
+sfx_look:       db 22 : dw 90 : db 9, 0, #2c    ; it gets colder
+                db 20 : dw 290 : db 0, 0, #2a
+                db 0
+sfx_no:         db 5 : dw 400 : db 0, 0, #1a
+                db 0
+sfx_ring:       db 4 : dw 60 : db 0, 0, #0c     ; drring, drring
+                db 4 : dw 50 : db 0, 0, #0c
+                db 4 : dw 60 : db 0, 0, #0c
+                db 4 : dw 50 : db 0, 0, #0c
+                db 4 : dw 60 : db 0, 0, #0c
+                db 14 : dw 0 : db 0, 0, #00
+                db 4 : dw 60 : db 0, 0, #0c
+                db 4 : dw 50 : db 0, 0, #0c
+                db 4 : dw 60 : db 0, 0, #0c
+                db 4 : dw 50 : db 0, 0, #0c
+                db 4 : dw 60 : db 0, 0, #0c
+                db 0
+sfx_hangup:     db 2 : dw 0 : db 0, 3, #0e
+                db 5 : dw 0 : db 0, 0, #00
+                db 14 : dw 140 : db 0, 0, #0a
+                db 0
+sfx_over:       db 14 : dw 319 : db 1, 0, #0c   ; wah, wah, wah, wahhh
+                db 3 : dw 0 : db 0, 0, #00
+                db 14 : dw 338 : db 1, 0, #0c
+                db 3 : dw 0 : db 0, 0, #00
+                db 14 : dw 358 : db 1, 0, #0c
+                db 3 : dw 0 : db 0, 0, #00
+                db 50 : dw 379 : db 2, 0, #4d
+                db 0
+
+; A syllable of Mrs Eternia, at some pitch or other: built in snd_babble. Trashes AF,DE,HL.
+sfx_babble:
+        call rand
+        and 7
+        add a,a
+        ld e,a
+        ld d,0
+        ld hl,babble_pitches
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ld hl,snd_babble
+        ld (hl),4
+        inc hl
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        inc hl
+        ld (hl),6                       ; it sags
+        inc hl
+        ld (hl),0
+        inc hl
+        ld (hl),#1a
+        inc hl
+        ld (hl),0
+        ld hl,snd_babble
+        jp sfx_play_b
+babble_pitches: dw 120, 100, 140, 110, 160, 93, 130, 150
+
 ; traps, by kind, roughly following each vignette's beats
 sfx_zap:        db 3 : dw 40 : db 0, 1, #0f     ; buzz...
                 db 3 : dw 70 : db 0, 0, #0e

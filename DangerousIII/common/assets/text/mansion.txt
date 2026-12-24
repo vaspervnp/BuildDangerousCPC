@@ -3,3 +3,18 @@ MA_WAITING      | The waiting room. Take a number. | Αίθουσα αναμον
 MA_SURGERY      | The surgery. Ten minutes each. | Το ιατρείο. Δέκα λεπτά έκαστος.
 MA_LIBRARY      | The library. Overdue since 1791 | Βιβλιοθήκη. Εκπρόθεσμα του 1791.
 MA_CONSERVATORY | The conservatory. It was glass.  | Το ωδείο. Γυάλινο. Ήταν.
+; Who's in
+LOCAL           | The locum. Same face, white coat | Ο αναπληρωτής. Ίδια φάτσα.
+FIX             | 'Someone could get hurt.' | 'Κάποιος μπορεί να χτυπήσει.'
+THROWER         | 'Programmes! Catch!' | 'Προγράμματα! Πιάστε!'
+WALKER          | 'Are you next? It's my knee...' | 'Εσείς είστε; Για το γόνατο...'
+CALL_Q1         | It's your mother. Who's that | Η μητέρα σου είμαι. Ποιος
+CALL_Q2         | screaming? | ουρλιάζει έτσι;
+CALL_GOOD       | The doctor. Bye, mother. | Η γιατρός. Γεια, μαμά.
+CALL_BAD        | That's opera, mother. | Όπερα είναι, μαμά.
+CALL_YES1       | Screaming doctors. I'll stay | Γιατρός που ουρλιάζει. Εγώ
+CALL_YES2       | with mine, then. | θα μείνω στον δικό μου.
+CALL_NO1        | Your father took me to one, | Με πήγε σε μία ο πατέρας σου
+CALL_NO2        | once. Let me hum it for you. | κάποτε. Να σου τη σιγοτραγ...
+CALL_NO3        | Mm-mm-MMM-mm. No, that's | Μμ-μμ-ΜΜΜ-μμ. Όχι, αυτή
+CALL_NO4        | the wrong one. From the top. | είναι άλλη. Πάμε απ' την αρχή

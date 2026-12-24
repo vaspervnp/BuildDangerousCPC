@@ -1,0 +1,632 @@
+; ---------------------------------------------------------------- everybody else
+; Three at the most, in a room: the universe's own Thanos, when he's in it (local.asm), and two more
+; from the room's data, each on a floor of their own: one who throws things, one who gets in the way.
+; What can happen to one can happen to all of them: the Look, the handbag, and any live trap they
+; walk past, which goes off. That's what live means.
+;
+; They all stand still while she's busy with a trap, a telephone or a card.
+
+PEOPLE_MAX      equ 3               ; slot 0 is the Thanos's
+P_KIND          equ 0               ; 0: nobody
+P_X             equ 1
+P_Y             equ 2
+P_MIN           equ 3               ; where they turn round
+P_MAX           equ 4
+P_DIR           equ 5               ; 0 right, 1 left
+P_ANIM          equ 6
+P_STEP          equ 7               ; frames until the next
+P_HOW           equ 8               ; HOW_*
+P_OUT           equ 9               ; ... for this much longer, in 2 frames
+P_TIMER         equ 10              ; dw, until the next throw, or a word
+P_SKIP          equ 12              ; the column of a trap that's had them already, or #ff
+P_SIZE          equ 13
+
+KIND_LOCAL      equ 1               ; and the order of a universe's pictures
+KIND_THROWER    equ 2
+KIND_WALKER     equ 3
+
+HOW_WELL        equ 0
+HOW_BUSY        equ 1               ; a thing in the air to throw; or taping something up
+HOW_LOOKED_AT   equ 2
+HOW_BAGGED      equ 3
+HOW_CAUGHT      equ 4               ; by a trap
+
+PEOPLE_FRAMES   equ 6               ; walking right (2), left (2), busy, out cold
+PF_BUSY         equ 4
+PF_OUT          equ 5
+
+OUT_LOOK        equ 100             ; 4 s
+OUT_BAG         equ 150             ; 6 s
+OUT_TRAP        equ 200             ; 8 s
+FLICKER         equ 30              ; ... of which, twitching
+
+THROW_FIRST     equ 60              ; frames in the room before anything's thrown
+THROW_WINDUP    equ 24              ; the warning
+THROW_LOOK      equ 12              ; she isn't on this floor: look again
+THROW_REST      equ 220             ; and up to 127 more
+BUMP_REST       equ 300             ; before having another word
+BUMP_FRAMES     equ 60              ; how long she has to listen
+HIT_STUN        equ 28
+
+THING_GFX       equ 32              ; what's thrown: two pictures, after the traps and particles
+THING_SPEED     equ 3               ; frames a cell
+
+SCORE_VICTIM    equ #0200
+SCORE_RETURN    equ #0200
+
+; By kind: frames a step.
+people_pace:    db 0, 10, 14, 12
+
+; The test harness pokes this to 0 for scripts written without them.
+people_on:      db 1
+
+; In: B = which slot (0-2). Out: IX = it. Trashes AF,DE.
+person_at:
+        ld ix,people
+        ld de,P_SIZE
+        ld a,b
+        or a
+        ret z
+.next:  add ix,de
+        dec a
+        jr nz,.next
+        ret
+
+; Out: HL = the room's data after its traps: how many floors the Thanos has here, and so on.
+; In: HL = the room's trap list. Trashes AF,DE.
+past_traps:
+        ld a,(hl)
+        inc hl
+        add a,a
+        add a,a
+        ld e,a
+        ld d,0
+        add hl,de
+        ret
+
+; When a room has been loaded: who's in it?
+people_init:
+        ld hl,people
+        ld de,people+1
+        ld bc,PEOPLE_MAX*P_SIZE-1
+        ld (hl),0
+        ldir
+        xor a
+        ld (th_on),a
+        ld a,(people_on)
+        or a
+        ret z
+        ld hl,(room_traps)
+        call past_traps
+        ld a,(hl)                   ; his floors, 3 bytes each
+        inc hl
+        ld e,a
+        add a,a
+        add a,e
+        ld e,a
+        ld d,0
+        add hl,de
+        ld b,(hl)                   ; how many others
+        inc hl
+        ld ix,people+P_SIZE
+        inc b
+        jr .next
+.one:   ld a,(hl)                   ; kind, min, max, row
+        ld (ix+P_KIND),a
+        inc hl
+        ld a,(hl)
+        ld (ix+P_MIN),a
+        inc hl
+        ld a,(hl)
+        ld (ix+P_MAX),a
+        inc hl
+        ld a,(hl)
+        ld (ix+P_Y),a
+        inc hl
+        push hl
+        call person_enter
+        ld (ix+P_TIMER),THROW_FIRST
+        pop hl
+        ld de,P_SIZE
+        add ix,de
+.next:  djnz .one
+        jp local_init
+
+; At the end of the floor that's further from her, walking her way. In: IX. Trashes AF.
+person_enter:
+        ld (ix+P_SKIP),#ff
+        ld (ix+P_STEP),10
+        ld a,(pl_x)
+        cp MAP_W/2
+        ld a,(ix+P_MIN)
+        ld (ix+P_DIR),0
+        jr nc,.put
+        ld a,(ix+P_MAX)
+        ld (ix+P_DIR),1
+.put:   ld (ix+P_X),a
+        ret
+
+; Everyone, and then her, since she's in front. Trashes everything but IX.
+people_draw:
+        push ix
+        ld ix,people
+        ld b,PEOPLE_MAX
+.one:   push bc
+        ld a,(ix+P_KIND)
+        or a
+        call nz,person_draw
+        ld de,P_SIZE
+        add ix,de
+        pop bc
+        djnz .one
+        pop ix
+        ld a,(pl_state)
+        dec a                       ; (a vignette draws her itself)
+        ret z
+        jp player_draw
+
+person_draw:
+        ld a,(ix+P_HOW)
+        ld c,PF_BUSY
+        cp HOW_BUSY
+        jr z,.frame
+        cp HOW_BAGGED
+        ld c,PF_OUT
+        jr z,.frame
+        jr c,.walking
+        ld a,(ix+P_OUT)             ; caught: twitching, then flat out
+        cp OUT_TRAP-FLICKER
+        jr c,.frame
+        bit 1,a
+        jr z,.frame
+        ld c,PF_BUSY
+        jr .frame
+.walking:
+        ld a,(ix+P_DIR)
+        add a,a
+        add a,(ix+P_ANIM)
+        ld c,a
+.frame: ld a,(ix+P_KIND)            ; * PEOPLE_FRAMES
+        dec a
+        ld b,a
+        add a,a
+        add a,b
+        add a,a
+        add a,c
+        ld e,(ix+P_X)
+        ld d,(ix+P_Y)
+        jp draw_person
+
+; Every frame, after she's moved.
+people_update:
+        ld a,(pl_state)
+        or a
+        ret nz
+        ld hl,tick
+        inc (hl)
+        call local_update
+        ld ix,people
+        ld b,PEOPLE_MAX
+.one:   push bc
+        ld a,(ix+P_KIND)
+        or a
+        call nz,person_update
+        ld de,P_SIZE
+        add ix,de
+        pop bc
+        ld a,(pl_state)             ; (that was the last of her curlers)
+        or a
+        ret nz
+        djnz .one
+        call thing_update
+        ld a,(pl_state)
+        or a
+        ret nz
+        ; fall through
+
+; If she's moved, and someone's close, she's rubbed some of them out.
+people_touch_up:
+        ld hl,(pl_x)
+        ld de,(people_seen)
+        ld (people_seen),hl
+        or a
+        sbc hl,de
+        ret z
+        ld ix,people
+        ld b,PEOPLE_MAX
+        ld de,P_SIZE
+.near:  ld a,(ix+P_KIND)
+        or a
+        jr z,.next
+        call person_near
+        jp c,people_draw
+.next:  add ix,de
+        djnz .near
+        ret
+
+; Out: carry if IX is within three cells of her each way. Trashes A,C.
+person_near:
+        ld a,(pl_x)
+        sub (ix+P_X)
+        add a,3
+        cp 7
+        ret nc
+        ld a,(pl_y)
+        sub (ix+P_Y)
+        add a,3
+        cp 7
+        ret
+
+; One of them. In: IX.
+person_update:
+        ld a,(ix+P_HOW)
+        or a
+        jr z,.well
+        ld a,(tick)                 ; indisposed
+        rra
+        ret c
+        dec (ix+P_OUT)
+        jr z,.better
+        ld a,(ix+P_HOW)
+        cp HOW_BUSY
+        jp z,person_busy
+        cp HOW_CAUGHT
+        ret nz
+        ld a,(ix+P_OUT)
+        cp OUT_TRAP-FLICKER
+        ret c
+        rra
+        ret c
+        jr person_redraw
+.better:
+        ld a,(ix+P_HOW)
+        ld (ix+P_HOW),HOW_WELL
+        cp HOW_BUSY
+        jr nz,person_redraw
+        ld a,(ix+P_KIND)
+        cp KIND_THROWER
+        jp z,thing_throw
+        jr person_redraw
+
+.well:  call person_walk
+        ld a,(ix+P_KIND)
+        cp KIND_LOCAL
+        jp z,local_look
+        ld c,TRAP_LIVE
+        call person_trap            ; oh dear
+        jp c,person_caught
+        ld a,(ix+P_KIND)
+        cp KIND_THROWER
+        jp z,person_throws
+        jp person_talks
+
+; Where they are, again. In: IX.
+person_redraw:
+        ld e,(ix+P_X)
+        ld d,(ix+P_Y)
+        push ix
+        call restore_2x2
+        pop ix
+        jp people_draw
+
+; A step, when it's time for one; at either end they turn round.
+person_walk:
+        dec (ix+P_STEP)
+        ret nz
+        ld e,(ix+P_KIND)
+        ld d,0
+        ld hl,people_pace
+        add hl,de
+        ld a,(hl)
+        ld (ix+P_STEP),a
+        ld a,(ix+P_ANIM)
+        xor 1
+        ld (ix+P_ANIM),a
+        ld e,(ix+P_X)
+        ld d,(ix+P_Y)
+        push de
+        ld a,(ix+P_DIR)
+        or a
+        ld a,e
+        jr nz,.left
+        cp (ix+P_MAX)
+        jr nc,.turn
+        inc a
+        jr .set
+.left:  cp (ix+P_MIN)
+        jr z,.turn
+        jr c,.turn
+        dec a
+.set:   ld (ix+P_X),a
+        jr .draw
+.turn:  ld a,(ix+P_DIR)
+        xor 1
+        ld (ix+P_DIR),a
+.draw:  pop de
+        push ix
+        call restore_2x2
+        pop ix
+        jp people_draw
+
+; Is there a trap at hand? In: IX, C = TRAP_LIVE or TRAP_TAPED. Out: carry, and HL = it. Not the one
+; that's had them before. Trashes AF,B,DE.
+person_trap:
+        ld hl,(room_traps)
+        ld b,(hl)
+        inc hl
+        ld e,(ix+P_X)
+        ld d,(ix+P_Y)
+        ; fall through
+
+; ... the same, for anyone at D = row, E = col, among the B traps at HL.
+trap_at_hand:
+        inc b
+        jr .next
+.look:  push hl
+        ld a,(hl)                   ; one of their two columns
+        cp (ix+P_SKIP)
+        jr z,.no
+        sub e
+        cp 2
+        jr nc,.no
+        inc hl
+        ld a,d                      ; from the feet to as high as they can reach
+        inc a
+        sub (hl)
+        cp REACH_H
+        jr nc,.no
+        inc hl
+        inc hl
+        ld a,(hl)
+        cp c
+        jr nz,.no
+        pop hl
+        scf
+        ret
+.no:    pop hl
+        inc hl
+        inc hl
+        inc hl
+        inc hl
+.next:  djnz .look
+        or a
+        ret
+
+; It goes off. In: IX, HL = trap.
+person_caught:
+        ld a,(hl)
+        ld (ix+P_SKIP),a            ; once bitten
+        inc hl
+        inc hl
+        ld a,(hl)
+        call sfx_trap
+        ld (ix+P_HOW),HOW_CAUGHT
+        ld (ix+P_OUT),OUT_TRAP
+        call person_redraw
+        ld de,SCORE_VICTIM
+        call score_add
+        ld a,STR_VICTIM
+        jp caption_show
+
+; ---------------------------------------------------------------- one who throws things
+person_throws:
+        call person_timer
+        ret nz
+        ld (ix+P_TIMER),THROW_LOOK
+        ld a,(th_on)                ; one thing in the air at a time
+        or a
+        ret nz
+        ld a,(ix+P_Y)               ; is she on this floor, or jumping on it?
+        ld hl,pl_y
+        sub (hl)
+        cp 4
+        ret nc
+        ld (ix+P_HOW),HOW_BUSY      ; up it goes: that's the warning
+        ld (ix+P_OUT),THROW_WINDUP/2
+        call person_redraw
+        ld a,(told)
+        bit TOLD_THROWER,a
+        ret nz
+        set TOLD_THROWER,a
+        ld (told),a
+        ld a,(UNI_ADDR+UH_THROWER)
+        jp caption_show
+
+person_busy:                        ; (the Thanos, taping: a thrower just holds it up)
+        ld a,(ix+P_KIND)
+        cp KIND_LOCAL
+        jp z,local_busy
+        ret
+
+; Counts P_TIMER down. Out: Z when it's nought.
+person_timer:
+        ld l,(ix+P_TIMER)
+        ld h,(ix+P_TIMER+1)
+        dec hl
+        ld (ix+P_TIMER),l
+        ld (ix+P_TIMER+1),h
+        ld a,h
+        or l
+        ret
+
+thing_throw:
+        call person_redraw
+        call rand
+        and 127
+        ld l,a
+        ld h,0
+        ld de,THROW_REST
+        add hl,de
+        ld (ix+P_TIMER),l
+        ld (ix+P_TIMER+1),h
+        ld a,(ix+P_X)               ; her way, from beside the thrower
+        ld b,a
+        ld a,(pl_x)
+        cp b
+        ld a,b
+        ld c,-1
+        dec a                       ; (keeps carry)
+        jr c,.dir
+        ld c,1
+        add a,3
+.dir:   ld (th_x),a
+        ld a,c
+        ld (th_dx),a
+        call rand                   ; high, or low
+        and 1
+        add a,(ix+P_Y)
+        ld (th_row),a
+        ld a,THING_SPEED
+        ld (th_wait),a
+        xor a
+        ld (th_hers),a
+        inc a
+        ld (th_on),a
+        ld hl,sfx_throw
+        call sfx_play
+        jr thing_enter
+
+; What's in the air: a cell every few frames, until a wall, the edge, or somebody.
+thing_update:
+        ld a,(th_on)
+        or a
+        ret z
+        call bag_meets_thing
+        ld hl,th_wait
+        dec (hl)
+        ret nz
+        ld (hl),THING_SPEED
+        ld de,(th_x)
+        call draw_cell              ; off the cell it was on,
+        call people_draw            ; whoever was there
+        ld a,(th_dx)
+        ld hl,th_x
+        add a,(hl)
+        ld (hl),a
+        ld hl,th_spin
+        ld a,(hl)
+        xor 1
+        ld (hl),a
+thing_enter:
+        ld de,(th_x)                ; E = col, D = row
+        ld a,e
+        cp MAP_W
+        jr nc,.gone
+        call flags_at
+        and TILEF_SOLID
+        jr nz,.gone
+        ld a,(th_hers)
+        or a
+        jr nz,.back
+        ld hl,pl_x                  ; her: her feet always, her head unless she's ducking
+        call in_2x2
+        jr nc,.draw
+        ld a,(pl_y)
+        cp d
+        jp nz,her_hit
+        ld a,(pl_duck)
+        or a
+        jp z,her_hit
+.draw:  ld a,(th_spin)
+        add a,THING_GFX
+        jp draw_small
+.gone:  xor a
+        ld (th_on),a
+        ret
+.back:  ld ix,people                ; hers now: anybody
+        ld b,PEOPLE_MAX
+.one:   push bc
+        ld a,(ix+P_KIND)
+        or a
+        jr z,.next
+        ld a,(ix+P_HOW)
+        cp HOW_BAGGED               ; (not when they're down)
+        jr nc,.next
+        push ix
+        pop hl
+        inc hl                      ; P_X, P_Y
+        call in_2x2
+        jr c,.got
+.next:  push de
+        ld de,P_SIZE
+        add ix,de
+        pop de
+        pop bc
+        djnz .one
+        jr .draw
+.got:   pop bc
+        xor a
+        ld (th_on),a
+        ld a,OUT_TRAP
+        call person_bagged
+        ld de,SCORE_RETURN
+        call score_add
+        ld a,STR_RETURN
+        jp caption_show
+
+; In: DE = a cell (E col, D row), HL -> x, y of someone. Out: carry if they're in it. Preserves DE.
+in_2x2:
+        ld a,e
+        sub (hl)
+        cp 2
+        ret nc
+        inc hl
+        ld a,d
+        sub (hl)
+        cp 2
+        ret
+
+; It's hit her: half a curler, and a moment to think about it.
+her_hit:
+        xor a
+        ld (th_on),a
+        ld (pl_jump),a
+        ld a,HIT_STUN
+        ld (pl_wait),a
+        ld a,STR_OUCH
+        call caption_show
+        ld a,1
+        call patience_lose
+        ld a,STR_NO_CURLERS
+        jp z,game_over
+        ret
+
+; ---------------------------------------------------------------- one who has something to tell her
+person_talks:
+        ld a,(ix+P_TIMER)
+        or (ix+P_TIMER+1)
+        call nz,person_timer
+        ld a,(ix+P_TIMER)
+        or (ix+P_TIMER+1)
+        ret nz
+        ld a,(pl_jump)              ; over their head
+        or a
+        ret nz
+        ld a,(pl_y)
+        cp (ix+P_Y)
+        ret nz
+        ld a,(pl_x)                 ; face to face
+        sub (ix+P_X)
+        add a,2
+        cp 5
+        ret nc
+        ld (ix+P_TIMER),BUMP_REST & #ff
+        ld (ix+P_TIMER+1),BUMP_REST >> 8
+        ld (ix+P_HOW),HOW_BUSY
+        ld (ix+P_OUT),BUMP_FRAMES/2
+        call person_redraw
+        ld a,BUMP_FRAMES
+        ld (pl_wait),a
+        ld hl,sfx_talk
+        call sfx_play_b
+        ld a,(UNI_ADDR+UH_WALKER)
+        jp caption_show
+
+; ---------------------------------------------------------------- what she can do about them
+; In: IX = whom, A = OUT_*: down they go.
+person_bagged:
+        ld (ix+P_OUT),a
+        ld (ix+P_HOW),HOW_BAGGED
+        ld hl,sfx_thud
+        call sfx_play
+        jp person_redraw

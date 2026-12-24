@@ -74,12 +74,15 @@ hud_draw_danger:
         jr nz,.pen
         ld c,PEN3_MASK
 .pen:   ld a,(danger_live)
-        call .number
+        call print_small
         ld a,GLYPH_SLASH
         call print_char
         inc e
         ld a,(danger_all)
-.number:                        ; In: A = 0-99
+        ; fall through
+
+; In: A = 0-99, D = row, E = col, C = pen mask. Out: E past it. Trashes AF,B,L.
+print_small:
         ld b,GLYPH_0-1
 .tens:  inc b
         sub 10
@@ -136,6 +139,15 @@ caption_show:
         ld a,CAPTION_FRAMES
         ld (caption_timer),a
         ret
+
+; Whatever's being said, never mind. Trashes all but IX,IY.
+caption_clear:
+        ld hl,0
+        ld (caption_ptr),hl
+        xor a
+        ld (caption_timer),a
+        ld d,CAPTION_ROW
+        jp clear_row
 
 ; Every frame.
 hud_update:

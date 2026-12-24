@@ -45,6 +45,7 @@ class Disk:
         self.reads = 0
         self.broken = 0             # so many reads from now fail
         self.back = 0               # not in the drive until then
+        self.missed = False         # somebody's tried to read it meanwhile
 
     def motor(self, on, t):
         self.motor_t = (self.motor_t if self.motor_t is not None else t) if on else None
@@ -53,8 +54,10 @@ class Disk:
         return t >= self.back and self.motor_t is not None and t - self.motor_t >= SPINUP_T
 
     def space(self, t):
-        """Half a second after the disk is back, somebody presses SPACE."""
-        return self.back and 2_000_000 < t - self.back < 2_400_000
+        """Somebody lets go of SPACE, and half a second after the disk is back presses it."""
+        if t - self.back > 2_400_000:
+            self.back, self.missed = 0, False
+        return self.back and t - self.back > 2_000_000
 
     def reading(self, t):
         """Moves a read along. -> the data's still coming."""
@@ -98,6 +101,7 @@ class Disk:
         if op == 6:
             self.reads += 1
             drive, sector = c[1] & 3, self.sectors.get((c[2], c[3], c[4]))
+            self.missed |= t < self.back
             if drive or not self.ready(t):
                 self.finish(0x48 | drive, 0)
             elif self.broken or sector is None or c[2] != self.track:

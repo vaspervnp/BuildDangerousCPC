@@ -133,6 +133,8 @@ Everything is parody: our own names, our own drawings, no logos, no borrowed tun
 
 ### 0. GP Weird's mansion — 4 rooms
 *Take a number.* The waiting room, the surgery, the library, and the conservatory, which is both kinds: a music room made of glass. It was. The tutorial.
+- **Who's here:** the **usher**, with programmes; the **next patient**, whose knee it is.
+- **Its Thanos:** the locum. Same face, white coat. *"Someone could get hurt."*
 **Music:** the Queen of the Night's aria, *The Magic Flute* (Mozart).
 
 ### 1. BC — 5 rooms
@@ -266,7 +268,7 @@ Side-on rooms, one screen each, stairs, jump and duck, a "?" when something is i
 8. **Curlers**: her patience, eight of them, in halves. Lost to hits and short measures. Three come back between universes.
 9. **Decoys.** He tapes up things that were only ever furniture. *"It's a chair. He taped a chair."* Two seconds gone.
 
-**The clock** is GP Weird's breath: 240 to 400 seconds a stop. She's always on the screen, holding the note, her face filling up with colour. When she's empty: with half the traps live she snatches another breath and Tasha goes on without bonuses; with fewer, it's over. In the last thirty seconds the note wobbles, and the music with it.
+**The clock** is GP Weird's breath: 130 to 400 seconds a stop. She's always on the screen, holding the note, her face filling up with colour. When she's empty: with half the traps live she snatches another breath, once, and Tasha goes on without bonuses; with fewer, it's over. In the last thirty seconds the note wobbles, and the music with it.
 
 **Controls:** as in *Relax Dangerous* (arrows or QAOP, SPACE, M, S, L, ESC; joystick with one or two buttons), with M now the Look.
 
@@ -393,7 +395,7 @@ Each ends with something that can be played, or at least seen, in Caprice32 as a
 1. **The room.** The engine copied; 32×22 rooms; Tasha walks, climbs, jumps and ducks; the panel, with GP Weird singing. **Done:** see the [README](README.md).
 2. **The portal.** Universes loaded separately, from disk and from tape, with the firmware gone. **Done**, with two rooms of BC to go to.
 3. **Reverse.** Tape off, live traps, the danger counter, the threshold, going through short. All twelve vignettes with Tasha. **Done.**
-4. **The mansion**, playable from end to end: the local Thanos, the Look, the handbag, victims, the phone, the breath. **The decision point:** is it fun? Tune here, before there's content to redo.
+4. **The mansion**, playable from end to end: the local Thanos, the Look, the handbag, victims, the phone, the breath. **Done, and to be played.** **The decision point:** is it fun? Tune here, before there's content to redo.
 5. **BC**, then **Martel**: the first two complete universes, with their music and their own rules.
 6. **Doctor What** and **Star Trip.**
 7. **Star Skirmish** and **Christmas.**

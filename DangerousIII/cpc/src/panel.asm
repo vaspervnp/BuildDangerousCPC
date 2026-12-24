@@ -4,7 +4,8 @@
 ;   rows 2-11   herself, 64x80 (common/tools/art.py weird)
 ;   row 12      the stage she's on
 ;   rows 14-16  her breath: a bar, and the seconds
-;   rows 18-23  the curtain (postcards, and the Look, when there are any: milestones 3 and 4)
+;   rows 18-19  the Look: how far it's been worked up
+;   rows 21-23  the curtain (postcards, when there are any)
 ; She sings the tune: her mouth opens with every note of it, wider the higher it is, and at the
 ; top she shuts her eyes. As the breath goes she turns blue in the face, from the neck up: whatever's
 ; white in bytes BLUE_FROM to BLUE_TO of her picture goes to pen 2, which is blue here, and
@@ -19,7 +20,8 @@ STAGE_ROW       equ 12
 BREATH_ROW      equ 14
 BAR_ROW         equ 15
 SECONDS_ROW     equ 16
-CURTAIN_ROW     equ 18
+LOOK_ROW        equ 18
+CURTAIN_ROW     equ 21
 
 MOUTH_X         equ 5               ; bytes (art.py MOUTH, EYES)
 MOUTH_Y         equ 40
@@ -64,16 +66,26 @@ panel_init:
 
 ; The words, in whichever language.
 panel_words:
-        ld a,STR_PANEL_NAME         ; eight letters, in both
-        call get_string
-        ld de,PANEL_COL             ; (row 0)
-        ld c,PEN1_MASK
-        call print_str
+        call panel_name
+        ld d,LOOK_ROW
+        ld c,PEN3_MASK
+        ld a,STR_PANEL_LOOK
+        call panel_word
         ld d,BREATH_ROW
+        ld c,PEN3_MASK
+        ld a,STR_PANEL_BREATH
+        ; fall through
+
+; In: A = STR_*, D = row, C = pen mask: in the middle of the panel.
+panel_word:
+        push bc
+        push af
         ld a,TILE_BLACK
         call panel_tiles
-        ld a,STR_PANEL_BREATH
+        pop af
+        push de
         call get_string
+        pop de
         push hl
         ld b,-1
 .len:   inc b
@@ -87,9 +99,55 @@ panel_words:
         srl a
         add a,PANEL_COL
         ld e,a
-        ld d,BREATH_ROW
-        ld c,PEN3_MASK
+        pop bc
         jp print_str
+
+; Whose face it is.
+panel_name:
+        ld a,(gw_away)
+        or a
+        ld a,STR_PANEL_NAME
+        jr z,.who
+        ld a,STR_PANEL_MOTHER
+.who:   ld d,0
+        ld c,PEN1_MASK
+        jr panel_word
+
+; In: A = 0: GP Weird, 1: Mrs Eternia. Trashes everything.
+panel_who:
+        ld (gw_away),a
+        or a
+        ld hl,weird_gfx
+        jr z,.face
+        ld hl,mother_gfx
+.face:  ld de,0
+        ld bc,FACE_LINES*256+FACE_BYTES
+        call face_blit
+        call panel_name
+        ld a,(gw_away)
+        or a
+        ret nz
+        call draw_eyes              ; as she was
+        jp draw_mouth
+
+; In: A = call_mouth: Mrs Eternia's.
+panel_mother:
+        ld hl,mother_mouths_gfx
+        ld de,MOUTH_W*MOUTH_H
+        call draw_mouth.nth
+        jp draw_mouth.at
+
+; The Look: look_left of LOOK_FULL.
+panel_look:
+        ld a,(look_left)
+        cp LOOK_FULL
+        ld c,LOOK_PARTS
+        jr z,.full
+        srl a
+        srl a
+        ld c,a
+.full:  ld d,LOOK_ROW+1
+        jp panel_bar
 
 ; In: A = tile, D = row: right across the panel. Preserves D.
 panel_tiles:
@@ -109,6 +167,9 @@ panel_tiles:
 
 ; Every frame: what her mouth and her eyes should be doing. They're redrawn if that has changed.
 panel_update:
+        ld a,(gw_away)              ; she'll wait
+        or a
+        ret nz
         ld a,(breath_gasp)
         or a
         ld bc,2*256                 ; B = mouth, C = eyes (0 open, 1 shut)
@@ -159,7 +220,7 @@ draw_mouth:
         ld hl,mouths_gfx
         ld de,MOUTH_W*MOUTH_H
         call .nth
-        ld de,MOUTH_Y*256+MOUTH_X
+.at:    ld de,MOUTH_Y*256+MOUTH_X
         ld bc,MOUTH_H*256+MOUTH_W
         jr face_blit
 .nth:   or a
@@ -211,6 +272,9 @@ face_blit:
         ld a,c
         cp BLUE_NECK
         jr nc,.plain
+        ld a,(gw_away)              ; (it's only GP Weird who does that)
+        or a
+        jr nz,.plain
         ld a,(gw_blue)
         dec a
         cp c
@@ -265,11 +329,16 @@ panel_breath:
         ld e,PANEL_COL+2
         ld c,PEN3_MASK
         call print_number
-        ld d,BAR_ROW                ; the bar: 64 pixels, one a part
-        ld e,PANEL_COL
-        call cell_addr
         ld a,(breath_part)
         ld c,a
+        ld d,BAR_ROW
+        call panel_bar
+        jr panel_blue
+
+; A bar right across the panel. In: D = row, C = how much of it: 64 pixels, one a part.
+panel_bar:
+        ld e,PANEL_COL
+        call cell_addr
         ld b,FACE_BYTES
 .bar:   push bc
         ld a,c                      ; four pixels of it
@@ -301,7 +370,11 @@ panel_breath:
         xor a
 .left:  ld c,a
         djnz .bar
-        ld a,(breath_part)          ; her face: how far up it is
+        ret
+
+; Her face: how far up it is.
+panel_blue:
+        ld a,(breath_part)
         ld b,a
         ld a,BREATH_PARTS
         sub b
@@ -323,6 +396,11 @@ panel_breath:
         ld hl,gw_blue
         ld b,(hl)
         ld (hl),a
+        ld c,a
+        ld a,(gw_away)              ; (when she's back, then)
+        or a
+        ret nz
+        ld a,c
         cp b
         ret z
         jr c,.up

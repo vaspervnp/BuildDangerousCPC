@@ -16,10 +16,13 @@ JUMP_STEPS      equ 7           ; up 3, hang 1, down 3 - one cell per step, stee
 ; What draw_player is asked for: 0-3 as drawn, 4-7 the same mirrored, 8 ducking.
 PF_CLIMB        equ 2
 PF_DUCK         equ 8
+PF_ACTS         equ 9           ; swinging the handbag, the Look; then the same to the left
+PF_COUNT        equ 13
 
 PS_WALK         equ 0
 PS_VIGNETTE     equ 1           ; finding out whether a trap works (vignette.asm)
-PS_OVER         equ 2           ; out of curlers (universe.asm)
+PS_CARD         equ 2           ; there's something to read (cards.asm)
+PS_PHONE        equ 3           ; her mother (phone.asm)
 
 ; Position comes from universe_start; she is drawn when her first room is.
 player_init:
@@ -39,7 +42,9 @@ player_update:
         jr z,.walk
         dec a
         jp z,vig_update
-        jp over_update
+        dec a
+        jp z,card_update
+        jp phone_update
 .walk:
         ld a,(pl_wait)
         or a
@@ -549,7 +554,16 @@ restore_2x2:
         jp draw_cell
 
 player_draw:
-        ld a,(pl_duck)
+        ld a,(pl_act)
+        or a
+        jr z,.idle
+        ld b,a
+        ld a,(pl_dir)
+        add a,a
+        add a,b
+        add a,PF_ACTS-1
+        jr .frame
+.idle:  ld a,(pl_duck)
         or a
         ld a,PF_DUCK
         jr nz,.frame

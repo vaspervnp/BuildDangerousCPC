@@ -1,0 +1,38 @@
+; Mrs Eternia. The right answer, the wrong one, and none.
+poke people_on 0
+run 5
+expect call_done 0
+poke call_at 1
+until pl_state 3 - 200
+expect call_done 1
+until call_state 3 - 400
+expect pl_state 3
+shot asks
+run 10 right                    ; no walking off
+expect pl_x 4
+run 1 down
+expect call_choice 1
+run 2
+run 1 fire
+expect call_happy 1
+expect score+1 1
+until pl_state 0 - 300
+expect gw_away 0
+shot hangs_up
+poke call_done 0                ; again: the wrong one
+until call_state 3 - 400
+run 2
+run 1 fire
+expect call_happy 0
+expect call_left 1
+until pl_state 0 - 500
+expect score+1 1
+poke call_done 0                ; and again: she isn't answered
+run 200
+until call_state 3 - 400
+until call_state 1 - 450
+expect call_happy 0
+until pl_state 0 - 500
+run 200
+expect call_done 1
+expect pl_state 0

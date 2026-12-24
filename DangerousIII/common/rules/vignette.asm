@@ -485,7 +485,7 @@ vig_update:
         ld e,(ix+TRAP_X)
         ld d,(ix+TRAP_ROW)
         call draw_cell
-        call player_draw
+        call people_draw
         ld de,SCORE_TRAP
         call score_add
         ld hl,danger_live

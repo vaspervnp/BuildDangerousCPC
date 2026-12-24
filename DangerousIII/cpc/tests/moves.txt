@@ -1,4 +1,6 @@
 ; Jumping and ducking, the edges of a room, and two rooms joined by a flight.
+poke people_on 0
+poke calls_on 0
 run 5
 expect cur_room 0
 expect pl_x 4

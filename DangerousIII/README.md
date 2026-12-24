@@ -4,9 +4,11 @@
 
 ## Status
 
-**Milestone 3 of 10: in reverse.** GP Weird's mansion has twelve taped-up traps, one of each kind, and BC has eight, in the two of its five rooms there are. SPACE takes the tape off one, and Tasha finds out whether it works. When three quarters of them are live the portal opens; she can squeeze through sooner, for half a curler a trap. Then it's on to the other universe, loaded from disk or tape, and back.
+**Milestone 4 of 10: the mansion, from one end to the other.** Tasha takes the tape off GP Weird's twelve traps while the locum, a Thanos in a white coat, goes from room to room taping them up again. An usher throws programmes, a patient wants a word about their knee, and her mother rings. She has the Look, a handbag, and as long as GP Weird can hold her breath. Then there's a safety report, and BC: two of its five rooms, with the Dark Inspector, Robbin' and Souperman.
 
-Still to come: anybody else. There's no local Thanos to tape things up again, no Look, no handbag, and when GP Weird's breath runs out she takes another. With no curlers left Tasha starts the same universe again. Runs in Caprice32 as a CPC 464.
+This is the decision point in the [plan](planCPC.md): is it fun? Please play it.
+
+Still to come: decoys, postcards, small portals and Bambis, the other universes, a title, a loading picture and an ending. Out of breath or out of curlers, it's the same universe again. Runs in Caprice32 as a CPC 464.
 
 ## Build
 
@@ -14,21 +16,22 @@ From `cpc/`:
 
     make            # build/rv.dsk: RUN"RV; build/rv.cdt, the tape: RUN"" (|TAPE first, with a disc drive)
     make test       # headless runs of tests/*.txt from the disk, and tests/tape/*.txt from the tape
+    make play       # lets a player of its own loose on it, 16 games a universe, and says how it went
     make art        # redraw common/assets/gfx, after editing common/tools/art.py
 
 It needs what the first two do: rasm, iDSK, Python 3 with Pillow and z80.
 
-Keys, for now: the arrows or a joystick (up climbs, goes through a portal, or jumps where there's neither; down ducks), SPACE or Fire to take the tape off a trap (there's a "?" when one's in reach), L for the language, S for the music, ESC for an interval.
+Keys, for now: the arrows or a joystick (up climbs, goes through a portal, or jumps where there's neither; down ducks), SPACE or Fire to swing the handbag at whoever's in front of her, or else to take the tape off a trap (there's a "?" when one's in reach), M or Fire 2 for the Look, L for the language, S for the music, ESC for an interval.
 
 ## Where things are
 
 | | |
 |---|---|
 | `common/assets` | Pictures, rooms, universes, text, music. Nothing about any one machine, except that the pictures have four colours |
-| `common/rules` | The game, in Z80, never touching the hardware: rooms, universes, Tasha's moves, the breath, traps, vignettes, the danger. The Spectrum's version will use the same files. What they ask of a machine is listed at the top of [main.asm](cpc/src/main.asm) |
-| `common/tools` | `convert.py` (all of that into data), `art.py` (draws the pictures; `disasters.py` has the traps and what they do to her), `music.py`, `route.py` (can everything be reached and set off, in the time there is?) |
+| `common/rules` | The game, in Z80, never touching the hardware: rooms, universes, Tasha's moves, the breath, traps, vignettes, the danger, everybody else, the telephone, the cards. The Spectrum's version will use the same files. What they ask of a machine is listed at the top of [main.asm](cpc/src/main.asm) |
+| `common/tools` | `convert.py` (all of that into data), `art.py` (draws the pictures; `disasters.py` has the traps and what they do to her, `people.py` everybody else), `music.py`, `route.py` (can everything be reached and set off, in the time there is?) |
 | `cpc/src` | The CPC: screen, sound, keys, text, HUD, the panel; the vortex (`travel.asm`), and the readers, `disk.asm` and `tape.asm` |
-| `cpc/tools` | `packuni.py`: a universe into one packed file |
+| `cpc/tools` | `packuni.py`: a universe into one packed file; `play.py`: plays the game, to see how hard it is |
 | `cpc/tests` | Scripts for the first game's `tools/cpcrun.py` |
 
 A room is 32×22 cells, a width all three machines have. The CPC's other eight columns are GP Weird's.
@@ -42,6 +45,24 @@ The game is one file. Each universe is another, `universe.0` and so on: its room
 - Everything has a checksum. If something's wrong, she's told, and can put the disk back or rewind.
 
 ## Log
+
+### Milestone 4: the mansion, with people in it
+
+- **The locum.** The mansion had no Thanos of its own in the plan. It's a doctor's surgery, so it has a locum. He takes one floor of a room at a time; any live trap he passes, he sets off, to be sure, and tapes up. When Tasha isn't in the room he does one as he leaves, and she hears it. The portal can shrink again.
+- **Everybody is the same kind of thing** (`people.asm`): the Look, the handbag and a live trap work on all of them. What's thrown can be ducked, jumped or, with the handbag, sent back.
+- **Mrs Eternia** takes GP Weird's place in the panel, and rings once in each universe. The right answer is worth 100 points and about seven seconds.
+- **Out of breath:** with half the traps live GP Weird snatches another, once, and there's no bonus. Otherwise that's that. The bonus is ten points a second, and a thousand for leaving nothing safe; there's none for squeezing through early.
+- **How hard it is.** `play.py` plays the real program, with a person's hesitations and slips, from hopeless to expert. With 240 seconds in the mansion everybody got out with time to spare, and nobody had a reason to leave early. With 200, and a locum who's quicker about it, 16 games each:
+
+| | Hopeless | Average | Expert |
+|---|---|---|---|
+| Got out | 16 | 16 | 16 |
+| Breath left, of 200 | 42 | 68 | 85 |
+| Traps taped up again | 6.0 | 4.2 | 3.2 |
+| Going for the clean sweep: needed the second breath | | 9 of 16 | 2 of 16 |
+
+  It knows the way, and a person doesn't, so for a person it's harder than that. How long the locum stays (`stay`) and how long the breath lasts are in the universe's file.
+- **Memory:** 24.4K of the 36K; a universe is about 3.9K of its 10K, with its people in it.
 
 ### Milestone 3: in reverse
 

@@ -1,5 +1,7 @@
 ; A hole in the tape, longer than a pulse can be: a wrong note. Wound back, it reads it again. And one
 ; so short that only the sums can tell.
+poke people_on 0
+poke calls_on 0
 tape hole 8 3 20
 tape 8
 run 5
@@ -9,4 +11,6 @@ pokew pl_x #071a
 poke cur_room 3
 run 3
 run 1 up
+run 30
+run 1 fire
 same universe build/bc.uni

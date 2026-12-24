@@ -49,8 +49,9 @@ danger_need:    defs 1              ; live ones that it takes to open the way ou
 danger_live:    defs 1              ; and that there are
 portal_open:    defs 1
 score_then:     defs 3              ; what it was when she arrived
-over_timer:     defs 1
+no_bonus:       defs 1              ; GP Weird's had to breathe in
 told_space:     defs 1
+told:           defs 1              ; what's been said once: a bit each, TOLD_*
 
 sense_on:       defs 1
 sense_tick:     defs 1
@@ -63,3 +64,49 @@ vig_particle:   defs 1
 vig_col:        defs 1              ; vig_col, vig_row: where she was drawn last
 vig_row:        defs 1
 vig_spots:      defs 4              ; col, row twice: where the particles were; row #ff: nowhere
+
+tick:           defs 1
+rnd_seed:       defs 2
+people:         defs PEOPLE_MAX*P_SIZE
+people_seen:    defs 2              ; where she was when they were last drawn
+th_on:          defs 1              ; the thing in the air: 1 if there is one,
+th_hers:        defs 1              ; and 1 if she's sent it back
+th_x:           defs 1              ; th_x, th_row: adjacent
+th_row:         defs 1
+th_dx:          defs 1
+th_wait:        defs 1
+th_spin:        defs 1
+
+lt_room:        defs 1              ; the Thanos: where he is, and was
+lt_from:        defs 1
+lt_timer:       defs 2
+lt_arrive:      defs 1              ; frames of boots left
+lt_min:         defs 1              ; lt_min, lt_max, lt_y: his floor there
+lt_max:         defs 1
+lt_y:           defs 1
+lt_trap:        defs 2              ; what he's working on
+lt_shut:        defs 1              ; that last one shut the way out
+
+pl_act:         defs 1              ; ACT_*
+pl_act_left:    defs 1
+look_left:      defs 1              ; how far the Look's worked up, to LOOK_FULL
+
+card_then:      defs 2
+card_wait:      defs 1
+report_says:    defs 1
+report_bonus:   defs 2
+
+call_at:        defs 1              ; seconds in
+call_done:      defs 1
+call_state:     defs 1              ; CS_*
+call_timer:     defs 1
+call_row:       defs 1
+call_line:      defs 1              ; what she's saying: CALL_*
+call_left:      defs 1              ; pairs of lines still to come; #ff: it's a question
+call_choice:    defs 1
+call_mouth:     defs 1
+call_happy:     defs 1
+
+TOLD_THROWER    equ 0
+TOLD_LOCAL      equ 1
+TOLD_LOOK       equ 2

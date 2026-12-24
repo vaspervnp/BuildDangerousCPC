@@ -24,3 +24,7 @@
 trap squash 23 20
 trap suck 24 11
 trap fire 21 6
+local 14 27 20
+local 20 28 13
+local 2 28 6
+thrower 4 23 20

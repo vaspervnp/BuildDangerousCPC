@@ -5,9 +5,11 @@ room bc_roof  BC_ROOF  down=bc_cave
 room bc_cave  BC_CAVE  up=bc_roof
 start bc_cave 3 21
 portal bc_roof 26 7 mansion
-breath 200
+breath 130
+stay 5
 palette paleblue
 music bc
+call top
 says electric BC_ZAP
 says bite BC_BITE
 says drown BC_DROWN

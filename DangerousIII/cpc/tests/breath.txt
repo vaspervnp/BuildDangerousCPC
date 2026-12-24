@@ -1,28 +1,48 @@
 ; The clock: a second goes, her face fills up, she wobbles at the end, gasps, and starts again.
+poke people_on 0
+poke calls_on 0
 run 3
-expect breath_left 240
+expect breath_left 200
 expect breath_part 64
 expect gw_blue 66     ; nothing blue yet
 run 55
-expect breath_left 239
+expect breath_left 199
 run 700                 ; the caption has been and gone
-pokew breath_left 121
+pokew breath_left 101
 run 55
-expect breath_left 120
+expect breath_left 100
 expect breath_part 32
 expect gw_blue 40     ; half way: up to her mouth
 shot blue_half
+poke danger_live 6              ; half: worth another breath
 pokew breath_left 9
 run 60
 expect breath_part 3
 shot blue_nearly
 until breath_left 0 - 600
+expect no_bonus 1
+expect pl_state 0
 expect gw_blue 14
 run 20
 expect gw_mouth 2       ; breathing in
 expect gw_eyes 0
 shot gasp
 until breath_gasp 0 - 100
-expect breath_left 240
+expect breath_left 200
 expect gw_blue 66     ; and white again
 shot again
+poke score_then+1 3
+pokew breath_left 1             ; there isn't a third
+until pl_state 2 - 60
+shot no_breath
+run 30
+run 1 fire
+expect pl_state 0
+expect breath_left 200
+expect no_bonus 0
+expect score+1 3
+expect danger_live 0
+poke danger_live 5              ; and not half: not even a second
+pokew breath_left 1
+until pl_state 2 - 60
+expect no_bonus 0
