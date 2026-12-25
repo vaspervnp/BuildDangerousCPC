@@ -4,15 +4,15 @@
 
 ## Status
 
-**Milestone 9 of 10: the title.** The game is whole, from the loading picture to the new mayor: the title and its menu, how it began, the mansion, Goth Town, Earth 42, the TARDY, the USS *Free Enterprise*, the Debt Star, the North Pole, the mansion the wrong way round, and seven men in a row, one of whom is hers. That's 46 rooms and 96 traps, and an ending for whichever she takes home.
+**Milestone 9 of 10: the title.** The game is whole, from the loading picture to the new mayor: the title and its menu, how it began, the mansion, Goth Town, Earth 42, the TARDY, the USS *Free Enterprise*, the Debt Star, the North Pole, the mansion the wrong way round, and seven men in a row, one of whom is hers. That's 46 rooms, Bambis in sixteen of them, 96 traps, and an ending for whichever she takes home.
 
 Milestone 4's question is still open: is it fun? Please play it.
 
 Still missing:
 
-- **Bambis.** He's in the plan, in every universe, and not in the program at all.
 - **128K:** nothing's kept in the extra memory yet; every universe is loaded when she gets there.
 - No real CPC has tried any of it.
+- What milestone 10 is for: the manuals, the Windows and Linux packages, the videos.
 
 Out of breath or out of curlers, it's the same universe again, or M for the menu. Runs in Caprice32 as a CPC 464, from disk and from tape.
 
@@ -52,6 +52,30 @@ The loader (`loader.asm`) puts up the picture, then the game, which is one file.
 - **The loading picture** is in `loadscreen/`: the user's illustration with only the title left on it, in Mode 1 (black, white, orange, mauve), by the first game's `tools/loadscreen.py --mode 1`. `make.sh` there makes a disk with nothing else on it: RUN"REVERSE. On the disk REVIVE8BIT's screen comes first, for ten seconds or until SPACE.
 
 ## Log
+
+### Bambis
+
+- **The nephew** paces one floor of two rooms in every universe, dressed for the occasion: a top hat, ears, wings, a scarf, other ears, a hood, an elf's hat, and in the reversed mansion the top hat again, upside down. The same six pictures of him are in the program, and each universe brings what goes on his head.
+- **A selfie:** if he gets to her she has to stand there for two seconds. Then it's posted, and he has another follower. One of them is the local Thanos, who comes straight to that room.
+- **What she can do about it:** jump over him, use the handbag (*That's how you unfollow someone*), or give him the Look. He posts that, too. A live trap works on him as on anybody.
+- **Fourteen followers** to begin with, and he keeps count for the whole game.
+- **How hard it is with him in it,** by `play.py`, average (16 games) and hopeless (8). It doesn't jump over him, which a person will:
+
+| Breath left | Hopeless | Average |
+|---|---|---|
+| The mansion, of 200 | 52 | 63 |
+| BC, of 230 | 39 | 55 |
+| Martel, of 300 | 39 | 48 |
+| Doctor What, of 250 | 51 | 74 |
+| Star Trip, of 230 | 44 | 63 |
+| Star Skirmish, of 230 | 45 | 51 |
+| Christmas, of 230 | 33 | 40 |
+| The mansion, reversed, of 225 | 50 | 65 |
+
+  Everybody got out.
+- **An old bug came out with him.** When an Angel caught her the room was set up again in the middle of the loop that goes through everybody in it, and the loop went on past the end of the list. Since milestone 6 that could change what it shouldn't; with one more in a room it could stop the game. One of 24 games at the TARDY did. The loop keeps its place now, and the Angels' test looks for it.
+
+- **Memory:** 30.4K of the 36K.
 
 ### Milestone 9: the title
 

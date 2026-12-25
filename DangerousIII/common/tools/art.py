@@ -739,6 +739,8 @@ def everybody():
     people.THINGS['finale'] = people.THINGS['skirmish']
     for name, both in people.THINGS.items():
         save('thing_' + name, [grid(t) for t in both])
+        save('costume_' + name, people.costume(name))
+    save('bambis', people.bambis())
     face, mouths = people.mother()
     save('mother', [face])
     save('mother_mouths', mouths)

@@ -65,6 +65,8 @@ acts_update:
         call act_start
         ld hl,sfx_look
         call sfx_play
+        xor a
+        ld (look_posted),a
         ld ix,people
         ld b,PEOPLE_MAX
 .look:  push bc
@@ -75,6 +77,12 @@ acts_update:
         jr nc,.next                 ; (as good as)
         ld (ix+P_HOW),HOW_LOOKED_AT
         ld (ix+P_OUT),OUT_LOOK
+        ld a,(ix+P_KIND)
+        cp KIND_BAMBIS
+        jr nz,.next
+        call followers_up           ; he's delighted
+        ld a,1
+        ld (look_posted),a
 .next:  ld de,P_SIZE
         add ix,de
         pop bc
@@ -82,6 +90,10 @@ acts_update:
         call people_draw
         call farce
         ret c
+        ld a,(look_posted)
+        or a
+        ld a,STR_HASHTAG
+        jp nz,followers_say
         ld hl,told
         bit TOLD_LOOK,(hl)
         ret nz

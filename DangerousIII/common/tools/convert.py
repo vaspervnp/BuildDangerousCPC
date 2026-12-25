@@ -207,12 +207,14 @@ def load_room(src, legend=ROOM_LEGEND, people=(), stage=False):
 
       trap <type> <x> <row>            (row within the room, 0-21)
       local <xmin> <xmax> <feet row>   a floor for the Thanos (1-3 of them; feet 20 on the ground floor)
-      <who> <xmin> <xmax> <feet row>   one of the universe's `people` (two of them at the most)"""
+      <who> <xmin> <xmax> <feet row>   one of the universe's `people` (two of them at the most)
+      bambis <xmin> <xmax> <feet row>  the nephew"""
     lines = open(src, encoding='utf-8').read().split('\n')
     lines = [l for l in lines if not l.startswith(';')]
     hazard_lines = [l for l in lines if l.startswith('trap ')]
     local_lines = [l for l in lines if l.startswith('local ')]
-    people_lines = [l for l in lines if l.split(' ')[0] in people]
+    people = list(people) + ['bambis'] if people else people
+    people_lines = sorted((l for l in lines if l.split(' ')[0] in people), key=lambda l: l.startswith('bambis'))
     lines = [l for l in lines if not l.startswith(('trap ', 'local ')) and l not in people_lines]
     while lines and lines[-1] == '':
         lines.pop()
@@ -241,14 +243,15 @@ def load_room(src, legend=ROOM_LEGEND, people=(), stage=False):
         seen.add((x, y))
         out += bytes((x, y + HUD_ROWS, HAZARD_TYPES.index(parts[1]), 0))
 
-    if not (stage or 1 <= len(local_lines) <= 3) or len(people_lines) > 2:
-        sys.exit(f"{src}: needs one to three `local` floors, and has room for two people")
+    if not (stage or 1 <= len(local_lines) <= 3) or sum(not l.startswith('bambis') for l in people_lines) > 2 \
+            or sum(l.startswith('bambis') for l in people_lines) > 1:
+        sys.exit(f"{src}: needs one to three `local` floors, and has room for two people, and Bambis")
     out.append(len(local_lines))
     for l in local_lines:
         out += beat(src, lines, l)
     out.append(len(people_lines))
     for l in people_lines:
-        out.append(2 + people.index(l.split()[0]))      # KIND_* in common/rules/people.asm
+        out.append(6 if l.startswith('bambis') else 2 + people.index(l.split()[0]))      # KIND_* in common/rules/people.asm
         out += beat(src, lines, l)
     return lines, cells, out
 

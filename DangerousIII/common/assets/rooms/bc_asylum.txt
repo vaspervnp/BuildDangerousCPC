@@ -28,3 +28,4 @@ local 16 28 13
 local 14 28 6
 robbin 2 20 20
 wander 16 28 13
+bambis 14 28 6

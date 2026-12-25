@@ -1,12 +1,13 @@
 ; ---------------------------------------------------------------- everybody else
-; Three at the most, in a room: the universe's own Thanos, when he's in it (local.asm), and two more
-; from the room's data, each on a floor of their own: one who throws things, one who gets in the way.
+; Four at the most, in a room: the universe's own Thanos, when he's in it (local.asm), and two more
+; from the room's data, each on a floor of their own: one who throws things, one who gets in the way. And
+; in a room or two of every universe, Bambis.
 ; What can happen to one can happen to all of them: the Look, the handbag, and any live trap they
 ; walk past, which goes off. That's what live means.
 ;
 ; They all stand still while she's busy with a trap, a telephone or a card.
 
-PEOPLE_MAX      equ 3               ; slot 0 is the Thanos's
+PEOPLE_MAX      equ 4               ; slot 0 is the Thanos's
 P_KIND          equ 0               ; 0: nobody
 P_X             equ 1
 P_Y             equ 2
@@ -23,12 +24,14 @@ P_ACT           equ 13              ; ACTS_*
 P_SIZE          equ 14
 
 KIND_LOCAL      equ 1               ; the order of a universe's pictures: 2 to 5 are the others
+KIND_BAMBIS     equ 6               ; the nephew: he's the same everywhere, but for what's on his head
 
 ACTS_LOCAL      equ 0               ; what they do all day: go round after her (local.asm),
 ACTS_THROWS     equ 1               ; throw things at her,
 ACTS_TALKS      equ 2               ; tell her about it;
 ACTS_CREEPS     equ 3               ; come at her, when she isn't looking;
-ACTS_KEEN       equ 4               ; or look for a live trap to walk into
+ACTS_KEEN       equ 4               ; look for a live trap to walk into;
+ACTS_SELFIE     equ 5               ; or have their picture taken with her
 
 HOW_WELL        equ 0
 HOW_BUSY        equ 1               ; a thing in the air to throw; or taping something up
@@ -52,6 +55,9 @@ THROW_REST      equ 220             ; and up to 127 more
 BUMP_REST       equ 300             ; before having another word
 BUMP_FRAMES     equ 60              ; how long she has to listen
 HIT_STUN        equ 28
+SELFIE          equ 100             ; frames: hold it... hold it...
+SELFIE_REST     equ 400             ; and before he wants another
+FOLLOW_FIRST    equ 14              ; to begin with
 
 THING_SPEED     equ 3               ; frames a cell
 
@@ -59,12 +65,14 @@ SCORE_VICTIM    equ #0200
 SCORE_RETURN    equ #0200
 
 ; By ACTS_*: frames a step.
-people_pace:    db 10, 14, 12, 8, 11
+people_pace:    db 10, 14, 12, 8, 11, 9
 KEEN_PACE       equ 6               ; when there is one
 ROLL_PACE       equ 5               ; with the whole ship helping
 
 ; The test harness pokes this to 0 for scripts written without them.
 people_on:      db 1
+; And without Bambis.
+bambis_on:      db 1
 
 ; In: B = which slot (0-2). Out: IX = it. Trashes AF,DE.
 person_at:
@@ -120,9 +128,18 @@ people_init:
 .one:   ld a,(hl)                   ; kind, min, max, row
         ld (ix+P_KIND),a
         push hl
+        cp KIND_BAMBIS
+        jr z,.nephew
         call kind_entry
         ld a,(hl)
-        pop hl
+        jr .act
+.nephew:
+        ld a,(bambis_on)
+        or a
+        jr nz,.here
+        ld (ix+P_KIND),a
+.here:  ld a,ACTS_SELFIE
+.act:   pop hl
         ld (ix+P_ACT),a
         inc hl
         ld a,(hl)
@@ -227,15 +244,20 @@ person_draw:
         add a,a
         add a,(ix+P_ANIM)
         ld c,a
-.frame: ld a,(ix+P_KIND)            ; * PEOPLE_FRAMES
+.frame: ld e,(ix+P_X)
+        ld d,(ix+P_Y)
+        ld a,(ix+P_KIND)            ; * PEOPLE_FRAMES
+        cp KIND_BAMBIS
+        ld b,a
+        ld a,c
+        jp z,draw_bambis
+        ld a,b
         dec a
         ld b,a
         add a,a
         add a,b
         add a,a
         add a,c
-        ld e,(ix+P_X)
-        ld d,(ix+P_Y)
         jp draw_person
 
 ; Every frame, after she's moved.
@@ -251,7 +273,9 @@ people_update:
 .one:   push bc
         ld a,(ix+P_KIND)
         or a
+        push ix                     ; (an Angel can put her in another room, with others in it)
         call nz,person_update
+        pop ix
         ld de,P_SIZE
         add ix,de
         pop bc
@@ -329,6 +353,8 @@ person_update:
         jp z,thing_throw
         or a                        ; ACTS_LOCAL
         jp z,local_done
+        cp ACTS_SELFIE
+        jp z,selfie_posted
         jr person_redraw
 .up:    ld a,(ix+P_ACT)
         cp ACTS_KEEN
@@ -351,6 +377,8 @@ person_update:
         jp z,person_throws
         cp ACTS_KEEN
         ret z
+        cp ACTS_SELFIE
+        jp z,person_selfie
         jp person_talks
 
 ; Where they are, again. In: IX.
@@ -671,22 +699,7 @@ her_hit:
 
 ; ---------------------------------------------------------------- one who has something to tell her
 person_talks:
-        ld a,(ix+P_TIMER)
-        or (ix+P_TIMER+1)
-        call nz,person_timer
-        ld a,(ix+P_TIMER)
-        or (ix+P_TIMER+1)
-        ret nz
-        ld a,(pl_jump)              ; over their head
-        or a
-        ret nz
-        ld a,(pl_y)
-        cp (ix+P_Y)
-        ret nz
-        ld a,(pl_x)                 ; face to face
-        sub (ix+P_X)
-        add a,2
-        cp 5
+        call person_meets
         ret nc
         ld (ix+P_TIMER),BUMP_REST & #ff
         ld (ix+P_TIMER+1),BUMP_REST >> 8
@@ -702,6 +715,74 @@ person_talks:
         inc hl
         ld a,(hl)
         jp caption_show
+
+; Out: carry if IX, rested, has her face to face. She can jump over them. Trashes AF,HL.
+person_meets:
+        ld a,(ix+P_TIMER)
+        or (ix+P_TIMER+1)
+        call nz,person_timer
+        ld a,(ix+P_TIMER)
+        or (ix+P_TIMER+1)
+        jr nz,.no
+        ld a,(pl_jump)
+        or a
+        jr nz,.no
+        ld a,(pl_y)
+        cp (ix+P_Y)
+        jr nz,.no
+        ld a,(pl_x)
+        sub (ix+P_X)
+        add a,2
+        cp 5
+        ret
+.no:    or a
+        ret
+
+; ---------------------------------------------------------------- the nephew
+; Bambis, influencer. If he gets to her it's a selfie, and she has to stand there for it. Then it's posted;
+; and one of his followers is this universe's Thanos, who now knows exactly where she is.
+person_selfie:
+        call person_meets
+        ret nc
+        ld (ix+P_TIMER),SELFIE_REST & #ff
+        ld (ix+P_TIMER+1),SELFIE_REST >> 8
+        ld (ix+P_HOW),HOW_BUSY
+        ld (ix+P_OUT),SELFIE/2
+        call person_redraw
+        ld a,SELFIE
+        ld (pl_wait),a
+        ld hl,sfx_shutter
+        call sfx_play_b
+        ld a,STR_SELFIE
+        jp caption_show
+
+selfie_posted:
+        call person_redraw
+        call followers_up
+        call local_called
+        ld a,STR_POSTED
+; In: A = STR_* that starts with "00": of how many he has now.
+followers_say:
+        call caption_show
+        ld a,(followers)
+        add a,FOLLOW_FIRST
+        ld hl,caption_buf
+        ld (hl),GLYPH_0-1
+.tens:  inc (hl)
+        sub 10
+        jr nc,.tens
+        add a,10+GLYPH_0
+        inc hl
+        ld (hl),a
+        ret
+
+followers_up:
+        ld hl,followers
+        ld a,(hl)
+        cp 99-FOLLOW_FIRST
+        ret nc
+        inc (hl)
+        ret
 
 ; ---------------------------------------------------------------- one who isn't moving. Is it?
 ; A Sleeping Angel: on her floor, whenever she's facing the other way, it comes nearer. If it gets to
@@ -826,6 +907,10 @@ keen_look:
 person_bagged:
         ld (ix+P_OUT),a
         ld (ix+P_HOW),HOW_BAGGED
+        ld a,(ix+P_KIND)
+        cp KIND_BAMBIS
+        ld a,STR_UNFOLLOW
+        call z,caption_show
         ld hl,sfx_thud
         call sfx_play
         jp person_redraw

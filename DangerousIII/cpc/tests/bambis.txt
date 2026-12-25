@@ -1,0 +1,65 @@
+; The nephew, in the library: a selfie, who follows him, and three ways not to have one.
+poke boot_universe 0
+poke calls_on 0
+run 5
+expect people+28 0
+poke universe+42 2              ; she starts again, there (out of breath is quickest)
+poke universe+43 15
+poke universe+44 7
+pokew breath_left 1
+run 90
+run 1 fire
+run 5
+expect cur_room 2
+expect pl_x 15
+expect people+28 6              ; third, after the usher
+expect people+30 7
+until pl_wait 100 - 900         ; there he is
+expect people+36 1
+expect followers 0
+shot bambis_selfie
+run 60
+expect pl_wait 40
+expect lt_arrive 0
+until followers 1 - 60          ; posted
+expect caption_buf 28
+expect caption_buf+1 32         ; 15 followers
+expect lt_room 2                ; and one of them's on his way
+shot bambis_posted
+until people 1 - 200
+expect people+36 0
+run 100                         ; he's had his: not for eight seconds
+expect pl_wait 0
+expect followers 1
+poke people+38 0                ; (well, now)
+poke people+39 0
+poke people+29 19               ; the Look: he loves it
+poke people+33 1
+poke pl_dir 0
+poke pl_x 15
+run 1 mark
+run 3
+expect people+36 2
+expect followers 2
+expect caption_buf+1 33
+shot bambis_look
+until people+36 0 - 300
+poke people+29 18
+poke people+38 0
+poke people+39 0
+poke pl_x 15
+run 1 fire                      ; and the handbag
+run 3
+expect people+36 3
+expect followers 2
+shot bambis_bag
+; Without him
+poke bambis_on 0
+pokew breath_left 1
+until pl_state 2 - 300
+run 60
+run 1 fire
+run 5
+expect cur_room 2
+expect people+14 2
+expect people+28 0

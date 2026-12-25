@@ -28,3 +28,4 @@ local 16 28 13
 local 16 28 6
 doctor 2 22 20
 dullek 16 28 13
+bambis 16 28 6

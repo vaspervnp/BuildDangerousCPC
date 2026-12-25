@@ -395,3 +395,23 @@ local_fix_away:
         add hl,de
 .next:  djnz .look
         ret
+
+; Somebody's told him where she is: if he's anywhere else, and on his feet, he's on his way.
+local_called:
+        ld a,(people+P_KIND)        ; (he's here)
+        ld hl,lt_arrive
+        or (hl)
+        ret nz
+        ld a,(cur_room)
+        ld hl,lt_room
+        ld b,(hl)
+        ld (hl),a
+        ld a,b
+        cp (hl)
+        jr z,.floor
+        ld (lt_from),a
+.floor: call local_floor
+        call local_stay
+        ld a,LT_WARN
+        ld (lt_arrive),a
+        ret

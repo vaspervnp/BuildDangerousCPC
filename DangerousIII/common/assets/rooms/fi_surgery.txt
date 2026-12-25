@@ -29,3 +29,4 @@ local 2 13 13
 local 10 28 6
 bulk 3 12 13
 angel 11 28 6
+bambis 2 27 20

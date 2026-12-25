@@ -28,3 +28,4 @@ local 15 28 13
 local 3 17 6
 jumper 4 18 20
 bulk 15 28 13
+bambis 3 17 6

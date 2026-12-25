@@ -29,3 +29,4 @@ local 14 28 13
 local 6 28 6
 claus 15 28 20
 elf 14 28 13
+bambis 6 28 6

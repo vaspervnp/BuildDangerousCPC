@@ -31,3 +31,4 @@ local 3 28 13
 local 8 24 6
 bathman 8 24 6
 souperman 16 28 20
+bambis 3 28 13

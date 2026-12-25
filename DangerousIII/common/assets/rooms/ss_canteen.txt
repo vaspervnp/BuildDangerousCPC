@@ -29,3 +29,4 @@ local 14 28 13
 local 14 28 6
 duke 2 18 20
 yodel 14 28 13
+bambis 14 28 6

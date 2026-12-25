@@ -29,3 +29,4 @@ local 2 14 13
 local 14 28 6
 ironing 13 28 20
 bulk 2 14 13
+bambis 14 28 6

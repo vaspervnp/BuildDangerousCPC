@@ -396,9 +396,9 @@ Each ends with something that can be played, or at least seen, in Caprice32 as a
 2. **The portal.** Universes loaded separately, from disk and from tape, with the firmware gone. **Done**, with two rooms of BC to go to.
 3. **Reverse.** Tape off, live traps, the danger counter, the threshold, going through short. All twelve vignettes with Tasha. **Done.**
 4. **The mansion**, playable from end to end: the local Thanos, the Look, the handbag, victims, the phone, the breath. **Done, and to be played.** **The decision point:** is it fun? Tune here, before there's content to redo.
-5. **BC**, then **Martel**: the first two complete universes, with their music and their own rules. **Done**, without Bambis.
-6. **Doctor What** and **Star Trip.** **Done**, Trebles and all, without Bambis.
-7. **Star Skirmish** and **Christmas.** **Done**, without Bambis.
+5. **BC**, then **Martel**: the first two complete universes, with their music and their own rules. **Done.**
+6. **Doctor What** and **Star Trip.** **Done**, Trebles and all.
+7. **Star Skirmish** and **Christmas.** **Done.** (Bambis came after milestone 9, to all of them at once.)
 8. **The finale:** the mansion mirrored, the line-up, all the endings. **Done.**
 9. **The title, the loading picture, the text in both languages** gone over together, and the difficulty. **Done.**
 10. **Out of the door:** disk, tape, Windows, Linux, manuals, videos. The tools for these exist.

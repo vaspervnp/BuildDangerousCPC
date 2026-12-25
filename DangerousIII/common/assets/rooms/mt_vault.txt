@@ -27,3 +27,4 @@ local 6 28 20
 local 2 26 13
 local 2 24 6
 erica 10 28 20
+bambis 2 26 13

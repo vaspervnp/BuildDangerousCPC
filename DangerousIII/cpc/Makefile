@@ -15,7 +15,7 @@ TAPE_UNIS := 9 0 1 2 3 4 5 6 7 8 9 0
 # The ones to walk about in
 PLACES    := $(filter-out ending title,$(UNIVERSES))
 
-BINS := $(B)/portal.bin $(B)/portal_small.bin $(B)/vignettes.bin $(B)/acts.bin $(B)/traps.bin $(B)/mother.bin $(B)/mother_mouths.bin $(B)/vortex.bin $(B)/tiles.bin $(B)/font.bin $(B)/tasha.bin $(B)/duck.bin $(B)/weird.bin $(B)/mouths.bin $(B)/eyes.bin
+BINS := $(B)/portal.bin $(B)/portal_small.bin $(B)/vignettes.bin $(B)/acts.bin $(B)/bambis.bin $(B)/traps.bin $(B)/mother.bin $(B)/mother_mouths.bin $(B)/vortex.bin $(B)/tiles.bin $(B)/font.bin $(B)/tasha.bin $(B)/duck.bin $(B)/weird.bin $(B)/mouths.bin $(B)/eyes.bin
 ASMS := $(B)/strings.asm
 
 all: $(B)/rv.dsk $(B)/rv.cdt
@@ -33,7 +33,7 @@ $(B)/tiles.bin $(B)/font.bin $(B)/portal.bin $(B)/portal_small.bin $(UNIVERSES:%
 $(B)/tasha.bin: $(GFX)/tasha.png $(C)/tools/convert.py | $(B)
 	$(CONV) sprites $< $@ --mirror
 
-$(B)/duck.bin $(B)/acts.bin $(B)/vignettes.bin $(UNIVERSES:%=$(B)/people_%.bin): $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
+$(B)/duck.bin $(B)/acts.bin $(B)/vignettes.bin $(B)/bambis.bin $(PLACES:%=$(B)/costume_%.bin) $(UNIVERSES:%=$(B)/people_%.bin): $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
 	$(CONV) sprites $< $@
 
 $(B)/traps.bin $(PLACES:%=$(B)/thing_%.bin): $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
@@ -63,6 +63,7 @@ $(UNIVERSES:%=$(B)/text_%.asm): $(B)/text_%.asm: $(C)/assets/text/%.txt $(GFX)/f
 $(UNIVERSES:%=$(B)/tune_%.asm): $(B)/tune_%.asm: $(C)/assets/music.txt $(C)/tools/music.py | $(B)
 	$(PY) $(C)/tools/music.py $< $@ $*
 
+$(PLACES:%=$(B)/%.uni): $(B)/%.uni: $(B)/costume_%.bin
 $(UNIFILES): $(B)/%.uni: $(B)/%.asm $(B)/text_%.asm $(B)/tune_%.asm $(B)/tiles_%.bin $(B)/people_%.bin $(B)/thing_%.bin src/layout.asm tools/packuni.py $(wildcard $(C)/assets/scenes_*.asm) $(C)/rules/scripts.asm
 	$(PY) tools/packuni.py $* $(B)
 

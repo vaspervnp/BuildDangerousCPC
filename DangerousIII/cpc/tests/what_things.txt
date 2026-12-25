@@ -82,4 +82,6 @@ run 2 right
 until pl_y 22 - 400             ; caught: back where she came in
 expect cur_room 1
 expect pl_x 27
+expect lt_shut 0                ; (nobody past the end of the list has been at it)
+expect lt_glove 0
 shot sent

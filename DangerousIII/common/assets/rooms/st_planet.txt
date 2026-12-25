@@ -29,3 +29,4 @@ local 2 16 13
 local 18 28 6
 jumper 11 28 20
 quirk 2 16 13
+bambis 18 28 6

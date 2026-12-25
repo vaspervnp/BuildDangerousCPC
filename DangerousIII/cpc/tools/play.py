@@ -84,7 +84,7 @@ class Player:
         return out
 
     def people(self):
-        for k in range(3):
+        for k in range(4):
             p = [self.v('PEOPLE', 14 * k + i) for i in range(14)]
             if p[0]:
                 yield p

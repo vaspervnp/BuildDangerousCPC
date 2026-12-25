@@ -152,6 +152,9 @@ line_who:       defs 7              ; from the left: whose Thanos each is. UNI_*
 line_at:        defs 1              ; who she's in front of, 0 to 6, or #ff
 line_timer:     defs 1              ; frames since the Look, counted down
 
+followers:      defs 1              ; Bambis's, over FOLLOW_FIRST
+look_posted:    defs 1
+
 TOLD_DOOR       equ 0
 TOLD_DARK       equ 1
 TOLD_LOOK       equ 2

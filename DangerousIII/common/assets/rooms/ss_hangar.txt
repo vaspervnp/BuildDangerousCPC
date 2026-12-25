@@ -28,3 +28,4 @@ local 2 14 13
 local 2 16 6
 norm 12 28 20
 duke 2 14 13
+bambis 2 16 6

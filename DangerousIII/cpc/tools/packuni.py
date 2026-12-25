@@ -83,6 +83,8 @@ def main(argv):
     with open(src, 'w') as f:
         f.write(f"        org #{start:x}\n        include \"{build}/{name}.asm\"\n        include \"{build}/tune_{name}.asm\"\n"
                 f"        include \"{build}/text_{name}.asm\"\nuni_tiles equ $-{16 * UNI_TILES}\n        incbin \"{build}/tiles_{name}.bin\"\nuni_people:     incbin \"{build}/people_{name}.bin\"\nuni_thing:      incbin \"{build}/thing_{name}.bin\"\n")
+        if os.path.exists(f"{build}/costume_{name}.bin"):           # (right after: draw_bambis)
+            f.write(f"        incbin \"{build}/costume_{name}.bin\"\n")
         scenes = os.path.join(HERE, f'../../common/assets/scenes_{name}.asm')
         if os.path.exists(scenes):
             f.write(f"        include \"{os.path.relpath(scenes)}\"\n")

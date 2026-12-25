@@ -38,6 +38,11 @@ VICTIM          | It works on other people, too. | Δουλεύει και σε 
 RETURN          | Return to sender. | Επιστροφή στον αποστολέα.
 OUCH            | Ow. No, the hair's all right. | Αου. Όχι, το μαλλί είναι εντάξει
 LOOK            | The Look. 313 years of practice. | Το Βλέμμα. 313 χρόνια εξάσκηση.
+; The nephew. Two figures first: how many follow him
+SELFIE          | Bambis: 'Smile, Auntie Tasha!' | Μπάμπης: 'Χαμόγελο, θεία!'
+POSTED          | 00 followers. One's a Thanos. | 00 φόλοουερς. Ο ένας, Θάνος.
+HASHTAG         | 00 followers. They love a Look. | 00 φόλοουερς. Λάτρεψαν το Βλέμμα
+UNFOLLOW        | That's how you unfollow someone. | Έτσι γίνεται το unfollow.
 ; On the phone
 RING            | It's ringing. It's her mother. | Χτυπάει. Είναι η μαμά.
 ANSWER          | UP, DOWN and SPACE: | ΠΑΝΩ, ΚΑΤΩ και SPACE:

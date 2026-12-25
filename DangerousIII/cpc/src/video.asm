@@ -249,6 +249,30 @@ draw_person:
         ld bc,(UNI_ADDR+UH_PEOPLE)
         jr draw_player.times_96
 
+; The nephew. In: A = which of his frames (as anybody's, rules/people.asm), D = row, E = col. Preserves DE;
+; trashes AF,BC,HL.
+draw_bambis:
+        push af
+        ld l,a
+        ld h,0
+        ld bc,bambis_gfx
+        call draw_player.times_96
+        pop af
+        cp 5                        ; flat on his back: it's come off
+        ret z
+        rrca                        ; and what they wear here: right, or left (frames 2 and 3)
+        and 1
+        ld l,a
+        ld h,0
+        push hl
+        ld hl,(UNI_ADDR+UH_THING)   ; (after what's thrown)
+        ld bc,48
+        add hl,bc
+        ld b,h
+        ld c,l
+        pop hl
+        jr draw_player.times_96
+
 ; Tasha in trouble. In: A = VF_* (rules/vignette.asm), D = row, E = col. Trashes AF,BC,HL.
 draw_frame:
         add a,PF_COUNT          ; (they come after the others)

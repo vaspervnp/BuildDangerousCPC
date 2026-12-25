@@ -336,6 +336,10 @@ sfx_hit:        db 4 : dw 0 : db 0, 31, #0f     ; boom, and it goes on
 sfx_flat:       db 30 : dw 120 : db 3, 0, #0d   ; oh dear
                 db 30 : dw 210 : db 5, 0, #1c
                 db 0
+sfx_shutter:    db 2 : dw 0 : db 0, 3, #0f      ; click
+                db 14 : dw 0 : db 0, 0, #00
+                db 3 : dw 0 : db 0, 5, #0e      ; and wind on
+                db 0
 sfx_high_c:     db 75 : dw 60 : db 0, 0, #0d    ; and hold
                 db 30 : dw 60 : db 0, 0, #2d
                 db 0

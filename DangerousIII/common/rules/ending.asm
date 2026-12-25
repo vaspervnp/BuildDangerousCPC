@@ -397,6 +397,7 @@ quit_game:
         ld (was_short),a
         ld (dark),a
         ld (flat),a
+        ld (followers),a
         ld hl,score
         ld (hl),a
         inc hl
