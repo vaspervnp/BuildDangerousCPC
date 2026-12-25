@@ -139,6 +139,22 @@ manual.pdf manual_gr.pdf: %.pdf: %.md ../../tools/mkmanual.py $(wildcard docs/im
 shots: all
 	$(PY) tools/shots.py
 
+# Five minutes of it, cut (videos/reverse.txt) from a whole game that tools/film.py plays by itself, once in
+# Greek and once in English: build/video/reverse_dangerous_{gr,en}.mp4, 1920x1080. Needs ffmpeg, a C
+# compiler, and the caprice32 snap for the CPC's letters. The cuts go with the game as it was then: after
+# changing it, find them again (build/video/film_en.events).
+video: $(B)/video/reverse_dangerous_gr.mp4 $(B)/video/reverse_dangerous_en.mp4
+
+$(B)/video/film_%.mkv: $(B)/rv.dsk $(B)/rv.bin tools/film.py tools/play.py $(C)/tools/route.py
+	mkdir -p $(B)/video
+	$(PY) tools/film.py $(B)/video/film_$* --lang $* --seeds 2,10,3,9,9,1,7,2
+
+$(B)/ay: ../../DangerousII/tools/ay.c | $(B)
+	$(CC) -O2 -o $@ $< -lm
+
+$(B)/video/reverse_dangerous_%.mp4: videos/reverse.txt $(B)/video/film_%.mkv $(B)/ay tools/video.py ../../DangerousII/tools/video.py
+	$(PY) tools/video.py $< $(B)/video/film_$* $(B)/ay $@
+
 # Windows: one .exe with the game and the Caprice32 emulator inside, and a release zip with the manuals
 # (build/win; run from WSL: the launcher is compiled by Windows' own csc.exe).
 windows: $(B)/rv.dsk manual.pdf manual_gr.pdf
@@ -152,4 +168,4 @@ linux: $(B)/rv.dsk manual.pdf manual_gr.pdf
 clean:
 	rm -rf $(B)
 
-.PHONY: all art test play manual shots windows linux clean
+.PHONY: all art test play manual shots video windows linux clean

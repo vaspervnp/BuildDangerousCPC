@@ -104,7 +104,7 @@ class Player:
                 left = self.v('BREATH_LEFT') | self.v('BREATH_LEFT', 1) << 8
                 return dict(why=why, left=0 if self.v('NO_BONUS') else left, second=self.v('NO_BONUS'), patience=self.v('PATIENCE'),
                             retaped=self.retaped, hits=self.hits, seconds=self.frames / 50,
-                            live=self.v('DANGER_LIVE'), score=self.v('SCORE', 1) * 100)
+                            live=self.v('DANGER_LIVE'), score=int(''.join(f'{self.v("SCORE", i):02x}' for i in range(3))))
             if state == 3:
                 self.phone()
             elif state or self.v('PL_JUMP') or self.v('PL_WAIT') > 6:
@@ -126,6 +126,10 @@ class Player:
         if self.v('CALL_CHOICE') != want:
             self.tap('down')
         self.tap('fire')
+
+    def also(self, taped):
+        """What she wants before she goes, open or not. (film.py does.)"""
+        return set()
 
     def move(self):
         x, y, r = self.v('PL_X'), self.v('PL_Y'), self.v('CUR_ROOM')
@@ -164,7 +168,7 @@ class Player:
         if not self.u.flags(r, x, y + 2) and not self.u.flags(r, x + 1, y + 2):
             return self.step()                          # falling
         floor = lambda t: not self.u.on_ladder(t) and all(self.u.cell(t[0], t[1] + d, t[2] + 2) in '=#' for d in (0, 1))
-        if self.v('PORTAL_OPEN') and (not self.args.sweep or not taped):
+        if self.v('PORTAL_OPEN') and (not self.args.sweep or not taped) and not self.also(taped):
             goal = lambda t: t == self.u.portal
             if s == self.u.portal:
                 return self.tap('up')
@@ -181,7 +185,7 @@ class Player:
                 self.goal = None
                 if self.rng.random() > self.args.head and taped:
                     self.goal = self.rng.choice(sorted(taped))     # not the nearest: she doesn't know
-            want = {self.goal} if self.goal else taped
+            want = {self.goal} if self.goal else self.also(taped) or taped
             goal = lambda t: floor(t) and self.u.in_reach(t, want)
         found = self.u.path_to(s, goal)
         if not found or not found[1]:

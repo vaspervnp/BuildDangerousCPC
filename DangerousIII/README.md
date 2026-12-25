@@ -4,7 +4,9 @@
 
 ## Status
 
-**Milestone 9 of 10: the title.** The game is whole, from the loading picture to the new mayor: the title and its menu, how it began, the mansion, Goth Town, Earth 42, the TARDY, the USS *Free Enterprise*, the Debt Star, the North Pole, the mansion the wrong way round, and seven men in a row, one of whom is hers. That's 46 rooms, Bambis in sixteen of them, 96 traps, and an ending for whichever she takes home.
+**All ten milestones are done.** The game is whole, from the loading picture to the new mayor: the title and its menu, how it began, the mansion, Goth Town, Earth 42, the TARDY, the USS *Free Enterprise*, the Debt Star, the North Pole, the mansion the wrong way round, and seven men in a row, one of whom is hers. That's 46 rooms, Bambis in sixteen of them, 96 traps, and an ending for whichever she takes home.
+
+The manuals: [English](cpc/manual.md) ([PDF](cpc/manual.pdf)), [Ελληνικά](cpc/manual_gr.md) ([PDF](cpc/manual_gr.pdf)). There's a file to double-click for Windows, one for Linux, and a five-minute video in each language (`make windows linux video`).
 
 Milestone 4's question is still open: is it fun? Please play it.
 
@@ -12,7 +14,6 @@ Still missing:
 
 - **128K:** nothing's kept in the extra memory yet; every universe is loaded when she gets there.
 - No real CPC has tried any of it.
-- What milestone 10 is for: the manuals, the Windows and Linux packages, the videos.
 
 Out of breath or out of curlers, it's the same universe again, or M for the menu. Runs in Caprice32 as a CPC 464, from disk and from tape.
 
@@ -23,11 +24,16 @@ From `cpc/`:
     make            # build/rv.dsk: RUN"RV; build/rv.cdt, the tape: RUN"" (|TAPE first, with a disc drive)
     make test       # headless runs of tests/*.txt from the disk, and tests/tape/*.txt from the tape
     make play       # lets a player of its own loose on it, 16 games a universe, and says how it went
+    make manual     # the manuals' PDFs (pip install markdown fpdf2)
+    make shots      # their screenshots again, in both languages, from docs/shots.txt
+    make windows    # build/win: ReverseDangerous.exe, with the emulator inside, and a zip of it (from WSL)
+    make linux      # build/linux: ReverseDangerous.run, the same for Linux, and a tar.gz of it (caprice32 snap)
+    make video      # build/video: five minutes of it, in Greek and in English, 1920x1080 (ffmpeg, caprice32 snap)
     make art        # redraw common/assets/gfx, after editing common/tools/art.py
 
 It needs what the first two do: rasm, iDSK, Python 3 with Pillow and z80.
 
-Keys, for now: the arrows or a joystick (up climbs, goes through a portal, large or small, or jumps where there's neither; down ducks, or takes a ladder or a pole), SPACE or Fire to swing the handbag at whoever's in front of her, or else to take the tape off a trap (there's a "?" when one's in reach), M or Fire 2 for the Look, L for the language, S for the music, ESC for an interval, and M in the interval to go back to the menu.
+Keys: the arrows or a joystick (up climbs, goes through a portal, large or small, or jumps where there's neither; down ducks, or takes a ladder or a pole), SPACE or Fire to swing the handbag at whoever's in front of her, or else to take the tape off a trap (there's a "?" when one's in reach), M or Fire 2 for the Look, L for the language, S for the music, ESC for an interval, and M in the interval to go back to the menu.
 
 ## Where things are
 
@@ -37,7 +43,8 @@ Keys, for now: the arrows or a joystick (up climbs, goes through a portal, large
 | `common/rules` | The game, in Z80, never touching the hardware: rooms, universes, Tasha's moves, the breath, traps, vignettes, the danger, everybody else, the telephone, the cards, small portals and the dark, what else is wrong with each universe (`twists.asm`), and the line-up and the endings (`ending.asm`, which plays the scripts in `common/assets/scenes_ending.asm`, and in `scenes_title.asm` for the title). The Spectrum's version will use the same files. What they ask of a machine is listed at the top of [main.asm](cpc/src/main.asm) |
 | `common/tools` | `convert.py` (all of that into data), `art.py` (draws the pictures; `disasters.py` has the traps and what they do to her, `people.py` everybody else), `music.py`, `route.py` (can everything be reached and set off, in the time there is?) |
 | `cpc/src` | The CPC: screen, sound, keys, text, HUD, the panel; the vortex (`travel.asm`), and the readers, `disk.asm` and `tape.asm` |
-| `cpc/tools` | `packuni.py`: a universe into one packed file; `play.py`: plays the game, to see how hard it is |
+| `cpc/tools` | `packuni.py`: a universe into one packed file; `play.py`: plays a universe, to see how hard it is; `film.py`: plays the whole game, and films it; `video.py`: cuts that; `shots.py`: the manuals' screenshots; `mkwin.sh`, `mklinux.sh` |
+| `cpc/docs`, `cpc/videos` | What `shots.py` and `video.py` go by |
 | `cpc/tests` | Scripts for the first game's `tools/cpcrun.py` |
 
 A room is 32×22 cells, a width all three machines have. The CPC's other eight columns are GP Weird's.
@@ -52,6 +59,15 @@ The loader (`loader.asm`) puts up the picture, then the game, which is one file.
 - **The loading picture** is in `loadscreen/`: the user's illustration with only the title left on it, in Mode 1 (black, white, orange, mauve), by the first game's `tools/loadscreen.py --mode 1`. `make.sh` there makes a disk with nothing else on it: RUN"REVERSE. On the disk REVIVE8BIT's screen comes first, for ten seconds or until SPACE.
 
 ## Log
+
+### Milestone 10: out of the door
+
+- **The manuals,** eleven pages each, checked against the source. `tools/shots.py` takes their screenshots by script, each in its manual's language.
+- **Windows and Linux:** one file each, with Caprice32 and the disk inside, by the first game's launchers (`tools/mkwin.sh`, `tools/mklinux.sh`). Both have been run here, on Windows and on Linux, as far as the menu.
+- **The videos:** five minutes each, in Greek and in English, and nothing about how it ends. `tools/film.py` plays the whole game, title to line-up, and films it. The same seeds give the same game in either language, turn for turn, so one list of cuts does for both (`videos/reverse.txt`). The cuts go with the game as it is now, and have to be found again after changing it; `tools/video.py ... --sheet` shows them at a glance.
+- **Whole games:** choosing one to film took ten, end to end in one go, which nothing had played before. She got to the line-up in all ten, never needing a second go at a universe.
+- **The game itself hasn't changed** since Bambis: the same disk and the same tape.
+- **Relax Dangerous** couldn't be built from a clean checkout, since its manuals: six lines of its Makefile had picked up a stray number. Put right; it builds the same disk and tape as before.
 
 ### Bambis
 

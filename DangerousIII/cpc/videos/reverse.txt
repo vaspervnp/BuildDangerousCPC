@@ -1,0 +1,104 @@
+; The video: five minutes of a whole game (make video), in English and in Greek. Not how it ends, though.
+; For tools/video.py. The steps are those of tools/film.py with the seeds in the Makefile, and go with the
+; game as it was then: after changing it, find them again (build/video/film_en.events).
+
+boot 3.2 run"rv
+picture ../../assets/revive8b.scr 3
+picture ../loadscreen/loadscreen_cpc.png 4
+12 452                  ; the title: the wrong one, and then the right one
+
+; How it began
+720 860
+1055 1190               ; the chandelier
+1360 1440
+1960 2745               ; a B flat, and a bit more
+3230 3440               ; an audience
+3640 3830
+3995 4130
+4320 4440
+
+; The mansion
+4695 4905               ; the first bit of tape
+5080 5290               ; the locum; his socks
+5945 6150               ; programmes; slimming
+6500 6850               ; Bambis, and how to unfollow somebody
+7085 7250               ; her mother
+7440 7650
+8695 8870               ; somebody could get hurt
+9390 9545               ; a nice view
+9745 9850               ; return to sender
+10110 10270             ; shocking
+10480 10640             ; open, and shut
+11580 11930             ; the way out, and the vortex
+
+; 1. BC
+12200 12400             ; Bathman
+12900 13170             ; a chair; a power cut
+14510 14660             ; the asylum; a small portal
+16085 16240             ; the Bath Signal
+16995 17120             ; a postcard, in the dark
+18530 18680             ; and light again
+
+; 2. Martel
+20310 20520             ; the Bulk
+21005 21160             ; the flying ironing board
+21600 21730             ; Ironing Man
+23300 23420             ; Sore
+24740 25040             ; a frisbee; wet paint
+28660 28780             ; a postcard
+29385 29466             ; an oven glove
+30600 30725             ; the end. No, wait
+
+; 3. Doctor What
+30975 31345             ; the Dulleks
+31635 31790             ; a cardigan
+32345 32398             ; a statue
+34920 35120             ; Doctor What
+36640 36765             ; the books are due
+36955 37120             ; the revolution
+37215 37370             ; and it never happened
+40298 40412             ; a postcard
+
+; 4. Star Trip
+45575 45830             ; not a doorman
+46585 46720             ; automatic doors
+46835 46968             ; a Red Jumper; the transporter
+49100 49250             ; the bridge
+51450 51568             ; a postcard
+52165 52320             ; warp six
+53290 53435             ; Bambis, over there
+54110 54290             ; beamed up
+
+; 5. Star Skirmish
+57140 57262
+57270 57400             ; the cells
+58095 58260             ; a light sabre
+60095 60325             ; Duke Jaywalker
+61000 61140             ; something with a leg
+62905 63080             ; it really is a compactor
+63268 63385             ; a postcard
+64960 65120             ; the trench
+
+; 6. Christmas
+65520 65740             ; an elf
+66340 66500             ; a nutcracker
+66880 67070             ; the North Pole
+67405 67520             ; a postcard
+69075 69440             ; a letter
+70045 70150             ; Rudolph
+71555 71670             ; return to sender
+72545 72700             ; past the sleigh
+
+; 7. The mansion, reversed
+74300 74440             ; a Norm, who missed his stop
+75290 75500             ; flat
+75712 75806             ; the concert hall
+78740 78850             ; the Bulk again
+80305 80490             ; a seat in the gods
+80690 80880             ; the last portal
+
+80895 81222             ; seven of them
+
+en: text 3.5 WHICH ONE IS HERS? | | PLAY IT AND SEE.
+gr: text 3.5 ΠΟΙΟΣ ΕΙΝΑΙ Ο ΔΙΚΟΣ ΤΗΣ; | | ΠΑΙΞΤΕ ΤΟ ΝΑ ΔΕΙΤΕ.
+290 452~~

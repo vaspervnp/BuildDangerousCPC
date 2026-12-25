@@ -401,7 +401,7 @@ Each ends with something that can be played, or at least seen, in Caprice32 as a
 7. **Star Skirmish** and **Christmas.** **Done.** (Bambis came after milestone 9, to all of them at once.)
 8. **The finale:** the mansion mirrored, the line-up, all the endings. **Done.**
 9. **The title, the loading picture, the text in both languages** gone over together, and the difficulty. **Done.**
-10. **Out of the door:** disk, tape, Windows, Linux, manuals, videos. The tools for these exist.
+10. **Out of the door:** disk, tape, Windows, Linux, manuals, videos. **Done.**
 
 ## Risks
 
