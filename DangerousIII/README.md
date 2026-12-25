@@ -70,7 +70,7 @@ Found by playing it.
 - **BC's twelve traps can all be reached** (somebody couldn't find them): checked again on the map and in the program (`tests/route_bc.txt`). Two are in the Fortress of Soup, which has only one way in, the small portal on the asylum's top floor.
 - **What she's left live stays live.** The local Thanos used to tape one trap up as he left a room she wasn't in. Now he only does it in front of her, where she can stop him (`tests/left_live.txt`).
 - **Traps are easier to see.** Whatever's taped up lets nothing show through from behind, the valve, the cushion and the drum have a proper X of tape on them, and all of it blinks: its colours the other way round, a third of a second in every one and a quarter (`glint_update` in `sense.asm`). So do the postcards and the letter. And so do his chairs.
-- **It's easier now.** By `play.py`, in BC, hopeless and average players leave with 69 and 88 seconds of breath, where it was 43 and 62. The breath hasn't been cut to make up for it.
+- **It's easier now.** Everybody still gets out, by `play.py` (16 games each), and with more breath to spare than the last time (with Bambis in it, below). An average player's seconds left, before and after: the mansion 63, 100; BC 55, 88; Martel 48, 116; Doctor What 74, 99; Star Trip 63, 93; Star Skirmish 51, 80; Christmas 40, 77; the mansion reversed 65, 104. The breath hasn't been cut to make up for it.
 - **The videos are from before all this:** the old sound, the old traps. The game doesn't go the same way any more, so their cuts have to be found again.
 - The test harness (`../tools/cpcrun.py`) makes interrupts, for a game with a `SOUND_IRQ`; the first two games run in it as they did.
 
