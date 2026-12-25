@@ -28,7 +28,7 @@ $(B)/tiles.bin $(B)/font.bin: $(B)/%.bin: assets/gfx/%.png tools/cpcgfx.py | $(B
 	$(GFX) tiles $< $@
 
 $(B)/thanos.bin: assets/gfx/thanos.png tools/cpcgfx.py | $(B)
-	$(GFX) sprites $< $@ 86--mirror
+	$(GFX) sprites $< $@ --mirror
 
 $(B)/vignettes.bin $(B)/people.bin: $(B)/%.bin: assets/gfx/%.png tools/cpcgfx.py | $(B)
 	$(GFX) sprites $< $@
@@ -37,22 +37,22 @@ $(B)/hazards.bin: assets/gfx/hazards.png tools/cpcgfx.py | $(B)
 	$(GFX) sprites8 $< $@
 
 $(B)/lakis.bin: assets/gfx/lakis.png tools/cpcgfx.py | $(B)
-	$(GFX) portrait $< $@ 86 22 8 8    # the mouth: MOUTH_* in src/phone.asm
+	$(GFX) portrait $< $@ 12 22 8 8    # the mouth: MOUTH_* in src/phone.asm
 
 $(B)/title.asm: assets/title.txt tools/cpcgfx.py | $(B)
-	$(GFX) tilemap $< $@ 86title_logo
+	$(GFX) tilemap $< $@ title_logo
 
 $(B)/room_%.asm: assets/rooms/%.txt tools/cpcgfx.py | $(B)
-	$(GFX) room $< $@ 86room_$*
+	$(GFX) room $< $@ room_$*
 
 $(B)/strings.asm: assets/text/strings.txt assets/gfx/font.png tools/cpcgfx.py | $(B)
-	$(GFX) text $< $@ 86assets/gfx/font.png
+	$(GFX) text $< $@ assets/gfx/font.png
 
 $(B)/music.asm: assets/music.txt tools/music.py | $(B)
 	$(PY) tools/music.py $< $@
 
 $(B)/bld_%.asm: assets/buildings/%.txt $(wildcard assets/rooms/*.txt) tools/cpcgfx.py | $(B)
-	$(GFX) building $< $@ 86bld_$*
+	$(GFX) building $< $@ bld_$*
 
 $(B)/rd.bin: $(SRC) $(ASSETS)
 	$(RASM) src/main.asm -I. -ob $@ -os $(B)/rd.sym -s -sl
