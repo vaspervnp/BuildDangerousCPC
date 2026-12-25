@@ -629,6 +629,59 @@ def ending():
     save('tiles_ending', c)
 
 
+# The logo's letters: 6x8, four times as wide and three times as tall. (O is a vortex.)
+LETTERS = {
+    'A': "001100 011110 110011 110011 111111 110011 110011 110011", 'D': "111100 110110 110011 110011 110011 110011 110110 111100",
+    'E': "111111 110000 110000 111110 110000 110000 110000 111111", 'G': "011110 110011 110000 110000 110111 110011 110011 011110",
+    'N': "110011 111011 111011 111111 110111 110111 110011 110011", 'O': "011110 111111 110011 110011 110011 110011 111111 011110",
+    'R': "111110 110011 110011 111110 111100 110110 110011 110011", 'S': "011111 110000 110000 011110 000011 000011 000011 111110",
+    'T': "111111 111111 001100 001100 001100 001100 001100 001100", 'U': "110011 110011 110011 110011 110011 110011 110011 011110",
+    'V': "110011 110011 110011 110011 110011 011110 011110 001100"}
+
+
+def logo(word, look):
+    """A word of the title, 256x24."""
+    rows = [['K'] * 256 for _ in range(24)]
+    left = (256 - 28 * len(word) + 4) // 2
+    for n, ch in enumerate(word):
+        g = grid(LETTERS[ch])
+        for y in range(24):
+            for x in range(24):
+                if g[y // 3][x // 4] == '1':
+                    rows[y][left + 28 * n + x] = look(ch, x, y, g)
+    return [''.join(r) for r in rows]
+
+
+def bunting(ch, x, y, g):
+    return 'W' if (x + y) // 4 % 2 else 'B'
+
+
+def bricks(ch, x, y, g):
+    top = y < 3 or g[y // 3 - 1][x // 4] == '0'
+    if top and y % 3 < (1, 2, 2, 1, 2, 1)[x // 4 % 6]:
+        return 'W'                                          # (it's been snowing)
+    return 'B' if y % 8 == 7 or (x + y // 8 * 6) % 12 == 5 and y % 8 > 1 else 'O'
+
+
+def gold(ch, x, y, g):
+    if ch == 'O':
+        turn = math.atan2(y - 11.5, x - 11.5) / math.pi * 3 + math.hypot(x - 11.5, y - 11.5) / 3
+        return 'WBWB'[int(turn) % 4]
+    low = y == 23 or (y % 3 == 2 and g[y // 3 + 1][x // 4] == '0') if y // 3 < 7 else y % 3 == 2
+    high = y % 3 == 0 and (y == 0 or g[y // 3 - 1][x // 4] == '0')
+    return 'W' if high else 'B' if low else 'O'
+
+
+def title():
+    """The logo; the hall as it was; and who was in it."""
+    save('thing_title', [logo('VOTE', bunting), logo('REVERSE', bricks), logo('DANGEROUS', gold)])
+    m = mansion()
+    c = m[:2] + [m[-1]] + [grid("KKKKKKKK KKKKKKKK KKKKKKKK KKKKKKKK KKKOOKKK KKOWWOKK KOWWWWOK WWWWWWWW"),      # ( ) j ~
+                           m[14], m[15], m[16]]                                                      # : a pane, @ a music stand
+    save('tiles_title', c)
+    save('people_title', people.title())
+
+
 def swirl(x, y, turns, inward, phase=0.0):
     """Two arms, in three pens, winding in: pen 1-3 at x, y from the middle. Half a turn round it's
     the same again."""
@@ -712,6 +765,7 @@ if __name__ == '__main__':
     christmas()
     finale()
     ending()
+    title()
     traps()
     everybody()
     portal()

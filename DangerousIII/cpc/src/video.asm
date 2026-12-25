@@ -480,3 +480,81 @@ sense_gfx:
         db #cc,#00,#33,#00
         db #cc,#11,#33,#88
         db #cc,#00,#33,#00
+
+; ---------------------------------------------------------------- the title's pictures
+; They're where other universes have what's thrown (UH_THING): 256x24 each, a row at a time.
+PICTURE_LINES   equ 24
+PICTURE_BYTES   equ 64
+
+; In: A = which, D = row, C = how many columns of it to show either side of the middle, 0 to 16: the rest
+; is black. Trashes everything but IX,IY.
+draw_picture:
+        ld hl,(UNI_ADDR+UH_THING)
+        push de
+        ld de,PICTURE_LINES*PICTURE_BYTES
+        inc a
+.which: dec a
+        jr z,.found
+        add hl,de
+        jr .which
+.found: pop de
+        ld a,MAP_W/2
+        sub c
+        add a,a
+        ld b,a                      ; B = black bytes each side, C = bytes of it
+        ld a,c
+        add a,a
+        add a,a
+        ld c,a
+        xor a
+.line:  push af                     ; A = line, D = row, HL = its bytes
+        push de
+        push hl
+        push bc
+        ld c,a
+        rrca
+        rrca
+        rrca
+        and #1f
+        add a,d
+        ld d,a
+        ld e,0
+        push bc
+        call cell_addr
+        pop bc
+        ld a,c
+        and 7
+        add a,a
+        add a,a
+        add a,a
+        add a,h
+        ld h,a
+        ex de,hl
+        pop bc
+        pop hl
+        call .black
+        ld a,c
+        or a
+        jr z,.none
+        push bc
+        ld b,0
+        ldir
+        pop bc
+.none:  call .black
+        pop de
+        pop af
+        inc a
+        cp PICTURE_LINES
+        jr nz,.line
+        ret
+.black: ld a,b
+        or a
+        ret z
+        push bc
+        xor a
+.byte:  ld (de),a
+        inc de
+        inc hl
+        djnz .byte
+        pop bc
+        ret

@@ -139,6 +139,13 @@ end_on:         defs 1              ; 0: walking along the line; 1: end_ptr is s
 end_ptr:        defs 2
 end_wait:       defs 1              ; in 2 frames
 end_page:       defs 1              ; 1: there's something to read, 2: something to answer
+end_skip:       defs 2              ; where that goes (ES_SKIP), or 0
+end_skip_keys:  defs 1
+menu_at:        defs 1
+menu_quiet:     defs 1              ; mus_off, as the menu has it
+story_seen:     defs 1
+lungs:          defs 1              ; LUNGS_*
+best:           defs 3              ; BCD, as `score`
 end_box:        defs 1              ; 1: the box is open
 end_crowd:      defs 1              ; the row the audience is on
 line_who:       defs 7              ; from the left: whose Thanos each is. UNI_*, or 0: hers

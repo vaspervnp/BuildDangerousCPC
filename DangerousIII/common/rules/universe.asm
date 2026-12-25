@@ -42,6 +42,7 @@ UNI_SKIRMISH    equ 5
 UNI_CHRISTMAS   equ 6
 UNI_FINALE      equ 7               ; the mansion, reversed
 UNI_ENDING      equ 8               ; the line-up, and how it ends: not a place to play in (ending.asm)
+UNI_TITLE       equ 9               ; nor is this
 
 NO_EXIT         equ #ff
 EXIT_LEFT       equ 0
@@ -75,7 +76,7 @@ universe_start:
         ld de,pl_x
         ld c,2                      ; pl_x, pl_y
         ldir
-        ld hl,(UNI_ADDR+UH_BREATH)
+        call breath_here
         ld (breath_max),hl
         ld hl,(UNI_ADDR+UH_TUNE)
         call music_start
@@ -94,7 +95,7 @@ universe_start:
         call breath_start
         ld a,(UNI_ADDR+UH_ID)
         cp UNI_ENDING
-        jp z,ending_start
+        jp nc,ending_start
         call danger_start
         call local_start
         call phone_start

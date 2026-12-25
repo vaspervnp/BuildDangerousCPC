@@ -1,4 +1,5 @@
 ; Through all of them and back, with everything going wrong that can on a disk.
+poke boot_universe 0
 poke people_on 0
 poke calls_on 0
 run 5
@@ -117,11 +118,15 @@ run 30
 run 1 fire
 until end_page 1 - 20
 until cur_room 4 - 9000   ; nobody presses anything: it goes on by itself, to the office
-until end_on 0 - 3000
-run 30
+until end_page 4 - 4000         ; and to the title
+same universe build/title.uni
+expect cards 0
+run 1 fire
+until end_page 1 - 300
+run 1 mark
+run 60
 run 1 fire
 same universe build/mansion.uni
-expect cards 0
 expect cur_room 0
 expect pl_x 4
 run 20

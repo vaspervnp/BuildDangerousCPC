@@ -1,4 +1,5 @@
 ; It starts: the waiting room, and GP Weird, singing.
+poke boot_universe 0
 poke people_on 0
 poke calls_on 0
 run 5

@@ -56,9 +56,15 @@ hud_draw_curlers:
 
 ; No danger: there's nothing left to be dangerous.
 hud_no_danger:
-        ld d,HUD_ROW
         ld e,DANGER_COL
         ld b,7
+        jr hud_blank
+; Nor anything else.
+hud_clear:
+        ld e,0
+        ld b,MAP_W
+hud_blank:
+        ld d,HUD_ROW
 .blank: push bc
         xor a
         call draw_tile_at

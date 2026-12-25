@@ -8,12 +8,12 @@ C    := ../common
 CONV := $(PY) $(C)/tools/convert.py
 GFX  := $(C)/assets/gfx
 
-UNIVERSES := mansion bc martel what trip skirmish christmas finale ending # in the order of UNIVERSES in convert.py
+UNIVERSES := mansion bc martel what trip skirmish christmas finale ending title # in the order of UNIVERSES in convert.py
 UNIFILES  := $(UNIVERSES:%=$(B)/%.uni)
 # In the order they come on the tape, after the game
-TAPE_UNIS := 0 1 2 3 4 5 6 7 8 0
+TAPE_UNIS := 9 0 1 2 3 4 5 6 7 8 9 0
 # The ones to walk about in
-PLACES    := $(filter-out ending,$(UNIVERSES))
+PLACES    := $(filter-out ending title,$(UNIVERSES))
 
 BINS := $(B)/portal.bin $(B)/portal_small.bin $(B)/vignettes.bin $(B)/acts.bin $(B)/traps.bin $(B)/mother.bin $(B)/mother_mouths.bin $(B)/vortex.bin $(B)/tiles.bin $(B)/font.bin $(B)/tasha.bin $(B)/duck.bin $(B)/weird.bin $(B)/mouths.bin $(B)/eyes.bin
 ASMS := $(B)/strings.asm
@@ -46,7 +46,8 @@ $(B)/vortex.bin: W := 128
 $(B)/mother.bin: W := 64
 $(B)/mother_mouths.bin: W := 24
 $(B)/thing_ending.bin: W := 64
-$(B)/weird.bin $(B)/mouths.bin $(B)/eyes.bin $(B)/vortex.bin $(B)/mother.bin $(B)/mother_mouths.bin $(B)/thing_ending.bin: $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
+$(B)/thing_title.bin: W := 256
+$(B)/weird.bin $(B)/mouths.bin $(B)/eyes.bin $(B)/vortex.bin $(B)/mother.bin $(B)/mother_mouths.bin $(B)/thing_ending.bin $(B)/thing_title.bin: $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
 	$(CONV) raw $< $@ $(W)
 
 $(B)/strings.asm: $(C)/assets/text/strings.txt $(GFX)/font.png $(C)/tools/convert.py | $(B)
@@ -62,30 +63,53 @@ $(UNIVERSES:%=$(B)/text_%.asm): $(B)/text_%.asm: $(C)/assets/text/%.txt $(GFX)/f
 $(UNIVERSES:%=$(B)/tune_%.asm): $(B)/tune_%.asm: $(C)/assets/music.txt $(C)/tools/music.py | $(B)
 	$(PY) $(C)/tools/music.py $< $@ $*
 
-$(UNIFILES): $(B)/%.uni: $(B)/%.asm $(B)/text_%.asm $(B)/tune_%.asm $(B)/tiles_%.bin $(B)/people_%.bin $(B)/thing_%.bin src/layout.asm tools/packuni.py $(wildcard $(C)/assets/scenes_*.asm)
+$(UNIFILES): $(B)/%.uni: $(B)/%.asm $(B)/text_%.asm $(B)/tune_%.asm $(B)/tiles_%.bin $(B)/people_%.bin $(B)/thing_%.bin src/layout.asm tools/packuni.py $(wildcard $(C)/assets/scenes_*.asm) $(C)/rules/scripts.asm
 	$(PY) tools/packuni.py $* $(B)
 
 $(B)/rv.bin: $(wildcard src/*.asm) $(wildcard $(C)/rules/*.asm) $(BINS) $(ASMS)
 	$(RASM) src/main.asm -I. -Isrc -I../ -ob $@ -os $(B)/rv.sym -s -sl
 
-# The disk: RUN"RV. The game packed, and what unpacks it; and the universes, as files.
-$(B)/disk/rv.bin: $(B)/rv.bin src/unpack.asm
+# The game packed, and what unpacks it.
+$(B)/disk/game.bin: $(B)/rv.bin src/unpack.asm
 	mkdir -p $(B)/disk
 	$(RASM) src/unpack.asm -I. -ob $@ -wc
 	$(PY) ../../DangerousII/tools/checkpack.py $@ $(B)/rv.bin
 
-$(B)/rv.dsk: $(B)/disk/rv.bin $(UNIFILES)
+# The loading picture, in Mode 1; its inks; and the disk's BASIC loader, which shows REVIVE8BIT's screen
+# first (10 seconds, or SPACE), then calls src/loader.asm.
+LOADPIC := ../loadscreen/loadscreen.jpg
+$(B)/disk/screen.bin $(B)/disk/rv.bas $(B)/inks.bin &: $(LOADPIC) ../../assets/revive8b.txt ../../tools/loadscreen.py
+	mkdir -p $(B)/disk
+	$(PY) ../../tools/loadscreen.py $< $(B)/disk/screen.bin $(B)/disk/rv.bas --inks-out $(B)/inks.bin --mode 1 \
+	    --crop 50,0,1950,1125 --inks 0,26,15,5 --dither fs --strength .55 --saturation 1.5 --contrast 1.45 --sharpen 150 \
+	    --splash ../../assets/revive8b.txt --loader a600
+
+$(B)/disk/loader.bin: src/loader.asm $(B)/inks.bin
+	$(RASM) $< -I. -ob $@
+
+# The disk: RUN"RV (RV.BAS: REVIVE8B.SCR, LOADER.BIN, SCREEN.BIN, GAME.BIN); and the universes, as files.
+$(B)/rv.dsk: $(B)/disk/rv.bas $(B)/disk/loader.bin $(B)/disk/screen.bin $(B)/disk/game.bin $(UNIFILES) ../../assets/revive8b.scr
 	rm -f $@
+	cp ../../assets/revive8b.scr $(B)/disk/revive8b.scr
 	$(IDSK) $@ -n
-	$(IDSK) $@ -i $< -t 1 -c 0040 -e 0040
+	$(IDSK) $@ -i $(B)/disk/rv.bas -t 0
+	$(IDSK) $@ -i $(B)/disk/revive8b.scr -t 1 -c c000
+	$(IDSK) $@ -i $(B)/disk/loader.bin -t 1 -c a600 -e a600
+	$(IDSK) $@ -i $(B)/disk/screen.bin -t 1 -c c000
+	$(IDSK) $@ -i $(B)/disk/game.bin -t 1 -c 0040 -e 0040
 	cd $(B)/disk && for f in universe.*; do $(IDSK) ../rv.dsk -i $$f -t 2; done
 
-# The tape: RUN"". The game as the firmware saves it, then the universes, in the order she's in them.
+# The tape: RUN"" loads the loader, as the firmware saves it; that reads the picture and the game, one record
+# each; and the game reads the rest: the title, then the universes, in the order she's in them.
 $(B)/tape_rv.bin: $(B)/rv.bin src/unpack.asm
 	$(RASM) src/unpack.asm -I. -DTAPE=1 -ob $@ -wc
 
-$(B)/rv.cdt: $(B)/tape_rv.bin $(UNIFILES) ../../tools/mkcdt.py
-	$(PY) ../../tools/mkcdt.py $@ "DANGEROUS III:$<:0x40" $(foreach n,$(TAPE_UNIS),%$(B)/disk/universe.$(n))
+$(B)/tapeldr.bin: src/loader.asm $(B)/inks.bin $(B)/tape_rv.bin
+	$(RASM) $< -I. -DTAPE=1 -DGAME_SIZE=$(shell stat -c %s $(B)/tape_rv.bin 2>/dev/null) -ob $@
+
+$(B)/rv.cdt: $(B)/tapeldr.bin $(B)/tape_rv.bin $(B)/disk/screen.bin $(UNIFILES) ../../tools/mkcdt.py
+	$(PY) ../../tools/mkcdt.py $@ "DANGEROUS III:$(B)/tapeldr.bin:0xA600" @$(B)/disk/screen.bin @$(B)/tape_rv.bin \
+	    $(foreach n,$(TAPE_UNIS),%$(B)/disk/universe.$(n))
 
 # A walk through every storey of a universe (common/tools/route.py).
 tests/route_%.txt: $(C)/assets/universes/%.txt $(wildcard $(C)/assets/rooms/*.txt) $(C)/tools/route.py $(C)/tools/convert.py

@@ -86,7 +86,15 @@ card_update:
         dec (hl)
         ret
 .read:  ld a,(keys_new)
-        bit 4,a                     ; KEY_FIRE
+        bit 5,a                     ; KEY_MARK: she's had enough, if it's that sort of card
+        jr z,.space
+        ld hl,(card_then)
+        ld de,game_again
+        or a
+        sbc hl,de
+        jp z,give_up
+        ret
+.space: bit 4,a                     ; KEY_FIRE
         ret z
         ld hl,(card_then)
         jp (hl)
@@ -142,6 +150,15 @@ game_over:
         ld d,CARD_ROW+7
         ld c,PEN3_MASK
         jp card_line
+
+; Back to the title.
+give_up:
+        ld c,STR_REWIND
+        ld a,(media)
+        or a
+        jr nz,.tape
+        ld c,STR_TRAVEL
+.tape:  jp quit_game
 
 game_again:
         ld hl,score_then

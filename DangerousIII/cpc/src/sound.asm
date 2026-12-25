@@ -336,6 +336,13 @@ sfx_hit:        db 4 : dw 0 : db 0, 31, #0f     ; boom, and it goes on
 sfx_flat:       db 30 : dw 120 : db 3, 0, #0d   ; oh dear
                 db 30 : dw 210 : db 5, 0, #1c
                 db 0
+sfx_high_c:     db 75 : dw 60 : db 0, 0, #0d    ; and hold
+                db 30 : dw 60 : db 0, 0, #2d
+                db 0
+sfx_glass:      db 5 : dw 0 : db 0, 1, #0f      ; the windows, and the chandelier
+                db 8 : dw 40 : db 9, 3, #0e
+                db 40 : dw 0 : db 0, 5, #3f
+                db 0
 sfx_crowd:      db 100 : dw 0 : db 0, 6, #0c    ; ninety people
                 db 100 : dw 0 : db 0, 9, #7d
                 db 0

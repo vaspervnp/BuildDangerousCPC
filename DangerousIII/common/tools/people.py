@@ -834,6 +834,51 @@ def ending():
     return [him, him, step, [r[::-1] for r in him], SOPRANO] + crowd + [MAYOR, MAYOR_HOLDS, LAKIS, card] + others
 
 
+CHANDELIER = grid("""
+.......WW.......
+.......WW.......
+.......WW.......
+......WWWW......
+.O.O..WBBW..O.O.
+.W.W.WWBBWW.W.W.
+.WWWWWWWWWWWWWW.
+..W..W.WW.W..W..
+..WWWWWWWWWWWW..
+...B..B..B..B...
+...W..W..W..W...
+....W..WW..W....
+.....WWWWWW.....
+.......BB.......
+.......WW.......
+................
+""")
+HAT = ["................"] * 5 + grid("""
+......WWWWWW....
+.....WWWWWWWW...
+....KKKKKKKKKK..
+""") + ["................"] * 8
+
+
+def whirl(n):
+    """The vortex, small: one of four pictures of it going round."""
+    rows = []
+    for y in range(16):
+        row = ''
+        for x in range(16):
+            r = math.hypot(x - 7.5, (y - 7.5) * 1.15)
+            turn = math.atan2(y - 7.5, x - 7.5) / math.pi * 2 + r / 2 - n
+            row += '.' if r > 8 else 'K' if r < 1.2 else 'WBKO'[int(turn) % 4]
+        rows.append(row)
+    return rows
+
+
+def title():
+    """Who the prologue shows, by number (common/assets/scenes_title.asm)."""
+    him = over(THANOS, SUIT)
+    quiet = over(SOPRANO, {8: "..OOWWWOOWWWOO..", 9: "..OOOWWWWWWOOO.."})
+    return [him, [r[::-1] for r in him], quiet, SOPRANO, CHANDELIER, HAT] + [whirl(n) for n in range(4)]
+
+
 def close_up():
     """Him, four times the size, for the panel (64x80). The pixel that goes up is SMILE_X, SMILE_Y in
     cpc/src/panel.asm."""

@@ -21,4 +21,4 @@ CALL_YES2       | Your father blamed it too. | Κι ο πατέρας σου έ�
 CALL_NO1        | I've been saying so for | Εγώ το λέω εδώ και
 CALL_NO2        | years. About your cousin. | χρόνια. Για τον ξάδερφό σου.
 CALL_NO3        | He parks like that. | Έτσι παρκάρει.
-CALL_NO4        | Last week, on a cat. | Την Τρίτη, πάνω σε γάτα.
+CALL_NO4        | Last week, in a fountain. | Την Τρίτη, σε σιντριβάνι.

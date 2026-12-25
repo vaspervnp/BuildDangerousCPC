@@ -103,10 +103,10 @@ def main(argv):
         sys.exit(__doc__)
     out = bytearray(b'ZXTape!\x1a\x01\x14')
     out += b'\x20' + struct.pack('<H', 1000)                 # a second of silence first
-    for spec in args[1:]:
+    for spec, after in zip(args[1:], args[2:] + ['']):
         if spec[0] == '@':
             data = open(spec[1:], 'rb').read()
-            out += turbo_block(record(0x16, data), baud, RECORD_GAP)
+            out += turbo_block(record(0x16, data), baud, MOTOR_GAP if after[:1] == '%' else RECORD_GAP)
             print(f"{spec[1:]}: {len(data)} bytes, one record")
             continue
         if spec[0] == '%':

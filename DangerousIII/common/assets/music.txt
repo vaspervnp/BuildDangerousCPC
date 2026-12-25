@@ -211,3 +211,34 @@ C  | C6.12
 F  | C6.8 C#6.4
 Gm | E6.2 D6.2 C6.2 Bb5.2 A5.2 G5.2
 F  | F5.4 F5.8
+
+tune title
+tempo 5
+bass x.....
+chords ..x.x.
+F  | A5.4 A5.4 A5.4
+C  | C6.2 Bb5.2 G5.8
+C  | G5.4 G5.4 G5.4
+F  | Bb5.2 A5.2 F5.8
+F  | A5.4 G5.4 F5.4
+C  | F5.2 E5.2 E5.8
+C  | G5.4 F5.4 D5.4
+F  | D5.2 C5.2 C5.8
+G  | G5.2 A5.2 G5.4 G5.4
+C  | C6.4 G5.8
+A  | A5.2 Bb5.2 A5.4 A5.4
+Dm | D6.4 A5.8
+C  | C6.2 D6.2 C6.4 C6.4
+F  | D6.8 C6.4
+C  | Bb5.4 A5.4 G5.4
+F  | F5.8 C5.2 C6.2
+C  | C6.8 C5.2 C6.2
+F  | C6.8 C5.2 C6.2
+C  | Bb5.4 A5.4 G5.4
+F  | F5.12
+C  | C6.12
+F  | C6.12
+C  | C6.12
+F  | C6.8 C#6.4
+Gm | E6.2 D6.2 C6.2 Bb5.2 A5.2 G5.2
+F  | F5.4 F5.8

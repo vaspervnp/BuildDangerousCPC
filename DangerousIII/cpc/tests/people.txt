@@ -1,5 +1,6 @@
 ; Everybody else: the patient, the usher, the locum. Slot 0 of `people` is the locum's, 14 bytes each:
 ; kind, x, y, min, max, dir, anim, step, how, out, timer (2), skip, acts.
+poke boot_universe 0
 poke calls_on 0
 run 5
 expect lt_room 3                ; he starts in the last room

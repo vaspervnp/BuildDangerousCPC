@@ -26,8 +26,8 @@ Script lines (';' starts a comment):
   disk out <s> | bad <n>        take the disk out, put it back in s seconds, and press SPACE; or have
                                 the next n reads fail
   tape <n>                      wind the tape to its nth record (0: the first)
-  tape hole <n> <s> <ms>        wipe so many ms of the nth record, s seconds into it; four seconds
-                                later it's mended, and the tape is wound back to where the record starts
+  tape hole <n> <s> <ms>        wipe so many ms of the nth record, s seconds into it; when that's
+                                over it's mended, and the tape is wound back to where the record starts
 
 --wav <file> renders everything the PSG played to a WAV (a simple AY model: square tones,
 LFSR noise, logarithmic volumes; no envelopes, which the game doesn't use).

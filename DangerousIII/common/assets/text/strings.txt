@@ -5,7 +5,7 @@ PANEL_BREATH    | Breath | Ανάσα
 PANEL_LOOK      | The Look | Βλέμμα
 PANEL_MOTHER    | Mother | Η Μαμά
 GASP            | GP Weird snatches another breath | Η Παραξένη παίρνει ανάσα.
-PAUSED          | Interval. ESC: go on | Διάλειμμα. ESC: συνέχεια
+PAUSED          | Interval. ESC: go on. M: menu | Διάλειμμα. ESC: πίσω. M: μενού
 PORTAL          | The way out. UP goes through it. | Η έξοδος. ΠΑΝΩ για να μπεις.
 TRAVEL          | Hold on to your curlers. | Κράτα γερά τα μπικουτί σου.
 NO_DISK         | Lost. Is the disk in? SPACE | Χαθήκαμε. Έχει δισκέτα; SPACE
@@ -43,10 +43,11 @@ RING            | It's ringing. It's her mother. | Χτυπάει. Είναι η
 ANSWER          | UP, DOWN and SPACE: | ΠΑΝΩ, ΚΑΤΩ και SPACE:
 CALL_GOOD       | That was quick. For her. | Γρήγορα τελείωσε. Για τη μαμά.
 CALL_BAD        | And that's just the weekday rate | Κι αυτή ήταν η σύντομη εκδοχή.
+REWIND          | Rewind: right to the beginning. | Γύρνα την κασέτα στην αρχή.
 ; Cards
 NO_BREATH       | GP Weird is out of breath. | Η Παραξένη έμεινε από ανάσα.
 SCORE           | Score | Πόντοι
-AGAIN           | SPACE: once more | SPACE: ξανά
+AGAIN           | SPACE: once more. M: menu | SPACE: ξανά. M: μενού
 REPORT          | Safety report | Έκθεση ασφαλείας
 LIVE            | Live traps | Παγίδες
 LEFT            | Breath left | Ανάσα

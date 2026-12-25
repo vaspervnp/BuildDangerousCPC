@@ -2,26 +2,7 @@
 ; common/tools/people.py ending(), the rooms in the order they come in assets/universes/ending.txt. The
 ; words go over the top of the room; whoever's there is on its middle floor, row 14.
 
-ES_AGAIN        equ 0
-ES_LINE         equ 1
-ES_ROOM         equ 2
-ES_SHOW         equ 3
-ES_HIDE         equ 4
-ES_TASHA        equ 5
-ES_PAGE         equ 6
-ES_WAIT         equ 7
-ES_SFX          equ 8
-ES_UNLESS       equ 9
-ES_FACE         equ 10
-ES_SMILE        equ 11
-ES_CROWD        equ 12
-ES_SMALL        equ 13
-ES_CLOSE        equ 14
-ES_ASK          equ 15
-ES_CHOSEN       equ 16
-ES_GOTO         equ 17
-IF_CARDS        equ 0
-IF_DANGER       equ 1
+        include "../common/rules/scripts.asm"
 
 SHE             equ #f0             ; who's talking, by colour
 IT              equ #ff             ; (nobody)

@@ -87,10 +87,10 @@ expect gw_away 2
 run 300                         ; "Home. It's Tuesday."
 until gw_away 0 - 200           ; and that's all: the credits come next
 until cur_room 4 - 9000
-until end_on 0
-run 60
-run 1 fire
-same universe build/mansion.uni
+poke score+1 7
+until end_page 4 - 3000         ; and the title again, with its menu
+same universe build/title.uni
+expect best+1 7
 expect cards 0
 expect was_short 0
 expect score+1 0

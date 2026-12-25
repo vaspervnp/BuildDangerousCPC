@@ -1,0 +1,114 @@
+; The title: the joke, the menu, how to play, how it began; and the ways back to it.
+run 5
+same universe build/title.uni
+until end_on 1
+expect cur_room 0
+run 60
+shot title_vote
+until end_page 4 - 600          ; the menu, by itself
+run 5
+shot title_menu
+expect menu_at 0
+run 1 up                        ; round the other way: the music
+run 3
+expect menu_at 4
+run 1 fire
+run 3
+expect mus_off 1
+run 1 fire
+run 3
+expect mus_off 0
+run 1 up
+run 3
+expect menu_at 3
+run 1 fire                      ; deep lungs
+run 3
+expect lungs 1
+run 1 up
+run 3
+run 1 fire
+run 3
+expect lang 1
+run 1 lang                      ; L does that as well
+run 3
+expect lang 0
+run 1 up
+run 3
+run 1 fire                      ; how to play: it waits
+until end_page 3 - 20
+run 500
+expect end_page 3
+run 1 fire
+run 40
+expect end_page 3
+shot title_how
+run 1 mark                      ; and M goes back
+run 10
+expect end_page 4
+expect menu_at 1
+run 1 down
+run 3
+run 1 down
+run 3
+run 1 down
+run 3
+run 1 down
+run 3
+expect menu_at 0
+run 1 down
+run 3
+run 1 up
+run 3
+run 1 fire                      ; START: first, how it began
+until end_page 1 - 200
+expect cur_room 1
+shot title_story
+until end_page 0 - 3000         ; it goes on by itself
+until end_page 1
+run 1 mark                      ; M: never mind that
+run 60
+run 1 fire
+same universe build/mansion.uni
+expect end_on 0
+expect pl_state 0
+expect breath_max 250
+expect patience 16
+shot title_to_game
+poke score+1 18
+poke calls_on 0
+run 1 esc                       ; the interval, and home
+run 5
+expect paused 1
+run 1 mark
+run 100
+same universe build/title.uni
+expect paused 0
+expect best+1 18
+expect score+1 0
+run 1 fire                      ; (that skips the joke)
+until end_page 4 - 20
+shot title_best
+run 1 up
+run 3
+run 1 up
+run 3
+run 1 fire
+run 3
+expect lungs 2
+run 1 down
+run 3
+run 1 down
+run 3
+expect menu_at 0
+run 1 fire                      ; START again: straight in
+run 100
+same universe build/mansion.uni
+expect breath_max 163
+pokew breath_left 1             ; and home from out of breath. A worse score isn't the best
+run 60
+expect pl_state 2
+run 30
+run 1 mark
+run 100
+same universe build/title.uni
+expect best+1 18

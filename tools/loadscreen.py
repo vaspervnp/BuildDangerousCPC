@@ -269,7 +269,7 @@ def main():
         import os
         name = os.path.splitext(os.path.basename(args.splash))[0].upper() + '.SCR'
         splash = (name, splash_inks(args.splash))
-    open(args.basic, 'wb').write(loader1(inks) if args.mode else loader(inks, splash, args.loader))
+    open(args.basic, 'wb').write(loader1(inks) if args.mode and not args.loader else loader(inks, splash, args.loader))
     if args.inks_out:
         open(args.inks_out, 'wb').write(bytes(inks))
     if args.preview:

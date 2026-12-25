@@ -26,4 +26,4 @@ CALL_YES2       | Merry Christmas, dear. | Καλά Χριστούγεννα.
 CALL_NO1        | I like eleven at table. | Μ' αρέσουν οι έντεκα στο
 CALL_NO2        | I always have. Now, there's | τραπέζι. Πάντα. Λοιπόν,
 CALL_NO3        | me, and you, and Aunt Voula, | εγώ, εσύ, η θεία Βούλα, που
-CALL_NO4        | who doesn't eat | δεν τρώει
+CALL_NO4        | who doesn't eat. Or talk. | δεν τρώει. Ούτε μιλάει.

@@ -1,4 +1,5 @@
 ; What's thrown, and what comes back. The library, on the usher's floor, face to face.
+poke boot_universe 0
 poke calls_on 0
 run 5
 poke lt_room 9                  ; (nowhere: not today)

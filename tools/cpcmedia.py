@@ -177,14 +177,15 @@ class Tape:
             self.since = t
 
     def wipe(self, n, after, length):
-        self.hole = (self.records[n] + after, self.records[n] + after + length, self.records[n])
+        self.hole = (self.records[n] + after, self.records[n] + after + length, self.records[n],
+                     self.records[n + 1] - 8_000_000)     # (in the silence after it)
 
     def level(self, t):
         self.move(t)
         if self.hole and self.at >= self.hole[0]:
             if self.at < self.hole[1]:
                 return 0
-            if self.at > self.hole[1] + 16_000_000:     # 4 s later somebody has read the message
+            if self.at > self.hole[3]:                  # it's over, and somebody has read the message
                 self.at = self.hole[2] - 1000
                 self.hole = None
         return bisect.bisect_right(self.edges, self.at) & 1

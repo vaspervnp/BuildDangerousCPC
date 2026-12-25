@@ -11,28 +11,7 @@ EN_HELLO        equ 0               ; db STR_*
 EN_ASK          equ 1               ; dw: is it him, then?
 EN_WHO          equ 3               ; dw: it was hers; and then, the others', from BC's
 
-; What a script says: a byte, and what goes with it.
-ES_AGAIN        equ 0               ; from the beginning: a new game
-ES_LINE         equ 1               ; back to the line-up
-ES_ROOM         equ 2               ; db which
-ES_SHOW         equ 3               ; db frame, col, row: somebody
-ES_HIDE         equ 4               ; db col, row: nobody
-ES_TASHA        equ 5               ; db PF_*, col, row
-ES_PAGE         equ 6               ; db pen, STR_* three times (or 0): to read, until SPACE or seven seconds
-ES_WAIT         equ 7               ; db 2 frames
-ES_SFX          equ 8               ; db which (end_sfx)
-ES_UNLESS       equ 9               ; db IF_*, dw where to go if not
-ES_FACE         equ 10              ; db 0 GP Weird, 2 him
-ES_SMILE        equ 11              ; db 0 or 1
-ES_CROWD        equ 12              ; db row: the whole audience, on that row
-ES_SMALL        equ 13              ; db a small picture (as draw_small), col, row
-ES_CLOSE        equ 14              ; the box goes
-ES_ASK          equ 15              ; SPACE goes on; M, or down, goes back to the line
-ES_CHOSEN       equ 16              ; on with the script of whoever she's under
-ES_GOTO         equ 17              ; dw
-
-IF_CARDS        equ 0               ; she has all six postcards
-IF_DANGER       equ 1               ; she never once squeezed through
+        include "../common/rules/scripts.asm"
 
 LINE_Y          equ 14              ; where they stand,
 LINE_X          equ 2               ; from which column,
@@ -42,6 +21,10 @@ LINE_SMILE      equ 95              ; when it's too much for one of them,
 LINE_OVER       equ 1               ; and when he's himself again
 END_BOX_ROW     equ 2
 END_BOX_ROWS    equ 7
+PAGE_READ       equ 1               ; end_page: something to read,
+PAGE_ASK        equ 2               ; to answer,
+PAGE_HELP       equ 3               ; to learn,
+PAGE_MENU       equ 4               ; or to choose from
 PAGE_LEAST      equ 12              ; 2 frames: before SPACE counts
 PAGE_MOST       equ 175
 CROWD_SIZE      equ 8
@@ -51,6 +34,9 @@ ending_start:
         call twists_start
         call panel_no_breath        ; nobody's counting
         call hud_no_danger
+        ld a,(UNI_ADDR+UH_ID)
+        cp UNI_TITLE
+        jp z,title_start
         ld hl,line_who              ; hers, and the six, as they come
         ld b,7
         xor a
@@ -263,6 +249,9 @@ script_from:
         ld (end_wait),a
         ld (end_page),a
         ld (line_timer),a
+        ld h,a
+        ld l,a
+        ld (end_skip),hl
         inc a
         ld (end_on),a
         ld a,PS_CARD                ; (the language stays as it is)
@@ -270,9 +259,25 @@ script_from:
         jp caption_clear
 
 script_update:
+        ld a,(end_page)
+        cp PAGE_MENU
+        jp z,menu_update
         ld hl,tick
         inc (hl)
-        ld a,(end_page)
+        ld hl,(end_skip)            ; straight to the end of it?
+        ld a,h
+        or l
+        jr z,.page
+        ld a,(keys_new)
+        ld b,a
+        ld a,(end_skip_keys)
+        and b
+        jr z,.page
+        ld (end_ptr),hl
+        ld hl,0
+        ld (end_skip),hl
+        jr .on
+.page:  ld a,(end_page)
         or a
         jr z,.waiting
         ld b,a
@@ -284,6 +289,8 @@ script_update:
         jr nz,.on
         dec b
         jr z,.waiting
+        dec b
+        ret nz                      ; PAGE_HELP: nothing else will do
         and %00100010               ; it was a question: M, or down
         ret z
         call end_shut               ; not him
@@ -302,8 +309,8 @@ script_update:
         dec (hl)
         ret nz
         ld a,(end_page)             ; a question waits for ever
-        cp 2
-        jr nz,.on
+        cp PAGE_ASK
+        jr c,.on
         inc (hl)
         ret
 .on:    xor a
@@ -337,6 +344,7 @@ script_update:
 end_does:
         dw does_again, ending_line_go, does_room, does_show, does_hide, does_tasha, does_page, does_wait, does_sfx, does_unless
         dw does_face, does_smile, does_crowd, does_small, end_shut, does_ask, does_chosen, does_goto
+        dw does_menu, does_picture, does_text, does_go, does_skip, does_help
 
 ; Out: A = the script's next byte. Preserves BC,DE.
 script_byte:
@@ -358,27 +366,50 @@ ending_line_go:
         jp ending_line
 
 does_again:
-        xor a
+        ld c,STR_TRAVEL
+        ; fall through
+
+; That's that: back to the title, and everything as it was, but for the best score there's been.
+; In: C = STR_*: what's said on the way.
+quit_game:
+        push bc
+        ld hl,score
+        ld de,best
+        ld b,3
+.than:  ld a,(de)
+        cp (hl)
+        jr c,.better
+        jr nz,.known
+        inc hl
+        inc de
+        djnz .than
+        jr .known
+.better:
+        ld hl,score
+        ld de,best
+        ld bc,3
+        ldir
+.known: xor a
         ld (end_on),a
         ld (cards),a
         ld (told),a
         ld (told_space),a
         ld (was_short),a
         ld (dark),a
+        ld (flat),a
         ld hl,score
         ld (hl),a
         inc hl
         ld (hl),a
         inc hl
         ld (hl),a
-        call hud_draw_score
         ld a,PATIENCE_MAX
-        call patience_gain
+        ld (patience),a
         xor a
         call panel_who
         call panel_clear_cards
-        ld a,UNI_MANSION
-        ld c,STR_TRAVEL
+        pop bc
+        ld a,UNI_TITLE
         jp universe_go
 
 does_room:
@@ -474,7 +505,7 @@ does_sfx:
         ld l,a
         jp sfx_play
 end_sfx:
-        dw sfx_thud, sfx_catapult, sfx_crowd, sfx_open, sfx_door, sfx_talk
+        dw sfx_thud, sfx_catapult, sfx_crowd, sfx_open, sfx_door, sfx_talk, sfx_high_c, sfx_glass, sfx_back
 
 ; Everybody in the audience goes from the row they were on to this one, all at once.
 does_crowd:
@@ -509,9 +540,16 @@ does_crowd:
         djnz .one
         ret
 
+; Something to know before she goes.
+does_help:
+        call does_page
+        ld a,PAGE_HELP
+        ld (end_page),a
+        ret
+
 ; A question. SPACE, or M.
 does_ask: call does_page
-        ld a,2
+        ld a,PAGE_ASK
         ld (end_page),a
         ret
 
@@ -569,4 +607,256 @@ end_shut:
         inc d
         pop bc
         djnz .row
+        ret
+
+does_skip:
+        call script_byte
+        ld (end_skip_keys),a
+        call script_xy
+        ld (end_skip),de
+        ret
+
+does_picture:
+        call script_byte
+        push af
+        call script_byte
+        ld d,a
+        call script_byte
+        ld c,a
+        pop af
+        jp draw_picture
+
+does_text:
+        call script_byte
+        ld c,a
+        call script_byte
+        ld d,a
+        call script_byte
+        jp card_line
+
+does_go:
+        call script_byte
+        push af
+        xor a
+        ld (end_on),a
+        call hud_draw_score
+        pop af
+        ld c,STR_TRAVEL
+        jp universe_go
+
+; ---------------------------------------------------------------- the title
+; Another file with rooms and scripts (scenes_title.asm). What it has at UH_SAYS: db the first of the
+; menu's words, in the order below; dw scripts, TI_*.
+
+TI_INTRO        equ 1
+TI_MENU         equ 3
+TI_HOW          equ 5
+TI_STORY        equ 7               ; how it all began: the first time,
+TI_GO           equ 9               ; and after that, without
+
+M_START         equ 0               ; the words, from the first
+M_HOW           equ 1
+M_LANG          equ 2
+M_LUNGS         equ 3               ; three of them: LUNGS_*
+M_MUSIC         equ 6               ; two: on, off
+M_TITLE         equ 8
+M_BEST          equ 9
+
+LUNGS_NORMAL    equ 0
+LUNGS_DEEP      equ 1
+LUNGS_SHORT     equ 2
+
+MENU_ITEMS      equ 5
+MENU_ROW        equ 13
+TITLE_ROW       equ 11
+BEST_ROW        equ 23
+BEST_COL        equ 10
+
+title_start:
+        call hud_clear
+        xor a
+        ld (menu_at),a
+        call panel_who
+        ld de,TI_INTRO
+title_script:
+        ld hl,(UNI_ADDR+UH_SAYS)
+        jp script_from
+
+does_menu:
+        ld a,PAGE_MENU
+        ld (end_page),a
+        ld (end_wait),a             ; (that's all, for this frame)
+        ; fall through
+
+menu_draw:
+        ld a,(mus_off)
+        ld (menu_quiet),a
+        ld a,M_TITLE
+        ld d,TITLE_ROW
+        ld c,PEN2_MASK
+        call .line
+        ld d,BEST_ROW
+        call box_clear_row
+        ld a,M_BEST
+        call .word
+        ld e,BEST_COL
+        ld c,PEN2_MASK
+        call print_str
+        inc e
+        ld hl,best
+        ld b,3
+        ld c,PEN3_MASK
+        call print_bcd_zeros
+        ld b,0
+.item:  push bc
+        ld a,b
+        add a,a
+        add a,MENU_ROW
+        ld d,a
+        ld a,(menu_at)
+        cp b
+        ld c,PEN3_MASK
+        jr nz,.pen
+        ld c,PEN1_MASK
+.pen:   ld a,b                      ; which words?
+        cp 3
+        jr c,.got
+        jr z,.lungs
+        ld a,(mus_off)
+        add a,M_MUSIC
+        jr .got
+.lungs: ld a,(lungs)
+        add a,M_LUNGS
+.got:   call .line
+        pop bc
+        inc b
+        ld a,b
+        cp MENU_ITEMS
+        jr nz,.item
+        ld a,(menu_at)              ; a curler on either side of it
+        add a,a
+        add a,MENU_ROW
+        ld d,a
+        ld e,3
+        ld a,TILE_CURLER
+        call draw_tile_at
+        ld e,28
+        ld a,TILE_CURLER
+        jp draw_tile_at
+
+; In: A = M_*, D = row, C = pen: on a line of its own. Preserves D.
+.line:  push bc
+        push af
+        call box_clear_row
+        pop af
+        call .word
+        pop bc
+        jp print_centered
+
+; In: A = M_*. Out: HL = it. Preserves DE.
+.word:  push de
+        ld hl,(UNI_ADDR+UH_SAYS)
+        add a,(hl)
+        call get_string
+        pop de
+        ret
+
+menu_update:
+        ld a,(mus_off)              ; (S)
+        ld hl,menu_quiet
+        cp (hl)
+        call nz,menu_draw
+        ld a,(keys_new)
+        ld c,a
+        bit 6,c                     ; KEY_LANG
+        jr nz,.lang
+        ld hl,menu_at
+        bit 0,c                     ; KEY_UP
+        jr z,.down
+        ld a,(hl)
+        or a
+        jr nz,.less
+        ld a,MENU_ITEMS
+.less:  dec a
+        jr .moved
+.down:  bit 1,c                     ; KEY_DOWN
+        jr z,.fire
+        ld a,(hl)
+        inc a
+        cp MENU_ITEMS
+        jr c,.moved
+        xor a
+.moved: ld (hl),a
+        ld hl,sfx_step
+        call sfx_play
+        jp menu_draw
+.fire:  bit 4,c                     ; KEY_FIRE
+        ret z
+        push hl
+        ld hl,sfx_curler
+        call sfx_play
+        pop hl
+        ld a,(hl)
+        or a
+        jr z,.start
+        dec a
+        ld de,TI_HOW
+        jp z,title_script
+        dec a
+        jr z,.lang
+        dec a
+        jr z,.lungs
+        ld hl,mus_off
+        ld a,(hl)
+        xor 1
+        ld (hl),a
+        jp menu_draw
+.lang:  ld a,(lang)
+        xor 1
+        ld (lang),a
+        call panel_words
+        jp menu_draw
+.lungs: ld hl,lungs
+        ld a,(hl)
+        inc a
+        cp LUNGS_SHORT+1
+        jr c,.breath
+        xor a
+.breath:
+        ld (hl),a
+        jp menu_draw
+.start: ld hl,story_seen
+        ld a,(hl)
+        ld (hl),1
+        or a
+        ld de,TI_STORY
+        jp z,title_script
+        ld de,TI_GO
+        jp title_script
+
+; Out: HL = the seconds she can hold it for here: a quarter more with deep lungs, a fifth less with
+; short ones. Trashes AF,DE.
+breath_here:
+        ld hl,(UNI_ADDR+UH_BREATH)
+        ld a,(lungs)
+        or a
+        ret z
+        ld d,h
+        ld e,l
+        srl d
+        rr e
+        srl d
+        rr e
+        dec a                       ; LUNGS_DEEP
+        jr nz,.short
+        add hl,de
+        ret
+.short: srl d                       ; an eighth and a sixteenth
+        rr e
+        or a
+        sbc hl,de
+        srl d
+        rr e
+        or a
+        sbc hl,de
         ret

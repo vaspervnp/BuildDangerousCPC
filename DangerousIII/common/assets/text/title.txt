@@ -1,0 +1,44 @@
+; The menu: in the order of M_* in common/rules/ending.asm.
+TI_START        | START | ΑΡΧΗ
+TI_HOW          | HOW TO PLAY | ΟΔΗΓΙΕΣ
+TI_LANG         | ΕΛΛΗΝΙΚΑ | ENGLISH
+TI_LUNGS0       | HER BREATH: NORMAL | Η ΑΝΑΣΑ ΤΗΣ: ΚΑΝΟΝΙΚΗ
+TI_LUNGS1       | HER BREATH: DEEP | Η ΑΝΑΣΑ ΤΗΣ: ΒΑΘΙΑ
+TI_LUNGS2       | HER BREATH: SHORT | Η ΑΝΑΣΑ ΤΗΣ: ΚΟΦΤΗ
+TI_MUSIC0       | MUSIC: ON | ΜΟΥΣΙΚΗ: ΝΑΙ
+TI_MUSIC1       | MUSIC: OFF | ΜΟΥΣΙΚΗ: ΟΧΙ
+TI_SUBTITLE     | Till Death Do Us Portal | Πύλη να μας χωρίσει
+TI_BEST         | BEST | ΡΕΚΟΡ
+TI_THREE        | DANGEROUS III | DANGEROUS III
+; How to play. 30 characters at most from here on.
+HOW1            | Arrows, QAOP or a joystick. | Βελάκια, QAOP ή joystick.
+HOW2            | UP: climb, jump, portals. | ΠΑΝΩ: σκάλα, άλμα, πύλες.
+HOW3            | DOWN: duck, ladders, poles. | ΚΑΤΩ: σκύψιμο, σκάλα, στύλος.
+HOW4            | SPACE: take the tape off, | SPACE: βγάζεις την ταινία,
+HOW5            | or swing the handbag. | ή δίνεις μία με την τσάντα.
+HOW6            | M or Fire 2: the Look. | M ή Fire 2: το Βλέμμα.
+HOW7            | Nine live traps open the way. | Εννιά παγίδες ανοίγουν πύλη.
+HOW8            | He tapes them up again. | Εκείνος τις ξαναδένει.
+HOW9            | Mind GP Weird's breath. | Πρόσεχε την ανάσα της.
+HOW10           | L: language. S: music. | L: γλώσσα. S: μουσική.
+HOW11           | ESC: an interval. | ESC: διάλειμμα.
+; How it all began
+WAS1            | Tuesday. It's always Tuesday. | Τρίτη. Είναι πάντα Τρίτη.
+WAS2            | A night at the opera, at last. | Βραδιά στην όπερα, επιτέλους.
+WAS3            | GP Weird, sorcerer soprano. | Παραξένη: μάγισσα, σοπράνο.
+WAS4            | Ninety seats. Two people. | Ενενήντα θέσεις. Δύο άτομα.
+WAS5            | That chandelier isn't safe. | Ο πολυέλαιος δεν είν' ασφαλής.
+WAS6            | Shh. | Σσσσ.
+WAS7            | If she goes above a B flat... | Αν πάει πάνω από σι ύφεση...
+WAS8            | Row F, seat 13. There was | Σειρά ΣΤ, θέση 13. Καθόταν
+WAS9            | a man in it. And a hat. | κάποιος εκεί. Με καπέλο.
+WAS10           | GP Weird: That has never | Παραξένη: Αυτό δεν μου έχει
+WAS11           | happened before! | ξανατύχει ποτέ!
+WAS12           | Your high C? | Το ψηλό ντο;
+WAS13           | GP Weird: An audience. | Παραξένη: Το κοινό.
+WAS14           | It left portals everywhere. | Άφησε πύλες παντού.
+WAS15           | They open only where | Ανοίγουν μόνο όπου
+WAS16           | there's danger. | υπάρχει κίνδυνος.
+WAS17           | And wherever there's a Thanos, | Κι όπου υπάρχει Θάνος,
+WAS18           | there's none left. | δεν έχει μείνει κανένας.
+WAS19           | Right. Hold my programme. | Μάλιστα. Κράτα το πρόγραμμα.

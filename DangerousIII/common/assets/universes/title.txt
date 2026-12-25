@@ -1,0 +1,9 @@
+; The title, the menu, and how it all began: rooms for common/assets/scenes_title.asm.
+scenes
+room ti_title  TI_START
+room ti_hall   TI_START
+start ti_title 3 21
+palette skyblue
+music title
+; ( ) a chandelier; j a seat; ~ footlights; : & a pane, whole and broken; @ a music stand
+tiles ()j~:&@

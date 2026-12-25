@@ -18,7 +18,9 @@
 ;   draw_thing      A = 0 or 1: what this universe throws, one way up or the other, D = row, E = col
 ;   palette_normal  the colours, by `dark` as well
 ;   panel_cards     she has another postcard; panel_clear_cards: she has none
-;   hud_no_danger   the danger's not shown
+;   hud_no_danger   the danger's not shown; hud_clear: nor anything else on that line
+;   draw_picture    A = which of the title's pictures, D = row, C = how many columns of it, either side of the middle
+;   media, mus_off  (variables) where universes come from: 0 for a disk; 1: no music
 ;   panel_no_breath the clock's not shown
 ;   panel_smile     A = 0 or 1: one pixel of Thanos's face (panel_who 2)
 ;   FLAT_WALLS      a colour for set_walls
@@ -84,10 +86,10 @@ main_loop:
         call nz,interval
         ld a,(paused)
         or a
-        jr nz,.panel
+        jr nz,.interval
         ld a,(UNI_ADDR+UH_ID)
         cp UNI_ENDING
-        jr z,.ending
+        jr nc,.ending
         call portal_update
         call doors_update
         call dark_update
@@ -102,6 +104,17 @@ main_loop:
         call hud_update
 .panel: call panel_update
         jr main_loop
+.interval:
+        ld a,(keys_new)             ; M: that's enough for tonight
+        bit 5,a                     ; KEY_MARK
+        jr z,.panel
+        ld a,(UNI_ADDR+UH_ID)
+        cp UNI_TITLE
+        jr z,.panel
+        xor a
+        ld (paused),a
+        call give_up
+        jr .panel
 .ending:
         call ending_update
         call hud_update
@@ -137,7 +150,7 @@ interval:
         ld c,PEN2_MASK
         jp print_centered
 
-boot_universe:  db UNI_MANSION      ; the test harness pokes this
+boot_universe:  db UNI_TITLE        ; the test harness pokes this
 
         include "video.asm"
         include "input.asm"
