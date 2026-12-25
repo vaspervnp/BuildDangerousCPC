@@ -6,6 +6,7 @@
   zxgfx.py sprites  IN.png OUT.bin [--mirror]   16x16 frames, four cells of 17 bytes: eight of (mask, line),
                                           and pens; --mirror appends every frame flipped
   zxgfx.py sprites8 IN.png OUT.bin        8x8 ones, 17 bytes each
+  zxgfx.py traps    IN.png OUT.bin        the same, but whatever's taped up is yellow, and nothing that's live is
   zxgfx.py raw      IN.png OUT.bin W      pictures W wide side by side: for each, its cells' lines, a line
                                           after another as wide as it is; then its cells' pens
   zxgfx.py vortex   IN.png OUT.bin        the half spiral, its dots two by two
@@ -118,6 +119,21 @@ def sprite_cell(cell, want=None):
     return bytes(out) + bytes([ink | paper << 2])
 
 
+TAPED = range(0, 26, 2)             # in traps.png: safe, live, safe, live...
+
+
+def trap_cell(cell, n):
+    """There's no room for a strip of yellow tape on something white, so all of it's yellow until the tape's off."""
+    flat = [p for row in cell for p in row]
+    if n in TAPED and flat.count(1) < 24:                           # (or it's yellow already)
+        away = 0 if 0 in flat else 2 if {1, 2, 3} <= set(flat) else None
+        if away is not None:
+            return bytes(b for row in cell for b in (0, sum((p != away) << (7 - x) for x, p in enumerate(row)))) + bytes([1])
+    elif n - 1 in TAPED and max((1, 2, 3), key=flat.count) == 1:
+        return sprite_cell(cell, 3)
+    return sprite_cell(cell)
+
+
 def flip(px, left, w):
     return [row[left:left + w][::-1] for row in px]
 
@@ -176,6 +192,8 @@ def main(argv):
         out = sprites(px, 16, '--mirror' in more)
     elif what == 'sprites8':
         out = sprites(px, 8)
+    elif what == 'traps':
+        out = b''.join(trap_cell(cell_of(px, x, 0), x >> 3) for x in range(0, len(px[0]), 8))
     elif what == 'raw':
         out = raw(px, int(more[0]))
     elif what == 'vortex':

@@ -34,7 +34,10 @@ $(B)/tasha.bin: $(GFX)/tasha.png tools/zxgfx.py | $(B)
 $(B)/duck.bin $(B)/acts.bin $(B)/vignettes.bin $(B)/bambis.bin $(PLACES:%=$(B)/costume_%.bin) $(UNIVERSES:%=$(B)/people_%.bin): $(B)/%.bin: $(GFX)/%.png tools/zxgfx.py | $(B)
 	$(ZX) sprites $< $@
 
-$(B)/traps.bin $(PLACES:%=$(B)/thing_%.bin): $(B)/%.bin: $(GFX)/%.png tools/zxgfx.py | $(B)
+$(B)/traps.bin: $(GFX)/traps.png tools/zxgfx.py | $(B)
+	$(ZX) traps $< $@
+
+$(PLACES:%=$(B)/thing_%.bin): $(B)/%.bin: $(GFX)/%.png tools/zxgfx.py | $(B)
 	$(ZX) sprites8 $< $@
 
 $(B)/thing_title.bin: $(GFX)/thing_title.png tools/zxgfx.py | $(B)
@@ -106,8 +109,18 @@ play: all
 	$(PY) tools/playall.py $(B)/play128
 	$(PY) tools/playall.py $(B)/play48 --48 --lang gr
 
+# The manuals, English and Greek, as PDFs (needs: pip install markdown fpdf2). `make shots` takes their screenshots
+# again, by the CPC's script (../cpc/docs/shots.txt).
+manual: manual.pdf manual_gr.pdf
+
+manual.pdf manual_gr.pdf: %.pdf: %.md ../../tools/mkmanual.py $(wildcard docs/img/*.png docs/img/*/*.png)
+	$(PY) ../../tools/mkmanual.py $< $@ 80
+
+shots: all
+	cd ../cpc && $(PY) tools/shots.py --spectrum
+
 clean:
 	rm -rf $(B)
 
-.PHONY: all clean test play
+.PHONY: all clean test play manual shots
 .SECONDARY:

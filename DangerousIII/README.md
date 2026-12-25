@@ -10,7 +10,7 @@ The manuals: [English](cpc/manual.md) ([PDF](cpc/manual.pdf)), [Ελληνικά
 
 Milestone 4's question is still open: is it fun? Please play it.
 
-**The Spectrum version** ([spectrum](spectrum)) has all of it too, on one tape for the 48K and the 128K. It has no manual or packages of its own yet.
+**The Spectrum version** ([spectrum](spectrum)) has all of it too, on one tape for the 48K and the 128K. Its manuals: [English](spectrum/manual.md) ([PDF](spectrum/manual.pdf)), [Ελληνικά](spectrum/manual_gr.md) ([PDF](spectrum/manual_gr.pdf)). There are no packages for Windows and Linux yet.
 
 Still missing:
 
@@ -40,6 +40,8 @@ From `spectrum/`:
     make            # build/rv.tap and build/rv.tzx: LOAD ""
     make test       # the CPC's scripts again, and its own, on a 128K; and tests/48 on a 48K, from the tape
     make play       # the whole game, played by itself, on both
+    make manual     # the manuals' PDFs
+    make shots      # their screenshots again, by ../cpc/docs/shots.txt
 
 The tests need the Spectrum's ROM (the `spectrum-roms` package).
 
@@ -72,6 +74,12 @@ The loader (`loader.asm`) puts up the picture, then the game, which is one file.
 - **The loading picture** is in `loadscreen/`: the user's illustration with only the title left on it, in Mode 1 (black, white, orange, mauve), by the first game's `tools/loadscreen.py --mode 1`. `make.sh` there makes a disk with nothing else on it: RUN"REVERSE. On the disk REVIVE8BIT's screen comes first, for ten seconds or until SPACE.
 
 ## Log
+
+### The Spectrum's manuals
+
+- The CPC's, with the tape, the keys, the two lines at the top and the sound as they are on this machine, and the same pictures taken again (`cpc/tools/shots.py --spectrum`).
+- **Whatever's taped up is yellow now, and nothing that's live is.** There's no room in a cell for orange tape on something white, and most of the traps had come out white either way.
+- It loads on a +2 and a +3 as well, as a 128K: tried in ZX-M8XXX as far as the menu.
 
 ### The Spectrum
 

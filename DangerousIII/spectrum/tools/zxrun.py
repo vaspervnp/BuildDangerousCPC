@@ -274,7 +274,7 @@ class ZX(cpcrun.CPC):
         pic = [r[n * size:n * size + size] for r in px]
         if mirror:
             pic = [r[::-1] for r in pic]
-        data = zxgfx.sprites(pic, size)
+        data = zxgfx.trap_cell(pic, n) if os.path.basename(sheet) == 'traps.png' else zxgfx.sprites(pic, size)
         wrong, mem = 0, self.m.memory
         for k in range((size // 8) ** 2):
             y, x = row + k // (size // 8), col + k % (size // 8)

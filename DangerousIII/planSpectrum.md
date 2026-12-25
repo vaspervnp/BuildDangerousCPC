@@ -1,6 +1,6 @@
 # Reverse Dangerous for the ZX Spectrum
 
-*48K and 128K, one tape for both. English and Greek. The story, and why things are as they are: [planCPC.md](planCPC.md). This is what's different.*
+*48K and 128K (and +2, +3), one tape for all. English and Greek. The story, and why things are as they are: [planCPC.md](planCPC.md). This is what's different.*
 
 ## The idea
 
@@ -25,6 +25,7 @@ A room is 32×22 cells, which leaves two rows and no panel.
 - **GP Weird** is 32×16 in the corner, and still sings every note, shuts her eyes at the top, and turns the walls' colour as her breath goes, the chin first. Mrs Eternia takes her place on the telephone, and Thanos in the line-up, with his one dot.
 - **Captions are up to 32 characters, and there are 28 cells for them.** The letters are six dots wide, so they're set seven apart. When nobody's talking, that line has the postcards, and what the two bars above it are.
 - **Two colours to a cell.** Everything in the game is drawn at whole cells, people as well, so nothing ever shares one: `tools/zxgfx.py` picks the best two for every cell of every picture.
+- **A trap's yellow while it's taped up,** all of it, and never when it's live.
 - **Colours are pens,** ink and paper from the same four as the CPC's: black, "orange" (yellow here), the walls', white. A map of the screen's pens and a table of what they look like make the power cut, the floods and the vortex a matter of a third of a frame. Each universe has walls of its own colour.
 - The screen can't jolt. The border does something about it.
 
@@ -57,7 +58,7 @@ QAOP and SPACE, the cursor keys and 0, or a Kempston; M (or a second button) for
 ## Milestones
 
 1. **It runs:** all of the game, from the title to the new mayor, on both machines. **Done.**
-2. **Out of the door:** a manual of its own, packages, a video.
+2. **Out of the door:** a manual of its own (**done**), packages, a video.
 3. Perhaps: a +3 disk; a tape that loads faster.
 
 ## Risks

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """The manuals' screenshots, in both languages: docs/shots.txt -> docs/img/<en|gr>/<name>.png.
 
-  tools/shots.py [name ...]     those only; all of them if none are named
+  tools/shots.py [--spectrum] [name ...]     those only; all of them if none are named
 
 Also docs/img/traps.png, the twelve traps, taped and live, numbered as they are in the manuals.
-After make.
+After make. With --spectrum they're the Spectrum's, by the same script: ../spectrum/docs/img.
 """
 import os
 import re
@@ -15,8 +15,13 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(os.path.join(HERE, '..'))
-sys.path.insert(0, os.path.join(HERE, '../../common/tools'))
+sys.path[:0] = [os.path.join(HERE, '../../common/tools'), os.path.join(HERE, '../../spectrum/tools')]
 from convert import UNIVERSES                                               # noqa: E402
+
+SPECTRUM = '--spectrum' in sys.argv
+OUT = '../spectrum/docs/img' if SPECTRUM else 'docs/img'
+RUN = ['../spectrum/tools/zxrun.py', '../spectrum/build/rv.bin', '--sym', '../spectrum/build/rv.sym', '--tap', '../spectrum/build/rv.tap'] \
+    if SPECTRUM else ['../../tools/cpcrun.py', 'build/rv.bin', '--sym', 'build/rv.sym', '--disk', 'build/rv.dsk']
 
 WORDS = {'nobody': ['poke people_on 0'],
          'quiet': ['poke calls_on 0', 'poke twists_on 0'],
@@ -43,6 +48,19 @@ def script(head, body, lang):
     return name, out + [f'shot {name}']
 
 
+def zx_cell(path, n):
+    """The nth 8x8 picture of a file of zxgfx.py's, in its colours."""
+    data = open(path, 'rb').read()[17 * n:17 * n + 17]
+    pens = [(0, 0, 0), (255, 255, 0), (0, 255, 255), (255, 255, 255)]
+    im = Image.new('RGB', (8, 8))
+    for y in range(8):
+        for x in range(8):
+            mask, line = data[2 * y], data[2 * y + 1]
+            ink = line >> (7 - x) & 1
+            im.putpixel((x, y), pens[data[16] >> (0 if ink else 2) & 3] if not mask >> (7 - x) & 1 else (0, 0, 0))
+    return im
+
+
 def traps():
     sheet = Image.open('../common/assets/gfx/traps.png').convert('RGB')
     font = ImageFont.truetype('DejaVuSans-Bold.ttf', 20)
@@ -52,9 +70,10 @@ def traps():
         x, y = n % 6 * 150 + 8, n // 6 * 92 + 16
         d.text((x - 2, y - 12), str(n + 1), fill='white', font=font)
         for k in (0, 1):
-            pic = sheet.crop(((2 * n + k) * 8, 0, (2 * n + k) * 8 + 8, 8)).resize((48, 48), Image.NEAREST)
+            pic = zx_cell('../spectrum/build/traps.bin', 2 * n + k) if SPECTRUM else sheet.crop(((2 * n + k) * 8, 0, (2 * n + k) * 8 + 8, 8))
+            pic = pic.resize((48, 48), Image.NEAREST)
             im.paste(pic, (x + 26 + k * 56, y + 8))
-    im.save('docs/img/traps.png')
+    im.save(f'{OUT}/traps.png')
 
 
 def main(only):
@@ -68,17 +87,19 @@ def main(only):
             name, lines = script(head, body, lang)
             path = f'build/shot_{name}.txt'
             open(path, 'w').write('\n'.join(lines) + '\n')
-            os.makedirs(f'docs/img/{lang}', exist_ok=True)
-            r = subprocess.run([sys.executable, '../../tools/cpcrun.py', 'build/rv.bin', '--sym', 'build/rv.sym', '--disk', 'build/rv.dsk',
-                                '--script', path, '--out', f'docs/img/{lang}'], capture_output=True, text=True)
+            os.makedirs(f'{OUT}/{lang}', exist_ok=True)
+            r = subprocess.run([sys.executable, *RUN, '--script', path, '--out', f'{OUT}/{lang}'], capture_output=True, text=True)
             if r.returncode:
                 failed = True
                 print(f'{name} ({lang}): FAILED\n{r.stdout[-300:]}{r.stderr[-300:]}')
             else:
                 os.remove(path)
                 print(f'{name} ({lang})')
+                if SPECTRUM:                    # most of the border's nothing
+                    shot = f'{OUT}/{lang}/{name}.png'
+                    Image.open(shot).crop((48, 32, 592, 448)).save(shot)
     traps()
     sys.exit(failed)
 
 
-main(sys.argv[1:])
+main([a for a in sys.argv[1:] if a != '--spectrum'])
