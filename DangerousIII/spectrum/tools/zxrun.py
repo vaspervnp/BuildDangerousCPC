@@ -33,7 +33,7 @@ FRAME_T = 69888
 SLICE_T = 1024          # (at the end of each the library forgets how far past it the last instruction went: few, then)
 LD_BYTES = 0x0562
 KEYS = {'up': (2, 0), 'down': (1, 0), 'left': (5, 1), 'right': (5, 0), 'fire': (7, 0), 'mark': (7, 2), 'lang': (6, 1),
-        'music': (1, 1), 'esc': (6, 0), 'caps': (0, 0),
+        'music': (1, 1), 'esc': (6, 0), 'caps': (0, 0), 'k5': (3, 4), 'k8': (4, 2),
         'jup': (8, 3), 'jdown': (8, 2), 'jleft': (8, 1), 'jright': (8, 0), 'jfire1': (8, 4), 'jfire2': (8, 5)}
 COLOURS = [tuple((255 if n & 8 else 205) * (n >> k & 1) for k in (1, 2, 0)) for n in range(16)]
 OPTIONS = dict(tap=None, is_48=False, slow=False)

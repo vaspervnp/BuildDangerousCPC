@@ -10,7 +10,7 @@ The manuals: [English](cpc/manual.md) ([PDF](cpc/manual.pdf)), [Ελληνικά
 
 Milestone 4's question is still open: is it fun? Please play it.
 
-**The Spectrum version** ([spectrum](spectrum)) has all of it too, on one tape for the 48K and the 128K. Its manuals: [English](spectrum/manual.md) ([PDF](spectrum/manual.pdf)), [Ελληνικά](spectrum/manual_gr.md) ([PDF](spectrum/manual_gr.pdf)). There are no packages for Windows and Linux yet.
+**The Spectrum version** ([spectrum](spectrum)) has all of it too, on one tape for the 48K and the 128K. Its manuals: [English](spectrum/manual.md) ([PDF](spectrum/manual.pdf)), [Ελληνικά](spectrum/manual_gr.md) ([PDF](spectrum/manual_gr.pdf)). There's a zip of it for Windows and a file for Linux, with the Fuse emulator inside.
 
 **The Commodore 64 version** ([c64](c64)) has all of it as well, on a disk. No tape, manual or packages yet.
 
@@ -46,6 +46,11 @@ From `spectrum/`:
     make shots      # their screenshots again, by ../cpc/docs/shots.txt
 
 The tests need the Spectrum's ROM (the `spectrum-roms` package).
+
+And for packages, with Fuse, which they download the first time (`tools/fuse.sh`):
+
+    make windows    # build/win: a zip, with Fuse and the tape
+    make linux      # build/linux: ReverseDangerousZX.run, and a tar.gz of it (caprice32 snap, SDL2)
 
 From `c64/` (it needs 64tass, a C compiler, and VICE for its c1541 and the ROMs):
 
@@ -84,6 +89,12 @@ The loader (`loader.asm`) puts up the picture, then the game, which is one file.
 - **The loading picture** is in `loadscreen/`: the user's illustration with only the title left on it, in Mode 1 (black, white, orange, mauve), by the first game's `tools/loadscreen.py --mode 1`. `make.sh` there makes a disk with nothing else on it: RUN"REVERSE. On the disk REVIVE8BIT's screen comes first, for ten seconds or until SPACE.
 
 ## Log
+
+### The Spectrum's packages
+
+- **Linux:** one file, `ReverseDangerousZX.run`, with Fuse 1.10.2 compiled here. **Windows:** a zip with Fuse as its own people release it, and a `.bat` that starts it with the tape. Both run a 128K, which loads the whole tape by itself in about 20 seconds. Fuse's source is in both.
+- **Not one `.exe`,** as the CPC has: Malwarebytes quarantined that on sight, as `Malware.AI`, a guess from what it looks like. The CPC's is made the same way, so it may meet the same.
+- **The arrow keys** hold CAPS SHIFT on a 128K, and with SPACE that was BREAK: an interval in place of the handbag. It isn't any more.
 
 ### The Commodore 64
 

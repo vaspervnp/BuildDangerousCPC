@@ -58,7 +58,7 @@ QAOP and SPACE, the cursor keys and 0, or a Kempston; M (or a second button) for
 ## Milestones
 
 1. **It runs:** all of the game, from the title to the new mayor, on both machines. **Done.**
-2. **Out of the door:** a manual of its own (**done**), packages, a video.
+2. **Out of the door:** a manual of its own (**done**), packages (**done**: Fuse and the tape, for Windows and Linux), a video.
 3. Perhaps: a +3 disk; a tape that loads faster.
 
 ## Risks

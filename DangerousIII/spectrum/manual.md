@@ -34,9 +34,9 @@ If something won't load, the game says so: **"A wrong note"** means rewind a lit
 
 On a 48K, going back to the menu means finding it on the tape: it's the first thing after the game, some three and a half minutes from the start. Zero the tape counter before you load, and write down what it says when you first stop the tape; the menu's a little before that. After the ending there's nothing to rewind: the menu and the mansion are on the tape again.
 
-**Windows**: double-click `ReverseDangerousZX.exe`.
+**Windows**: unzip the folder and double-click `ReverseDangerousZX.bat`. The emulator, Fuse, is in it, and the tape loads by itself.
 
-**Linux**: run `ReverseDangerousZX.run`.
+**Linux**: run `ReverseDangerousZX.run`. It has the emulator in it as well. In both, the arrow keys work too, **F1** is the emulator's menu and **F10** quits.
 
 ## Controls
 

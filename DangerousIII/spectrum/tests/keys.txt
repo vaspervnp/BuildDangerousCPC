@@ -22,3 +22,8 @@ expect pl_act 0
 run 1 esc                       ; and ENTER goes on
 run 2
 expect paused 0
+goto 0 7 21 caps+k8               ; a 128K's arrow keys, and SPACE with one: the handbag, and no interval
+run 1 caps+k8+fire
+run 2
+expect paused 0
+expect pl_act 1

@@ -76,6 +76,13 @@ input_read:
         jr c,.edge
         bit 4,c
         jr z,.edge
+        ld a,(kb_matrix+3)          ; (a 128K's arrow keys have CAPS SHIFT in them as well: that's no BREAK)
+        and %10000                  ; 5
+        jr z,.edge
+        ld a,(kb_matrix+4)
+        and %11100                  ; 6, 7, 8
+        cp %11100
+        jr nz,.edge
         ld a,c
         xor KEY_FIRE | KEY_PAUSE
         ld c,a

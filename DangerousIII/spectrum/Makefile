@@ -119,8 +119,12 @@ manual.pdf manual_gr.pdf: %.pdf: %.md ../../tools/mkmanual.py $(wildcard docs/im
 shots: all
 	cd ../cpc && $(PY) tools/shots.py --spectrum
 
+# One file each, with Fuse inside, and an archive of it with the manuals (build/win, from WSL; build/linux). See tools/fuse.sh.
+windows linux: all manual
+	tools/mk$(@:windows=win).sh
+
 clean:
 	rm -rf $(B)
 
-.PHONY: all clean test play manual shots
+.PHONY: all clean test play manual shots windows linux
 .SECONDARY:
