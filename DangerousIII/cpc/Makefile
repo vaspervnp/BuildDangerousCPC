@@ -139,7 +139,17 @@ manual.pdf manual_gr.pdf: %.pdf: %.md ../../tools/mkmanual.py $(wildcard docs/im
 shots: all
 	$(PY) tools/shots.py
 
+# Windows: one .exe with the game and the Caprice32 emulator inside, and a release zip with the manuals
+# (build/win; run from WSL: the launcher is compiled by Windows' own csc.exe).
+windows: $(B)/rv.dsk manual.pdf manual_gr.pdf
+	tools/mkwin.sh
+
+# Linux: one self-extracting ReverseDangerous.run with the game, Caprice32 (from the caprice32 snap) and
+# its libraries, and a release tar.gz with the manuals (build/linux).
+linux: $(B)/rv.dsk manual.pdf manual_gr.pdf
+	tools/mklinux.sh
+
 clean:
 	rm -rf $(B)
 
-.PHONY: all art test play manual shots clean
+.PHONY: all art test play manual shots windows linux clean
