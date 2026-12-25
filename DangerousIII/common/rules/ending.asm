@@ -672,6 +672,8 @@ MENU_ROW        equ 13
 TITLE_ROW       equ 11
 BEST_ROW        equ 23
 BEST_COL        equ 10
+MENU_LEFT       equ 4               ; no words before this column,
+MENU_RIGHT      equ 28              ; or from this on
 
 title_start:
         call hud_clear
@@ -689,27 +691,39 @@ does_menu:
         ld (end_wait),a             ; (that's all, for this frame)
         ; fall through
 
+; All of it. Nothing's rubbed out first: every line is written over the one before, or it would flicker.
 menu_draw:
         ld a,(mus_off)
         ld (menu_quiet),a
         ld a,M_TITLE
         ld d,TITLE_ROW
         ld c,PEN2_MASK
-        call .line
-        ld d,BEST_ROW
-        call box_clear_row
+        call menu_line
         ld a,M_BEST
-        call .word
+        call menu_word
+        ld d,BEST_ROW
         ld e,BEST_COL
         ld c,PEN2_MASK
         call print_str
+        xor a
+        call print_char
         inc e
         ld hl,best
         ld b,3
         ld c,PEN3_MASK
         call print_bcd_zeros
+        call menu_blank
         ld b,0
-.item:  push bc
+.item:  call menu_item
+        inc b
+        ld a,b
+        cp MENU_ITEMS
+        jr nz,.item
+        ret
+
+; In: B = which: its words, and if that's where she is, a curler on either side of them. Preserves B.
+menu_item:
+        push bc
         ld a,b
         add a,a
         add a,MENU_ROW
@@ -717,9 +731,19 @@ menu_draw:
         ld a,(menu_at)
         cp b
         ld c,PEN3_MASK
+        ld a,TILE_BLACK
         jr nz,.pen
         ld c,PEN1_MASK
-.pen:   ld a,b                      ; which words?
+        ld a,TILE_CURLER
+.pen:   push bc
+        push af
+        ld e,MENU_LEFT-1
+        call draw_tile_at
+        pop af
+        ld e,MENU_RIGHT
+        call draw_tile_at
+        pop bc
+        ld a,b                      ; which words?
         cp 3
         jr c,.got
         jr z,.lungs
@@ -728,34 +752,48 @@ menu_draw:
         jr .got
 .lungs: ld a,(lungs)
         add a,M_LUNGS
-.got:   call .line
+.got:   call menu_line
         pop bc
-        inc b
-        ld a,b
-        cp MENU_ITEMS
-        jr nz,.item
-        ld a,(menu_at)              ; a curler on either side of it
-        add a,a
-        add a,MENU_ROW
-        ld d,a
-        ld e,3
-        ld a,TILE_CURLER
-        call draw_tile_at
-        ld e,28
-        ld a,TILE_CURLER
-        jp draw_tile_at
+        ret
 
-; In: A = M_*, D = row, C = pen: on a line of its own. Preserves D.
-.line:  push bc
-        push af
-        call box_clear_row
-        pop af
-        call .word
-        pop bc
-        jp print_centered
+; In: A = M_*, D = row, C = pen: in the middle, and spaces from there to the curlers. Preserves C,D.
+menu_line:
+        call menu_word
+        push hl
+        ld e,MAP_W
+.len:   ld a,(hl)
+        inc hl
+        dec e
+        cp #ff
+        jr nz,.len
+        inc e
+        srl e
+        ld b,e                      ; B = where it starts
+        ld e,MENU_LEFT
+.left:  ld a,e
+        cp b
+        jr nc,.text
+        xor a
+        call print_char
+        inc e
+        jr .left
+.text:  pop hl
+        call print_str
+        ; fall through
 
-; In: A = M_*. Out: HL = it. Preserves DE.
-.word:  push de
+; Spaces, from E on.
+menu_blank:
+        ld a,e
+        cp MENU_RIGHT
+        ret nc
+        xor a
+        call print_char
+        inc e
+        jr menu_blank
+
+; In: A = M_*. Out: HL = it. Preserves BC,DE.
+menu_word:
+        push de
         ld hl,(UNI_ADDR+UH_SAYS)
         add a,(hl)
         call get_string
@@ -766,7 +804,9 @@ menu_update:
         ld a,(mus_off)              ; (S)
         ld hl,menu_quiet
         cp (hl)
-        call nz,menu_draw
+        ld (hl),a
+        ld b,4
+        call nz,menu_item
         ld a,(keys_new)
         ld c,a
         bit 6,c                     ; KEY_LANG
@@ -787,10 +827,14 @@ menu_update:
         cp MENU_ITEMS
         jr c,.moved
         xor a
-.moved: ld (hl),a
+.moved: ld b,(hl)                   ; only these two change
+        ld (hl),a
         ld hl,sfx_step
         call sfx_play
-        jp menu_draw
+        call menu_item
+        ld a,(menu_at)
+        ld b,a
+        jp menu_item
 .fire:  bit 4,c                     ; KEY_FIRE
         ret z
         push hl
@@ -810,8 +854,8 @@ menu_update:
         ld hl,mus_off
         ld a,(hl)
         xor 1
-        ld (hl),a
-        jp menu_draw
+        ld (hl),a                   ; (menu_quiet: the next frame shows it)
+        ret
 .lang:  ld a,(lang)
         xor 1
         ld (lang),a
@@ -825,7 +869,8 @@ menu_update:
         xor a
 .breath:
         ld (hl),a
-        jp menu_draw
+        ld b,3
+        jp menu_item
 .start: ld hl,story_seen
         ld a,(hl)
         ld (hl),1

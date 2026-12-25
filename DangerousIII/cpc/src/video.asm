@@ -185,15 +185,28 @@ draw_tile_at:
         pop de
         ret
 
-; The whole room, from its map: about six frames of work, so the sound is kept going meanwhile.
+; The cell of the screen at D=row, E=col, its colours the other way round. Preserves DE; trashes AF,B,HL.
+invert_cell:
+        call cell_addr
+        ld b,8
+.line:  ld a,(hl)
+        cpl
+        ld (hl),a
+        inc l
+        ld a,(hl)
+        cpl
+        ld (hl),a
+        dec l
+        ld a,h
+        add a,#08
+        ld h,a
+        djnz .line
+        ret
+
+; The whole room, from its map: about six frames of work.
 room_draw:
         ld d,HUD_ROWS
 .row:   push de
-        ld a,d
-        and 3
-        call z,sound_update
-        pop de
-        push de
         ld e,0
         call map_addr
         ld (rd_map),hl

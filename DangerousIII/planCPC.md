@@ -260,7 +260,7 @@ Side-on rooms, one screen each, stairs, jump and duck, a "?" when something is i
 
 1. **Danger.** A stop has 8 to 12 taped traps. SPACE takes the tape off one and tries it: the vignette plays, it costs time, and it's **live**. The counter goes up.
 2. **The way out** is a portal, and it opens when **three quarters** of the stop is live *at the same time*. Going through with everything live is a clean sweep. Going early is allowed, but it's a small portal: **half a curler** for each trap she's short. That's the new Miss, and the same gamble: thoroughness against the clock.
-3. **The local Thanos** goes from room to room, and you hear his boots first: *clump, clump*. Any live trap he passes, he deals with the only way he knows: he sets it off, then tapes it up. He'll undo a whole stop if he's left to it.
+3. **The local Thanos** goes from room to room, and you hear his boots first: *clump, clump*. Any live trap he passes, he deals with the only way he knows: he sets it off, then tapes it up. Only in the room she's in: what she's left live behind her stays live. (He used to do one as he left, wherever he was. Asked for, after playing it.)
 4. **The Look** (M, or Fire 2). Everyone on her floor, in front of her, freezes for four seconds. Then it takes ten to work it up again.
 5. **The handbag** (SPACE, with nothing in reach). It knocks a henchman down for a while, and anything thrown at her goes **back where it came from**.
 6. **Live traps are live for everybody.** Henchmen who walk into one are out for eight seconds, for points. They're worth luring. Tasha knows where she put them.

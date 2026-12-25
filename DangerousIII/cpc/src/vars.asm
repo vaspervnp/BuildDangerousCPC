@@ -42,6 +42,7 @@ fdc_result:     defs 7
 disk_blocks:    defs 16
 tape_sp:        defs 2              ; tape.asm
 
+irq_count:      defs 1              ; sound.asm: interrupts until the next frame's
 snd_voice0:     defs V_SIZE
 snd_voice1:     defs V_SIZE
 snd_voice2:     defs V_SIZE

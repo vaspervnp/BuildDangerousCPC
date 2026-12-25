@@ -25,7 +25,7 @@ WORDS = {'nobody': ['poke people_on 0'],
 
 def script(head, body, lang):
     name, universe, *where = head.split()
-    out = [f'poke boot_universe {UNIVERSES.index(universe)}', 'run 5']
+    out = [f'poke boot_universe {UNIVERSES.index(universe)}', 'poke glint_on 0', 'run 5']
     greek = ['run 1 lang', 'run 5'] * (lang == 'gr')
     if 'lang' not in body:
         out += greek

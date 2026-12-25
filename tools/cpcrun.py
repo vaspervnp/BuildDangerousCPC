@@ -62,6 +62,8 @@ import cpcmedia                                                             # no
 FRAME_T = 79872         # 19968 us/frame at 4 T-states/us (ignores CPC wait-state stretching)
 VSYNC_T = 2048          # 8 scanlines
 SLICE_T = 64
+IRQS = 6                # interrupts a frame, the first two lines into the sync
+IRQ_LATE = 2 * 256
 
 KEYS = {
     'up': (0, 0), 'right': (0, 1), 'down': (0, 2), 'left': (1, 0),
@@ -121,6 +123,12 @@ class CPC:
         self.at_wait = False
         self.booted = False
         self.wait_vbl = syms.get('WAIT_VBL')
+        # Only a game that does something in its interrupt gets any: it calls that SOUND_IRQ. (For
+        # the others the handler's EI : RET, and they run without.)
+        self.irqs = 'SOUND_IRQ' in syms
+        self.irq_at = range(syms.get('SOUND_IRQ', 0), syms.get('SOUND_IRQ', 0) + 12)
+        self.irq = False        # one's waiting for EI
+        self.next_irq_t = IRQ_LATE
         self.vsync_start_t = None
         self.last_vsync_read = 1
         self.video = None       # ffmpeg's stdin while recording
@@ -188,9 +196,10 @@ class CPC:
             port = (addr >> 8) & 3
             if port == 1:
                 v = 1 if self.vsync() else 0
-                if v and not self.last_vsync_read:      # the rising edge wait_vbl waits for
-                    self.vsync_start_t = self.t
-                self.last_vsync_read = v
+                if self.m.pc not in self.irq_at:        # (that's not the game waiting)
+                    if v and not self.last_vsync_read:  # the rising edge wait_vbl waits for
+                        self.vsync_start_t = self.t
+                    self.last_vsync_read = v
                 if self.tape and self.tape.level(self.now()):
                     v |= 0x80
                 return 0x1E | v
@@ -333,6 +342,13 @@ class CPC:
             self.m.ticks_to_stop = SLICE_T
             events = self.m.run()
             self.t += SLICE_T - self.m.ticks_to_stop
+            if self.irqs:
+                if self.t >= self.next_irq_t:
+                    self.irq = True
+                    self.next_irq_t += FRAME_T // IRQS
+                if self.irq and self.m.pc != self.wait_vbl and self.m.on_handle_active_int():
+                    self.irq = False
+                    self.t += 13
             while self.video and self.t >= self.next_frame_t:
                 self.video.write(self.frame_rgb())
                 self.next_frame_t += FRAME_T

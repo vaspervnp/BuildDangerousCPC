@@ -60,6 +60,20 @@ The loader (`loader.asm`) puts up the picture, then the game, which is one file.
 
 ## Log
 
+### After milestone 10: the sound, and the menu
+
+Found by playing it.
+
+- **The sound dragged.** It took one step per turn of the game, so whenever a turn ran over a fiftieth of a second the tune waited: 46 steps a second instead of 50 in a busy room, and up to eight frames of nothing at all on the way into another. It's in the interrupt now (`sound_irq` in `sound.asm`): 50 a second whatever the game's doing, with no gaps. Between universes it's still one long held note, because the disk and the tape need the interrupts off.
+- **The menu flickered,** because every key rubbed all of it out and wrote it again, for nearly a tenth of a second. Now only the lines that change are written, over what was there, and nothing's rubbed out first.
+- **BC says where the Bath Cave is:** a sign, BATHCAVE, over the pole and over the ladder in the manor. It's in tiles, so it's the same in both languages, and orange, so it shows when the power's off. Its letters are in the places of seven of the last game's tiles that no room here used.
+- **BC's twelve traps can all be reached** (somebody couldn't find them): checked again on the map and in the program (`tests/route_bc.txt`). Two are in the Fortress of Soup, which has only one way in, the small portal on the asylum's top floor.
+- **What she's left live stays live.** The local Thanos used to tape one trap up as he left a room she wasn't in. Now he only does it in front of her, where she can stop him (`tests/left_live.txt`).
+- **Traps are easier to see.** Whatever's taped up lets nothing show through from behind, the valve, the cushion and the drum have a proper X of tape on them, and all of it blinks: its colours the other way round, a third of a second in every one and a quarter (`glint_update` in `sense.asm`). So do the postcards and the letter. And so do his chairs.
+- **It's easier now.** By `play.py`, in BC, hopeless and average players leave with 69 and 88 seconds of breath, where it was 43 and 62. The breath hasn't been cut to make up for it.
+- **The videos are from before all this:** the old sound, the old traps. The game doesn't go the same way any more, so their cuts have to be found again.
+- The test harness (`../tools/cpcrun.py`) makes interrupts, for a game with a `SOUND_IRQ`; the first two games run in it as they did.
+
 ### Milestone 10: out of the door
 
 - **The manuals,** eleven pages each, checked against the source. `tools/shots.py` takes their screenshots by script, each in its manual's language.

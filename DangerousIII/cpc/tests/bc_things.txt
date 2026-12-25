@@ -1,4 +1,5 @@
 ; What BC has of its own: the dark, the pole, a decoy, a small portal, a postcard.
+poke glint_on 0
 poke people_on 0
 poke calls_on 0
 poke boot_universe 1

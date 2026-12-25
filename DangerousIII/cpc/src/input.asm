@@ -17,6 +17,13 @@ KEY_LANG        equ %01000000
 KEY_PAUSE       equ %10000000
 
 input_read:
+        di                      ; (the interrupt writes to the PSG)
+        call input_scan
+        ei
+        jr input_fold
+
+; The keyboard, as it is: to kb_matrix. With interrupts off.
+input_scan:
         ld hl,kb_matrix
         ld bc,#f40e             ; PSG register 14 (port A = keyboard)
         out (c),c
@@ -40,7 +47,10 @@ input_read:
         out (c),c
         ld bc,#f600
         out (c),c
+        ret
 
+; And what that means: `keys` and `keys_new`.
+input_fold:
         ld hl,key_map
         ld c,0
 .map:   ld a,(hl)               ; matrix line, #ff ends the table

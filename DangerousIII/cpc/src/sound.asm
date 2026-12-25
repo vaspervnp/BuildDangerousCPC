@@ -1,5 +1,6 @@
 ; ---------------------------------------------------------------- sound
-; AY-3-8912 sound effects, stepped once per game loop (sound_update). Two voices:
+; AY-3-8912 sound effects, stepped fifty times a second by the interrupt (sound_irq), however long the
+; game takes over a frame. Two voices:
 ;   voice 0, channel A: events
 ;   voice 1, channel B: small things - footsteps, jumps
 ; Channel C is the music's, which borrows the other two as well when they're free (music.asm).
@@ -27,6 +28,32 @@ V_COUNT         equ 9
 V_SIZE          equ 10
 
 SND_MIXER_OFF   equ %00111111   ; every tone and noise off, PSG port A input
+
+IRQ_FRAME       equ 6           ; interrupts to a frame
+
+; The interrupt, 300 times a second: the one that comes just after the vertical sync has begun does the
+; sound, when wait_vbl has already seen it (this takes longer than the sync does). If something kept it
+; waiting until the sync was over, it's the sixth since the last. The alternate registers are its own.
+sound_irq:
+        ex af,af'
+        exx
+        ld hl,irq_count
+        ld b,#f5                ; PPI port B: bit 0 is the sync
+        in a,(c)
+        rra
+        jr c,.frame
+        dec (hl)
+        jr nz,.done
+.frame: ld (hl),IRQ_FRAME
+        push ix
+        push iy
+        call sound_update
+        pop iy
+        pop ix
+.done:  exx
+        ex af,af'
+        ei
+        ret
 
 sound_init:
         ld hl,snd_voice0
@@ -142,18 +169,20 @@ sfx_play_b:
         ld de,snd_voice1
 sfx_start:
         ex de,hl
+        di                      ; (not half of it)
         ld (hl),e
         inc hl
         ld (hl),d
         inc hl
         ld (hl),0               ; V_FRAMES 0: the first step loads on the next update
+        ei
         dec hl
         dec hl
         ex de,hl
         pop de
         ret
 
-; Once per game loop.
+; Once a frame: sound_irq. Trashes everything.
 sound_update:
         ld ix,snd_voice0
         call voice_tick

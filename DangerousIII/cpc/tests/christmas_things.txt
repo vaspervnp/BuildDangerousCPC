@@ -1,4 +1,5 @@
 ; What Christmas has of its own: chimneys, and a letter.
+poke glint_on 0
 poke people_on 0
 poke calls_on 0
 poke ice_slide 0

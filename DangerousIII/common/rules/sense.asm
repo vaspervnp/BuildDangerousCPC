@@ -77,3 +77,93 @@ sense_hide:
         pop bc
 .done:  pop af
         ret
+
+; ---------------------------------------------------------------- something catches her eye
+; Whatever has tape on it (or is there to be picked up) blinks: its colours the other way round, for a third
+; of a second in every one and a quarter. One of them a frame. Not while somebody's in front of it: their
+; own drawing puts the cell right when they go.
+
+GLINT_EVERY     equ 64              ; frames: a power of two
+GLINT_FOR       equ 16              ; and more than a room's traps
+
+glint_on:       db 1                ; (the tests put it out)
+
+; Every frame, after everybody's moved.
+glint_update:
+        ld a,(pl_state)             ; PS_WALK: there's nothing over the room
+        ld hl,glint_on
+        dec (hl)
+        inc (hl)
+        ret z
+        or a
+        ret nz
+        ld hl,glint_tick
+        inc (hl)
+        ld a,(hl)
+        and GLINT_EVERY-1
+        ld c,0                      ; C = 1: back as it was
+        cp GLINT_FOR
+        jr c,.which
+        inc c
+        sub GLINT_FOR
+        cp GLINT_FOR
+        ret nc
+.which: ld hl,(room_traps)
+        cp (hl)
+        ret nc
+        inc hl
+        add a,a
+        add a,a                     ; * TRAP_SIZE
+        ld e,a
+        ld d,0
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)                   ; D = its row, E = its column
+        inc hl
+        inc hl
+        ld a,(hl)
+        or a                        ; TRAP_TAPED
+        ret nz
+        ld hl,(pl_x)                ; L = x, H = y. The "?" is on the row above her
+        ld a,d
+        sub h
+        inc a
+        cp 3
+        jr nc,.people
+        ld a,e
+        sub l
+        cp 2
+        ret c
+.people:
+        ld a,(th_on)
+        or a
+        jr z,.nobody
+        ld hl,(th_x)                ; L = x, H = row
+        sbc hl,de                   ; (no carry: from the `or`)
+        ret z
+.nobody:
+        ld ix,people
+        ld b,PEOPLE_MAX
+.who:   ld a,(ix+P_KIND)
+        or a
+        jr z,.next
+        ld a,d
+        sub (ix+P_Y)
+        cp 2
+        jr nc,.next
+        ld a,e
+        sub (ix+P_X)
+        cp 2
+        ret c
+.next:  push de
+        ld de,P_SIZE
+        add ix,de
+        pop de
+        djnz .who
+        push bc
+        call draw_cell
+        pop bc
+        dec c
+        ret z
+        jp invert_cell

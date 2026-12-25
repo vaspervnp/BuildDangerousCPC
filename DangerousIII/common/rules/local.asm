@@ -2,8 +2,8 @@
 ; He goes from room to room, every so often (UH_STAY, and up to five seconds more), and never straight back to the one he's come
 ; from. She hears his boots before he walks in. He takes one of the floors the room has for him (its
 ; data: local <min> <max> <row>), and any live trap he passes there he deals with the only way he
-; knows: he sets it off, and then he tapes it up. When she isn't in the room he does the same with one,
-; just as he leaves.
+; knows: he sets it off, and then he tapes it up. Only where she can see him at it, though: what she's left
+; live in another room stays live.
 ; The Look stops him, and so does a handbag: whatever he was in the middle of is off.
 ;
 ; In Martel (RULE_SNAP) he has an oven glove. A little after he's come into a room with two live traps
@@ -142,11 +142,9 @@ local_update:
         ld ix,people                ; time to go
         ld a,(ix+P_KIND)
         or a
-        jr z,.away
+        jr z,local_move
         ld (ix+P_KIND),0
         call person_redraw
-        jr local_move
-.away:  call local_fix_away
         jr local_move
 .coming:
         dec a
@@ -351,50 +349,6 @@ trap_tape:
         xor a
         ld (lt_shut),a
         jp danger_changed
-
-; Somewhere else, and he's just leaving: one live trap within his beat.
-local_fix_away:
-        call local_room
-        ld b,(hl)
-        inc hl
-        inc b
-        jr .next
-.look:  push hl
-        ld a,(lt_min)
-        ld e,a
-        ld a,(lt_max)
-        inc a
-        sub e
-        ld d,a                      ; D = how far his reach goes, from E
-        ld a,(hl)
-        sub e
-        cp d
-        jr z,.across
-        jr nc,.no
-.across:
-        inc hl
-        ld a,(lt_y)
-        inc a
-        sub (hl)
-        cp REACH_H
-        jr nc,.no
-        inc hl
-        inc hl
-        ld a,(hl)
-        cp TRAP_LIVE
-        jr nz,.no
-        pop hl
-        call trap_tape
-        ld a,(lt_shut)
-        or a
-        ret nz
-        ld a,STR_RIP
-        jp caption_show
-.no:    pop hl
-        ld de,TRAP_SIZE
-        add hl,de
-.next:  djnz .look
-        ret
 
 ; Somebody's told him where she is: if he's anywhere else, and on his feet, he's on his way.
 local_called:

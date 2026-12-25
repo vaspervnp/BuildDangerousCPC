@@ -2,7 +2,7 @@
 poke boot_universe 0
 poke people_on 0
 poke calls_on 0
-run 20
+run 12
 expect mus_pitch 41     ; F5, held: half open
 expect gw_mouth 2
 expect gw_eyes 0

@@ -33,7 +33,6 @@ SUCK            | It took my bag. It gave it back. | Πήρε την τσάντ�
 CATAPULT        | Nice view. No sign of him. | Ωραία θέα. Πουθενά αυτός.
 ; Everybody else
 SHUT            | He's made it safe. It's shrunk. | Το έκανε ασφαλές. Μίκρυνε.
-RIP             | Rrrip. Somewhere, tape. | Χρρρατς. Κάπου, ταινία.
 VICTIM          | It works on other people, too. | Δουλεύει και σε άλλους.
 RETURN          | Return to sender. | Επιστροφή στον αποστολέα.
 OUCH            | Ow. No, the hair's all right. | Αου. Όχι, το μαλλί είναι εντάξει

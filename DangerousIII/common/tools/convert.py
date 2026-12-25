@@ -26,7 +26,8 @@ PENS = [(0, 0, 0), (255, 128, 0), (0, 128, 255), (255, 255, 255)]
 # Room text legend -> tile id; must match TILE_* in common/rules/tiles.asm.
 ROOM_LEGEND = {
     ' ': 0, '.': 1, '=': 2, '#': 3, '[': 4, ']': 5, 'w': 6, 'D': 7, 'd': 8, 'L': 9, 's': 10,
-    'X': 15, 'x': 16, '*': 28, 'o': 29, 'r': 30,
+    'X': 15, 'x': 16,                          # (s X x h C V k: letters for a sign, B A T H C V E)
+    '*': 28, 'o': 29, 'r': 30,
     'h': 32, 'p': 33, 'b': 34, 'e': 35, '+': 36, 'k': 37, 'K': 38, 'C': 39,
     'g': 40, 'q': 41, 'v': 42,
     '/': 43, '\\': 44,                         # stairs rising right / left

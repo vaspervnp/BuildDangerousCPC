@@ -27,6 +27,7 @@
 ;   panel_smile     A = 0 or 1: one pixel of Thanos's face (panel_who 2)
 ;   FLAT_WALLS      a colour for set_walls
 ;   draw_small      A = a trap's picture, or a particle's, D = row, E = col
+;   invert_cell     D = row, E = col: that cell of the screen, its colours the other way round
 ;   draw_sense      A = 0 or not: a "?" over her head, in one colour or another
 ;   set_fx, jolt    A = FX_*, or 0; A = 0, or not
 ;   portal_shape    danger_short may have changed: the way out as big as it should be
@@ -52,8 +53,10 @@ start:
         ld bc,#fa7e                 ; disc drive motor off
         xor a
         out (c),a
-        ld hl,#c9fb                 ; RST #38 handler = EI : RET
-        ld (#0038),hl
+        ld a,#c3                    ; RST #38: JP sound_irq (sound.asm). Not before `travel` says EI
+        ld (#0038),a
+        ld hl,sound_irq
+        ld (#0039),hl
         im 1
         ld hl,vars_start            ; variables start zeroed
         ld de,vars_start+1
@@ -79,7 +82,6 @@ main_loop:
         call rand
         call input_read
         call music_key
-        call sound_update
         ld a,(keys_new)
         bit 6,a                     ; KEY_LANG
         call nz,language
@@ -100,6 +102,7 @@ main_loop:
         call phone_check
         call player_update
         call people_update
+        call glint_update
         call sense_update
         call portal_turn
         call breath_update

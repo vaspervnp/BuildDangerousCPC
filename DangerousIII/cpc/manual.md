@@ -70,12 +70,12 @@ The first time you start, you're shown how it all began. **M** skips it.
 
 Every universe has twelve traps, and all twelve have been made safe.
 
-1. **Find what's been taped up.** Anything with orange tape on it, or a padlock. A **?** blinks over Tasha's head when it's within reach.
+1. **Find what's been taped up.** Anything with orange tape on it, or a padlock. Every so often it blinks. A **?** blinks over Tasha's head when it's within reach.
 2. **Take the tape off** with SPACE. Then she tries it, to make sure it works. It does.
 3. **Get nine of them live at the same time.** The way out, a large spinning portal, grows to its full size.
 4. **Go to the portal and press ↑**, before GP Weird runs out of breath.
 
-It would be easy if there weren't somebody going round behind you, making everything safe again.
+It would be easy if there weren't somebody going round making everything safe again.
 
 ### The screen
 
@@ -129,7 +129,7 @@ Three curlers come back on the way to the next universe.
 
 There's one in every universe, and he's never hers. He goes from room to room, and you'll hear his boots just before he comes in: *clump, clump*.
 
-Any live trap he passes, he deals with the only way he knows: he sets it off, and then he **tapes it up**. If you're somewhere else he does one as he leaves, and you'll hear the tape. If that takes you below nine, the portal shrinks again.
+Any live trap he passes, he deals with the only way he knows: he sets it off, and then he **tapes it up**. He only does it where you can see him: what you've left live in another room stays live. If it takes you below nine, the portal shrinks again.
 
 What stops him:
 

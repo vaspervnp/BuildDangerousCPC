@@ -29,13 +29,16 @@ mus_periods:    dw 956, 902, 851, 804, 758, 716, 676, 638, 602, 568, 536, 506   
 
 ; In: HL = the tune. Trashes AF,DE,HL.
 music_start:
+        di                      ; (sound_irq plays it)
         ld (mus_tune),hl
         ld a,(hl)
         and #7f
         ld (mus_tempo),a
         ld a,1
         ld (mus_count),a
-        ; fall through
+        call music_rewind
+        ei
+        ret
 
 ; Back to the beginning of it.
 music_rewind:
@@ -74,7 +77,8 @@ music_key:
         ld (hl),a
         ret
 
-; Every frame, from sound_update, after the effects: whatever they leave free. Trashes all.
+; Every frame, from sound_update (so in the interrupt), after the effects: whatever they leave free.
+; Trashes all.
 music_tick:
         ld ix,snd_voice2
         ld (ix+V_VOL),0

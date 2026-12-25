@@ -75,7 +75,8 @@ travel:
 .space: call vsync
         ld a,10
         call tr_tick
-        call input_read
+        call input_scan             ; (input_read would let the interrupts in)
+        call input_fold
         ld a,(keys_new)
         bit 4,a                     ; KEY_FIRE
         jr z,.space

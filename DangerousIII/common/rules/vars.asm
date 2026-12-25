@@ -59,6 +59,7 @@ cards:          defs 1              ; the postcards she has: a bit for each UNI_
 sense_on:       defs 1
 sense_tick:     defs 1
 sense_xy:       defs 2
+glint_tick:     defs 1
 
 vig_trap:       defs 2
 vig_ptr:        defs 2
