@@ -60,6 +60,12 @@ The loader (`loader.asm`) puts up the picture, then the game, which is one file.
 
 ## Log
 
+### After milestone 10: the videos again
+
+- **Both videos have been filmed again** with the game as it is now: the new sound, the menu with its difficulty and the credit line, the taped traps that show, BATHCAVE over the pole. About five minutes twenty each, on normal, and still nothing about how it ends.
+- **Twelve whole games** were played to choose one, all to the line-up, none needing a second go at a universe. `film.py` goes through hard, easy and normal in the menu first, and knows about the levels (it stopped at the first universe without them).
+- **The languages part company** in Star Trip: a Greek line takes a different time to write, there's a treble more or less, and the rest of the game goes another way. (Last time they were together to the end, but for the odd treble.) So from there on `videos/reverse.txt` has a list of cuts for each. The Greek one has Hans Duet and the mortgages where the English one has Duke Jaywalker and Dark Wader.
+
 ### After milestone 10: easy, normal and hard
 
 - **The menu has a difficulty** where GP Weird's lungs were. It starts on normal, and keeps what was chosen until the machine is switched off. The numbers are in `ending.asm` (LEVEL_*) and `breath_here`, the points in `cards.asm`.
@@ -98,7 +104,7 @@ Found by playing it.
 - **What she's left live stays live.** The local Thanos used to tape one trap up as he left a room she wasn't in. Now he only does it in front of her, where she can stop him (`tests/left_live.txt`).
 - **Traps are easier to see.** Whatever's taped up lets nothing show through from behind, the valve, the cushion and the drum have a proper X of tape on them, and all of it blinks: its colours the other way round, a third of a second in every one and a quarter (`glint_update` in `sense.asm`). So do the postcards and the letter. And so do his chairs.
 - **It's easier now.** Everybody still gets out, by `play.py` (16 games each), and with more breath to spare than the last time (with Bambis in it, below). An average player's seconds left, before and after: the mansion 63, 100; BC 55, 88; Martel 48, 116; Doctor What 74, 99; Star Trip 63, 93; Star Skirmish 51, 80; Christmas 40, 77; the mansion reversed 65, 104. (The breath has been cut since, to make up for it: above.)
-- **The videos are from before all this:** the old sound, the old traps. The game doesn't go the same way any more, so their cuts have to be found again.
+- **The videos were from before all this,** the old sound and the old traps, until they were filmed again (above).
 - The test harness (`../tools/cpcrun.py`) makes interrupts, for a game with a `SOUND_IRQ`; the first two games run in it as they did.
 
 ### Milestone 10: out of the door

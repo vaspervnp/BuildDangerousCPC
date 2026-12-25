@@ -5,7 +5,7 @@ one universe after another, postcards and all. For the videos (tools/video.py).
   tools/film.py <out> [--lang en|gr] [--seeds N,N,...] [--no-video]
 
 --seeds: one for each universe: another game. The same seeds are the same game in either language, step by
-step. After make. Writes
+step, as far as the trebles in Star Trip; it can go another way from there. After make. Writes
   <out>.mkv       every frame, 384x216 (the CPC's screen and a bit of its border), no sound
   <out>.psg       what went to the sound chip (../../DangerousII/tools/ay.c plays it)
   <out>.steps     for each turn of the game's loop, which frame it began at (4 bytes each)
@@ -24,7 +24,7 @@ from convert import FONT_CHARS, UNIVERSES                                   # no
 from cpcrun import CPC, FRAME_T                                             # noqa: E402
 
 VIEW_W, VIEW_H = 384, 216
-WATCHED = ('CUR_ROOM', 'PL_STATE', 'DANGER_LIVE', 'PATIENCE', 'PORTAL_OPEN', 'PL_ACT', 'CALL_CHOICE', 'DARK', 'FLAT', 'LT_GLOVE',
+WATCHED = ('LEVEL', 'CUR_ROOM', 'PL_STATE', 'DANGER_LIVE', 'PATIENCE', 'PORTAL_OPEN', 'PL_ACT', 'CALL_CHOICE', 'DARK', 'FLAT', 'LT_GLOVE',
            'TREBLES', 'FOLLOWERS', 'CARDS', 'NO_BONUS', 'LINE_AT', 'END_PAGE')
 CARD, LETTER = 13, 14
 
@@ -39,7 +39,7 @@ class Screen(CPC):
 
 class Film(play.Player):
     def __init__(self, args):
-        args.sweep, args.set, args.universe = False, [], 'mansion'
+        args.sweep, args.set, args.universe, args.level = False, [], 'mansion', 'normal'
         super().__init__(args, 1)
         disk = self.c.disk
         self.c = Screen(open('build/rv.bin', 'rb').read(), self.syms['START'], self.syms)
@@ -85,7 +85,11 @@ class Film(play.Player):
         self.until(lambda: self.v('END_PAGE') == 4)
         self.step(n=40)
         self.tap('lang') if self.args.lang == 'gr' else self.step(n=3)
-        self.step(n=80)
+        self.step(n=60)
+        for key, wait in ('up', 9), ('up', 25), ('fire', 45), ('fire', 45), ('fire', 45), ('down', 9), ('down', 40):
+            self.tap(key)                                       # hard, easy, and back to normal
+            self.step(n=wait)
+        assert self.v('LEVEL') == 0 and self.v('MENU_AT') == 0
         self.tap('fire')
         reading = 0
         while where() != 0 or self.v('END_ON'):                 # how it all began

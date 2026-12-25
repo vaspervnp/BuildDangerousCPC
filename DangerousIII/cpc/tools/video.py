@@ -4,7 +4,7 @@
   tools/video.py <cuts.txt> <run> <ay> <out.mp4>
   tools/video.py <cuts.txt> <run> --sheet <out>
 
-What's different: one list of cuts does for both languages. <from> <to> are the steps in <run>.events, not
+What's different: one list of cuts has both languages. <from> <to> are the steps in <run>.events, not
 frames (the .steps file says which is which), and a line that starts with en: or gr: is for that one only
 (<run> ends in _en or _gr).
 """

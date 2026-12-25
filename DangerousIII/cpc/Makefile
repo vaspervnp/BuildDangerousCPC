@@ -142,12 +142,12 @@ shots: all
 # Five minutes of it, cut (videos/reverse.txt) from a whole game that tools/film.py plays by itself, once in
 # Greek and once in English: build/video/reverse_dangerous_{gr,en}.mp4, 1920x1080. Needs ffmpeg, a C
 # compiler, and the caprice32 snap for the CPC's letters. The cuts go with the game as it was then: after
-# changing it, find them again (build/video/film_en.events).
+# changing it, find them again (build/video/film_en.events and film_gr.events).
 video: $(B)/video/reverse_dangerous_gr.mp4 $(B)/video/reverse_dangerous_en.mp4
 
 $(B)/video/film_%.mkv: $(B)/rv.dsk $(B)/rv.bin tools/film.py tools/play.py $(C)/tools/route.py
 	mkdir -p $(B)/video
-	$(PY) tools/film.py $(B)/video/film_$* --lang $* --seeds 2,10,3,9,9,1,7,2
+	$(PY) tools/film.py $(B)/video/film_$* --lang $* --seeds 6,6,6,6,6,6,6,6
 
 $(B)/ay: ../../DangerousII/tools/ay.c | $(B)
 	$(CC) -O2 -o $@ $< -lm

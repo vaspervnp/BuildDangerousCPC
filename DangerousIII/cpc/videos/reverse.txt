@@ -1,104 +1,144 @@
 ; The video: five minutes of a whole game (make video), in English and in Greek. Not how it ends, though.
 ; For tools/video.py. The steps are those of tools/film.py with the seeds in the Makefile, and go with the
-; game as it was then: after changing it, find them again (build/video/film_en.events).
+; game as it was then: after changing it, find them again (build/video/film_en.events, film_gr.events).
+; The two languages play the same game as far as the trebles (a Greek line takes longer to write, or less, and
+; one treble more or less changes the rest): from there on each has its own.
 
 boot 3.2 run"rv
 picture ../../assets/revive8b.scr 3
 picture ../loadscreen/loadscreen_cpc.png 4
-12 452                  ; the title: the wrong one, and then the right one
+12 671                  ; the title: the wrong one, and then the right one; hard, easy, normal
 
 ; How it began
-720 860
-1055 1190               ; the chandelier
-1360 1440
-1960 2745               ; a B flat, and a bit more
-3230 3440               ; an audience
-3640 3830
-3995 4130
-4320 4440
+939 1079
+1274 1409               ; the chandelier
+1579 1659
+2179 2964               ; a B flat, and a bit more
+3449 3659               ; an audience
+3859 4049
+4214 4349
+4539 4659
 
 ; The mansion
-4695 4905               ; the first bit of tape
-5080 5290               ; the locum; his socks
-5945 6150               ; programmes; slimming
-6500 6850               ; Bambis, and how to unfollow somebody
-7085 7250               ; her mother
-7440 7650
-8695 8870               ; somebody could get hurt
-9390 9545               ; a nice view
-9745 9850               ; return to sender
-10110 10270             ; shocking
-10480 10640             ; open, and shut
-11580 11930             ; the way out, and the vortex
+4914 5110               ; the first bit of tape
+5760 6080               ; the locum; the Look; the handbag; a trap
+6200 6445               ; the ferret; how to unfollow somebody
+6470 6800               ; wash and set; her mother
+6890 7078
+7090 7190               ; somebody could get hurt
+8385 8545               ; shocking
+9440 9680               ; nine: it's open
+10095 10300             ; the way out, and the vortex
 
 ; 1. BC
-12200 12400             ; Bathman
-12900 13170             ; a chair; a power cut
-14510 14660             ; the asylum; a small portal
-16085 16240             ; the Bath Signal
-16995 17120             ; a postcard, in the dark
-18530 18680             ; and light again
+10325 10480             ; the Bath Cave
+10520 10815             ; the bath's running; Bathman
+11270 11590             ; Wander Woman; a power cut
+12390 12690             ; Bambis; a small portal; the Fortress of Soup
+15450 15640             ; a nice view
+17365 17530             ; the Bath Signal
+17790 17915             ; a postcard
 
 ; 2. Martel
-20310 20520             ; the Bulk
-21005 21160             ; the flying ironing board
-21600 21730             ; Ironing Man
-23300 23420             ; Sore
-24740 25040             ; a frisbee; wet paint
-28660 28780             ; a postcard
-29385 29466             ; an oven glove
-30600 30725             ; the end. No, wait
+18535 18680             ; Earth 42
+18930 19170             ; the Bulk; a trouser press
+20735 20900             ; the flying ironing board; Sore
+22320 22480             ; the laundry
+24920 25108             ; an oven glove
+25630 25790             ; wet paint
+26720 26985             ; a frisbee
+27015 27165             ; the end. No, wait
+27715 27880             ; Ironing Man
+29395 29520             ; a postcard
 
 ; 3. Doctor What
-30975 31345             ; the Dulleks
-31635 31790             ; a cardigan
-32345 32398             ; a statue
-34920 35120             ; Doctor What
-36640 36765             ; the books are due
-36955 37120             ; the revolution
-37215 37370             ; and it never happened
-40298 40412             ; a postcard
+29920 30210             ; Doctor What
+30300 30430             ; the Dulleks
+31700 31870             ; a cardigan
+32270 32480             ; a statue; and it never happened
+34455 34615             ; the deep end
+35735 35880             ; the books are due
+37715 37845             ; a postcard
 
 ; 4. Star Trip
-45575 45830             ; not a doorman
-46585 46720             ; automatic doors
-46835 46968             ; a Red Jumper; the transporter
-49100 49250             ; the bridge
-51450 51568             ; a postcard
-52165 52320             ; warp six
-53290 53435             ; Bambis, over there
-54110 54290             ; beamed up
+39390 39570             ; not a doorman
+39770 39950             ; beamed up
+40235 40520             ; the trebles
+en: 41005 41228         ; a Red Jumper; the bridge
+en: 41440 41600         ; medicine
+en: 43205 43370         ; warp six
+en: 45445 45570         ; a postcard
 
 ; 5. Star Skirmish
-57140 57262
-57270 57400             ; the cells
-58095 58260             ; a light sabre
-60095 60325             ; Duke Jaywalker
-61000 61140             ; something with a leg
-62905 63080             ; it really is a compactor
-63268 63385             ; a postcard
-64960 65120             ; the trench
+en: 46760 46940         ; a Norm
+en: 47366 47500         ; 'I am your husband'
+en: 49625 49795         ; a light sabre
+en: 50150 50370         ; Duke Jaywalker
+en: 51300 51520         ; Dark Wader
+en: 52830 52990         ; something with a leg
+en: 54515 54700         ; it really is a compactor
+en: 54890 55070         ; the trench
+en: 55190 55315         ; a postcard
 
 ; 6. Christmas
-65520 65740             ; an elf
-66340 66500             ; a nutcracker
-66880 67070             ; the North Pole
-67405 67520             ; a postcard
-69075 69440             ; a letter
-70045 70150             ; Rudolph
-71555 71670             ; return to sender
-72545 72700             ; past the sleigh
+en: 55680 55840         ; an elf
+en: 56010 56230         ; past the sleigh
+en: 56765 56900         ; Rudolph
+en: 58480 58650         ; the North Pole
+en: 60005 60160         ; chestnuts
+en: 61075 61240         ; a nutcracker
+en: 61530 61655         ; a postcard
+en: 61790 62150         ; a letter
 
 ; 7. The mansion, reversed
-74300 74440             ; a Norm, who missed his stop
-75290 75500             ; flat
-75712 75806             ; the concert hall
-78740 78850             ; the Bulk again
-80305 80490             ; a seat in the gods
-80690 80880             ; the last portal
+en: 62835 63090         ; a Norm, who missed his stop
+en: 64110 64320         ; flat
+en: 65360 65525         ; an angel
+en: 66395 66580         ; a seat in the gods
+en: 66995 67090         ; the Bulk again
+en: 68850 69050         ; the last portal
 
-80895 81222             ; seven of them
+en: 69070 69400         ; seven of them
+
+; The same, in Greek: 4. Star Trip
+gr: 41000 41222         ; a Red Jumper; the bridge
+gr: 41495 41655         ; medicine
+gr: 42340 42500         ; warp six
+gr: 43680 43802         ; a postcard
+
+; 5. Star Skirmish
+gr: 45622 45802         ; a Norm
+gr: 46156 46290         ; Hans Duet
+gr: 47306 47530         ; mortgages
+gr: 47800 47970         ; a light sabre
+gr: 50415 50600         ; it really is a compactor
+gr: 50645 50810         ; something with a leg
+gr: 51060 51240         ; the trench
+gr: 51970 52130         ; like his toast
+gr: 52850 52975         ; a postcard
+
+; 6. Christmas
+gr: 53352 53512         ; an elf
+gr: 53730 53920         ; Rudolph; wash and set
+gr: 55245 55415         ; the North Pole
+gr: 57332 57455         ; a postcard
+gr: 57805 57970         ; past the sleigh
+gr: 58635 58800         ; a nutcracker
+gr: 59970 60130         ; chestnuts
+gr: 61178 61540         ; a letter
+
+; 7. The mansion, reversed
+gr: 62226 62480         ; a Norm, who missed his stop
+gr: 63500 63715         ; the seat first
+gr: 63755 63900         ; flat
+gr: 65000 65165         ; an angel
+gr: 65955 66125         ; the Bulk again
+gr: 67565 67765         ; the last one, and flat again
+gr: 68165 68365         ; the last portal
+
+gr: 68389 68690         ; seven of them
 
 en: text 3.5 WHICH ONE IS HERS? | | PLAY IT AND SEE.
 gr: text 3.5 ΠΟΙΟΣ ΕΙΝΑΙ Ο ΔΙΚΟΣ ΤΗΣ; | | ΠΑΙΞΤΕ ΤΟ ΝΑ ΔΕΙΤΕ.
-290 452~~
+en: 300 490~~
+gr: 406 590~~
