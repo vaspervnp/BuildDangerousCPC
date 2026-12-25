@@ -2,6 +2,7 @@
 """The pictures in common/assets/gfx, which have four colours, for a Spectrum, which has two to a cell.
 
   zxgfx.py tiles    IN.png OUT.bin        8x8 tiles, 9 bytes each: eight lines, and the cell's pens
+                                          (in tiles.png the wallpaper's dots are left out: plain black)
   zxgfx.py font     IN.png OUT.bin        the same without the pens
   zxgfx.py sprites  IN.png OUT.bin [--mirror]   16x16 frames, four cells of 17 bytes: eight of (mask, line),
                                           and pens; --mirror appends every frame flipped
@@ -17,6 +18,7 @@ colours those are is up to src/video.asm, and so the power can go, and walls be 
 drawing anything again. #ff: leave the cell's as they are (there's nothing of the picture in it).
 Everything's drawn a whole cell at a time, sprites too, so each cell has the two that suit it best.
 """
+import os
 import sys
 from PIL import Image
 
@@ -138,10 +140,14 @@ def flip(px, left, w):
     return [row[left:left + w][::-1] for row in px]
 
 
-def tiles(px):
+WALLPAPER = 1                       # TILE_WALLPAPER in common/rules/tiles.asm
+
+
+def tiles(px, plain=()):
+    """The tiles numbered in plain come out empty."""
     out = bytearray()
     for x in range(0, len(px[0]), 8):
-        lines, pens = two_pens(cell_of(px, x, 0))
+        lines, pens = two_pens([[0] * 8] * 8 if x >> 3 in plain else cell_of(px, x, 0))
         out += bytes(lines) + bytes([pens])
     return out
 
@@ -185,7 +191,7 @@ def main(argv):
     what, src, dst, *more = argv[1:]
     px = load(src)
     if what == 'tiles':
-        out = tiles(px)
+        out = tiles(px, (WALLPAPER,) if os.path.basename(src) == 'tiles.png' else ())
     elif what == 'font':
         out = bytes(sum((px[y][x + i] or 0 != 0) and 128 >> i for i in range(8)) for x in range(0, len(px[0]), 8) for y in range(8))
     elif what == 'sprites':

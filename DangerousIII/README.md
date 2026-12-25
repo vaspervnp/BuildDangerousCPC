@@ -128,6 +128,7 @@ All of it, on a 48K and on a 128K: see [planSpectrum.md](planSpectrum.md) for ho
 - **It fits, with room:** 25K of game, and the biggest universe is 5.3K of 6K. Pictures take half to two thirds of what they do on the CPC, and the ROM reads the tape.
 - **It keeps up:** fifty turns a second, busy for about a fifth of each, or a third on a 48K, where the beeper takes its share.
 - **Run in two emulators:** the harness, with the real ROM reading the tape pulse by pulse, and ZX-M8XXX, from LOAD "" to the mansion, as a 48K and as a 128K.
+- **The walls are plain.** The CPC's wallpaper has a dot here and there; on the Spectrum, where a dot takes the colour of whoever's in front of it, `zxgfx.py` leaves them out, and rooms read better. The stars out of doors stay, and so does the asylum's padding.
 - Two small things to know: "follow the orange" is "follow the yellow" here, and ESC is ENTER (`spectrum/assets/text.txt` has all that the Spectrum says differently).
 
 ### After milestone 10: the videos again

@@ -27,6 +27,7 @@ A room is 32×22 cells, which leaves two rows and no panel.
 - **Two colours to a cell.** Everything in the game is drawn at whole cells, people as well, so nothing ever shares one: `tools/zxgfx.py` picks the best two for every cell of every picture.
 - **A trap's yellow while it's taped up,** all of it, and never when it's live.
 - **Colours are pens,** ink and paper from the same four as the CPC's: black, "orange" (yellow here), the walls', white. A map of the screen's pens and a table of what they look like make the power cut, the floods and the vortex a matter of a third of a frame. Each universe has walls of its own colour.
+- **No dots on the wallpaper:** it's black (`WALLPAPER` in `tools/zxgfx.py`), on this machine only.
 - The screen can't jolt. The border does something about it.
 
 ## The sound
