@@ -11,7 +11,7 @@ room ss_canteen    SS_CANTEEN    left=ss_mortgage   down=ss_hangar
 start ss_hangar 5 21
 portal ss_trench 26 7 christmas
 doors ss_compactor 22 7 ss_trench 6 21
-breath 230
+breath 200
 stay 6
 rule miss
 rule farce

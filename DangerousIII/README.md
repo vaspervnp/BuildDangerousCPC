@@ -60,6 +60,33 @@ The loader (`loader.asm`) puts up the picture, then the game, which is one file.
 
 ## Log
 
+### After milestone 10: easy, normal and hard
+
+- **The menu has a difficulty** where GP Weird's lungs were. It starts on normal, and keeps what was chosen until the machine is switched off. The numbers are in `ending.asm` (LEVEL_*) and `breath_here`, the points in `cards.asm`.
+
+| | Breath | The local Thanos | A second breath | A spare second |
+|---|---|---|---|---|
+| Easy | a quarter more | wanders | with half the traps live | 5 points |
+| Normal | what the universe's file says | wanders | with half the traps live | 10 |
+| Hard | about a fifth less | comes to her room whenever he's next door | no | 20 |
+
+- **Normal is as hard as it was** before what she's left live stayed live: the breath in the universes' files has been cut by 25 to 40 seconds (the mansion 200 to 170, BC 230 to 200, Martel 300 to 260, Doctor What 250 to 225, Star Trip and Star Skirmish 230 to 200, Christmas 230 to 195, the mansion reversed 225 to 190). Easy has slightly more than there was.
+- **How hard it is,** by `play.py --level`, 16 games each. Breath left is the average of those who got out:
+
+| | Normal, average: left | Normal, hopeless: left | Hard, average: out, left | Hard, hopeless: out, left |
+|---|---|---|---|---|
+| The mansion | 70 | 54 | 16, 28 | 14, 22 |
+| BC | 58 | 39 | 15, 22 | 6, 15 |
+| Martel | 76 | 37 | 15, 36 | 3, 34 |
+| Doctor What | 74 | 52 | 15, 37 | 10, 23 |
+| Star Trip | 58 | 48 | 16, 30 | 8, 16 |
+| Star Skirmish | 50 | 37 | 12, 16 | 8, 9 |
+| Christmas | 42 | 36 | 12, 21 | 5, 6 |
+| The mansion, reversed | 70 | 51 | 16, 37 | 9, 24 |
+
+  On normal everybody got out, 5 of the hopeless in Martel and 1 in BC on a second breath.
+- **REVIVE8BIT - 2026 - VASPER** is on the bottom line of the menu, below where rooms reach. The rest of the title has moved up a row to make space.
+
 ### After milestone 10: the sound, and the menu
 
 Found by playing it.
@@ -70,7 +97,7 @@ Found by playing it.
 - **BC's twelve traps can all be reached** (somebody couldn't find them): checked again on the map and in the program (`tests/route_bc.txt`). Two are in the Fortress of Soup, which has only one way in, the small portal on the asylum's top floor.
 - **What she's left live stays live.** The local Thanos used to tape one trap up as he left a room she wasn't in. Now he only does it in front of her, where she can stop him (`tests/left_live.txt`).
 - **Traps are easier to see.** Whatever's taped up lets nothing show through from behind, the valve, the cushion and the drum have a proper X of tape on them, and all of it blinks: its colours the other way round, a third of a second in every one and a quarter (`glint_update` in `sense.asm`). So do the postcards and the letter. And so do his chairs.
-- **It's easier now.** Everybody still gets out, by `play.py` (16 games each), and with more breath to spare than the last time (with Bambis in it, below). An average player's seconds left, before and after: the mansion 63, 100; BC 55, 88; Martel 48, 116; Doctor What 74, 99; Star Trip 63, 93; Star Skirmish 51, 80; Christmas 40, 77; the mansion reversed 65, 104. The breath hasn't been cut to make up for it.
+- **It's easier now.** Everybody still gets out, by `play.py` (16 games each), and with more breath to spare than the last time (with Bambis in it, below). An average player's seconds left, before and after: the mansion 63, 100; BC 55, 88; Martel 48, 116; Doctor What 74, 99; Star Trip 63, 93; Star Skirmish 51, 80; Christmas 40, 77; the mansion reversed 65, 104. (The breath has been cut since, to make up for it: above.)
 - **The videos are from before all this:** the old sound, the old traps. The game doesn't go the same way any more, so their cuts have to be found again.
 - The test harness (`../tools/cpcrun.py`) makes interrupts, for a game with a `SOUND_IRQ`; the first two games run in it as they did.
 

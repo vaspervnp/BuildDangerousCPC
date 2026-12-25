@@ -268,7 +268,9 @@ Side-on rooms, one screen each, stairs, jump and duck, a "?" when something is i
 8. **Curlers**: her patience, eight of them, in halves. Lost to hits and short measures. Three come back between universes.
 9. **Decoys.** He tapes up things that were only ever furniture. *"It's a chair. He taped a chair."* Two seconds gone.
 
-**The clock** is GP Weird's breath: 130 to 400 seconds a stop. She's always on the screen, holding the note, her face filling up with colour. When she's empty: with half the traps live she snatches another breath, once, and Tasha goes on without bonuses; with fewer, it's over. In the last thirty seconds the note wobbles, and the music with it.
+**The clock** is GP Weird's breath: 170 to 260 seconds a stop, a quarter more on easy and a fifth less on hard. She's always on the screen, holding the note, her face filling up with colour. When she's empty: with half the traps live she snatches another breath, once, and Tasha goes on without bonuses; with fewer, it's over. In the last thirty seconds the note wobbles, and the music with it.
+
+**Difficulty:** easy, normal or hard, in the menu. Besides the breath: on hard the local Thanos comes to her room whenever he's next door, there's no second breath, and a spare second is worth twenty points instead of ten (five on easy).
 
 **Controls:** as in *Relax Dangerous* (arrows or QAOP, SPACE, M, S, L, ESC; joystick with one or two buttons), with M now the Look.
 
@@ -406,7 +408,7 @@ Each ends with something that can be played, or at least seen, in Caprice32 as a
 ## Risks
 
 - **Too many ideas.** Every universe has its own rule, on top of the Look, the handbag, portals and victims. Milestone 4 has only the shared ones. The first to go, if it's too much: Trebles, the Farce, decoys.
-- **A Thanos who undoes your work can be annoying rather than funny.** He's slow, he's heard coming, and he never goes back to the room he's just left. How long he stays is a number in the universe's file.
+- **A Thanos who undoes your work can be annoying rather than funny.** He's slow, he's heard coming, and he never goes back to the room he's just left (except on hard, if she's in it). How long he stays is a number in the universe's file.
 - **Loading without the firmware.** It works in Caprice32 and in the harness; no real machine has seen it yet. If the disk reader proves fragile on real drives: keep AMSDOS's memory intact and page the firmware back in to load. That costs about 1.5K of the slack.
 - **Parody.** The names and pictures are ours, and stay at a distance from the originals: no logos, no real names in the game, on the box or in the video's title.
 - **Text at 32 characters.** Greek runs longer than English. The captions above already fit.

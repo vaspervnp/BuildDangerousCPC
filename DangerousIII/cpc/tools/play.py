@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Plays a universe by itself, with everybody in it, over and over, to see how hard it is.
 
-  tools/play.py [--games 24] [--universe mansion] [--hands 0.6] [--head 0.6] [--sweep] [--set VAR=VALUE ...]
+  tools/play.py [--games 24] [--universe mansion] [--hands 0.6] [--head 0.6] [--sweep]
+                [--level normal|hard|easy] [--set VAR=VALUE ...]
 
 It plays the real program (tools/cpcrun.py) with the keys, from route.py's map of the place and what's on
 the screen. It isn't a machine about it: it stops to think, more so in a room it hasn't seen (--head: 0,
@@ -28,6 +29,7 @@ import cpcmedia                                                            # noq
 import cpcrun                                                              # noqa: E402
 
 LIMIT = 50 * 600
+LEVELS = {'normal': lambda b: b, 'hard': lambda b: b - (b >> 3) - (b >> 4), 'easy': lambda b: b + (b >> 2)}  # breath_here
 
 
 class Player:
@@ -93,6 +95,11 @@ class Player:
         self.step(n=5)
         self.c.poke(self.syms['RND_SEED'], self.rng.randrange(1, 256))
         self.c.poke(self.syms['RND_SEED'] + 1, self.rng.randrange(256))
+        breath = LEVELS[self.args.level](self.u.breath)     # (it's been worked out by now: the menu comes first)
+        self.c.poke(self.syms['LEVEL'], list(LEVELS).index(self.args.level))
+        for name in ('BREATH_MAX', 'BREATH_LEFT'):
+            self.c.poke(self.syms[name], breath & 255)
+            self.c.poke(self.syms[name] + 1, breath >> 8)
         for name, value in self.args.set:
             self.c.poke(self.syms[name.upper()], value)
         while self.frames < LIMIT:
@@ -207,6 +214,7 @@ def main():
     ap.add_argument('--hands', type=float, default=.6)
     ap.add_argument('--head', type=float, default=.6)
     ap.add_argument('--sweep', action='store_true', help="doesn't leave until everything's live")
+    ap.add_argument('--level', default='normal', choices=LEVELS)
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--set', action='append', default=[], type=lambda s: (s.split('=')[0], int(s.split('=')[1])))
     args = ap.parse_args()
@@ -215,7 +223,7 @@ def main():
     out = [g for g in got if g['why'] == 'out']
     mean = lambda k, of=got: statistics.mean(g[k] for g in of) if of else 0
     whys = {w: sum(g['why'] == w for g in got) for w in ('out', 'breath', 'curlers', 'lost')}
-    print(f"{args.universe}, hands {args.hands}, head {args.head}: {whys['out']} of {len(got)} got out "
+    print(f"{args.universe}, {args.level}, hands {args.hands}, head {args.head}: {whys['out']} of {len(got)} got out "
           f"({sum(g['second'] for g in out)} on a second breath); {whys['breath']} out of breath, {whys['curlers']} of curlers, {whys['lost']} lost")
     print(f"  those who did: {mean('seconds', out):.0f} s, breath left {mean('left', out):.0f}, curlers {mean('patience', out) / 2:.1f}, "
           f"score {mean('score', out):.0f}")

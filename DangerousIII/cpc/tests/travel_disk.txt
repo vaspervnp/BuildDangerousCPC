@@ -19,7 +19,7 @@ same universe build/bc.uni
 expect cur_room 2
 expect pl_x 16
 expect pl_y 21
-expect breath_left 230
+expect breath_left 200
 expect portal_at 0
 run 30
 psgon 10                        ; a new tune
@@ -34,7 +34,7 @@ run 1 fire
 same universe build/martel.uni
 expect cur_room 1
 expect pl_x 4
-expect breath_left 44            ; (300)
+expect breath_left 4             ; (260)
 run 20
 shot martel
 poke cur_room 0

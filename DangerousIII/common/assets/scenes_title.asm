@@ -23,7 +23,7 @@ S_OPEN          equ 3
 S_HIGH_C        equ 6
 S_GLASS         equ 7
 S_BACK          equ 8
-LOGO            equ 3               ; rows
+LOGO            equ 2               ; rows
 SEAT            equ 21              ; his column
 
 uni_says:
@@ -33,7 +33,7 @@ uni_says:
 ; The last game said the third would be Vote Dangerous.
 intro:  db ES_SKIP, SKIP_ANY : dw menu
         db ES_ROOM, SKY
-        db ES_TEXT, HE, 1, STR_TI_THREE
+        db ES_TEXT, HE, 0, STR_TI_THREE
         db ES_PICTURE, P_VOTE, LOGO, 16
         db ES_PICTURE, P_DANGEROUS, LOGO+4, 16
         db ES_WAIT, 75
@@ -71,7 +71,7 @@ intro:  db ES_SKIP, SKIP_ANY : dw menu
         db ES_WAIT, 40
 menu:   db ES_SKIP, 0 : dw 0
         db ES_ROOM, SKY
-        db ES_TEXT, HE, 1, STR_TI_THREE
+        db ES_TEXT, HE, 0, STR_TI_THREE
         db ES_PICTURE, P_REVERSE, LOGO, 16
         db ES_PICTURE, P_DANGEROUS, LOGO+4, 16
         db ES_MENU

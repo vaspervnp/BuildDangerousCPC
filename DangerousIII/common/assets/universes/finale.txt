@@ -8,7 +8,7 @@ room fi_waiting       FI_WAITING       left=fi_surgery    up=fi_library   right=
 room fi_hall          FI_HALL          left=fi_waiting
 start fi_conservatory 4 7
 portal fi_hall 24 7 ending
-breath 225
+breath 190
 stay 6
 rule miss
 palette magenta

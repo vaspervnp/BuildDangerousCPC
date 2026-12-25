@@ -2,13 +2,14 @@
 TI_START        | START | ΑΡΧΗ
 TI_HOW          | HOW TO PLAY | ΟΔΗΓΙΕΣ
 TI_LANG         | ΕΛΛΗΝΙΚΑ | ENGLISH
-TI_LUNGS0       | HER BREATH: NORMAL | Η ΑΝΑΣΑ ΤΗΣ: ΚΑΝΟΝΙΚΗ
-TI_LUNGS1       | HER BREATH: DEEP | Η ΑΝΑΣΑ ΤΗΣ: ΒΑΘΙΑ
-TI_LUNGS2       | HER BREATH: SHORT | Η ΑΝΑΣΑ ΤΗΣ: ΚΟΦΤΗ
+TI_LEVEL0       | DIFFICULTY: NORMAL | ΕΠΙΠΕΔΟ: ΚΑΝΟΝΙΚΟ
+TI_LEVEL1       | DIFFICULTY: HARD | ΕΠΙΠΕΔΟ: ΔΥΣΚΟΛΟ
+TI_LEVEL2       | DIFFICULTY: EASY | ΕΠΙΠΕΔΟ: ΕΥΚΟΛΟ
 TI_MUSIC0       | MUSIC: ON | ΜΟΥΣΙΚΗ: ΝΑΙ
 TI_MUSIC1       | MUSIC: OFF | ΜΟΥΣΙΚΗ: ΟΧΙ
 TI_SUBTITLE     | Till Death Do Us Portal | Πύλη να μας χωρίσει
 TI_BEST         | BEST | ΡΕΚΟΡ
+TI_CREDIT       | REVIVE8BIT - 2026 - VASPER | REVIVE8BIT - 2026 - VASPER
 TI_THREE        | DANGEROUS III | DANGEROUS III
 ; How to play. 30 characters at most from here on.
 HOW1            | Arrows, QAOP or a joystick. | Βελάκια, QAOP ή joystick.

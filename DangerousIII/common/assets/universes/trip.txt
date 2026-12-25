@@ -11,7 +11,7 @@ room st_shuttle      ST_SHUTTLE      left=st_engine        up=st_sickbay
 start st_shuttle 8 21
 portal st_bridge 4 7 skirmish
 doors st_transporter 6 21 st_planet 25 21
-breath 230
+breath 200
 stay 6
 rule hit
 rule trebles

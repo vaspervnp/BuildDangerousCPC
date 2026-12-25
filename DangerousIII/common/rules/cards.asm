@@ -170,7 +170,8 @@ game_again:
         call patience_gain
         jp universe_start
 
-; She's on her way out. How dangerous it is, and ten points for every second of breath to spare; but
+; She's on her way out. How dangerous it is, and points for every second of breath to spare: ten,
+; five if it's easy, twenty if it's hard; but
 ; not if it was a tight fit, or GP Weird has had to breathe in. In: A = STR_*: what's said on the way.
 report:
         ld (report_says),a
@@ -201,10 +202,16 @@ report:
         or (hl)
         jr nz,.bonus
         ld bc,(breath_left)
+        ld hl,level_points
+        ld a,(level)
+        add a,l
+        ld l,a
+        jr nc,.count
+        inc h
         jr .count
 .second:
         ld a,e
-        add a,#10
+        add a,(hl)
         daa
         ld e,a
         ld a,d
@@ -242,6 +249,8 @@ report:
 .where: ld d,CARD_ROW+7
         ld c,PEN3_MASK
         jp card_line
+
+level_points:   db #10,#20,#05      ; BCD, by LEVEL_*
 
 report_go:
         ld a,(report_says)

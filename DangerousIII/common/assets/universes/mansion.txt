@@ -7,7 +7,7 @@ room ma_library       MA_LIBRARY       right=ma_conservatory  down=ma_waiting
 room ma_conservatory  MA_CONSERVATORY  left=ma_library        down=ma_surgery
 start ma_waiting 4 21
 portal ma_conservatory 26 7 bc
-breath 200
+breath 170
 stay 6
 music mansion
 call bottom

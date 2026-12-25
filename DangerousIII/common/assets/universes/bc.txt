@@ -10,7 +10,7 @@ room bc_asylum    BC_ASYLUM    left=bc_manor
 start bc_cave 16 21
 portal bc_roof 26 7 martel
 doors bc_asylum 27 7 bc_fortress 22 7
-breath 230
+breath 200
 stay 6
 rule dark
 palette paleblue

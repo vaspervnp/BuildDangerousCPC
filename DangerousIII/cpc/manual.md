@@ -60,7 +60,13 @@ SPACE does two jobs. If there's somebody in front of her, or something flying at
 
 ### The menu
 
-**↑ / ↓** to choose, **SPACE** to pick. Besides starting and a page on how to play, it has the language, the music, and **her breath**, which is how hard the game is: with *deep* lungs GP Weird lasts a quarter longer everywhere, with *short* ones a fifth less.
+**↑ / ↓** to choose, **SPACE** to pick. Besides starting and a page on how to play, it has the language, the **difficulty**, and the music.
+
+- **Easy.** GP Weird's breath lasts a quarter longer. Each second left over is worth 5 points.
+- **Normal.** 10 points a second.
+- **Hard.** Her breath lasts about a fifth less, and there isn't a second one. If the other Thanos is next door, he comes to where Tasha is. 20 points a second.
+
+It starts on normal, and stays as you leave it until the machine is switched off.
 
 The first time you start, you're shown how it all began. **M** skips it.
 
@@ -116,9 +122,9 @@ He does get carried away. Sometimes what he's taped up is only a chair.
 
 ![A clean sweep](docs/img/en/report.png)
 
-- **Nine or more live, and through the portal.** The safety report: ten points for each second of breath left, and 1000 more if all twelve are live.
+- **Nine or more live, and through the portal.** The safety report: ten points for each second of breath left (five on easy, twenty on hard), and 1000 more if all twelve are live.
 - **Fewer than nine.** The portal's small, but you can squeeze through. It costs **half a curler for each trap you're short**, and there's no bonus.
-- **Out of breath, with six or more live.** GP Weird snatches another breath, once. You can go on, but there's no bonus here.
+- **Out of breath, with six or more live.** GP Weird snatches another breath, once. You can go on, but there's no bonus here. Not on hard.
 - **Out of breath otherwise**, or **out of curlers**. That's that. SPACE plays the same universe again, with the score you came with and all your curlers; M goes to the menu.
 
 Three curlers come back on the way to the next universe.
@@ -137,7 +143,7 @@ What stops him:
 - **The handbag.** The same, for longer.
 - **Being somewhere else.** He takes one floor of a room at a time.
 
-He starts out in the last room, and isn't in any one of them for long.
+He starts out in the last room, and isn't in any one of them for long. On hard, whenever he's next door to Tasha, hers is the one he goes to.
 
 ## What Tasha can do about it
 
@@ -256,7 +262,7 @@ If it's the wrong one, she'll find out what living with him is like, and you can
 | The right answer for her mother | 100 |
 | Postcard, or the letter | 500 |
 | **At the portal, with nine or more live, on the first breath:** | |
-| Breath | 10 per second left |
+| Breath | 10 per second left (easy 5, hard 20) |
 | All twelve live | 1000 |
 
 The best score is shown under the menu until the machine is switched off.

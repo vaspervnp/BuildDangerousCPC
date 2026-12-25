@@ -3,20 +3,20 @@ poke boot_universe 0
 poke people_on 0
 poke calls_on 0
 run 3
-expect breath_left 200
+expect breath_left 170
 expect breath_part 64
 expect gw_blue 66     ; nothing blue yet
 run 55
-expect breath_left 199
+expect breath_left 169
 run 700                 ; the caption has been and gone
-pokew breath_left 101
+pokew breath_left 86
 run 55
-expect breath_left 100
+expect breath_left 85
 expect breath_part 32
 expect gw_blue 40     ; half way: up to her mouth
 shot blue_half
 poke danger_live 6              ; half: worth another breath
-pokew breath_left 9
+pokew breath_left 8
 run 60
 expect breath_part 3
 shot blue_nearly
@@ -29,7 +29,7 @@ expect gw_mouth 2       ; breathing in
 expect gw_eyes 0
 shot gasp
 until breath_gasp 0 - 100
-expect breath_left 200
+expect breath_left 170
 expect gw_blue 66     ; and white again
 shot again
 poke score_then+1 3
@@ -39,11 +39,18 @@ shot no_breath
 run 30
 run 1 fire
 expect pl_state 0
-expect breath_left 200
+expect breath_left 170
 expect no_bonus 0
 expect score+1 3
 expect danger_live 0
 poke danger_live 5              ; and not half: not even a second
+pokew breath_left 1
+until pl_state 2 - 60
+expect no_bonus 0
+run 30
+run 1 fire
+poke level 1                    ; hard: half's no good either
+poke danger_live 6
 pokew breath_left 1
 until pl_state 2 - 60
 expect no_bonus 0

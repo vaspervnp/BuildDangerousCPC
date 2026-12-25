@@ -158,7 +158,8 @@ local_update:
         ld hl,sfx_boot
         jp sfx_play_b
 
-; Through one of its doors, not the one he came by if there's another.
+; Through one of its doors, not the one he came by if there's another. If it's LEVEL_HARD and she's behind
+; one of them, it's that one.
 local_move:
         call local_stay
         call rand
@@ -176,7 +177,19 @@ local_move:
         sbc hl,de
         ld de,UNI_ADDR+UH_ROOMS+4+2
         add hl,de                   ; HL = its exits
+        ld a,(level)
+        cp LEVEL_HARD
+        jr nz,.any
+        push hl
+        ld a,(cur_room)
         ld b,4
+.her:   cp (hl)
+        jr z,.found
+        inc hl
+        djnz .her
+.found: pop hl
+        jr z,.go
+.any:   ld b,4
         ld e,#ff                    ; E = the way he came, for want of a better
 .try:   push hl
         ld a,c

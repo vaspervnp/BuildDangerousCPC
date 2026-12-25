@@ -658,30 +658,37 @@ TI_GO           equ 9               ; and after that, without
 M_START         equ 0               ; the words, from the first
 M_HOW           equ 1
 M_LANG          equ 2
-M_LUNGS         equ 3               ; three of them: LUNGS_*
+M_LEVEL         equ 3               ; three of them: LEVEL_*
 M_MUSIC         equ 6               ; two: on, off
 M_TITLE         equ 8
 M_BEST          equ 9
+M_CREDIT        equ 10
 
-LUNGS_NORMAL    equ 0
-LUNGS_DEEP      equ 1
-LUNGS_SHORT     equ 2
+LEVEL_NORMAL    equ 0               ; how hard it is: in the order the menu goes round them
+LEVEL_HARD      equ 1
+LEVEL_EASY      equ 2
 
 MENU_ITEMS      equ 5
-MENU_ROW        equ 13
-TITLE_ROW       equ 11
-BEST_ROW        equ 23
+MENU_ROW        equ 12
+TITLE_ROW       equ 10
+BEST_ROW        equ 22
 BEST_COL        equ 10
+CREDIT_ROW      equ 24              ; the very bottom: rooms don't reach it, and don't rub it out
+CREDIT_COL      equ 3
 MENU_LEFT       equ 4               ; no words before this column,
 MENU_RIGHT      equ 28              ; or from this on
 
 title_start:
-        call hud_clear
         xor a
         ld (menu_at),a
         call panel_who
         ld de,TI_INTRO
 title_script:
+        push de
+        call hud_clear
+        ld d,CREDIT_ROW
+        call clear_row
+        pop de
         ld hl,(UNI_ADDR+UH_SAYS)
         jp script_from
 
@@ -713,6 +720,12 @@ menu_draw:
         ld c,PEN3_MASK
         call print_bcd_zeros
         call menu_blank
+        ld a,M_CREDIT
+        call menu_word
+        ld d,CREDIT_ROW
+        ld e,CREDIT_COL
+        ld c,PEN1_MASK
+        call print_str
         ld b,0
 .item:  call menu_item
         inc b
@@ -746,12 +759,12 @@ menu_item:
         ld a,b                      ; which words?
         cp 3
         jr c,.got
-        jr z,.lungs
+        jr z,.level
         ld a,(mus_off)
         add a,M_MUSIC
         jr .got
-.lungs: ld a,(lungs)
-        add a,M_LUNGS
+.level: ld a,(level)
+        add a,M_LEVEL
 .got:   call menu_line
         pop bc
         ret
@@ -850,7 +863,7 @@ menu_update:
         dec a
         jr z,.lang
         dec a
-        jr z,.lungs
+        jr z,.level
         ld hl,mus_off
         ld a,(hl)
         xor 1
@@ -861,14 +874,13 @@ menu_update:
         ld (lang),a
         call panel_words
         jp menu_draw
-.lungs: ld hl,lungs
+.level: ld hl,level
         ld a,(hl)
         inc a
-        cp LUNGS_SHORT+1
-        jr c,.breath
+        cp LEVEL_EASY+1
+        jr c,.set
         xor a
-.breath:
-        ld (hl),a
+.set:   ld (hl),a
         ld b,3
         jp menu_item
 .start: ld hl,story_seen
@@ -880,12 +892,12 @@ menu_update:
         ld de,TI_GO
         jp title_script
 
-; Out: HL = the seconds she can hold it for here: a quarter more with deep lungs, a fifth less with
-; short ones. Trashes AF,DE.
+; Out: HL = the seconds she can hold it for here: a quarter more if it's easy, a fifth less if
+; it's hard. Trashes AF,DE.
 breath_here:
         ld hl,(UNI_ADDR+UH_BREATH)
-        ld a,(lungs)
-        or a
+        ld a,(level)
+        or a                        ; LEVEL_NORMAL
         ret z
         ld d,h
         ld e,l
@@ -893,8 +905,8 @@ breath_here:
         rr e
         srl d
         rr e
-        dec a                       ; LUNGS_DEEP
-        jr nz,.short
+        dec a                       ; LEVEL_HARD
+        jr z,.short
         add hl,de
         ret
 .short: srl d                       ; an eighth and a sixteenth

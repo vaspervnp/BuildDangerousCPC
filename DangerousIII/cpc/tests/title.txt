@@ -21,9 +21,10 @@ expect mus_off 0
 run 1 up
 run 3
 expect menu_at 3
-run 1 fire                      ; deep lungs
+run 1 fire                      ; hard
 run 3
-expect lungs 1
+expect level 1
+shot title_hard
 run 1 up
 run 3
 run 1 fire
@@ -71,7 +72,7 @@ run 1 fire
 same universe build/mansion.uni
 expect end_on 0
 expect pl_state 0
-expect breath_max 250
+expect breath_max 139
 expect patience 16
 shot title_to_game
 poke score+1 18
@@ -94,7 +95,7 @@ run 1 up
 run 3
 run 1 fire
 run 3
-expect lungs 2
+expect level 2
 run 1 down
 run 3
 run 1 down
@@ -103,7 +104,7 @@ expect menu_at 0
 run 1 fire                      ; START again: straight in
 run 100
 same universe build/mansion.uni
-expect breath_max 163
+expect breath_max 212
 pokew breath_left 1             ; and home from out of breath. A worse score isn't the best
 run 60
 expect pl_state 2

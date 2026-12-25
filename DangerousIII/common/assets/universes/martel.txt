@@ -10,7 +10,7 @@ room mt_vault    MT_VAULT    up=mt_bridge
 start mt_foyer 4 21
 portal mt_extra 25 7 what
 doors mt_vault 10 21 mt_extra 28 21
-breath 300
+breath 260
 stay 6
 rule snap
 palette mauve

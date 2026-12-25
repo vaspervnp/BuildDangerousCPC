@@ -145,7 +145,7 @@ end_skip_keys:  defs 1
 menu_at:        defs 1
 menu_quiet:     defs 1              ; mus_off, as the menu has it
 story_seen:     defs 1
-lungs:          defs 1              ; LUNGS_*
+level:          defs 1              ; LEVEL_*
 best:           defs 3              ; BCD, as `score`
 end_box:        defs 1              ; 1: the box is open
 end_crowd:      defs 1              ; the row the audience is on

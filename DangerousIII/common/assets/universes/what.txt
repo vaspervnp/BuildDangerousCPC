@@ -13,7 +13,7 @@ room wh_1791      WH_1791      up=wh_pool
 start wh_console 6 21
 portal wh_next 26 7 trip
 doors wh_lost 21 21 wh_last 12 7
-breath 250
+breath 225
 stay 6
 rule back
 palette teal

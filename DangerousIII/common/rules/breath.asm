@@ -1,6 +1,7 @@
 ; ---------------------------------------------------------------- the clock: GP Weird's breath
 ; She can hold a note for so long (breath_max, seconds). panel_breath, the machine's, shows how it's
-; going; when it's gone, so is the way home, unless the place is half dangerous already. In the last BREATH_LAST seconds the music wobbles, and hurries.
+; going; when it's gone, so is the way home, unless the place is half dangerous already
+; (and it isn't LEVEL_HARD). In the last BREATH_LAST seconds the music wobbles, and hurries.
 
 FRAMES_PER_SECOND equ 50
 BREATH_LAST     equ 30
@@ -46,6 +47,10 @@ breath_update:
         or a                        ; there'll be no bonus
         ld a,STR_NO_BREATH
         jp nz,game_over
+        ld a,(level)
+        cp LEVEL_HARD
+        ld a,STR_NO_BREATH
+        jp z,game_over
         ld a,(danger_live)
         add a,a
         ld hl,danger_all

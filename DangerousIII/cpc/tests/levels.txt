@@ -1,0 +1,51 @@
+; How hard it is. (How long the breath lasts is in title.txt, and that there isn't another in breath.txt.)
+poke calls_on 0
+poke twists_on 0
+poke boot_universe 1
+run 5
+poke lt_room 3                  ; he's in the manor, he came from the asylum, and that's where she is
+poke lt_from 4
+poke cur_room 4
+pokew lt_timer 2
+run 5
+poke level 1
+poke lt_room 3                  ; if it's hard, back he goes. (If it isn't, it's the cave or the roof)
+poke lt_from 4
+pokew lt_timer 2
+run 5
+expect lt_room 4
+expect lt_from 3
+poke lt_arrive 0
+poke people_on 0
+poke people 0
+poke danger_live 9
+poke portal_open 1
+poke cur_room 1                 ; and every second's worth twenty points
+poke breath_frames 50
+pokew breath_left 123
+pokew pl_x #071a
+run 3
+run 1 up
+run 30
+run 1 fire
+same universe build/martel.uni
+expect breath_max 212
+expect report_bonus #24
+expect report_bonus+1 #60
+poke level 2                    ; easy: five
+poke danger_live 9
+poke portal_open 1
+poke breath_frames 50
+pokew breath_left 123
+poke people_on 0
+poke people 0
+poke cur_room 0
+pokew pl_x #0719
+run 3
+run 1 up
+run 30
+run 1 fire
+same universe build/what.uni
+expect breath_max 25            ; (281)
+expect report_bonus #06
+expect report_bonus+1 #15
