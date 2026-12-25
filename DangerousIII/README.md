@@ -4,19 +4,17 @@
 
 ## Status
 
-**Milestone 8 of 10: the finale.** It can be played from the beginning to the end: the mansion, Goth Town, Earth 42, the TARDY, the USS *Free Enterprise*, the Debt Star, the North Pole, the mansion the wrong way round, and then seven men in a row, one of whom is hers. That's 46 rooms and 96 traps, and an ending for whichever she takes home.
+**Milestone 9 of 10: the title.** The game is whole, from the loading picture to the new mayor: the title and its menu, how it began, the mansion, Goth Town, Earth 42, the TARDY, the USS *Free Enterprise*, the Debt Star, the North Pole, the mansion the wrong way round, and seven men in a row, one of whom is hers. That's 46 rooms and 96 traps, and an ending for whichever she takes home.
 
 Milestone 4's question is still open: is it fun? Please play it.
 
 Still missing:
 
 - **Bambis.** He's in the plan, in every universe, and not in the program at all.
-- **A title and a menu.** The program starts in the waiting room, and after the ending it's back there. The plan's opening joke (VOTE goes into a vortex, REVERSE comes out) belongs here.
-- **The beginning of the story:** the recital, the high C and the vortex aren't shown.
-- **The loading picture** is made, but the game doesn't show it yet.
 - **128K:** nothing's kept in the extra memory yet; every universe is loaded when she gets there.
+- No real CPC has tried any of it.
 
-Out of breath or out of curlers, it's the same universe again. Runs in Caprice32 as a CPC 464.
+Out of breath or out of curlers, it's the same universe again, or M for the menu. Runs in Caprice32 as a CPC 464, from disk and from tape.
 
 ## Build
 
@@ -29,14 +27,14 @@ From `cpc/`:
 
 It needs what the first two do: rasm, iDSK, Python 3 with Pillow and z80.
 
-Keys, for now: the arrows or a joystick (up climbs, goes through a portal, large or small, or jumps where there's neither; down ducks, or takes a ladder or a pole), SPACE or Fire to swing the handbag at whoever's in front of her, or else to take the tape off a trap (there's a "?" when one's in reach), M or Fire 2 for the Look, L for the language, S for the music, ESC for an interval.
+Keys, for now: the arrows or a joystick (up climbs, goes through a portal, large or small, or jumps where there's neither; down ducks, or takes a ladder or a pole), SPACE or Fire to swing the handbag at whoever's in front of her, or else to take the tape off a trap (there's a "?" when one's in reach), M or Fire 2 for the Look, L for the language, S for the music, ESC for an interval, and M in the interval to go back to the menu.
 
 ## Where things are
 
 | | |
 |---|---|
 | `common/assets` | Pictures, rooms, universes, text, music. Nothing about any one machine, except that the pictures have four colours |
-| `common/rules` | The game, in Z80, never touching the hardware: rooms, universes, Tasha's moves, the breath, traps, vignettes, the danger, everybody else, the telephone, the cards, small portals and the dark, what else is wrong with each universe (`twists.asm`), and the line-up and the endings (`ending.asm`, which plays the scripts in `common/assets/scenes_ending.asm`). The Spectrum's version will use the same files. What they ask of a machine is listed at the top of [main.asm](cpc/src/main.asm) |
+| `common/rules` | The game, in Z80, never touching the hardware: rooms, universes, Tasha's moves, the breath, traps, vignettes, the danger, everybody else, the telephone, the cards, small portals and the dark, what else is wrong with each universe (`twists.asm`), and the line-up and the endings (`ending.asm`, which plays the scripts in `common/assets/scenes_ending.asm`, and in `scenes_title.asm` for the title). The Spectrum's version will use the same files. What they ask of a machine is listed at the top of [main.asm](cpc/src/main.asm) |
 | `common/tools` | `convert.py` (all of that into data), `art.py` (draws the pictures; `disasters.py` has the traps and what they do to her, `people.py` everybody else), `music.py`, `route.py` (can everything be reached and set off, in the time there is?) |
 | `cpc/src` | The CPC: screen, sound, keys, text, HUD, the panel; the vortex (`travel.asm`), and the readers, `disk.asm` and `tape.asm` |
 | `cpc/tools` | `packuni.py`: a universe into one packed file; `play.py`: plays the game, to see how hard it is |
@@ -46,14 +44,27 @@ A room is 32×22 cells, a width all three machines have. The CPC's other eight c
 
 ## Loading
 
-The game is one file. Each universe is another, `universe.0` and so on: its rooms, tiles, words and tune, packed. It's unpacked to #9000, where there's room for 10K, one at a time. By then the firmware is gone, so the readers are our own.
+The loader (`loader.asm`) puts up the picture, then the game, which is one file. The title is another, `universe.9`, and so is each universe, `universe.0` and so on: its rooms, tiles, words and tune, packed. It's unpacked to #9000, where there's room for 10K, one at a time. By then the firmware is gone, so the readers are our own.
 
 - **Disk:** AMSDOS's DATA format. Files are found by name, so the disk can be copied file by file. A sector that won't read is tried six times.
-- **Tape:** 2000 baud, a record for each universe, in the order she visits them: the mansion, BC, Martel, Doctor What, Star Trip, Star Skirmish, Christmas, the mansion reversed, the ending, the mansion again. How long a bit is gets measured on each leader. Records for other universes are passed over.
+- **Tape:** 2000 baud, a record for each universe, in the order she visits them, after the picture, the game and the title: the mansion, BC, Martel, Doctor What, Star Trip, Star Skirmish, Christmas, the mansion reversed, the ending; then the title and the mansion again, for another go. How long a bit is gets measured on each leader. Records for other universes are passed over.
 - Everything has a checksum. If something's wrong, she's told, and can put the disk back or rewind.
-- **The loading picture** is in `loadscreen/`: the user's illustration with only the title left on it, in Mode 1 (black, white, orange, mauve), by the first game's `tools/loadscreen.py --mode 1`. `make.sh` there makes a disk that shows it: RUN"REVERSE. Seen in Caprice32 as a 6128.
+- **The loading picture** is in `loadscreen/`: the user's illustration with only the title left on it, in Mode 1 (black, white, orange, mauve), by the first game's `tools/loadscreen.py --mode 1`. `make.sh` there makes a disk with nothing else on it: RUN"REVERSE. On the disk REVIVE8BIT's screen comes first, for ten seconds or until SPACE.
 
 ## Log
+
+### Milestone 9: the title
+
+- **The title** is one more file with rooms, words and a script, like the ending. The last game promised that the third would be *Vote Dangerous*, so that's what comes up; then there's a high C, a vortex takes VOTE, and out comes REVERSE. SPACE or M goes straight to the menu.
+- **The menu:** start, how to play, the language, how much breath GP Weird has, and the music. Deep lungs are a quarter more, short ones a fifth less.
+- **How it began** is shown the first time the game's started after loading: the recital, the chandelier, row F, seat 13. M goes past it.
+- **The best score** is under the menu, until the machine's switched off.
+- **The way back:** M in the interval, or when it's over. From tape that means rewinding, and it says so.
+- **The words** have been gone over in both languages, all of them. Most stayed as they were.
+- **The tape:** the loader is an ordinary file, and everything after it is one long record each. The menu is there in just under three minutes.
+- **The harness's tape deck** used to be wound back four seconds after a bad patch, whatever the game was doing. Now it waits for the end of the record, as a person would.
+- **How hard it is with short lungs,** by `play.py`, at the North Pole, the tightest place there is, 16 games each: hopeless 16 got out (11 on a second breath), average 16 (7), expert 16 (2).
+- **Memory:** 29.5K of the 36K. The disk has 95K on it, of 178K.
 
 ### Milestone 8: the finale
 

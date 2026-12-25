@@ -199,7 +199,7 @@ def game(job):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--games', type=int, default=24)
-    ap.add_argument('--universe', default='mansion', choices=[u for u in UNIVERSES if u != 'ending'])
+    ap.add_argument('--universe', default='mansion', choices=[u for u in UNIVERSES if u not in ('ending', 'title')])
     ap.add_argument('--hands', type=float, default=.6)
     ap.add_argument('--head', type=float, default=.6)
     ap.add_argument('--sweep', action='store_true', help="doesn't leave until everything's live")

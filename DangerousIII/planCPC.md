@@ -400,7 +400,7 @@ Each ends with something that can be played, or at least seen, in Caprice32 as a
 6. **Doctor What** and **Star Trip.** **Done**, Trebles and all, without Bambis.
 7. **Star Skirmish** and **Christmas.** **Done**, without Bambis.
 8. **The finale:** the mansion mirrored, the line-up, all the endings. **Done.**
-9. **The title, the loading picture, the text in both languages** gone over together, and the difficulty.
+9. **The title, the loading picture, the text in both languages** gone over together, and the difficulty. **Done.**
 10. **Out of the door:** disk, tape, Windows, Linux, manuals, videos. The tools for these exist.
 
 ## Risks
