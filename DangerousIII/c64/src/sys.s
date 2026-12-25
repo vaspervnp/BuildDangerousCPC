@@ -105,6 +105,8 @@ _page   sta (q1),y
         cpx #>VARS_TOP
         bne _page
         lda $ba                 ; the drive it came from
+        cmp #TAPE
+        beq _drive
         cmp #8
         bcs _drive
         lda #8
@@ -175,8 +177,18 @@ irq_rom lda #1
         jsr vortex_turn
         jmp $ea81
 
+; (the tape's interrupt comes here if it wasn't the tape: tape.s)
+tape_not
+        lda #0
+        rol a
+        sta tp_ran
+        lda #1
+        sta $d019
+        cli                     ; (the tape doesn't wait)
+        jmp irq_in
+
 irq     pha
-        txa
+irq_in  txa
         pha
         tya
         pha
@@ -194,8 +206,14 @@ _frame  lda #1
         sta frame_new
         lda irq_quiet           ; (travel.asm has a note of its own)
         beq _sound
+        lda irq_busy
+        bne _out
+        inc irq_busy
+        cli                     ; (it takes a while, and the tape doesn't wait)
         jsr vortex_turn
-        jmp _out
+        sei
+        dec irq_busy
+        beq _out
 _sound  ldx #ZREGS
 _save   lda zc-1,x
         pha

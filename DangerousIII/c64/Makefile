@@ -16,7 +16,7 @@ FACES := $(B)/weird.bin $(B)/eyes.bin $(B)/mouths.bin $(B)/mother.bin $(B)/mothe
 BINS  := $(FACES) $(patsubst %,$(B)/%.bin,portal portal_small vignettes acts bambis traps tiles font tasha duck) $(B)/vortex.zx0
 TOOLS := tools/c64gfx.py ../spectrum/tools/zxgfx.py
 
-all: $(B)/rv.d64
+all: $(B)/rv.d64 $(B)/rv.tap
 
 $(B):
 	mkdir -p $@
@@ -86,13 +86,15 @@ SAME := $(filter-out $(notdir $(wildcard tests/*.txt)),$(notdir $(wildcard ../cp
 
 test: all
 	@set -e; for t in $(SAME:%=../cpc/tests/%) $(wildcard tests/*.txt); do echo "== $$t"; $(RUN) --script $$t; done
+	@set -e; for t in tests/tape/*.txt; do echo "== $$t"; $(RUN) --tape 1 --script $$t; done
+	@set -e; for v in 0.92 1.08; do echo "== a tape at $$v"; $(RUN) --tape $$v --script tests/tape/travel.txt; done
 	@echo "== NTSC"; $(RUN) --ntsc --script ../cpc/tests/route_mansion.txt
 
 # The whole game, by itself: a few minutes.
 play: all
 	$(PY) tools/playall.py $(B)/play --lang gr
 
-# Two pictures to look at meanwhile; the game, packed; and the disk: LOAD"*",8,1 and RUN.
+# Two pictures to look at meanwhile; the game, packed; and the disk: LOAD"*",8,1 and RUN; and the tape.
 $(B)/revive8b.pic: ../../assets/revive8b.scr tools/mkpic.py | $(B)
 	$(PY) tools/mkpic.py $< $@ --crop 20,14,300,186 --strength .5 --contrast 1.2 --saturation 1.5 --preview $(B)/revive8b.png
 
@@ -102,12 +104,15 @@ $(B)/loading.pic: ../loadscreen/loadscreen.jpg tools/mkpic.py | $(B)
 $(B)/revive8b.zx0 $(B)/loading.zx0: $(B)/%.zx0: $(B)/%.pic tools/packuni.py
 	$(PY) tools/packuni.py --pack $< $@
 
-$(B)/game.zx0: $(B)/rv.bin tools/mkdisk.py tools/packuni.py
+$(B)/game.zx0: $(B)/rv.bin $(B)/title.uni $(B)/mansion.uni tools/mkdisk.py tools/packuni.py
 	$(PY) tools/mkdisk.py pack $(B)
 
-$(B)/loader.prg: src/loader.s src/unpack.s $(B)/revive8b.zx0 $(B)/game.zx0
-	cat $(B)/game_at.s $< > $(B)/loader.tas
-	$(TASS) -q -a -I . -o $@ $(B)/loader.tas
+$(B)/loader.prg $(B)/tapeload.prg: src/loader.s src/tape.s src/unpack.s $(B)/revive8b.zx0 $(B)/game.zx0
+	(echo "ON_TAPE = $(if $(findstring tapeload,$@),1,0)"; cat $(B)/game_at.s src/loader.s) > $(@:.prg=.tas)
+	$(TASS) -q -a --long-branch -I . -o $@ $(@:.prg=.tas)
+
+$(B)/rv.tap: $(B)/tapeload.prg $(B)/revive8b.zx0 $(B)/loading.zx0 $(B)/game.zx0 $(UNIFILES) tools/mktape.py
+	$(PY) tools/mktape.py $(B) $@
 
 $(B)/rv.d64: $(B)/loader.prg $(B)/loading.zx0 $(B)/game.zx0 $(UNIFILES) tools/mkdisk.py
 	$(PY) tools/mkdisk.py disk $(B) $@

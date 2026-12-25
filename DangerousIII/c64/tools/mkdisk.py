@@ -23,6 +23,10 @@ def main(what, b, *more):
         at = TOP - len(packed)
         spare = min(at + i - GAME - n for i, n in ahead[:-1])
         size = os.path.getsize(f'{b}/rv.bin')
+        top = int(re.search(r'^VARS_END #(\w+)', open(f'{b}/rv.sym').read(), re.M)[1], 16)        # what src/load.s keeps, and where
+        title, mansion = (os.path.getsize(f'{b}/disk/{n}') - 2 for n in (9, 0))
+        if title > 2760 or top + 2760 + mansion - 0xE000 > 0xFFFA - 0xFF40:
+            sys.exit(f"the title ({title}) and the mansion ({mansion}) don't fit where they're kept, from ${top:04x}")
         if spare < 0:
             sys.exit(f"unpacking the game would run over itself, by {-spare} bytes")
         open(f'{b}/game_at.s', 'w').write(f"GAME_AT = ${at:04x}\n")

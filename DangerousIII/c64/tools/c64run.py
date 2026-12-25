@@ -2,13 +2,20 @@
 """The first game's test harness (../../tools/cpcrun.py), with a Commodore 64 in it in place of the CPC. The scripts are the
 same, and most of them are the CPC's own (../cpc/tests).
 
-  c64run.py build/rv.bin --sym build/rv.sym [--script tests/x.txt] [--out build/shots] [--ntsc] [--profile] ...
+  c64run.py build/rv.bin --sym build/rv.sym [--script tests/x.txt] [--out build/shots] [--ntsc] [--profile] [--tape 1.05] ...
 
 The machine's tools/c64.c, compiled when it has to be. The ROMs are VICE's. It starts at the game, with the disk (build/disk) in the
 drive; the KERNAL's LOAD isn't run: the file's just there, as long after as it would have been.
 
+With --tape it came from the tape (tools/mktape.py), which is that much too fast, and PLAY is down; the title's the next thing on it.
+
 What's different in the scripts:
   disk bad <n>       the next n files can't be read; and somebody presses SPACE when they're asked to
+  tape <n>           wind it to its nth block after the game (0: the title)
+  tape hole <n> <s> <ms>    the nth block has a hole in it, s seconds from its start; it's mended when it's wound back
+  tape up, tape down        the key on it
+  load <n>           if nothing's come in 25 seconds, somebody winds the tape to the nth block, and presses PLAY (and there's
+                     a picture of what the screen said until then, load<n>.png)
   psgon 8/9/10       the SID's three voices: is it on?
 """
 import ctypes as ct
@@ -35,7 +42,7 @@ KEYS = {'up': (7, 6), 'down': (1, 2), 'left': (4, 6), 'right': (5, 1), 'fire': (
 COLOURS = [(0, 0, 0), (255, 255, 255), (0x68, 0x37, 0x2B), (0x70, 0xA4, 0xB2), (0x6F, 0x3D, 0x86), (0x58, 0x8D, 0x43), (0x35, 0x28, 0x79),
            (0xB8, 0xC7, 0x6F), (0x6F, 0x4F, 0x25), (0x43, 0x39, 0x00), (0x9A, 0x67, 0x59), (0x44, 0x44, 0x44), (0x6C, 0x6C, 0x6C),
            (0x9A, 0xD2, 0x84), (0x6C, 0x5E, 0xB5), (0x95, 0x95, 0x95)]
-OPTIONS = dict(disk='build/disk', ntsc=False, profile=False)
+OPTIONS = dict(disk='build/disk', ntsc=False, profile=False, tape=None)
 
 
 class Write(ct.Structure):
@@ -49,7 +56,9 @@ class Machine(ct.Structure):
                 ('t', ct.c_uint64), ('line', ct.c_int32), ('dot', ct.c_int32), ('lines', ct.c_int32), ('width', ct.c_int32),
                 ('vic_irq', ct.c_uint8), ('vic_mask', ct.c_uint8), ('cia_irq', ct.c_uint8), ('cia_mask', ct.c_uint8), ('raster', ct.c_uint16),
                 ('timer', ct.c_int32), ('latch', ct.c_int32), ('bad', ct.c_int32), ('breaks', ct.c_uint8 * 65536), ('sid_n', ct.c_uint32),
-                ('sid', Write * (1 << 20)), ('profile_on', ct.c_uint8), ('profile', ct.c_uint32 * 65536)]
+                ('sid', Write * (1 << 20)), ('profile_on', ct.c_uint8), ('profile', ct.c_uint32 * 65536),
+                ('tape_down', ct.c_uint8), ('tape_n', ct.c_uint32), ('tape_at', ct.c_uint32), ('tape_left', ct.c_int32),
+                ('tape', ct.c_uint32 * (1 << 20))]
 
     @property
     def memory(self):
@@ -71,6 +80,48 @@ def library():
 class Disk:
     broken = 0
     back = 0
+
+
+class Tape:
+    """What's on it after the game; for cpcrun's scripts."""
+    def __init__(self, m, speed, build):
+        import mktape
+        self.m, self.starts, waves = m, [], []
+        for what, block in mktape.tape(build)[4:]:
+            self.starts.append(len(waves))
+            waves += [int((w[1] if isinstance(w, tuple) else w * 8) / speed) for w in block]
+        m.tape[:len(waves)] = waves
+        m.tape_n, m.tape_at, m.tape_left, m.tape_down = len(waves), 0, waves[0], 1
+        self.hole = self.again = None
+
+    def move(self, t):
+        pass
+
+    records = property(lambda self: [s + 1000 for s in self.starts])        # (it winds to 1000 before one)
+
+    @property
+    def at(self):
+        return self.m.tape_at
+
+    @at.setter
+    def at(self, n):
+        if self.hole:
+            self.m.tape[self.hole[0]:self.hole[0] + len(self.hole[1])] = self.hole[1]
+            self.hole = None
+        self.m.tape_at, self.m.tape_left = n, self.m.tape[n]
+
+    def key(self, down):
+        self.m.tape_down = down
+
+    def wipe(self, n, after, length):
+        i, t = self.starts[n], after * 985248 / 4e6
+        while t > 0:
+            t -= self.m.tape[i]
+            i += 1
+        k = max(1, int(length * 985248 / 4e6 / 360))
+        self.hole = i, list(self.m.tape[i:i + k])
+        for j in range(i, i + k):
+            self.m.tape[j] = 800
 
 
 class C64(cpcrun.CPC):
@@ -100,6 +151,9 @@ class C64(cpcrun.CPC):
         self.video, self.next_frame_t = None, 0
         self.phone = self.dodge = self.goto_x = None
         self.disk = Disk()
+        if OPTIONS['tape']:
+            m.ram[0xBA] = 1
+            self.tape = Tape(m, OPTIONS['tape'], os.path.join(OPTIONS['disk'], '..'))
         self.frame_started = None
         self.loads, self.asked = [], 0          # asked: since when it's been waiting for somebody to press SPACE
 
@@ -164,6 +218,10 @@ class C64(cpcrun.CPC):
                 self.next_frame_t += FRAME_T
             if m.t - last > 60 * 985248:
                 raise RuntimeError(f"nothing's happened for a minute: ${m.pc:04X}")
+            if OPTIONS['tape'] and self.tape.again is not None and m.t - last > 25 * 985248:
+                n, self.tape.again = self.tape.again, None
+                self.screenshot(f"{OPTIONS['disk']}/../shots/load{n}.png")
+                self.tape.at, m.tape_down = self.tape.starts[n], 1
             if self.asked and m.t > self.asked + 500000:        # so somebody does
                 m.keys[7] &= ~0x10 & 255
             if not stop:
@@ -221,15 +279,20 @@ class C64(cpcrun.CPC):
         return wrong
 
 
-def use(disk='build/disk', ntsc=False, profile=False):
+def use(disk='build/disk', ntsc=False, profile=False, tape=None):
     """From now on cpcrun.CPC is a C64: for other tools."""
-    OPTIONS.update(disk=disk, ntsc=ntsc, profile=profile)
+    OPTIONS.update(disk=disk, ntsc=ntsc, profile=profile, tape=tape)
     cpcrun.CPC, cpcrun.KEYS, cpcrun.FRAME_T = C64, KEYS, FRAME_T
 
 
 def main():
     args = sys.argv[1:]
-    use(ntsc='--ntsc' in args, profile='--profile' in args)
+    tape = None
+    if '--tape' in args:
+        i = args.index('--tape')
+        tape = float(args[i + 1])
+        del args[i:i + 2]
+    use(ntsc='--ntsc' in args, profile='--profile' in args, tape=tape)
     made = []
 
     class Mine(C64):

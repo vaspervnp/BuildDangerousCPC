@@ -1,6 +1,6 @@
 /* A Commodore 64, as far as the tests need one (tools/c64run.py): the 6510's documented instructions, with their cycles; what's
  * in and out of the memory map; the keyboard, a raster interrupt, the lines the VIC takes for itself, and the first CIA's timer.
- * No sprites, no tape, no drive: the KERNAL's LOAD is a place to stop. The whole of it's in a struct that Python can see. */
+ * No sprites, no drive: the KERNAL's LOAD is a place to stop. A tape is a row of waves, and how long each is. The whole of it's in a struct that Python can see. */
 #include <stdint.h>
 #include <string.h>
 
@@ -25,6 +25,10 @@ typedef struct {
     struct { uint32_t t; uint8_t reg, val; } sid[1 << 20];
     uint8_t profile_on;
     uint32_t profile[65536];
+    uint8_t tape_down;                  /* there's a key down on it */
+    uint32_t tape_n, tape_at;           /* waves; the next one */
+    int32_t tape_left;                  /* cycles to its end */
+    uint32_t tape[1 << 20];
 } C64;
 
 enum { C = 1, Z = 2, I = 4, D = 8, B = 16, U = 32, V = 64, N = 128 };
@@ -96,6 +100,7 @@ static inline uint8_t rd(C64 *m, uint16_t a)
         else if (a >= 0xe000) { if (port & 2) return m->kernal[a - 0xe000]; }
         else if (a >= 0xd000 && port & 3) return port & 4 ? io_read(m, a) : m->chargen[a - 0xd000];
     }
+    if (a == 1) return (m->ram[1] & ~0x10) | (m->tape_down ? 0 : 0x10);
     return m->ram[a];
 }
 
@@ -151,7 +156,20 @@ static void tick(C64 *m, int n)
     m->t += n;
     if (m->io[0xc0e] & 1) {
         m->timer -= n;
-        if (m->timer < 0) { m->timer += m->latch + 1; m->cia_irq |= 1; if (m->timer < 0) m->timer = m->latch; }
+        if (m->timer < 0) {
+            m->timer += m->latch + 1;
+            m->cia_irq |= 1;
+            if (m->timer < 0) m->timer = m->latch;
+            if (m->io[0xc0e] & 8) { m->io[0xc0e] &= ~1; m->timer = m->latch; }     /* once */
+        }
+    }
+    if (m->tape_down && !(m->ram[1] & 0x20) && m->tape_at < m->tape_n) {
+        m->tape_left -= n;
+        while (m->tape_left <= 0) {
+            m->cia_irq |= 0x10;
+            if (++m->tape_at == m->tape_n) break;
+            m->tape_left += m->tape[m->tape_at];
+        }
     }
     m->dot += n;
     while (m->dot >= m->width) {

@@ -1,6 +1,6 @@
 ; ---------------------------------------------------------------- between universes
 ; Everything stops, the vortex opens over the room, GP Weird holds one long high note, and the next universe comes off
-; the disk (load.s), with the KERNAL's own LOAD.
+; the disk (load.s), with the KERNAL's own LOAD; or off the tape (tape.s), whichever the game came from; or it's been kept.
 ;
 ; A universe (tools/packuni.py):
 ;   db UNI_* : dw length : db sum, sum of the sums (of what follows) : the universe, packed (ZX0)
@@ -14,6 +14,7 @@ UF_DATA         equ 5
 UNIVERSES       equ 10
 HOLD_PERIOD     equ 45              ; her note: F6
 HOLD_VOL        equ 9
+KEPT_FRAMES     equ 60              ; or it would be over before it began
 
 ; In: A = UNI_*, C = STR_*: what's said on the way. Out: it's at UNI_ADDR. Trashes everything.
 travel:
@@ -36,10 +37,24 @@ travel:
         call face_parts
         call vortex_draw
         ld a,(tr_says)
-.load:  call tr_say
+        call tr_say
         ld a,1
         ld (tr_on),a                ; round it goes
-        ld a,(tr_id)
+        call universe_kept
+        jr z,.kept
+        ld a,(device)
+        cp TAPE
+        jr nz,.disk
+        call tape_load
+        jr .good
+.kept:  ld b,KEPT_FRAMES
+.brief: push bc
+        call vsync
+        pop bc
+        djnz .brief
+        jr .good
+.load:  call tr_say
+.disk:  ld a,(tr_id)
         call disk_load
         call universe_check
         jr z,.good
@@ -52,7 +67,8 @@ travel:
         jr z,.space
         ld a,STR_TRAVEL
         jr .load
-.good:  xor a
+.good:  call universe_keep
+        xor a
         ld (tr_on),a
         ld bc,(UNI_ADDR+UF_LENGTH)  ; up out of the way
         ld hl,UNI_ADDR+UF_DATA-1
@@ -70,6 +86,63 @@ travel:
         ld (caption_ptr),hl
         xor a
         ld (irq_quiet),a
+        ret
+
+; Universe (tr_id) off the tape. It listens from the start, so nobody has to stop anything: the motor's the machine's, and
+; while it's looking, the tape can be wound back as well. Trashes everything.
+tape_load:
+        xor a
+        ld (tape_down),a
+        ld a,(tr_id)
+        call tape_open
+        call tape_gone
+        ld a,STR_WRONG_TAPE         ; it's behind us
+        call nc,tr_say
+.wait:  call vsync
+        call tape_key
+        ld hl,tape_down
+        cp (hl)
+        jr z,.same
+        ld (hl),a
+        or a
+        ld a,(tr_says)
+        jr z,.say
+        call tape_gone
+        ld a,STR_WRONG_TAPE
+        jr nc,.say
+        ld a,STR_NO_TAPE
+.say:   call tr_say
+.same:  call tape_news
+        or a
+        jr z,.wait
+        dec a
+        jr z,.done
+        dec a
+        ld a,STR_BAD_TAPE
+        jr z,.again
+        call tape_other             ; something else went by
+        call tape_place
+        ld (tape_at),a
+        call tape_gone
+        ld a,STR_WRONG_TAPE
+        jr nc,.again
+        ld a,(tr_says)
+.again: call tr_say
+        call tape_more
+        jr .wait
+.done:  ld a,(tr_id)
+        call tape_place
+        ld (tape_at),a
+        jp tape_close
+
+; Out: no carry if (tr_id) has gone by.
+tape_gone:
+        ld a,(tr_id)
+        call tape_place
+        ld hl,tape_at
+        ld b,a
+        ld a,(hl)
+        cp b
         ret
 
 ; Out: Z if what's at UNI_ADDR is the universe it should be, all of it. Trashes everything.

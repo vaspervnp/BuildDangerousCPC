@@ -1,6 +1,7 @@
-; ---------------------------------------------------------------- LOAD"*",8,1 and RUN
+; ---------------------------------------------------------------- LOAD"*",8,1 and RUN; or LOAD and RUN
 ; BASIC's line, and what it starts: REVIVE8BIT's screen, which is right behind this; the loading picture, off the disk; the
 ; game, off the disk as well, and unpacked. It moves itself to HERE first, out of everybody's way.
+; With ON_TAPE it's the tape's: REVIVE8BIT's screen comes after it, and it all comes by tape.s and not by the KERNAL.
 ; A picture (tools/mkpic.py): the screen, the colours, the dots; packed.
 
 zl      = $06
@@ -34,6 +35,8 @@ _move   lda body,x
         sta HERE+$100,x
         lda body+$200,x
         sta HERE+$200,x
+        lda body+$300,x
+        sta HERE+$300,x
         inx
         bne _move
         cli
@@ -43,6 +46,14 @@ body    .logical HERE
 start   lda #0
         sta $9d                 ; the KERNAL's not to say anything
         sta $d020
+        .if ON_TAPE
+        jsr vectors
+        lda #"l"
+        jsr fetch
+        lda #<PACKED
+        ldx #>PACKED
+        jsr show
+        .else
         lda $ba                 ; the drive this came from
         cmp #8
         bcs _drive
@@ -51,6 +62,7 @@ _drive  sta drive
         lda #<logo
         ldx #>logo
         jsr show
+        .fi
         lda #"p"                ; the picture
         jsr fetch
         lda #<PACKED
@@ -59,7 +71,7 @@ _drive  sta drive
         lda #"g"                ; the game: it comes to where it'll be unpacked from, to below itself
         jsr fetch
         sei
-        lda #$36                ; (there may be some of it under BASIC)
+        lda #$36                ; (there's some of it under BASIC)
         sta $01
         lda #<GAME_AT
         sta zl
@@ -72,6 +84,47 @@ _drive  sta drive
         jsr unpack
         jmp GAME
 
+        .if ON_TAPE
+; No more KERNAL: just the tape.
+vectors sei
+        lda #$7f
+        sta $dc0d
+        lda $dc0d
+        lda #MOTOR_OFF
+        sta $01
+        lda #<tape_irq
+        sta $fffe
+        lda #>tape_irq
+        sta $ffff
+        lda #<nmi
+        sta $fffa
+        lda #>nmi
+        sta $fffb
+        cli
+        rts
+
+; A block, to where it says it goes. In: A = which. Until it's there.
+fetch   jsr tape_start
+_wait   lda tp_state
+        cmp #TS_DONE
+        bcc _wait
+        beq _got
+        cmp #TS_OTHER
+        beq _again
+        lda #2                  ; (it came wrong: it's red until it's been wound back, and there it is)
+        sta $d020
+_again  jsr tape_more
+        jmp _wait
+_got    jsr tape_stop
+        lda #0
+        sta $d020
+        rts
+
+tape_not
+        pla                     ; (nobody else)
+nmi     rti
+        .include "src/tape.s"
+        .else
 ; A file, to where it says it goes. In: A = its name. Until it's there.
 fetch   sta name
 _again  lda #1
@@ -91,6 +144,7 @@ _again  lda #1
 _got    lda #0
         sta $d020
         rts
+        .fi
 
 ; In: A, X = a picture. It's unpacked, and then it's there all at once.
 show    sta zl
@@ -119,7 +173,11 @@ show    sta zl
         ldx #>BITMAP
         ldy #32                 ; (a little too much of it, but there's nothing there)
         jsr copy
+        .if ON_TAPE
+        jsr vectors             ; (they were in the way)
+        .else
         cli
+        .fi
         lda $dd02
         ora #3
         sta $dd02
@@ -155,7 +213,9 @@ _byte   lda (from),y
 
 name    .byte 0
 drive   .byte 8
-        .cerror * > HERE+$300, "the loader's too long for how it moves itself"
+        .cerror * > HERE+$400, "the loader's too long for how it moves itself"
         .here
+        .if !ON_TAPE
 logo    .binary "build/revive8b.zx0"
+        .fi
         .cerror * > STAGE, "REVIVE8BIT's screen runs into where it's unpacked"

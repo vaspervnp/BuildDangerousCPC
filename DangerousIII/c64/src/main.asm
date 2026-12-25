@@ -44,6 +44,7 @@ boot_universe:  db UNI_TITLE        ; the test harness pokes this
         native "src/unpack.s"
         native "src/sound.s"
         native "src/load.s"
+        native "src/tape.s"
 
         include "travel.asm"
         include "../common/rules/text.asm"

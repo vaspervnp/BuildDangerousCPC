@@ -586,6 +586,10 @@ def main():
                 cpc.disk.back = cpc.now() + int(float(st[2]) * 4e6)
         elif cmd == 'tape' and st[1] == 'hole':
             cpc.tape.wipe(int(st[2]), int(float(st[3]) * 4e6), int(st[4]) * 4000)
+        elif cmd == 'load':
+            cpc.tape.again = int(st[1])
+        elif cmd == 'tape' and st[1] in ('up', 'down'):
+            cpc.tape.key(st[1] == 'down')
         elif cmd == 'tape':
             cpc.tape.move(cpc.now())
             cpc.tape.at = max(0, cpc.tape.records[int(st[1])] - 1000)
