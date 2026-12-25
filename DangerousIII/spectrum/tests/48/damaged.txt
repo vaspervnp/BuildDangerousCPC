@@ -1,0 +1,17 @@
+; A block with a hole in it: a wrong note, and wound back it reads it again.
+poke boot_universe 0
+poke people_on 0
+poke calls_on 0
+tape hole 1 3 20
+tape 1
+run 5
+expect media 1
+same universe build/mansion.uni
+tape hole 2 3 1
+pokew pl_x #071a
+poke cur_room 3
+run 3
+run 1 up
+run 30
+run 1 fire
+same universe build/bc.uni

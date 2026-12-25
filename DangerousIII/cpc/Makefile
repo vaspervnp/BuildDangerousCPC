@@ -67,7 +67,7 @@ $(PLACES:%=$(B)/%.uni): $(B)/%.uni: $(B)/costume_%.bin
 $(UNIFILES): $(B)/%.uni: $(B)/%.asm $(B)/text_%.asm $(B)/tune_%.asm $(B)/tiles_%.bin $(B)/people_%.bin $(B)/thing_%.bin src/layout.asm tools/packuni.py $(wildcard $(C)/assets/scenes_*.asm) $(C)/rules/scripts.asm
 	$(PY) tools/packuni.py $* $(B)
 
-$(B)/rv.bin: $(wildcard src/*.asm) $(wildcard $(C)/rules/*.asm) $(BINS) $(ASMS)
+$(B)/rv.bin: $(wildcard src/*.asm) $(wildcard $(C)/rules/*.asm) $(wildcard $(C)/sound/*.asm) $(BINS) $(ASMS)
 	$(RASM) src/main.asm -I. -Isrc -I../ -ob $@ -os $(B)/rv.sym -s -sl
 
 # The game packed, and what unpacks it.

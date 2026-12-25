@@ -376,14 +376,16 @@ As now: text files under `assets/`, turned into assembler by Python tools, and c
 - `common/` holds what all three share: text, rooms, universes, tunes as notes, and the tools.
 - The game's rules go in Z80 files that never touch hardware. They call a short list of routines: draw a cell, draw a sprite, put back what was behind it, print, set the inks or attributes, play an effect, read the controls, wait for the frame, load a universe.
 - The **Spectrum** version is then those rules, with its own version of that list. The **C64** needs the rules written again for the 6502, but from the same data, and with the same test scripts to agree with.
-- Each gets a plan of its own, `planSpectrum.md` and `planC64.md`, once milestone 4 has shown that the game is fun.
+- Each gets a plan of its own: [planSpectrum.md](planSpectrum.md), and `planC64.md` when it's its turn.
 
 ```
 DangerousIII/
   planCPC.md
-  common/   assets/ tools/ rules/
+  planSpectrum.md
+  common/   assets/ tools/ rules/ sound/
   cpc/      src/ tests/ Makefile
-  spectrum/ c64/                  (later)
+  spectrum/ src/ tests/ Makefile
+  c64/                            (later)
 ```
 
 ## Testing

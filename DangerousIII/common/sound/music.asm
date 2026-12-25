@@ -63,8 +63,8 @@ music_stop:
 
 ; S: music off, or on. Every frame, after input_read.
 music_key:
-        ld a,(kb_matrix+7)
-        and %00010000           ; (0: down)
+        ld a,(kb_matrix+MUSIC_LINE)     ; (the machine's input.asm)
+        and MUSIC_BIT           ; (0: down)
         ld hl,mus_key
         ld c,(hl)
         ld (hl),a

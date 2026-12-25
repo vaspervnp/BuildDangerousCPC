@@ -1,0 +1,24 @@
+; The other ways to say the same: the cursor keys' row, a Kempston, BREAK.
+poke boot_universe 0
+poke people_on 0
+poke calls_on 0
+run 5
+expect stick 1
+expect pl_x 4
+goto 0 8 21 jright
+goto 0 6 21 jleft
+run 1 jfire2                    ; the Look
+run 2
+expect pl_act 2
+run 40
+run 1 jup
+run 2
+expect pl_jump 6
+run 40
+run 1 caps+fire                 ; BREAK: an interval
+run 2
+expect paused 1
+expect pl_act 0
+run 1 esc                       ; and ENTER goes on
+run 2
+expect paused 0

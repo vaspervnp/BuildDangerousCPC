@@ -673,7 +673,7 @@ MENU_ROW        equ 12
 TITLE_ROW       equ 10
 BEST_ROW        equ 22
 BEST_COL        equ 10
-CREDIT_ROW      equ 24              ; the very bottom: rooms don't reach it, and don't rub it out
+; CREDIT_ROW: the very bottom, wherever that is (the machine's layout.asm)
 CREDIT_COL      equ 3
 MENU_LEFT       equ 4               ; no words before this column,
 MENU_RIGHT      equ 28              ; or from this on

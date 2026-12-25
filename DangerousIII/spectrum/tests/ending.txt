@@ -1,0 +1,96 @@
+; The line-up, and how it ends. Who's where is dealt at random, so they're put where they're wanted.
+poke people_on 0
+poke calls_on 0
+poke boot_universe 8
+run 30
+expect end_on 0
+expect gw_away 2
+expect line_at 0
+poke line_who 3
+poke line_who+1 1
+poke line_who+2 0
+poke line_who+3 2
+poke line_who+4 4
+poke line_who+5 5
+poke line_who+6 6
+run 1 mark                      ; the Look: not a muscle
+expect pl_act 2
+run 20
+expect #4422 #03
+run 40
+expect #4422 #03
+expect pl_act 0
+until pl_x 9 right 200
+run 10
+expect line_at 2
+expect #4422 #03
+run 1 mark                      ; and on hers, one pixel
+run 20
+expect #4422 #03
+run 40
+expect #4422 0
+shot ending_smile
+run 100                         ; not for long
+expect #4422 #03
+run 1 mark
+run 50
+expect #4422 0
+until pl_x 5 left 200           ; the next one hasn't got it
+run 5
+expect line_at 1
+expect #4422 #03
+run 1 fire                      ; him?
+until end_page 2 - 20
+run 400                         ; it waits
+expect end_page 2
+run 1 mark                      ; no
+run 5
+expect end_on 0
+expect pl_state 0
+expect line_at 1
+run 1 fire                      ; him, then. That was Goth Town's
+until end_page 2 - 20
+run 30
+run 1 fire
+until end_page 1 - 20
+expect cur_room 3
+shot ending_wrong
+until cur_room 1                ; somewhere, in a cellar
+until end_on 0                  ; and back to the line, where they're still in the same places
+run 2
+expect cur_room 0
+expect line_who+2 0
+expect line_at 1
+expect pl_y 21
+until pl_x 27 right 400         ; all the way along
+run 5
+expect line_at 6
+until pl_x 10 left 400
+run 5
+expect line_at 2
+; Hers, without all the postcards, and having squeezed through once: neither of the extras
+poke cards 31
+poke was_short 1
+run 1 fire
+until end_page 2 - 20
+run 30
+run 1 fire
+until cur_room 1
+until cur_room 0
+until cur_room 2                ; the ovation
+expect gw_away 0
+until end_crowd 17
+shot ending_ovation
+until cur_room 3
+until end_page 1
+expect gw_away 2
+run 300                         ; "Home. It's Tuesday."
+until gw_away 0 - 200           ; and that's all: the credits come next
+until cur_room 4 - 9000
+poke score+1 7
+until end_page 4 - 3000         ; and the title again, with its menu
+same universe build/title.uni
+expect best+1 7
+expect cards 0
+expect was_short 0
+expect score+1 0

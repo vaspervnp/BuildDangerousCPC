@@ -77,65 +77,7 @@ start:
         ld c,STR_TRAVEL
         call universe_go
 
-main_loop:
-        call wait_vbl
-        call rand
-        call input_read
-        call music_key
-        ld a,(keys_new)
-        bit 6,a                     ; KEY_LANG
-        call nz,language
-        ld a,(keys_new)
-        and KEY_PAUSE
-        call nz,interval
-        ld a,(paused)
-        or a
-        jr nz,.interval
-        ld a,(UNI_ADDR+UH_ID)
-        cp UNI_ENDING
-        jr nc,.ending
-        call portal_update
-        call doors_update
-        call dark_update
-        call twists_update
-        call acts_update
-        call phone_check
-        call player_update
-        call people_update
-        call glint_update
-        call sense_update
-        call portal_turn
-        call breath_update
-        call hud_update
-.panel: call panel_update
-        jr main_loop
-.interval:
-        ld a,(keys_new)             ; M: that's enough for tonight
-        bit 5,a                     ; KEY_MARK
-        jr z,.panel
-        ld a,(UNI_ADDR+UH_ID)
-        cp UNI_TITLE
-        jr z,.panel
-        xor a
-        ld (paused),a
-        call give_up
-        jr .panel
-.ending:
-        call ending_update
-        call hud_update
-        jr .panel
-
-; L: the other language.
-language:
-        ld a,(pl_state)             ; (not in the middle of something to read)
-        cp PS_CARD
-        ret nc
-        ld a,(lang)
-        xor 1
-        ld (lang),a
-        call panel_words
-        ld a,(cur_says)
-        jp caption_show
+        include "../common/rules/loop.asm"
 
 ; ESC: everything stops, until ESC again.
 interval:
@@ -167,7 +109,7 @@ boot_universe:  db UNI_TITLE        ; the test harness pokes this
         include "disk.asm"
         include "tape.asm"
         include "sound.asm"
-        include "music.asm"
+        include "../common/sound/music.asm"
 
         include "../common/rules/tiles.asm"
         include "../common/rules/room.asm"

@@ -1,6 +1,6 @@
 # Dangerous III: Reverse Dangerous
 
-*Till Death Do Us Portal.* The third [Build Dangerous](../README.md), after [Relax Dangerous](../DangerousII/README.md): Thanos has gone down a vortex, and Tasha goes after him, untaping traps. For the Amstrad CPC first (64K, Mode 1, English and Greek), then the Spectrum and the Commodore 64. The scenario and the plan: [planCPC.md](planCPC.md).
+*Till Death Do Us Portal.* The third [Build Dangerous](../README.md), after [Relax Dangerous](../DangerousII/README.md): Thanos has gone down a vortex, and Tasha goes after him, untaping traps. For the Amstrad CPC (64K, Mode 1) and the ZX Spectrum (48K and 128K), in English and Greek; the Commodore 64 is next. The scenario and the plan: [planCPC.md](planCPC.md); the Spectrum's: [planSpectrum.md](planSpectrum.md).
 
 ## Status
 
@@ -10,10 +10,12 @@ The manuals: [English](cpc/manual.md) ([PDF](cpc/manual.pdf)), [Ελληνικά
 
 Milestone 4's question is still open: is it fun? Please play it.
 
+**The Spectrum version** ([spectrum](spectrum)) has all of it too, on one tape for the 48K and the 128K. It has no manual or packages of its own yet.
+
 Still missing:
 
 - **128K:** nothing's kept in the extra memory yet; every universe is loaded when she gets there.
-- No real CPC has tried any of it.
+- No real CPC has tried any of it, and no real Spectrum.
 
 Out of breath or out of curlers, it's the same universe again, or M for the menu. Runs in Caprice32 as a CPC 464, from disk and from tape.
 
@@ -33,6 +35,14 @@ From `cpc/`:
 
 It needs what the first two do: rasm, iDSK, Python 3 with Pillow and z80.
 
+From `spectrum/`:
+
+    make            # build/rv.tap and build/rv.tzx: LOAD ""
+    make test       # the CPC's scripts again, and its own, on a 128K; and tests/48 on a 48K, from the tape
+    make play       # the whole game, played by itself, on both
+
+The tests need the Spectrum's ROM (the `spectrum-roms` package).
+
 Keys: the arrows or a joystick (up climbs, goes through a portal, large or small, or jumps where there's neither; down ducks, or takes a ladder or a pole), SPACE or Fire to swing the handbag at whoever's in front of her, or else to take the tape off a trap (there's a "?" when one's in reach), M or Fire 2 for the Look, L for the language, S for the music, ESC for an interval, and M in the interval to go back to the menu.
 
 ## Where things are
@@ -40,10 +50,13 @@ Keys: the arrows or a joystick (up climbs, goes through a portal, large or small
 | | |
 |---|---|
 | `common/assets` | Pictures, rooms, universes, text, music. Nothing about any one machine, except that the pictures have four colours |
-| `common/rules` | The game, in Z80, never touching the hardware: rooms, universes, Tasha's moves, the breath, traps, vignettes, the danger, everybody else, the telephone, the cards, small portals and the dark, what else is wrong with each universe (`twists.asm`), and the line-up and the endings (`ending.asm`, which plays the scripts in `common/assets/scenes_ending.asm`, and in `scenes_title.asm` for the title). The Spectrum's version will use the same files. What they ask of a machine is listed at the top of [main.asm](cpc/src/main.asm) |
+| `common/rules` | The game, in Z80, never touching the hardware: rooms, universes, Tasha's moves, the breath, traps, vignettes, the danger, everybody else, the telephone, the cards, small portals and the dark, what else is wrong with each universe (`twists.asm`), and the line-up and the endings (`ending.asm`, which plays the scripts in `common/assets/scenes_ending.asm`, and in `scenes_title.asm` for the title). The Spectrum's version uses the same files. What they ask of a machine is listed at the top of [main.asm](cpc/src/main.asm) |
+| `common/sound` | The tunes' player, the effects, and what steps them: the machine only has to make the noise |
 | `common/tools` | `convert.py` (all of that into data), `art.py` (draws the pictures; `disasters.py` has the traps and what they do to her, `people.py` everybody else), `music.py`, `route.py` (can everything be reached and set off, in the time there is?) |
 | `cpc/src` | The CPC: screen, sound, keys, text, HUD, the panel; the vortex (`travel.asm`), and the readers, `disk.asm` and `tape.asm` |
 | `cpc/tools` | `packuni.py`: a universe into one packed file; `play.py`: plays a universe, to see how hard it is; `film.py`: plays the whole game, and films it; `video.py`: cuts that; `shots.py`: the manuals' screenshots; `mkwin.sh`, `mklinux.sh` |
+| `spectrum/src` | The Spectrum: the same list, for the ULA; `travel.asm` has the tape, the 128K's banks and the vortex; `loader.asm` is what BASIC runs |
+| `spectrum/tools` | `zxgfx.py`: the pictures, two colours to a cell; `faces.py`: GP Weird and Mrs Eternia, small; `zxtext.py`, `packuni.py`, `packgame.py`, `mkscr.py` (a loading picture), `mktap.py`; `zxrun.py`: the test harness, a Spectrum in place of its CPC |
 | `cpc/docs`, `cpc/videos` | What `shots.py` and `video.py` go by |
 | `cpc/tests` | Scripts for the first game's `tools/cpcrun.py` |
 
@@ -59,6 +72,17 @@ The loader (`loader.asm`) puts up the picture, then the game, which is one file.
 - **The loading picture** is in `loadscreen/`: the user's illustration with only the title left on it, in Mode 1 (black, white, orange, mauve), by the first game's `tools/loadscreen.py --mode 1`. `make.sh` there makes a disk with nothing else on it: RUN"REVERSE. On the disk REVIVE8BIT's screen comes first, for ten seconds or until SPACE.
 
 ## Log
+
+### The Spectrum
+
+All of it, on a 48K and on a 128K: see [planSpectrum.md](planSpectrum.md) for how.
+
+- **Nothing in the rules had to change.** What wasn't the CPC's in `cpc/src` has gone to `common`: the music, the effects and what steps them (`common/sound`), reading the packed text, the main loop, and when GP Weird opens her mouth. The CPC's game is still the same, byte for byte.
+- **The CPC's test scripts run on it,** all but the disk's and three that look at the CPC's screen, which have versions of their own. A player of its own has played the whole game on both machines, on the 48K with every universe off the tape (`make play`). For four universes it has the same score as on the CPC, to the point; in Star Trip the Trebles listen to the tune, and the games part.
+- **It fits, with room:** 25K of game, and the biggest universe is 5.3K of 6K. Pictures take half to two thirds of what they do on the CPC, and the ROM reads the tape.
+- **It keeps up:** fifty turns a second, busy for about a fifth of each, or a third on a 48K, where the beeper takes its share.
+- **Run in two emulators:** the harness, with the real ROM reading the tape pulse by pulse, and ZX-M8XXX, from LOAD "" to the mansion, as a 48K and as a 128K.
+- Two small things to know: "follow the orange" is "follow the yellow" here, and ESC is ENTER (`spectrum/assets/text.txt` has all that the Spectrum says differently).
 
 ### After milestone 10: the videos again
 

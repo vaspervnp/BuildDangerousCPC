@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A tune from common/assets/music.txt (see its comments) -> asm, for the file of the universe it's
-played in, and cpc/src/music.asm.
+played in, and common/sound/music.asm.
 
   music.py IN.txt OUT.asm NAME
 
@@ -11,7 +11,7 @@ melody, %pppppddd: pitch over base (0: a rest), length (LENGTHS); #ff.
 import re
 import sys
 
-LENGTHS = [1, 2, 3, 4, 6, 8, 12, 16]        # mus_lengths in cpc/src/music.asm
+LENGTHS = [1, 2, 3, 4, 6, 8, 12, 16]        # mus_lengths in common/sound/music.asm
 STEPS = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
 
 

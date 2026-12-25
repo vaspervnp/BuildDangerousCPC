@@ -7,6 +7,9 @@
 JOY_GRACE       equ 5               ; 0.1 s: "together", for two thumbs
 JOY_FIRES       equ %00110000       ; matrix line 9: bit 5 fire 1, bit 4 fire 2
 
+MUSIC_LINE      equ 7               ; S (sound/music.asm)
+MUSIC_BIT       equ %00010000
+
 KEY_UP          equ %00000001
 KEY_DOWN        equ %00000010
 KEY_LEFT        equ %00000100

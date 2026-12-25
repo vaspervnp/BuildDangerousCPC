@@ -1,0 +1,9 @@
+; What the game says differently on a Spectrum: <file in common/assets/text> ID | English | Greek. With
+; tools/zxtext.py. IDs that aren't in that file are added to it.
+strings PAUSED      | Interval. ENTER: go on. M: menu | Διάλειμμα. ENTER: πίσω. M: μενού
+strings DARK        | Power cut. Follow the yellow. | Διακοπή. Ακολούθα το κίτρινο.
+strings PLAY_TAPE   | Press PLAY on the tape. | Πάτα PLAY στην κασέτα.
+strings STOP_TAPE   | Here. Stop the tape, then SPACE. | Φτάσαμε. Στοπ η κασέτα, SPACE.
+strings PRELOAD     | 0 of 10 universes. Let it play. | 0 από 10 σύμπαντα. Άσ' το.
+title   HOW1        | QAOP, cursors or a Kempston. | QAOP, βελάκια ή Kempston.
+title   HOW11       | ENTER: an interval. | ENTER: διάλειμμα.
