@@ -129,7 +129,17 @@ test: all $(PLACES:%=tests/route_%.txt)
 play: all
 	for u in $(PLACES); do for s in 0.1 0.5 0.95; do $(PY) tools/play.py --games 16 --universe $$u --hands $$s --head $$s; done; done
 
+# The manuals, English and Greek, as PDFs (needs: pip install markdown fpdf2). `make shots` takes their
+# screenshots again (docs/shots.txt).
+manual: manual.pdf manual_gr.pdf
+
+manual.pdf manual_gr.pdf: %.pdf: %.md ../../tools/mkmanual.py $(wildcard docs/img/*.png docs/img/*/*.png)
+	$(PY) ../../tools/mkmanual.py $< $@ 86
+
+shots: all
+	$(PY) tools/shots.py
+
 clean:
 	rm -rf $(B)
 
-.PHONY: all art test play clean
+.PHONY: all art test play manual shots clean

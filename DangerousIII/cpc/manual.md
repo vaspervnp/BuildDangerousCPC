@@ -1,0 +1,280 @@
+# Reverse Dangerous — Manual
+
+*Dangerous III: Till Death Do Us Portal. Amstrad CPC 464 / 664 / 6128 (64K). REVIVE8BIT – 2026 – VASPER.*
+
+![Title screen](docs/img/en/title.png)
+
+## The story
+
+Tasha has wanted a night at the opera since 1791. It's Tuesday, and she finally gets one: a recital by **GP Weird, the sorcerer soprano**, in her own mansion. There are ninety seats and two people.
+
+Her husband, Inspector Thanos, looks up. That chandelier isn't safe, he says. Tasha says shh.
+
+GP Weird hits the high C. The chandelier comes down, the windows go out, and a vortex opens in row F, under seat 13, where a man was sitting. And his hat.
+
+It has left portals all over the mansion, each to another universe. GP Weird can hold them open for as long as she can hold a note. But a portal opens only where there's **danger**, and every universe has a Thanos of its own. Wherever there's a Thanos, there's none left: he's found every trap, and taped it up.
+
+So Tasha, his wife of 313 years, picks up her handbag, and does his life's work **in reverse**.
+
+Immortal. Unimpressed. Missing.
+
+## Loading
+
+**Disk** (CPC 6128, or 464/664 with a disk drive): insert the disk and type
+
+    RUN"RV
+
+The REVIVE8BIT screen stays for 10 seconds; press **SPACE** to skip it. Then the loading picture appears, and the game starts. Leave the disk in the drive: each universe is read when Tasha gets there, which takes a couple of seconds.
+
+**Tape** (CPC 464): rewind the tape and type
+
+    RUN"
+
+then press **PLAY** and any key. The menu is there in about three minutes. On a machine with a disk drive, type `|TAPE` first (the `|` is SHIFT + `@`). **Leave PLAY pressed**: the universes come after the game on the tape, in the order Tasha visits them, about half a minute each. The game starts and stops the motor by itself.
+
+If something won't load, the game says so. Rewind a little, or put the disk back and press SPACE, and it tries again. After you've gone back to the menu, a tape has to be rewound to the beginning.
+
+**Windows**: double-click `ReverseDangerous.exe`.
+
+**Linux**: run `ReverseDangerous.run`.
+
+## Controls
+
+| Action | Keyboard | Joystick |
+|---|---|---|
+| Walk left / right | ← → or O / P | Left / Right |
+| Climb stairs and ladders | ↑ / ↓ or Q / A | Up / Down |
+| Go through a portal, large or small | ↑ or Q | Up |
+| Jump (on a floor) | ↑ or Q, with ← → to steer | Up |
+| Duck (on a floor, hold) | ↓ or A | Down |
+| Take the tape off a trap, pick something up | SPACE | Fire 1 |
+| Swing the handbag | SPACE | Fire 1 |
+| The Look | M | Fire 2 |
+| Answer the phone | ↑ / ↓ to choose, SPACE to say it | Up / Down, Fire 1 |
+| Interval (pause) | ESC | Fire 1 + Fire 2 together |
+| Back to the menu (in the interval) | M | Fire 2 |
+| Music off / on | S | |
+| English / Greek | L | |
+
+SPACE does two jobs. If there's somebody in front of her, or something flying at her, it's the handbag. If not, it's the nearest trap.
+
+### The menu
+
+**↑ / ↓** to choose, **SPACE** to pick. Besides starting and a page on how to play, it has the language, the music, and **her breath**, which is how hard the game is: with *deep* lungs GP Weird lasts a quarter longer everywhere, with *short* ones a fifth less.
+
+The first time you start, you're shown how it all began. **M** skips it.
+
+## How to play
+
+![Something in reach](docs/img/en/start.png)
+
+Every universe has twelve traps, and all twelve have been made safe.
+
+1. **Find what's been taped up.** Anything with orange tape on it, or a padlock. A **?** blinks over Tasha's head when it's within reach.
+2. **Take the tape off** with SPACE. Then she tries it, to make sure it works. It does.
+3. **Get nine of them live at the same time.** The way out, a large spinning portal, grows to its full size.
+4. **Go to the portal and press ↑**, before GP Weird runs out of breath.
+
+It would be easy if there weren't somebody going round behind you, making everything safe again.
+
+### The screen
+
+![Shocking. The hair held.](docs/img/en/gag.png)
+
+Along the top: **curlers**, which are Tasha's patience; eight of them, and one can be half gone. Then the **danger**: how many traps are live, of twelve. It turns white when that's enough. Then the **score**. What people say appears on the line below.
+
+On the right stands **GP Weird**, singing. She goes slowly blue in the face.
+
+- **Breath**: the clock, in seconds. In the last thirty the note wobbles, and hurries.
+- **The Look**: how far it's worked up. You can use it when the bar is full.
+- **The curtain**: where postcards get pinned.
+
+### The twelve traps
+
+![The traps, safe and live](docs/img/traps.png)
+
+On the left as he leaves them; on the right as they should be.
+
+1. **A socket**, taped up. Underneath, a bare wire.
+2. **A padlocked grille.** The ferret. It gets everywhere.
+3. **A valve.** Wash and set. Mostly wash.
+4. **A lamp on a good chain.** It was on a thread.
+5. **A door with a guard on it.** A trim, she said. Just a trim.
+6. **A cushion.** What's under it isn't.
+7. **A press.** Slimming.
+8. **A pilot light**, out.
+9. **A window pane**, taped. There's a draught. Her mother sends her regards.
+10. **A sealed drum.** She knows that smell.
+11. **A vent with a grille.** It takes her bag. It gives it back.
+12. **A new cable.** The old one had more spring.
+
+Traps don't cost Tasha any curlers. They cost time: a few seconds each, with GP Weird holding the note. Nothing whatever happens to her hair.
+
+He does get carried away. Sometimes what he's taped up is only a chair.
+
+### How a universe ends
+
+![A clean sweep](docs/img/en/report.png)
+
+- **Nine or more live, and through the portal.** The safety report: ten points for each second of breath left, and 1000 more if all twelve are live.
+- **Fewer than nine.** The portal's small, but you can squeeze through. It costs **half a curler for each trap you're short**, and there's no bonus.
+- **Out of breath, with six or more live.** GP Weird snatches another breath, once. You can go on, but there's no bonus here.
+- **Out of breath otherwise**, or **out of curlers**. That's that. SPACE plays the same universe again, with the score you came with and all your curlers; M goes to the menu.
+
+Three curlers come back on the way to the next universe.
+
+## The other Thanos
+
+![The locum, putting things right](docs/img/en/fixing.png)
+
+There's one in every universe, and he's never hers. He goes from room to room, and you'll hear his boots just before he comes in: *clump, clump*.
+
+Any live trap he passes, he deals with the only way he knows: he sets it off, and then he **tapes it up**. If you're somewhere else he does one as he leaves, and you'll hear the tape. If that takes you below nine, the portal shrinks again.
+
+What stops him:
+
+- **The Look.** Whatever he was in the middle of is off.
+- **The handbag.** The same, for longer.
+- **Being somewhere else.** He takes one floor of a room at a time.
+
+He starts out in the last room, and isn't in any one of them for long.
+
+## What Tasha can do about it
+
+### The Look
+
+![The Look](docs/img/en/look.png)
+
+313 years of practice. Everybody on her floor, in front of her, however far off, stops where they are for **four seconds**. Then it takes ten to work up another.
+
+### The handbag
+
+![Return to sender](docs/img/en/return.png)
+
+It puts anybody within reach on the floor for **six seconds**. And anything thrown at her goes **back where it came from**: turn to face it, and swing when it's close. That's 200 points.
+
+### Everything else
+
+- **Live traps are live for everybody.** Anyone who walks past one is out for eight seconds, and it stays live. 200 points for each. Tasha knows where she put them.
+- **Things thrown at the head: duck. At the feet: jump.** A hit costs **half a curler**.
+- **Small portals** come in pairs. Stand in one and press ↑. Where to? You'll see.
+
+## Who else is here
+
+### Her mother rings
+
+![Mrs Eternia](docs/img/en/phone.png)
+
+**Mrs Eternia** has the number in every universe, and rings once in each. There are two answers. The right one is worth 100 points, and she hangs up. The wrong one is worth a long story, and so is silence. GP Weird is holding the note all the while.
+
+### Bambis takes a selfie
+
+![Smile, Auntie Tasha!](docs/img/en/selfie.png)
+
+There's a nephew in every universe, in two of its rooms, dressed for the occasion. If he gets to her, she has to stand there for two seconds. It's online at once, and one of his followers is the local Thanos, who comes straight over. **Jump over him**, or use the handbag. He also stops for the Look, but he posts it.
+
+### The rest
+
+In each universe one of the locals throws things, and somebody usually wants a word. That takes a second or so of your time; you can jump over them, too.
+
+## The universes
+
+In each of the first six there's a **postcard**, in handwriting she knows. It's worth 500 points, and it gets pinned to the curtain. It may matter later.
+
+![Arrived. Dark. Damp.](docs/img/en/postcard.png)
+
+### GP Weird's mansion
+
+*Take a number.* Four rooms, to learn in. The usher throws programmes, and the next patient has a knee.
+
+### 1. BC
+
+![Power cut](docs/img/en/dark.png)
+
+*Goth Town. The lights cost extra.* Five rooms. Now and then the power goes, for a few seconds, and only orange can be seen: the floors, the tape, and her hair. The **Bath Pole** goes down, and only down. It doesn't stop on the way.
+
+### 2. Martel
+
+![An oven glove](docs/img/en/glove.png)
+
+*Earth 42.* Six rooms. This Thanos is large and purple, and has an oven glove with six fridge magnets. If he walks in on two or more live traps he raises it, and three seconds later **half of them are safe**. The Look stops him. So does a handbag. The rainbow bridge has just been painted: mind how you stop.
+
+### 3. Doctor What
+
+![Don't turn round](docs/img/en/angel.png)
+
+*The TARDY. It's bigger on the inside.* Eight rooms. Three things to know:
+
+- **Sleeping Angels** move only while she's facing the other way. One that catches her sends her back to where she came into the room.
+- **Dulleks** hate stairs.
+- **Time hiccups.** Five seconds run backwards, and Tasha with them. The breath comes back, but a trap she'd just set off never happened. She keeps the points.
+
+### 4. Star Trip
+
+![Trebles](docs/img/en/trebles.png)
+
+*The USS Free Enterprise. To boldly go, and ask for directions.* Six rooms.
+
+- **The ship gets hit**, and everybody slides the same way.
+- **Trebles** are small and furry. One long note from GP Weird, and there are twice as many. They slow Tasha down; the handbag clears a path.
+- **Red Jumpers** go looking for live traps. Let them.
+- **The transporter** is a pair of small portals. Her handbag gets there first, and whoever was standing there wishes it hadn't.
+
+### 5. Star Skirmish
+
+![He missed](docs/img/en/norm.png)
+
+*The Debt Star. Nobody has ever finished paying.* Six rooms. **Norm Troopers always miss.** Stand still, and whatever they fire goes past. Dodge, and it may not. And the **Farce** is with her: here, once in each room, the Look also takes the tape off the nearest trap ahead of her on her floor. It takes no time at all.
+
+### 6. Christmas
+
+![The post room](docs/img/en/letter.png)
+
+*The North Pole. It's always the 24th.* Six rooms, all of them closed for safety. There's **ice** to slide on, and the elves have **snowballs**. **Chimneys** go down like the pole, and up as well: stand in the fireplace and tap ↑. Somebody's old letter is still in the post room.
+
+### 7. The mansion, reversed
+
+![Left is right](docs/img/en/flat.png)
+
+Five rooms, the wrong way round, and some faces she's seen before. GP Weird is tired. Every so often she goes **flat**: the colours turn green, and **left is right** until she finds the note again.
+
+### And then
+
+![Seven](docs/img/en/lineup.png)
+
+Seven inspectors, in the same hard hat. One of them is hers. Walk along the line and give them the Look; whoever she's standing at is in the panel on the right. **Watch his face closely.** When she's sure, SPACE.
+
+If it's the wrong one, she'll find out what living with him is like, and you can choose again. How it ends for the right one depends on the postcards, and on whether she ever had to squeeze.
+
+## Scoring
+
+| | Points |
+|---|---|
+| Trap made live | 100 |
+| Somebody walks into a live trap | 200 |
+| Return to sender | 200 |
+| The right answer for her mother | 100 |
+| Postcard, or the letter | 500 |
+| **At the portal, with nine or more live, on the first breath:** | |
+| Breath | 10 per second left |
+| All twelve live | 1000 |
+
+The best score is shown under the menu until the machine is switched off.
+
+## Tips
+
+- He does one floor at a time. When you hear boots, see which one he takes, and be on another.
+- Leave the traps near the portal until last. The less time they're live, the less time he has.
+- If he's bent over a trap, there are nearly two seconds to do something about it.
+- Nine will do. The other three are for when there's breath to spare.
+- Save the Look. A handbag needs no working up.
+- Start with the traps on somebody's floor. When they find one, that's 200 points and eight quiet seconds.
+- Two short is one curler, and three come back. Sometimes it's worth squeezing.
+
+## Credits
+
+**Reverse Dangerous** (Dangerous III) — REVIVE8BIT – 2026 – VASPER.
+
+Sung by GP Weird, all of it: the Queen of the Night's aria, *The Magic Flute* (Mozart); Prince Orlofsky's song, *Die Fledermaus* (Johann Strauss II); *Ride of the Valkyries* and the Sailors' Chorus from *The Flying Dutchman* (Wagner); the Barcarolle, *The Tales of Hoffmann* (Offenbach); the Soldiers' Chorus, *Faust* (Gounod); "Brother, come and dance with me", *Hansel and Gretel* (Humperdinck); *La donna è mobile*, *Rigoletto* (Verdi). The arrangements, and what's missing, are our own.
+
+A parody. None of the people in it are anybody else's.
