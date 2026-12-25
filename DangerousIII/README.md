@@ -1,6 +1,6 @@
 # Dangerous III: Reverse Dangerous
 
-*Till Death Do Us Portal.* The third [Build Dangerous](../README.md), after [Relax Dangerous](../DangerousII/README.md): Thanos has gone down a vortex, and Tasha goes after him, untaping traps. For the Amstrad CPC (64K, Mode 1) and the ZX Spectrum (48K and 128K), in English and Greek; the Commodore 64 is next. The scenario and the plan: [planCPC.md](planCPC.md); the Spectrum's: [planSpectrum.md](planSpectrum.md).
+*Till Death Do Us Portal.* The third [Build Dangerous](../README.md), after [Relax Dangerous](../DangerousII/README.md): Thanos has gone down a vortex, and Tasha goes after him, untaping traps. For the Amstrad CPC (64K, Mode 1), the ZX Spectrum (48K and 128K) and the Commodore 64, in English and Greek. The scenario and the plan: [planCPC.md](planCPC.md); the Spectrum's: [planSpectrum.md](planSpectrum.md); the C64's: [planC64.md](planC64.md).
 
 ## Status
 
@@ -12,10 +12,12 @@ Milestone 4's question is still open: is it fun? Please play it.
 
 **The Spectrum version** ([spectrum](spectrum)) has all of it too, on one tape for the 48K and the 128K. Its manuals: [English](spectrum/manual.md) ([PDF](spectrum/manual.pdf)), [Ελληνικά](spectrum/manual_gr.md) ([PDF](spectrum/manual_gr.pdf)). There are no packages for Windows and Linux yet.
 
+**The Commodore 64 version** ([c64](c64)) has all of it as well, on a disk. No tape, manual or packages yet.
+
 Still missing:
 
 - **128K:** nothing's kept in the extra memory yet; every universe is loaded when she gets there.
-- No real CPC has tried any of it, and no real Spectrum.
+- No real CPC has tried any of it, no real Spectrum, and no real C64.
 
 Out of breath or out of curlers, it's the same universe again, or M for the menu. Runs in Caprice32 as a CPC 464, from disk and from tape.
 
@@ -45,6 +47,12 @@ From `spectrum/`:
 
 The tests need the Spectrum's ROM (the `spectrum-roms` package).
 
+From `c64/` (it needs 64tass, a C compiler, and VICE for its c1541 and the ROMs):
+
+    make            # build/rv.d64: LOAD"*",8,1 and RUN
+    make test       # the CPC's scripts again, and its own
+    make play       # the whole game, played by itself
+
 Keys: the arrows or a joystick (up climbs, goes through a portal, large or small, or jumps where there's neither; down ducks, or takes a ladder or a pole), SPACE or Fire to swing the handbag at whoever's in front of her, or else to take the tape off a trap (there's a "?" when one's in reach), M or Fire 2 for the Look, L for the language, S for the music, ESC for an interval, and M in the interval to go back to the menu.
 
 ## Where things are
@@ -59,6 +67,8 @@ Keys: the arrows or a joystick (up climbs, goes through a portal, large or small
 | `cpc/tools` | `packuni.py`: a universe into one packed file; `play.py`: plays a universe, to see how hard it is; `film.py`: plays the whole game, and films it; `video.py`: cuts that; `shots.py`: the manuals' screenshots; `mkwin.sh`, `mklinux.sh` |
 | `spectrum/src` | The Spectrum: the same list, for the ULA; `travel.asm` has the tape, the 128K's banks and the vortex; `loader.asm` is what BASIC runs |
 | `spectrum/tools` | `zxgfx.py`: the pictures, two colours to a cell; `faces.py`: GP Weird and Mrs Eternia, small; `zxtext.py`, `packuni.py`, `packgame.py`, `mkscr.py` (a loading picture), `mktap.py`; `zxrun.py`: the test harness, a Spectrum in place of its CPC |
+| `c64/src` | The C64: `.s` files are a 6502's, `.asm` ones a Z80's, to be translated with the rules; `loader.s` is what BASIC runs |
+| `c64/tools` | `z80to6502.py`: the translator; `c64gfx.py`: the pictures, and what colour everything is; `mkpic.py`, `packuni.py`, `mkdisk.py`; `c64.c` and `c64run.py`: the test harness, a C64 in place of its CPC; `playall.py` |
 | `cpc/docs`, `cpc/videos` | What `shots.py` and `video.py` go by |
 | `cpc/tests` | Scripts for the first game's `tools/cpcrun.py` |
 
@@ -74,6 +84,15 @@ The loader (`loader.asm`) puts up the picture, then the game, which is one file.
 - **The loading picture** is in `loadscreen/`: the user's illustration with only the title left on it, in Mode 1 (black, white, orange, mauve), by the first game's `tools/loadscreen.py --mode 1`. `make.sh` there makes a disk with nothing else on it: RUN"REVERSE. On the disk REVIVE8BIT's screen comes first, for ten seconds or until SPACE.
 
 ## Log
+
+### The Commodore 64
+
+All of it, off a disk: see [planC64.md](planC64.md) for how.
+
+- **The rules are translated, not written again.** 5,600 Z80 instructions go through `c64/tools/z80to6502.py` each time it's built.
+- **They come out the same.** All the CPC's scripts that aren't about its own screen pass. The player that plays by itself has finished the game twice, and until Star Trip, where the Trebles listen to the tune, it has the CPC's score to the point.
+- **It keeps up:** fifty turns a second, busy for a third of a frame as a rule. One turn in twenty takes two frames.
+- **Run in VICE too,** with a real 1541's ROM: from LOAD to the mansion, a jump, the Look, and her mother on the phone. NTSC as far as the menu.
 
 ### The Spectrum's manuals
 

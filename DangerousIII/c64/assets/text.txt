@@ -1,0 +1,6 @@
+; What the game says differently on a C64: <file in common/assets/text> ID | English | Greek. With
+; tools/zxtext.py. IDs that aren't in that file are added to it.
+strings DARK        | Power cut. Follow the yellow. | Διακοπή. Ακολούθα το κίτρινο.
+strings PAUSED      | Interval. RUN/STOP. M: menu | Διάλειμμα. RUN/STOP. M: μενού
+title   HOW6        | M, or Fire and down: the Look. | M, ή Fire και κάτω: το Βλέμμα.
+title   HOW11       | RUN/STOP: an interval. | RUN/STOP: διάλειμμα.
