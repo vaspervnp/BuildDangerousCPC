@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """The manuals' screenshots, in both languages: docs/shots.txt -> docs/img/<en|gr>/<name>.png.
 
-  tools/shots.py [--spectrum] [name ...]     those only; all of them if none are named
+  tools/shots.py [--spectrum | --c64] [name ...] those only; all of them if none are named
 
 Also docs/img/traps.png, the twelve traps, taped and live, numbered as they are in the manuals.
-After make. With --spectrum they're the Spectrum's, by the same script: ../spectrum/docs/img.
+After make. With --spectrum they're the Spectrum's, by the same script: ../spectrum/docs/img; and with --c64 the C64's.
 """
 import os
 import re
@@ -18,10 +18,11 @@ os.chdir(os.path.join(HERE, '..'))
 sys.path[:0] = [os.path.join(HERE, '../../common/tools'), os.path.join(HERE, '../../spectrum/tools')]
 from convert import UNIVERSES                                               # noqa: E402
 
-SPECTRUM = '--spectrum' in sys.argv
-OUT = '../spectrum/docs/img' if SPECTRUM else 'docs/img'
+SPECTRUM, C64 = '--spectrum' in sys.argv, '--c64' in sys.argv
+OUT = '../spectrum/docs/img' if SPECTRUM else '../c64/docs/img' if C64 else 'docs/img'
 RUN = ['../spectrum/tools/zxrun.py', '../spectrum/build/rv.bin', '--sym', '../spectrum/build/rv.sym', '--tap', '../spectrum/build/rv.tap'] \
-    if SPECTRUM else ['../../tools/cpcrun.py', 'build/rv.bin', '--sym', 'build/rv.sym', '--disk', 'build/rv.dsk']
+    if SPECTRUM else ['../c64/tools/c64run.py', '../c64/build/rv.bin', '--sym', '../c64/build/rv.sym'] \
+    if C64 else ['../../tools/cpcrun.py', 'build/rv.bin', '--sym', 'build/rv.sym', '--disk', 'build/rv.dsk']
 
 WORDS = {'nobody': ['poke people_on 0'],
          'quiet': ['poke calls_on 0', 'poke twists_on 0'],
@@ -61,6 +62,21 @@ def zx_cell(path, n):
     return im
 
 
+def c64_cell(path, n):
+    """And of c64gfx.py's."""
+    sys.path.append(os.path.join(HERE, '../../c64/tools'))
+    from c64run import COLOURS
+    data = open(path, 'rb').read()[17 * n:17 * n + 17]
+    pens = [0, 7, 14, 1, 10, 9, 8, 5, 12, 2, 14, 4, 11, 3, 6, 15]           # (pen_colours in ../c64/src/video.s)
+    im = Image.new('RGB', (8, 8))
+    for y in range(8):
+        for x in range(8):
+            ink = data[8 + y] >> (7 - x) & 1
+            if not data[y] >> (7 - x) & 1:
+                im.putpixel((x, y), COLOURS[pens[data[16] >> 4 if ink else data[16] & 15]])
+    return im
+
+
 def traps():
     sheet = Image.open('../common/assets/gfx/traps.png').convert('RGB')
     font = ImageFont.truetype('DejaVuSans-Bold.ttf', 20)
@@ -70,7 +86,8 @@ def traps():
         x, y = n % 6 * 150 + 8, n // 6 * 92 + 16
         d.text((x - 2, y - 12), str(n + 1), fill='white', font=font)
         for k in (0, 1):
-            pic = zx_cell('../spectrum/build/traps.bin', 2 * n + k) if SPECTRUM else sheet.crop(((2 * n + k) * 8, 0, (2 * n + k) * 8 + 8, 8))
+            pic = zx_cell('../spectrum/build/traps.bin', 2 * n + k) if SPECTRUM else \
+                c64_cell('../c64/build/traps.bin', 2 * n + k) if C64 else sheet.crop(((2 * n + k) * 8, 0, (2 * n + k) * 8 + 8, 8))
             pic = pic.resize((48, 48), Image.NEAREST)
             im.paste(pic, (x + 26 + k * 56, y + 8))
     im.save(f'{OUT}/traps.png')
@@ -102,4 +119,4 @@ def main(only):
     sys.exit(failed)
 
 
-main([a for a in sys.argv[1:] if a != '--spectrum'])
+main([a for a in sys.argv[1:] if a not in ('--spectrum', '--c64')])

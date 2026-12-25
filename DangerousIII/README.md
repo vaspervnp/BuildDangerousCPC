@@ -12,7 +12,7 @@ Milestone 4's question is still open: is it fun? Please play it.
 
 **The Spectrum version** ([spectrum](spectrum)) has all of it too, on one tape for the 48K and the 128K. Its manuals: [English](spectrum/manual.md) ([PDF](spectrum/manual.pdf)), [Ελληνικά](spectrum/manual_gr.md) ([PDF](spectrum/manual_gr.pdf)). There's a zip of it for Windows and a file for Linux, with the Fuse emulator inside.
 
-**The Commodore 64 version** ([c64](c64)) has all of it as well, on a disk. No tape, manual or packages yet.
+**The Commodore 64 version** ([c64](c64)) has all of it as well, on a disk or a tape. Its manuals: [English](c64/manual.md) ([PDF](c64/manual.pdf)), [Ελληνικά](c64/manual_gr.md) ([PDF](c64/manual_gr.pdf)). No packages yet.
 
 Still missing:
 
@@ -54,7 +54,8 @@ And for packages, with Fuse, which they download the first time (`tools/fuse.sh`
 
 From `c64/` (it needs 64tass, a C compiler, and VICE for its c1541 and the ROMs):
 
-    make            # build/rv.d64: LOAD"*",8,1 and RUN
+    make            # build/rv.d64: LOAD"*",8,1 and RUN; build/rv.tap: LOAD and RUN
+    make manual     # the PDFs; make shots: their screenshots
     make test       # the CPC's scripts again, and its own
     make play       # the whole game, played by itself
 
@@ -73,7 +74,7 @@ Keys: the arrows or a joystick (up climbs, goes through a portal, large or small
 | `spectrum/src` | The Spectrum: the same list, for the ULA; `travel.asm` has the tape, the 128K's banks and the vortex; `loader.asm` is what BASIC runs |
 | `spectrum/tools` | `zxgfx.py`: the pictures, two colours to a cell; `faces.py`: GP Weird and Mrs Eternia, small; `zxtext.py`, `packuni.py`, `packgame.py`, `mkscr.py` (a loading picture), `mktap.py`; `zxrun.py`: the test harness, a Spectrum in place of its CPC |
 | `c64/src` | The C64: `.s` files are a 6502's, `.asm` ones a Z80's, to be translated with the rules; `loader.s` is what BASIC runs |
-| `c64/tools` | `z80to6502.py`: the translator; `c64gfx.py`: the pictures, and what colour everything is; `mkpic.py`, `packuni.py`, `mkdisk.py`; `c64.c` and `c64run.py`: the test harness, a C64 in place of its CPC; `playall.py` |
+| `c64/tools` | `z80to6502.py`: the translator; `c64gfx.py`: the pictures, and what colour everything is; `mkpic.py`, `packuni.py`, `mkdisk.py`, `mktape.py`; `c64.c` and `c64run.py`: the test harness, a C64 in place of its CPC; `playall.py` |
 | `cpc/docs`, `cpc/videos` | What `shots.py` and `video.py` go by |
 | `cpc/tests` | Scripts for the first game's `tools/cpcrun.py` |
 
@@ -89,6 +90,13 @@ The loader (`loader.asm`) puts up the picture, then the game, which is one file.
 - **The loading picture** is in `loadscreen/`: the user's illustration with only the title left on it, in Mode 1 (black, white, orange, mauve), by the first game's `tools/loadscreen.py --mode 1`. `make.sh` there makes a disk with nothing else on it: RUN"REVERSE. On the disk REVIVE8BIT's screen comes first, for ten seconds or until SPACE.
 
 ## Log
+
+### The Commodore 64: a tape, and a manual
+
+- **The tape** has a loader of its own (`c64/src/tape.s`): three minutes to the title, 13 seconds at the most for a universe, with the vortex turning. The game works the motor, so PLAY stays down.
+- **Tried** in the test harness at speeds from 14% slow to 14% fast, with holes, in the wrong place and not playing; and in VICE from LOAD to BC, with the real KERNAL. Not on a real datasette.
+- **The menu and the mansion are loaded once,** and kept under the I/O, from a disk or a tape.
+- **The manual,** in English and Greek, with the C64's own pictures.
 
 ### The Spectrum's packages
 

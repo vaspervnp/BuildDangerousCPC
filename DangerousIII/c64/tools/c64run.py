@@ -42,7 +42,8 @@ KEYS = {'up': (7, 6), 'down': (1, 2), 'left': (4, 6), 'right': (5, 1), 'fire': (
 COLOURS = [(0, 0, 0), (255, 255, 255), (0x68, 0x37, 0x2B), (0x70, 0xA4, 0xB2), (0x6F, 0x3D, 0x86), (0x58, 0x8D, 0x43), (0x35, 0x28, 0x79),
            (0xB8, 0xC7, 0x6F), (0x6F, 0x4F, 0x25), (0x43, 0x39, 0x00), (0x9A, 0x67, 0x59), (0x44, 0x44, 0x44), (0x6C, 0x6C, 0x6C),
            (0x9A, 0xD2, 0x84), (0x6C, 0x5E, 0xB5), (0x95, 0x95, 0x95)]
-OPTIONS = dict(disk='build/disk', ntsc=False, profile=False, tape=None)
+DISK = os.path.join(HERE, '../build/disk')
+OPTIONS = dict(disk=DISK, ntsc=False, profile=False, tape=None)
 
 
 class Write(ct.Structure):
@@ -279,7 +280,7 @@ class C64(cpcrun.CPC):
         return wrong
 
 
-def use(disk='build/disk', ntsc=False, profile=False, tape=None):
+def use(disk=DISK, ntsc=False, profile=False, tape=None):
     """From now on cpcrun.CPC is a C64: for other tools."""
     OPTIONS.update(disk=disk, ntsc=ntsc, profile=profile, tape=tape)
     cpcrun.CPC, cpcrun.KEYS, cpcrun.FRAME_T = C64, KEYS, FRAME_T

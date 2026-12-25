@@ -117,8 +117,18 @@ $(B)/rv.tap: $(B)/tapeload.prg $(B)/revive8b.zx0 $(B)/loading.zx0 $(B)/game.zx0 
 $(B)/rv.d64: $(B)/loader.prg $(B)/loading.zx0 $(B)/game.zx0 $(UNIFILES) tools/mkdisk.py
 	$(PY) tools/mkdisk.py disk $(B) $@
 
+# The manuals, English and Greek, as PDFs (needs: pip install markdown fpdf2). `make shots` takes their screenshots again, by the
+# CPC's script (../cpc/docs/shots.txt).
+manual: manual.pdf manual_gr.pdf
+
+manual.pdf manual_gr.pdf: %.pdf: %.md ../../tools/mkmanual.py $(wildcard docs/img/*.png docs/img/*/*.png)
+	$(PY) ../../tools/mkmanual.py $< $@ 80
+
+shots: all
+	cd ../cpc && $(PY) tools/shots.py --c64
+
 clean:
 	rm -rf $(B)
 
-.PHONY: all clean test play
+.PHONY: all clean test play manual shots
 .SECONDARY:
