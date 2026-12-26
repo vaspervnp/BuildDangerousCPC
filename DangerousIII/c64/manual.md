@@ -20,6 +20,14 @@ Immortal. Unimpressed. Missing.
 
 ## Loading
 
+### On a PC
+
+**Windows**: unzip the folder and double-click `ReverseDangerousC64.bat`. The emulator, VICE, is in it, and the disk loads by itself, in less than half a minute.
+
+**Linux**: run `ReverseDangerousC64.run`. It has the emulator in it as well. In both, **ESC** is RUN/STOP, a gamepad's second button is the Look, **F12** is the emulator's menu, **Alt+D** is full screen and **Alt+Q** quits.
+
+### On a Commodore 64
+
 **Disk**: type
 
     LOAD"*",8,1

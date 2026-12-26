@@ -63,7 +63,7 @@ QAOP and SPACE, or the cursor keys, or a joystick in either port; M for the Look
 ## Milestones
 
 1. **It runs:** all of the game, from the title to the new mayor, off a disk. **Done.**
-2. **Out of the door:** a tape (**done**), a manual (**done**), packages, a video.
+2. **Out of the door:** a tape (**done**), a manual (**done**), packages (**done**: VICE and the disk, for Windows and Linux), a video.
 3. Perhaps: a faster loader for the disk; hardware sprites for Tasha.
 
 ## Risks

@@ -12,7 +12,7 @@ Milestone 4's question is still open: is it fun? Please play it.
 
 **The Spectrum version** ([spectrum](spectrum)) has all of it too, on one tape for the 48K and the 128K. Its manuals: [English](spectrum/manual.md) ([PDF](spectrum/manual.pdf)), [Ελληνικά](spectrum/manual_gr.md) ([PDF](spectrum/manual_gr.pdf)). There's a zip of it for Windows and a file for Linux, with the Fuse emulator inside.
 
-**The Commodore 64 version** ([c64](c64)) has all of it as well, on a disk or a tape. Its manuals: [English](c64/manual.md) ([PDF](c64/manual.pdf)), [Ελληνικά](c64/manual_gr.md) ([PDF](c64/manual_gr.pdf)). No packages yet.
+**The Commodore 64 version** ([c64](c64)) has all of it as well, on a disk or a tape. Its manuals: [English](c64/manual.md) ([PDF](c64/manual.pdf)), [Ελληνικά](c64/manual_gr.md) ([PDF](c64/manual_gr.pdf)). There's a zip of it for Windows and a file for Linux, with the VICE emulator inside.
 
 Still missing:
 
@@ -59,6 +59,11 @@ From `c64/` (it needs 64tass, a C compiler, and VICE for its c1541 and the ROMs)
     make test       # the CPC's scripts again, and its own
     make play       # the whole game, played by itself
 
+And its packages, with VICE, which they download the first time (`tools/vice.sh`):
+
+    make windows    # build/win: a zip, with VICE and the disk
+    make linux      # build/linux: ReverseDangerousC64.run, and a tar.gz of it (caprice32 snap, SDL2; compiles VICE, ten minutes or so)
+
 Keys: the arrows or a joystick (up climbs, goes through a portal, large or small, or jumps where there's neither; down ducks, or takes a ladder or a pole), SPACE or Fire to swing the handbag at whoever's in front of her, or else to take the tape off a trap (there's a "?" when one's in reach), M or Fire 2 for the Look, L for the language, S for the music, ESC for an interval, and M in the interval to go back to the menu.
 
 ## Where things are
@@ -90,6 +95,14 @@ The loader (`loader.asm`) puts up the picture, then the game, which is one file.
 - **The loading picture** is in `loadscreen/`: the user's illustration with only the title left on it, in Mode 1 (black, white, orange, mauve), by the first game's `tools/loadscreen.py --mode 1`. `make.sh` there makes a disk with nothing else on it: RUN"REVERSE. On the disk REVIVE8BIT's screen comes first, for ten seconds or until SPACE.
 
 ## Log
+
+### The Commodore 64's packages
+
+- **Windows:** a zip with VICE 3.10's C64 as its own people release it, and a `.bat` that starts it with the disk. **Linux:** one file, `ReverseDangerousC64.run`, with the same compiled here, for any x86-64. Under half a minute to the menu, with nothing to type.
+- **The disk is read by VICE's KERNAL traps,** not by a 1541 at its own speed, so a universe takes no time at all. In 3.10 the setting for that has a new name, `TrapDevice8`.
+- **The arrow keys are a joystick** there. As a C64's cursor keys, up and right together come out as up and left: both need SHIFT, or neither does.
+- A gamepad's second button is the Look. That hasn't been tried with a real one.
+- The Commodore ROMs are in both, as they are in VICE. They're copyright, which is worth a thought before any public release.
 
 ### The Commodore 64: a tape, and a manual
 

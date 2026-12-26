@@ -127,8 +127,12 @@ manual.pdf manual_gr.pdf: %.pdf: %.md ../../tools/mkmanual.py $(wildcard docs/im
 shots: all
 	cd ../cpc && $(PY) tools/shots.py --c64
 
+# For PCs: VICE and the disk (build/win, from WSL, a zip; build/linux, one file, and an archive of it with the manuals). See tools/vice.sh.
+windows linux: all manual
+	tools/mk$(@:windows=win).sh
+
 clean:
 	rm -rf $(B)
 
-.PHONY: all clean test play manual shots
+.PHONY: all clean test play manual shots windows linux
 .SECONDARY:

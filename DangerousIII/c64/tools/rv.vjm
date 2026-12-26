@@ -1,0 +1,7 @@
+# The gamepad: a stick and a cross both walk her, and the second button's the Look (fire, pulled down: 16 + 2)
+0 0 0 1 8
+0 0 1 1 4
+0 0 2 1 2
+0 0 3 1 1
+0 1 0 1 16
+0 1 1 1 18
