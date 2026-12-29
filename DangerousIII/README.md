@@ -10,9 +10,9 @@ The manuals: [English](cpc/manual.md) ([PDF](cpc/manual.pdf)), [Ελληνικά
 
 Milestone 4's question is still open: is it fun? Please play it.
 
-**The Spectrum version** ([spectrum](spectrum)) has all of it too, on one tape for the 48K and the 128K. Its manuals: [English](spectrum/manual.md) ([PDF](spectrum/manual.pdf)), [Ελληνικά](spectrum/manual_gr.md) ([PDF](spectrum/manual_gr.pdf)). There's a zip of it for Windows and a file for Linux, with the Fuse emulator inside.
+**The Spectrum version** ([spectrum](spectrum)) has all of it too, on one tape for the 48K and the 128K. Its manuals: [English](spectrum/manual.md) ([PDF](spectrum/manual.pdf)), [Ελληνικά](spectrum/manual_gr.md) ([PDF](spectrum/manual_gr.pdf)). There's a zip of it for Windows and a file for Linux, with the Fuse emulator inside, and a six-minute video in each language.
 
-**The Commodore 64 version** ([c64](c64)) has all of it as well, on a disk or a tape. Its manuals: [English](c64/manual.md) ([PDF](c64/manual.pdf)), [Ελληνικά](c64/manual_gr.md) ([PDF](c64/manual_gr.pdf)). There's a zip of it for Windows and a file for Linux, with the VICE emulator inside.
+**The Commodore 64 version** ([c64](c64)) has all of it as well, on a disk or a tape. Its manuals: [English](c64/manual.md) ([PDF](c64/manual.pdf)), [Ελληνικά](c64/manual_gr.md) ([PDF](c64/manual_gr.pdf)). There's a zip of it for Windows and a file for Linux, with the VICE emulator inside, and a six-minute video in each language.
 
 Still missing:
 
@@ -44,6 +44,7 @@ From `spectrum/`:
     make play       # the whole game, played by itself, on both
     make manual     # the manuals' PDFs
     make shots      # their screenshots again, by ../cpc/docs/shots.txt
+    make video      # build/video: six minutes of a 128K's, in Greek and in English
 
 The tests need the Spectrum's ROM (the `spectrum-roms` package).
 
@@ -58,6 +59,7 @@ From `c64/` (it needs 64tass, a C compiler, and VICE for its c1541 and the ROMs)
     make manual     # the PDFs; make shots: their screenshots
     make test       # the CPC's scripts again, and its own
     make play       # the whole game, played by itself
+    make video      # build/video: six minutes of it, in Greek and in English (VICE's source too, for its SID)
 
 And its packages, with VICE, which they download the first time (`tools/vice.sh`):
 
@@ -80,7 +82,8 @@ Keys: the arrows or a joystick (up climbs, goes through a portal, large or small
 | `spectrum/tools` | `zxgfx.py`: the pictures, two colours to a cell; `faces.py`: GP Weird and Mrs Eternia, small; `zxtext.py`, `packuni.py`, `packgame.py`, `mkscr.py` (a loading picture), `mktap.py`; `zxrun.py`: the test harness, a Spectrum in place of its CPC |
 | `c64/src` | The C64: `.s` files are a 6502's, `.asm` ones a Z80's, to be translated with the rules; `loader.s` is what BASIC runs |
 | `c64/tools` | `z80to6502.py`: the translator; `c64gfx.py`: the pictures, and what colour everything is; `mkpic.py`, `packuni.py`, `mkdisk.py`, `mktape.py`; `c64.c` and `c64run.py`: the test harness, a C64 in place of its CPC; `playall.py` |
-| `cpc/docs`, `cpc/videos` | What `shots.py` and `video.py` go by |
+| `cpc/docs` | What `shots.py` goes by |
+| `*/videos`, `common/videos` | What `cpc/tools/video.py` cuts a filmed game by: each machine's list, and what's the same in all; `moments.txt`, what `moments.py` looks for |
 | `cpc/tests` | Scripts for the first game's `tools/cpcrun.py` |
 
 A room is 32×22 cells, a width all three machines have. The CPC's other eight columns are GP Weird's.
@@ -95,6 +98,14 @@ The loader (`loader.asm`) puts up the picture, then the game, which is one file.
 - **The loading picture** is in `loadscreen/`: the user's illustration with only the title left on it, in Mode 1 (black, white, orange, mauve), by the first game's `tools/loadscreen.py --mode 1`. `make.sh` there makes a disk with nothing else on it: RUN"REVERSE. On the disk REVIVE8BIT's screen comes first, for ten seconds or until SPACE.
 
 ## Log
+
+### The videos of the Spectrum and the C64
+
+- **Four more,** in Greek and in English: the Spectrum's (a 128K's) 6:00 and 6:01, the C64's 6:20 and 6:12. `make video` in each one's directory. The CPC's player plays them, `cpc/tools/film.py --on spectrum` or `c64`, on the machines the tests run on.
+- **With the same seeds it's the same game on all three,** step by step, as far as the trebles in Star Trip, two thirds of the way. So the first half of the cuts is one list (`common/videos/start.txt`). For the rest, `cpc/tools/moments.py` finds what's worth seeing by what's being said, and writes the list.
+- **The sound:** the Spectrum's is the CPC's chip at its own clock. The C64's goes through reSID, out of the VICE source that's already there for the packages (`c64/tools/buildsid.sh`), as a 6581. Measured for loudness, and compared with the CPC's note for note here and there; nobody's listened to it.
+- **They're switched on properly:** the 128's menu is its own ROM's, running (`cpc/tools/boots.py`).
+- They stop at the seven in a row, before the first Look: on the Spectrum the first one's hers.
 
 ### The videos, with the bonuses
 

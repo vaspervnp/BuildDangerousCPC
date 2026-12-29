@@ -147,5 +147,20 @@ windows linux: all manual
 clean:
 	rm -rf $(B)
 
-.PHONY: all clean test play manual shots windows linux
+# The video: a whole game that ../cpc/tools/film.py plays by itself, once in Greek and once in English, cut as videos/reverse.txt
+# says: build/video/reverse_dangerous_c64_{gr,en}.mp4, 1920x1080. Needs ffmpeg, and VICE's source for its SID (tools/buildsid.sh).
+video: $(B)/video/reverse_dangerous_c64_gr.mp4 $(B)/video/reverse_dangerous_c64_en.mp4
+
+.PRECIOUS: $(B)/video/film_%.mkv
+$(B)/video/film_%.mkv: $(B)/rv.d64 $(B)/rv.bin ../cpc/tools/film.py ../cpc/tools/play.py $(C)/tools/route.py
+	mkdir -p $(B)/video
+	$(PY) ../cpc/tools/film.py $(abspath $(B))/video/film_$* --on c64 --lang $* --seeds 15,15,15,15,15,15,15,15
+
+$(B)/sid: tools/sid.cc tools/buildsid.sh
+	tools/buildsid.sh
+
+$(B)/video/reverse_dangerous_c64_%.mp4: videos/reverse.txt $(wildcard $(C)/videos/*.txt) $(B)/video/film_%.mkv $(B)/sid ../cpc/tools/video.py ../cpc/tools/boots.py ../../DangerousII/tools/video.py
+	$(PY) ../cpc/tools/video.py --on c64 $< $(B)/video/film_$* $(B)/sid $@
+
+.PHONY: all clean test play manual shots video windows linux
 .SECONDARY:

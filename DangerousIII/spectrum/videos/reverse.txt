@@ -1,0 +1,52 @@
+; The video, as the CPC's (../cpc/videos/reverse.txt): a whole game (make video), in English and in Greek. The steps are those of
+; ../cpc/tools/film.py --on spectrum with the seeds in the Makefile, and go with the game as it was then. After changing it, find them
+; again: ../cpc/tools/moments.py ../common/videos/moments.txt build/video/film_en.events
+
+boot 3.6 -
+picture build/revive8b.png 3
+picture build/loading.png 4
+include ../common/videos/start.txt
+
+; 4. Star Trip
+46016 46326             ; the trebles; she cannae take more; the handbag first
+46858 47008             ; warp six
+47967 48092             ; a postcard
+49400 49512             ; the bridge
+
+; 5. Star Skirmish
+51589 51752             ; a Norm
+52388 52508             ; 'I am your husband'
+52526 52648             ; Hans Duet
+52877 53043             ; a light sabre
+54343 54465             ; the trench
+54969 55099             ; the Farce
+55969 56102             ; a postcard
+56712 56832             ; he finds her traps disturbing
+58192 58347             ; something with a leg
+59107 59161             ; a bonus: Lakis
+59168 59395
+59506 59767
+60140 60208             ; and how far
+
+; 6. Christmas
+60260 60395             ; an elf
+60875 61000             ; ho, ho
+61370 61505             ; Rudolph
+62698 62823             ; a postcard
+63153 63312             ; the North Pole
+63876 64086             ; past the sleigh
+65026 65386             ; a letter
+66058 66210             ; Mrs Claus; permitted joy
+67022 67177             ; chestnuts
+69321 69470             ; the mansion, back to front
+
+; 7. The mansion, reversed
+69466 69576             ; a Norm, who missed his stop
+69722 69837             ; an angel
+70976 71134             ; flat
+72175 72390             ; the seat first; the Bulk again
+72710 72886             ; a seat in the gods
+75356 75544             ; the last portal
+75564 75733             ; seven of them (and stop before the Look: one's hers)
+
+include ../common/videos/end.txt

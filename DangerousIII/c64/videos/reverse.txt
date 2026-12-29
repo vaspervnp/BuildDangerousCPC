@@ -1,0 +1,96 @@
+; The video, as the CPC's (../cpc/videos/reverse.txt): a whole game (make video), in English and in Greek. The steps are those of
+; ../cpc/tools/film.py --on c64 with the seeds in the Makefile, and go with the game as it was then. After changing it, find them
+; again: ../cpc/tools/moments.py ../common/videos/moments.txt build/video/film_en.events
+
+boot 3.8 LOAD"*",8,1
+picture build/revive8b.png 3
+picture build/loading.png 4
+include ../common/videos/start.txt
+
+; 4. Star Trip
+en: 46018 46400             ; the trebles; she cannae take more; the handbag first
+en: 46955 47105             ; warp six
+en: 47802 47914             ; the bridge
+en: 48341 48519             ; beamed up
+en: 48812 48967             ; medicine
+en: 52194 52319             ; a postcard
+en: 52862 52996             ; Quirk
+
+; 5. Star Skirmish
+en: 55826 55948             ; Hans Duet
+en: 56505 56625             ; 'I am your husband'
+en: 57150 57272             ; the trench
+en: 57348 57503             ; straight to the reactor
+en: 57753 57923             ; it really is a compactor
+en: 58139 58272             ; a postcard
+en: 60340 60495             ; something with a leg
+en: 60991 61045             ; a bonus: Lakis
+en: 61052 61279
+en: 61374 61635
+en: 62024 62092             ; and how far
+
+; 6. Christmas
+en: 63272 63397             ; a postcard
+en: 63510 63630             ; permitted joy
+en: 64488 64623             ; Rudolph
+en: 65702 65862             ; a nutcracker
+en: 65945 66435             ; Mrs Claus; a letter
+en: 67274 67433             ; the North Pole
+en: 67503 67713             ; past the sleigh
+en: 69145 69300             ; chestnuts
+en: 71432 71581             ; the mansion, back to front
+
+; 7. The mansion, reversed
+en: 71832 71947             ; an angel
+en: 72920 73078             ; flat
+en: 73283 73403             ; the Bulk again
+en: 74844 75020             ; a seat in the gods
+en: 76862 77050         ; the last portal
+en: 77070 77239         ; seven of them (and stop before the Look: one's hers)
+
+; The same, in Greek
+; 4. Star Trip
+gr: 46018 46400             ; the trebles; she cannae take more; the handbag first
+gr: 46955 47105             ; warp six
+gr: 47741 47853             ; the bridge
+gr: 48280 48458             ; beamed up
+gr: 48764 48919             ; medicine
+gr: 49559 49688             ; Sprock
+gr: 51840 51965             ; a postcard
+gr: 52090 52224             ; Quirk
+
+; 5. Star Skirmish
+gr: 55309 55475             ; a light sabre
+gr: 55815 55935             ; 'I am your husband'
+gr: 56479 56649             ; it really is a compactor
+gr: 57523 57645             ; Hans Duet
+gr: 58697 58819             ; the trench
+gr: 58977 59097             ; he finds her traps disturbing
+gr: 60522 60677             ; something with a leg
+gr: 60943 61098             ; straight to the reactor
+gr: 63607 63740             ; a postcard
+gr: 64089 64143             ; a bonus: Lakis
+gr: 64150 64377
+gr: 64488 64749
+gr: 65162 65230             ; and how far
+
+; 6. Christmas
+gr: 65897 66022             ; ho, ho
+gr: 66801 66961             ; a nutcracker
+gr: 67980 68105             ; a postcard
+gr: 68319 68679             ; a letter
+gr: 68719 68844             ; Mrs Claus
+gr: 69198 69333             ; Rudolph
+gr: 69611 69766             ; chestnuts
+gr: 71410 71569             ; the North Pole
+gr: 71631 71841             ; past the sleigh
+gr: 73861 74010             ; the mansion, back to front
+
+; 7. The mansion, reversed
+gr: 74262 74377             ; an angel
+gr: 75584 75842             ; flat; the Bulk again
+gr: 77082 77258             ; a seat in the gods
+gr: 79077 79265         ; the last portal
+gr: 79285 79454         ; seven of them (and stop before the Look: one's hers)
+
+include ../common/videos/end.txt

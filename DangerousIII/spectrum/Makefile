@@ -140,5 +140,20 @@ windows linux: all manual
 clean:
 	rm -rf $(B)
 
-.PHONY: all clean test play manual shots windows linux
+# The video: a whole game that ../cpc/tools/film.py plays by itself, once in Greek and once in English, cut as videos/reverse.txt
+# says: build/video/reverse_dangerous_zx_{gr,en}.mp4, 1920x1080. Needs ffmpeg.
+video: $(B)/video/reverse_dangerous_zx_gr.mp4 $(B)/video/reverse_dangerous_zx_en.mp4
+
+.PRECIOUS: $(B)/video/film_%.mkv
+$(B)/video/film_%.mkv: $(B)/rv.tap $(B)/rv.bin ../cpc/tools/film.py ../cpc/tools/play.py $(C)/tools/route.py
+	mkdir -p $(B)/video
+	$(PY) ../cpc/tools/film.py $(abspath $(B))/video/film_$* --on spectrum --lang $* --seeds 15,15,15,15,15,15,15,15
+
+$(B)/ay: ../../DangerousII/tools/ay.c | $(B)
+	$(CC) -O2 -DAY_HZ=1773400 -DFRAME_T=69888 -o $@ $< -lm
+
+$(B)/video/reverse_dangerous_zx_%.mp4: videos/reverse.txt $(wildcard $(C)/videos/*.txt) $(B)/video/film_%.mkv $(B)/ay ../cpc/tools/video.py ../cpc/tools/boots.py ../../DangerousII/tools/video.py
+	$(PY) ../cpc/tools/video.py --on spectrum $< $(B)/video/film_$* $(B)/ay $@
+
+.PHONY: all clean test play manual shots video windows linux
 .SECONDARY:

@@ -1,83 +1,15 @@
-; The video: five minutes of a whole game (make video), in English and in Greek. Not how it ends, though.
+; The video: six minutes of a whole game (make video), in English and in Greek. Not how it ends, though.
 ; For tools/video.py. The steps are those of tools/film.py with the seeds in the Makefile, and go with the
-; game as it was then: after changing it, find them again (build/video/film_en.events, film_gr.events).
-; There's a bonus between universes: each is there once (tools/film.py's player plays them, too).
-; The two languages play the same game as far as the trebles (a Greek line takes longer to write, or less, and
-; one treble more or less changes the rest): from there on each has its own.
+; game as it was then: after changing it, find them again (build/video/film_en.events, film_gr.events; and
+; tools/moments.py looks for them by itself). There's a bonus between universes: each is there once.
+; The first half's the same on every machine (../common/videos/start.txt), and in both languages. Then it isn't:
+; a Greek line takes longer to write, or less, and one treble more or less changes the rest.
 
 boot 3.2 run"rv
 picture ../../assets/revive8b.scr 3
 picture ../loadscreen/loadscreen_cpc.png 4
-12 671                  ; the title: the wrong one, and then the right one; hard, easy, normal
+include ../common/videos/start.txt
 
-; How it began
-939 1079
-1274 1409               ; the chandelier
-1579 1659
-2179 2964               ; a B flat, and a bit more
-3449 3659               ; an audience
-3859 4049
-4214 4349
-4539 4659
-
-; The mansion
-5010 5272               ; the first bit of tape
-5395 5684               ; Bambis; the ferret
-5872 6026               ; a trim
-6350 6504               ; shocking
-6780 6880               ; her mother
-7065 7160
-7905 8082               ; a nice view
-8205 8450               ; nine: it's open
-8540 8650               ; somebody could get hurt
-9290 9483~              ; the way out, and the vortex
-9484~ 9880              ; a bonus: his things
-11190 11321             ; and how many
-
-; 1. BC
-11323 11480             ; the Bath Cave
-11695 12005             ; the bath's running; Bathman
-12425 12625             ; a power cut; Robbin'
-12850 13070             ; Bambis; a small portal; the Fortress of Soup
-14325 14450             ; a postcard
-15865 16098             ; Wander Woman; slimming
-16430 16580             ; the Bath Signal
-17035 17240             ; a nice view: nine
-17507 17566~            ; a bonus: plates
-17567~ 17700
-18180 18470
-18700 18771             ; and how many
-
-; 2. Martel
-18773 18900             ; Earth 42
-19400 19560             ; large, purple; the Look
-20050 20310             ; a trouser press; the flying ironing board
-23180 23325             ; an oven glove
-24110 24290             ; a frisbee; the end. No, wait
-25105 25255             ; the laundry
-25385 25628             ; Ironing Man
-27020 27165             ; wet paint
-28700 28870             ; a cardigan would help
-31540 31790             ; a postcard, and a second to spare
-31919 32120             ; the vortex, a little faster
-
-; 3. Doctor What
-33583 33800             ; the TARDY; the Dulleks
-34030 34250             ; a statue
-34620 34785             ; a cardigan
-34900 35050             ; the deep end
-36855 37070             ; the books are due; time hiccups
-38930 39060             ; and it never happened
-39610 39770             ; vive la revolution
-40400 40570             ; Doctor What
-40950 41080             ; a postcard
-42101 42160             ; a bonus: three hats
-42162 42480
-44140 44500
-44530 44601             ; and how many
-
-; 4. Star Trip
-44825 45000             ; not a doorman
 45535 45690             ; the handbag first
 46100 46255             ; she cannae take more
 46920 47070             ; warp six
@@ -164,7 +96,4 @@ gr: 76565 76755         ; the last portal
 
 gr: 76757 77080         ; seven of them
 
-en: text 3.5 WHICH ONE IS HERS? | | PLAY IT AND SEE.
-gr: text 3.5 ΠΟΙΟΣ ΕΙΝΑΙ Ο ΔΙΚΟΣ ΤΗΣ; | | ΠΑΙΞΤΕ ΤΟ ΝΑ ΔΕΙΤΕ.
-en: 300 490~~
-gr: 406 590~~
+include ../common/videos/end.txt

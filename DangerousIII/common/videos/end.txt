@@ -1,0 +1,5 @@
+; How every video ends: not how the game does.
+en: text 3.5 WHICH ONE IS HERS? | | PLAY IT AND SEE.
+gr: text 3.5 ΠΟΙΟΣ ΕΙΝΑΙ Ο ΔΙΚΟΣ ΤΗΣ; | | ΠΑΙΞΤΕ ΤΟ ΝΑ ΔΕΙΤΕ.
+en: 300 490~~
+gr: 406 590~~

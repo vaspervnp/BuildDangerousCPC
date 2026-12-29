@@ -1,0 +1,56 @@
+; What's worth seeing from the trebles on, where every film goes its own way: a universe, what's said (common/assets/text), and
+; how many steps before and after it's begun to be said. For cpc/tools/moments.py, which looks for them.
+trip BAG_FIRST 10 145        ; the handbag first
+trip HIT 11 144              ; she cannae take more
+trip ST_FIRE 12 138          ; warp six
+trip TREBLES 59 61           ; the trebles
+trip JUMPER 9 95             ; a Red Jumper
+trip ST_CARD 9 116           ; a postcard
+trip ST_POISON 13 142        ; medicine
+trip ST_CATAPULT 13 165      ; beamed up
+trip QUIRK 9 125             ; Quirk
+trip SPROCK 9 120            ; Sprock
+trip ST_BRIDGE 7 105         ; the bridge
+
+skirmish NORM 60 103         ; a Norm
+skirmish SS_CUT 19 147       ; a light sabre
+skirmish LOCAL 10 110        ; 'I am your husband'
+skirmish FIX 10 110          ; he finds her traps disturbing
+skirmish FARCE 60 70         ; the Farce
+skirmish SS_SQUASH 14 156    ; it really is a compactor
+skirmish SS_TRENCH 7 115     ; the trench
+skirmish SS_CANTEEN 7 115    ; Hans Duet
+skirmish SS_DROWN 13 142     ; something with a leg
+skirmish SS_SUCK 10 145      ; straight to the reactor
+skirmish SS_CARD 8 125       ; a postcard
+skirmish WADER 8 115         ; Dark Wader
+skirmish YODEL 8 115         ; Yodel
+skirmish DUKE 8 115          ; Duke Jaywalker
+skirmish >bonus_on -2 56     ; a bonus: Lakis
+skirmish FL_ANGLE#1 0 227
+skirmish FL_ANGLE#2 0 261
+skirmish <bonus_on 69 -1     ; and how far
+
+christmas ELF 9 126          ; an elf
+christmas SANTA 8 117        ; ho, ho
+christmas CLAUS 8 117        ; Mrs Claus
+christmas FIX 10 110         ; permitted joy
+christmas XM_CARD 10 115     ; a postcard
+christmas XM_CATAPULT 76 134 ; past the sleigh
+christmas XM_ICE 9 150       ; the North Pole
+christmas XM_BITE 12 148     ; a nutcracker
+christmas REINDEER 9 126     ; Rudolph
+christmas XM_FIRE 14 141     ; chestnuts
+christmas LETTER1 9 351      ; a letter
+
+christmas <bonus_on -1 150    ; the mansion, back to front
+finale NORM 10 100           ; a Norm, who missed his stop
+finale ANGEL 10 100          ; an angel
+finale SENT 25 90            ; an angel
+finale MISSED 25 80          ; he missed
+finale FLAT 8 150            ; flat
+finale JUMPER 9 100          ; the seat first
+finale BULK 10 110           ; the Bulk again
+finale FI_CATAPULT 11 165    ; a seat in the gods
+finale PORTAL 23 165         ; the last portal (and not what's loading after it)
+finale EN_HELLO -1 170       ; seven of them (and stop before the Look: one's hers)

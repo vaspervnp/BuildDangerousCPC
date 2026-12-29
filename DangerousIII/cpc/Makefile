@@ -158,6 +158,7 @@ shots: all
 # changing it, find them again (build/video/film_en.events and film_gr.events).
 video: $(B)/video/reverse_dangerous_gr.mp4 $(B)/video/reverse_dangerous_en.mp4
 
+.PRECIOUS: $(B)/video/film_%.mkv
 $(B)/video/film_%.mkv: $(B)/rv.dsk $(B)/rv.bin tools/film.py tools/play.py $(C)/tools/route.py
 	mkdir -p $(B)/video
 	$(PY) tools/film.py $(B)/video/film_$* --lang $* --seeds 15,15,15,15,15,15,15,15
@@ -165,7 +166,7 @@ $(B)/video/film_%.mkv: $(B)/rv.dsk $(B)/rv.bin tools/film.py tools/play.py $(C)/
 $(B)/ay: ../../DangerousII/tools/ay.c | $(B)
 	$(CC) -O2 -o $@ $< -lm
 
-$(B)/video/reverse_dangerous_%.mp4: videos/reverse.txt $(B)/video/film_%.mkv $(B)/ay tools/video.py ../../DangerousII/tools/video.py
+$(B)/video/reverse_dangerous_%.mp4: videos/reverse.txt $(wildcard $(C)/videos/*.txt) $(B)/video/film_%.mkv $(B)/ay tools/video.py ../../DangerousII/tools/video.py
 	$(PY) tools/video.py $< $(B)/video/film_$* $(B)/ay $@
 
 # Windows: one .exe with the game and the Caprice32 emulator inside, and a release zip with the manuals
