@@ -98,7 +98,7 @@ The loader (`loader.asm`) puts up the picture, then the game, which is one file.
 
 ### The videos, with the bonuses
 
-- **Both filmed again,** in Greek and in English: 6:21 and 6:17. All four of the bonuses are in it, with the card at the end of each but one. Still nothing about how it ends.
+- **Both filmed again,** in Greek and in English: 6:21 and 6:17. All four of the bonuses are in it, with the card at the end of each. Still nothing about how it ends.
 - **Six games were played in each language** to choose one. In this one she leaves Martel with a single second of breath, and finds Thanos under the hat five times out of five. Again the languages part company at the trebles in Star Trip.
 - **It showed up a mistake,** from when the C64 was short of room and what's only said in one universe went to that universe's file: a Norm and a Sleeping Angel turn up again in the mansion reversed, and there they'd have said something else, or rubbish. It was in all three machines' bonus versions; it isn't any more. `bonusbin.py` now reads the universes to see where each of those lines is wanted, and won't build if it's missing from one; and there's a test (`cpc/tests/finale_says.txt`).
 
