@@ -55,7 +55,7 @@ def main(argv):
     t = [((8063 if b[0] < 128 else 3223) * 2168 + 1402 + sum(16 * 855 + 1710 * bin(v).count('1') for v in b)) / 3.5e6 + p / 1000
          for b, p in blocks]
     print(f"{tap}: {len(blocks)} blocks; {sum(t[:6]):.0f} s to the game, {sum(t[6:7]):.0f} more to the title, "
-          f"{sum(t[6:16]):.0f} for all ten, {max(t[7:]):.0f} at the most for one")
+          f"{sum(t[6:19]):.0f} for all thirteen, {max(t[7:]):.0f} at the most for one")
 
 
 main(sys.argv)

@@ -19,7 +19,7 @@ from convert import UNI_TILES, UNIVERSES                                        
 
 # What colour the walls are, by universe
 WALLS = {'mansion': 14, 'bc': 4, 'martel': 10, 'what': 3, 'trip': 5, 'skirmish': 12, 'christmas': 2, 'finale': 8, 'ending': 14,
-         'title': 14}
+         'title': 14, 'plates': 2, 'cups': 5, 'flight': 14}
 
 
 def pack(raw, out, tmp):

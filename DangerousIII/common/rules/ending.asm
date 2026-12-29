@@ -391,6 +391,9 @@ quit_game:
         ldir
 .known: xor a
         ld (end_on),a
+        ld (bonus_on),a
+        ld (fall_due),a
+        ld (breath_gift),a
         ld (cards),a
         ld (told),a
         ld (told_space),a
@@ -893,8 +896,15 @@ menu_update:
         jp title_script
 
 ; Out: HL = the seconds she can hold it for here: a quarter more if it's easy, a fifth less if
-; it's hard. Trashes AF,DE.
+; it's hard; and what a bonus was worth. Trashes AF,DE.
 breath_here:
+        call .level
+        ld a,(breath_gift)
+        ld e,a
+        ld d,0
+        add hl,de
+        ret
+.level:
         ld hl,(UNI_ADDR+UH_BREATH)
         ld a,(level)
         or a                        ; LEVEL_NORMAL

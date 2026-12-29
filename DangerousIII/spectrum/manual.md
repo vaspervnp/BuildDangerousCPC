@@ -26,9 +26,9 @@ Immortal. Unimpressed. Missing.
 
 (**J**, then **SYMBOL SHIFT + P** twice), press **ENTER**, and then **PLAY** on the tape. REVIVE8BIT's screen comes first, then the loading picture. After about four minutes GP Weird says **"Here. Stop the tape, then SPACE."** Do that, and there's the menu.
 
-The universes come after it on the tape, in the order Tasha visits them. Each time she goes through a large portal the game asks you to press PLAY, reads the next one, which takes less than half a minute, and asks you to stop the tape again.
+The universes come after it on the tape, in the order Tasha visits them. Each time she goes through a large portal the game asks you to press PLAY, reads the next one, which takes less than half a minute, and asks you to stop the tape again. (Three of the bonuses in between are on the tape too, and shorter.)
 
-**128K, +2, +2A, +3**: choose **Tape Loader** (or **Loader**) and press ENTER, then PLAY. After the picture the game reads all ten universes, one after another, and counts them. That's nearly eight minutes in all. Then stop the tape: you won't need it again, however long you play. (From 48 BASIC, a 128K behaves like a 48K.)
+**128K, +2, +2A, +3**: choose **Tape Loader** (or **Loader**) and press ENTER, then PLAY. After the picture the game reads everything else, thirteen pieces of it, one after another, and counts them. That's nearly nine minutes in all. Then stop the tape: you won't need it again, however long you play. (From 48 BASIC, a 128K behaves like a 48K.)
 
 If something won't load, the game says so: **"A wrong note"** means rewind a little, and it tries again. **"Not that one"** means that some other part of the tape went by. If it's come too far, rewind; if it isn't there yet, let it play. It passes over whatever it doesn't want.
 
@@ -135,7 +135,7 @@ He does get carried away. Sometimes what he's taped up is only a chair.
 - **Out of breath, with six or more live.** GP Weird snatches another breath, once. You can go on, but there's no bonus here. Not on hard.
 - **Out of breath otherwise**, or **out of curlers**. That's that. SPACE plays the same universe again, with the score you came with and all your curlers; M goes to the menu.
 
-Three curlers come back on the way to the next universe.
+Three curlers come back on the way to the next universe, and there's something to do on the way: see *Between universes*.
 
 ## The other Thanos
 
@@ -190,6 +190,34 @@ There's a nephew in every universe, in two of its rooms, dressed for the occasio
 ### The rest
 
 In each universe one of the locals throws things, and somebody usually wants a word. That takes a second or so of your time; you can jump over them, too.
+
+## Between universes
+
+GP Weird has to stop for breath, so on the way to the next universe there's a **bonus**. The clock doesn't run, and nothing in one can cost you a curler. All of it perfect is worth 1000 points, and a curler; or if you'd have all eight anyway, **20 more seconds of breath** in the next universe.
+
+### Lost property
+
+![Lost property](docs/img/en/lost.png)
+
+You fall down the vortex, and his things come up it: hats, sandals, programmes. **What's white is his.** What's yellow belongs to some other Thanos. ← and → to catch the one and miss the other. It's played on the way to BC, to Doctor What, to Star Skirmish and to the last mansion, a little faster every time. 100 points for each of his.
+
+### Smash it!
+
+![Smash it!](docs/img/en/plates.png)
+
+After Goth Town, a taverna. Tasha's on the table, and Bathman and Robbin' are throwing plates. ← and → turn her round, **SPACE** swings the handbag, and **↑ with SPACE** swings it over her head, for the high ones. 24 plates, at 50 points each. If one gets through, the hair holds.
+
+### Thanos here, Thanos there
+
+![Thanos here, Thanos there](docs/img/en/hats.png)
+
+After Doctor What. He's under one of three hard hats, and Bambis moves them about. When they've stopped, stand under the one you think, and press **SPACE**. Five rounds, each quicker than the last, for 100 to 500 points. You may walk along with a hat while it's moving. It helps.
+
+### The flight of Lakis
+
+![The flight of Lakis](docs/img/en/flight.png)
+
+After Star Skirmish. The office is testing a catapult, and Lakis has volunteered. **SPACE** stops the angle, and **SPACE** again stops the power. Three goes, at 10 points a metre, and a bandage each. **A hundred metres** is perfect.
 
 ## The universes
 
@@ -272,6 +300,12 @@ If it's the wrong one, she'll find out what living with him is like, and you can
 | **At the portal, with nine or more live, on the first breath:** | |
 | Breath | 10 per second left (easy 5, hard 20) |
 | All twelve live | 1000 |
+| **Between universes:** | |
+| His hat, sandals or programme | 100 |
+| A plate | 50 |
+| The right hat | 100, 200, 300, 400, 500 |
+| Lakis | 10 a metre |
+| Any of them, perfect | 1000 |
 
 The best score is shown under the menu until the machine is switched off.
 
@@ -289,6 +323,6 @@ The best score is shown under the menu until the machine is switched off.
 
 **Reverse Dangerous** (Dangerous III), for the ZX Spectrum — REVIVE8BIT – 2026 – VASPER.
 
-Sung by GP Weird, all of it: the Queen of the Night's aria, *The Magic Flute* (Mozart); Prince Orlofsky's song, *Die Fledermaus* (Johann Strauss II); *Ride of the Valkyries* and the Sailors' Chorus from *The Flying Dutchman* (Wagner); the Barcarolle, *The Tales of Hoffmann* (Offenbach); the Soldiers' Chorus, *Faust* (Gounod); "Brother, come and dance with me", *Hansel and Gretel* (Humperdinck); *La donna è mobile*, *Rigoletto* (Verdi). The arrangements, and what's missing, are our own.
+Sung by GP Weird, all of it: the Queen of the Night's aria, *The Magic Flute* (Mozart); Prince Orlofsky's song, *Die Fledermaus* (Johann Strauss II); *Ride of the Valkyries* and the Sailors' Chorus from *The Flying Dutchman* (Wagner); the Barcarolle, *The Tales of Hoffmann* (Offenbach); the Soldiers' Chorus, *Faust* (Gounod); "Brother, come and dance with me", *Hansel and Gretel* (Humperdinck); *La donna è mobile*, *Rigoletto* (Verdi). And between universes, the Toreador Song, *Carmen* (Bizet); the gallop, *William Tell* (Rossini); and the *Flight of the Bumblebee*, *The Tale of Tsar Saltan* (Rimsky-Korsakov). The arrangements, and what's missing, are our own.
 
 A parody. None of the people in it are anybody else's.

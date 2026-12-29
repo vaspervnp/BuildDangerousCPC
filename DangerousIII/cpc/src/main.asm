@@ -12,6 +12,7 @@
 ;   draw_frame      A = VF_* (vignette.asm), D = row, E = col
 ;   draw_person     A = a frame of whoever's in this universe, D = row, E = col
 ;   draw_bambis     A = a frame of his, D = row, E = col
+;   draw_lost       A = a picture of what's falling (bonus.asm), D = row, E = col
 ;   caption_buf     (a variable) the caption, before it's typed: for the numbers in it
 ;   draw_tile_at    A = TILE_*, D = row, E = col
 ;   get_string, print_str, print_centered, print_char, print_small, print_number, print_bcd,
@@ -127,8 +128,10 @@ boot_universe:  db UNI_TITLE        ; the test harness pokes this
         include "../common/rules/extras.asm"
         include "../common/rules/twists.asm"
         include "../common/rules/ending.asm"
+        include "../common/rules/bonus.asm"
 
         include "build/strings.asm"
+        include "build/own_text.asm"
 
 tiles_gfx:      incbin "build/tiles.bin"
 font_gfx:       incbin "build/font.bin"
@@ -141,11 +144,13 @@ weird_gfx:      incbin "build/weird.bin"
 mouths_gfx:     incbin "build/mouths.bin"
 eyes_gfx:       incbin "build/eyes.bin"
 bambis_gfx:     incbin "build/bambis.bin"
+lost_gfx:       incbin "build/lost.bin"
 mother_gfx:     incbin "build/mother.bin"
 mother_mouths_gfx: incbin "build/mother_mouths.bin"
 
 code_end:
         assert code_end <= UNI_ADDR, "the game runs into the universes"
+        include "../common/rules/bonus_files.asm"
 
         nocode
         org UNI_ADDR

@@ -27,3 +27,5 @@ BC_MANOR        | The manor. Six bathrooms. | Η έπαυλη. Έξι μπάνι
 BC_ASYLUM       | The asylum. Padded, for safety. | Το άσυλο. Καπιτονέ. Για το καλό.
 BC_FORTRESS     | The Fortress of Soup. Alone. | Το Φρούριο της Σούπας. Μόνος.
 BC_CARD         | 'Arrived. Dark. Damp. Safe. Th.' | 'Έφτασα. Σκοτάδι. Υγρασία. Θ.'
+; What the rules say (RULE_*, and so on): they know these by name (common/tools/bonusbin.py OWN)
+DARK            | Power cut. Follow the orange. | Διακοπή. Ακολούθα το πορτοκαλί.

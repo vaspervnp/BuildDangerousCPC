@@ -1,0 +1,10 @@
+; Between Star Skirmish and Christmas: a bonus (common/rules/bonus_flight.asm). Behind the office.
+bonus
+room bo_flight FL_NAME
+start bo_flight 0 18
+portal bo_flight 0 0 christmas
+palette skyblue
+music flight
+; 1 2 the bar, full and empty; 3 a flag (that's how the program knows them); ( ) a cloud; | " the office's windows, dark and lit;
+; ^ its roof
+tiles 123()|"^

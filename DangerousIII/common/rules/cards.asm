@@ -253,7 +253,7 @@ report:
 level_points:   db #10,#20,#05      ; BCD, by LEVEL_*
 
 report_go:
-        ld a,(report_says)
-        ld c,a
-        ld a,(UNI_ADDR+UH_PORTAL+3)
+        call bonus_next
+        ld hl,report_says
+        ld c,(hl)
         jp universe_go

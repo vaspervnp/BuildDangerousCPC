@@ -1,0 +1,10 @@
+; A bonus: plates (common/rules/bonus_plates.asm). First, in this order: its name, what's counted, what's said if it's all of
+; them, and if it isn't; and how it's played. 30 characters at most.
+PL_NAME         | Smash it! | Σπάσ' τα!
+PL_WHAT         | Smashed | Έσπασες
+PL_ALL          | They were my mother's plates. | Τα πιάτα ήταν της μαμάς μου.
+PL_SOME         | The rest can be washed. | Τα υπόλοιπα, για πλύσιμο.
+PL_HOW1         | LEFT, RIGHT: turn round. | ΑΡΙΣΤΕΡΑ, ΔΕΞΙΑ: γυρνάς.
+PL_HOW2         | SPACE: the handbag. | SPACE: η τσάντα.
+PL_HOW3         | UP and SPACE: the high ones. | ΠΑΝΩ και SPACE: τα ψηλά.
+PL_READY        | SPACE: go | SPACE: πάμε

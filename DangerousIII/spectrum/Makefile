@@ -10,19 +10,23 @@ ZX   := $(PY) tools/zxgfx.py
 
 UNIVERSES := mansion bc martel what trip skirmish christmas finale ending title # in the order of UNIVERSES in convert.py
 UNIFILES  := $(UNIVERSES:%=$(B)/%.uni)
-# In the order they come on the tape, after the game. (A 128K takes the first ten.)
-TAPE_UNIS := 9 0 1 2 3 4 5 6 7 8 9 0
+# What's between some of them. Their programs come with the game's, so their files are made after it.
+BONUSES   := plates cups flight
+BONUSFILES := $(BONUSES:%=$(B)/%.uni)
+STOPS     := $(UNIVERSES) $(BONUSES)
+# In the order they come on the tape, after the game. (A 128K takes the first thirteen.)
+TAPE_UNIS := 9 0 1 10 2 3 11 4 5 12 6 7 8 9 0
 PLACES    := $(filter-out ending title,$(UNIVERSES))
 
 FACES := $(B)/weird.bin $(B)/eyes.bin $(B)/mouths.bin $(B)/mother.bin $(B)/mother_mouths.bin
-BINS  := $(FACES) $(patsubst %,$(B)/%.bin,portal portal_small vignettes acts bambis traps vortex tiles font tasha duck)
+BINS  := $(FACES) $(patsubst %,$(B)/%.bin,portal portal_small vignettes acts bambis lost traps vortex tiles font tasha duck)
 
 all: $(B)/rv.tap
 
 $(B):
 	mkdir -p $@
 
-$(B)/tiles.bin $(B)/portal.bin $(B)/portal_small.bin $(UNIVERSES:%=$(B)/tiles_%.bin): $(B)/%.bin: $(GFX)/%.png tools/zxgfx.py | $(B)
+$(B)/tiles.bin $(B)/portal.bin $(B)/portal_small.bin $(STOPS:%=$(B)/tiles_%.bin): $(B)/%.bin: $(GFX)/%.png tools/zxgfx.py | $(B)
 	$(ZX) tiles $< $@
 
 $(B)/font.bin: $(GFX)/font.png tools/zxgfx.py | $(B)
@@ -31,13 +35,13 @@ $(B)/font.bin: $(GFX)/font.png tools/zxgfx.py | $(B)
 $(B)/tasha.bin: $(GFX)/tasha.png tools/zxgfx.py | $(B)
 	$(ZX) sprites $< $@ --mirror
 
-$(B)/duck.bin $(B)/acts.bin $(B)/vignettes.bin $(B)/bambis.bin $(PLACES:%=$(B)/costume_%.bin) $(UNIVERSES:%=$(B)/people_%.bin): $(B)/%.bin: $(GFX)/%.png tools/zxgfx.py | $(B)
+$(B)/duck.bin $(B)/acts.bin $(B)/vignettes.bin $(B)/bambis.bin $(B)/lost.bin $(PLACES:%=$(B)/costume_%.bin) $(STOPS:%=$(B)/people_%.bin): $(B)/%.bin: $(GFX)/%.png tools/zxgfx.py | $(B)
 	$(ZX) sprites $< $@
 
 $(B)/traps.bin: $(GFX)/traps.png tools/zxgfx.py | $(B)
 	$(ZX) traps $< $@
 
-$(PLACES:%=$(B)/thing_%.bin): $(B)/%.bin: $(GFX)/%.png tools/zxgfx.py | $(B)
+$(PLACES:%=$(B)/thing_%.bin) $(BONUSES:%=$(B)/thing_%.bin): $(B)/%.bin: $(GFX)/%.png tools/zxgfx.py | $(B)
 	$(ZX) sprites8 $< $@
 
 $(B)/thing_title.bin: $(GFX)/thing_title.png tools/zxgfx.py | $(B)
@@ -60,13 +64,13 @@ $(B)/strings.asm: $(B)/text/strings.txt $(GFX)/font.png $(C)/tools/convert.py | 
 	$(CONV) text $< $@ $(GFX)/font.png
 
 # A universe: its rooms, its words, its tune, its pictures; and all that as one packed file.
-$(UNIVERSES:%=$(B)/%.asm): $(B)/%.asm: $(C)/assets/universes/%.txt $(wildcard $(C)/assets/rooms/*.txt) $(C)/tools/convert.py | $(B)
+$(STOPS:%=$(B)/%.asm): $(B)/%.asm: $(C)/assets/universes/%.txt $(wildcard $(C)/assets/rooms/*.txt) $(C)/tools/convert.py | $(B)
 	$(CONV) universe $< $@
 
-$(UNIVERSES:%=$(B)/text_%.asm): $(B)/text_%.asm: $(B)/text/%.txt $(GFX)/font.png $(C)/tools/convert.py | $(B)
+$(STOPS:%=$(B)/text_%.asm): $(B)/text_%.asm: $(B)/text/%.txt $(GFX)/font.png $(C)/tools/convert.py | $(B)
 	$(CONV) text $< $@ $(GFX)/font.png uni
 
-$(UNIVERSES:%=$(B)/tune_%.asm): $(B)/tune_%.asm: $(C)/assets/music.txt $(C)/tools/music.py | $(B)
+$(STOPS:%=$(B)/tune_%.asm): $(B)/tune_%.asm: $(C)/assets/music.txt $(C)/tools/music.py | $(B)
 	$(PY) $(C)/tools/music.py $< $@ $*
 
 $(PLACES:%=$(B)/%.uni): $(B)/%.uni: $(B)/costume_%.bin
@@ -76,8 +80,18 @@ $(UNIFILES): $(B)/%.uni: $(B)/%.asm $(B)/text_%.asm $(B)/tune_%.asm $(B)/tiles_%
 $(B)/sizes.asm: $(UNIFILES) tools/packuni.py
 	$(PY) tools/packuni.py --sizes $(B)
 
-$(B)/rv.bin: $(filter-out src/loader.asm,$(wildcard src/*.asm)) $(wildcard $(C)/rules/*.asm) $(wildcard $(C)/sound/*.asm) $(BINS) $(B)/strings.asm $(B)/sizes.asm
-	$(RASM) src/main.asm -I. -Isrc -I../ -ob $@ -os $(B)/rv.sym -s -sl
+BONUS_PARTS := $(B)/own_text.asm $(foreach n,$(BONUSES),$(B)/$(n).asm $(B)/tune_$(n).asm $(B)/tiles_$(n).bin $(B)/people_$(n).bin $(B)/thing_$(n).bin)
+
+# What the bonuses say, and what's only said in one universe, by name.
+$(B)/own_text.asm: $(STOPS:%=$(B)/text_%.asm) $(C)/tools/bonusbin.py
+	$(PY) $(C)/tools/bonusbin.py text $(B)
+
+# The game. The bonuses' programs are at the end of it (../common/rules/bonus_files.asm), and go in their own files.
+$(B)/rv.bin $(BONUSFILES) &: $(filter-out src/loader.asm,$(wildcard src/*.asm)) $(wildcard $(C)/rules/*.asm) $(wildcard $(C)/sound/*.asm) $(BINS) $(B)/strings.asm $(B)/sizes.asm $(BONUS_PARTS) $(C)/tools/bonusbin.py tools/packuni.py
+	$(RASM) src/main.asm -I. -Isrc -I../ -ob $(B)/all.bin -os $(B)/rv.sym -s -sl
+	$(PY) $(C)/tools/bonusbin.py cut $(B) src/layout.asm
+	set -e; for n in $(BONUSES); do $(PY) tools/packuni.py $$n $(B); done
+	$(PY) $(C)/tools/bonusbin.py sizes $(B) tape
 
 # The game packed, and checked: from the top of memory it has to unpack down to #8000 without catching up with itself.
 $(B)/game.bin: $(B)/rv.bin tools/packgame.py
@@ -92,7 +106,7 @@ $(B)/loading.scr: ../loadscreen/loadscreen.jpg tools/mkscr.py | $(B)
 $(B)/loader.bin: src/loader.asm $(B)/revive8b.scr $(B)/game.bin
 	$(RASM) $< -I. -DGAME_SIZE=$$(stat -c %s $(B)/game.bin) -ob $@
 
-$(B)/rv.tap: $(B)/loader.bin $(B)/loading.scr $(B)/game.bin $(UNIFILES) tools/mktap.py
+$(B)/rv.tap: $(B)/loader.bin $(B)/loading.scr $(B)/game.bin $(UNIFILES) $(BONUSFILES) tools/mktap.py
 	$(PY) tools/mktap.py $@ $(B)/rv.tzx "REVERSE" $(B)/loader.bin $(B)/loading.scr $(B)/game.bin $(foreach n,$(TAPE_UNIS),$(B)/tape/universe.$(n))
 
 # Headless runs (tools/zxrun.py): the CPC's scripts, for the rules are the same, except where this machine has its own in

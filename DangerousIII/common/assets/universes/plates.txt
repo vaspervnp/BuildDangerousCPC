@@ -1,0 +1,10 @@
+; Between BC and Martel: a bonus (common/rules/bonus_plates.asm). A taverna, still in Goth Town.
+bonus
+room bo_plates PL_NAME
+start bo_plates 15 13
+portal bo_plates 0 0 martel
+palette red
+music plates
+; 1-4 what's left of a plate (that's how the program knows them); ( ) lights on a string; ~ the string; - a table's edge; " its
+; cloth; i its leg; | a vine; , grapes; ^ the awning
+tiles 1234()~-"i|,^

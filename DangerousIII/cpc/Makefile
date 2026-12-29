@@ -10,12 +10,16 @@ GFX  := $(C)/assets/gfx
 
 UNIVERSES := mansion bc martel what trip skirmish christmas finale ending title # in the order of UNIVERSES in convert.py
 UNIFILES  := $(UNIVERSES:%=$(B)/%.uni)
+# What's between some of them. Their programs come with the game's, so their files are made after it.
+BONUSES   := plates cups flight
+BONUSFILES := $(BONUSES:%=$(B)/%.uni)
+STOPS     := $(UNIVERSES) $(BONUSES)
 # In the order they come on the tape, after the game
-TAPE_UNIS := 9 0 1 2 3 4 5 6 7 8 9 0
+TAPE_UNIS := 9 0 1 10 2 3 11 4 5 12 6 7 8 9 0
 # The ones to walk about in
 PLACES    := $(filter-out ending title,$(UNIVERSES))
 
-BINS := $(B)/portal.bin $(B)/portal_small.bin $(B)/vignettes.bin $(B)/acts.bin $(B)/bambis.bin $(B)/traps.bin $(B)/mother.bin $(B)/mother_mouths.bin $(B)/vortex.bin $(B)/tiles.bin $(B)/font.bin $(B)/tasha.bin $(B)/duck.bin $(B)/weird.bin $(B)/mouths.bin $(B)/eyes.bin
+BINS := $(B)/portal.bin $(B)/portal_small.bin $(B)/vignettes.bin $(B)/acts.bin $(B)/bambis.bin $(B)/lost.bin $(B)/traps.bin $(B)/mother.bin $(B)/mother_mouths.bin $(B)/vortex.bin $(B)/tiles.bin $(B)/font.bin $(B)/tasha.bin $(B)/duck.bin $(B)/weird.bin $(B)/mouths.bin $(B)/eyes.bin
 ASMS := $(B)/strings.asm
 
 all: $(B)/rv.dsk $(B)/rv.cdt
@@ -27,16 +31,16 @@ $(B):
 art:
 	$(PY) $(C)/tools/art.py
 
-$(B)/tiles.bin $(B)/font.bin $(B)/portal.bin $(B)/portal_small.bin $(UNIVERSES:%=$(B)/tiles_%.bin): $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
+$(B)/tiles.bin $(B)/font.bin $(B)/portal.bin $(B)/portal_small.bin $(STOPS:%=$(B)/tiles_%.bin): $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
 	$(CONV) tiles $< $@
 
 $(B)/tasha.bin: $(GFX)/tasha.png $(C)/tools/convert.py | $(B)
 	$(CONV) sprites $< $@ --mirror
 
-$(B)/duck.bin $(B)/acts.bin $(B)/vignettes.bin $(B)/bambis.bin $(PLACES:%=$(B)/costume_%.bin) $(UNIVERSES:%=$(B)/people_%.bin): $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
+$(B)/duck.bin $(B)/acts.bin $(B)/vignettes.bin $(B)/bambis.bin $(B)/lost.bin $(PLACES:%=$(B)/costume_%.bin) $(STOPS:%=$(B)/people_%.bin): $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
 	$(CONV) sprites $< $@
 
-$(B)/traps.bin $(PLACES:%=$(B)/thing_%.bin): $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
+$(B)/traps.bin $(PLACES:%=$(B)/thing_%.bin) $(BONUSES:%=$(B)/thing_%.bin): $(B)/%.bin: $(GFX)/%.png $(C)/tools/convert.py | $(B)
 	$(CONV) sprites8 $< $@
 
 $(B)/weird.bin: W := 64
@@ -54,21 +58,30 @@ $(B)/strings.asm: $(C)/assets/text/strings.txt $(GFX)/font.png $(C)/tools/conver
 	$(CONV) text $< $@ $(GFX)/font.png
 
 # A universe: its rooms, its words, its tune, its tiles; and all that as one packed file.
-$(UNIVERSES:%=$(B)/%.asm): $(B)/%.asm: $(C)/assets/universes/%.txt $(wildcard $(C)/assets/rooms/*.txt) $(C)/tools/convert.py | $(B)
+$(STOPS:%=$(B)/%.asm): $(B)/%.asm: $(C)/assets/universes/%.txt $(wildcard $(C)/assets/rooms/*.txt) $(C)/tools/convert.py | $(B)
 	$(CONV) universe $< $@
 
-$(UNIVERSES:%=$(B)/text_%.asm): $(B)/text_%.asm: $(C)/assets/text/%.txt $(GFX)/font.png $(C)/tools/convert.py | $(B)
+$(STOPS:%=$(B)/text_%.asm): $(B)/text_%.asm: $(C)/assets/text/%.txt $(GFX)/font.png $(C)/tools/convert.py | $(B)
 	$(CONV) text $< $@ $(GFX)/font.png uni
 
-$(UNIVERSES:%=$(B)/tune_%.asm): $(B)/tune_%.asm: $(C)/assets/music.txt $(C)/tools/music.py | $(B)
+$(STOPS:%=$(B)/tune_%.asm): $(B)/tune_%.asm: $(C)/assets/music.txt $(C)/tools/music.py | $(B)
 	$(PY) $(C)/tools/music.py $< $@ $*
 
 $(PLACES:%=$(B)/%.uni): $(B)/%.uni: $(B)/costume_%.bin
 $(UNIFILES): $(B)/%.uni: $(B)/%.asm $(B)/text_%.asm $(B)/tune_%.asm $(B)/tiles_%.bin $(B)/people_%.bin $(B)/thing_%.bin src/layout.asm tools/packuni.py $(wildcard $(C)/assets/scenes_*.asm) $(C)/rules/scripts.asm
 	$(PY) tools/packuni.py $* $(B)
 
-$(B)/rv.bin: $(wildcard src/*.asm) $(wildcard $(C)/rules/*.asm) $(wildcard $(C)/sound/*.asm) $(BINS) $(ASMS)
-	$(RASM) src/main.asm -I. -Isrc -I../ -ob $@ -os $(B)/rv.sym -s -sl
+BONUS_PARTS := $(B)/own_text.asm $(foreach n,$(BONUSES),$(B)/$(n).asm $(B)/tune_$(n).asm $(B)/tiles_$(n).bin $(B)/people_$(n).bin $(B)/thing_$(n).bin)
+
+# What the bonuses say, and what's only said in one universe, by name.
+$(B)/own_text.asm: $(STOPS:%=$(B)/text_%.asm) $(C)/tools/bonusbin.py
+	$(PY) $(C)/tools/bonusbin.py text $(B)
+
+# The game. The bonuses' programs are at the end of it (../common/rules/bonus_files.asm), and go in their own files.
+$(B)/rv.bin $(BONUSFILES) &: $(wildcard src/*.asm) $(wildcard $(C)/rules/*.asm) $(wildcard $(C)/sound/*.asm) $(BINS) $(ASMS) $(BONUS_PARTS) $(C)/tools/bonusbin.py tools/packuni.py
+	$(RASM) src/main.asm -I. -Isrc -I../ -ob $(B)/all.bin -os $(B)/rv.sym -s -sl
+	$(PY) $(C)/tools/bonusbin.py cut $(B) src/layout.asm
+	set -e; for n in $(BONUSES); do $(PY) tools/packuni.py $$n $(B); done
 
 # The game packed, and what unpacks it.
 $(B)/disk/game.bin: $(B)/rv.bin src/unpack.asm
@@ -89,7 +102,7 @@ $(B)/disk/loader.bin: src/loader.asm $(B)/inks.bin
 	$(RASM) $< -I. -ob $@
 
 # The disk: RUN"RV (RV.BAS: REVIVE8B.SCR, LOADER.BIN, SCREEN.BIN, GAME.BIN); and the universes, as files.
-$(B)/rv.dsk: $(B)/disk/rv.bas $(B)/disk/loader.bin $(B)/disk/screen.bin $(B)/disk/game.bin $(UNIFILES) ../../assets/revive8b.scr
+$(B)/rv.dsk: $(B)/disk/rv.bas $(B)/disk/loader.bin $(B)/disk/screen.bin $(B)/disk/game.bin $(UNIFILES) $(BONUSFILES) ../../assets/revive8b.scr
 	rm -f $@
 	cp ../../assets/revive8b.scr $(B)/disk/revive8b.scr
 	$(IDSK) $@ -n
@@ -98,7 +111,7 @@ $(B)/rv.dsk: $(B)/disk/rv.bas $(B)/disk/loader.bin $(B)/disk/screen.bin $(B)/dis
 	$(IDSK) $@ -i $(B)/disk/loader.bin -t 1 -c a600 -e a600
 	$(IDSK) $@ -i $(B)/disk/screen.bin -t 1 -c c000
 	$(IDSK) $@ -i $(B)/disk/game.bin -t 1 -c 0040 -e 0040
-	cd $(B)/disk && for f in universe.*; do $(IDSK) ../rv.dsk -i $$f -t 2; done
+	cd $(B)/disk && rm -f universe.a universe.b universe.c && cp universe.10 universe.a && cp universe.11 universe.b && cp universe.12 universe.c && for f in universe.[0-9a-c]; do $(IDSK) ../rv.dsk -i $$f -t 2; done
 
 # The tape: RUN"" loads the loader, as the firmware saves it; that reads the picture and the game, one record
 # each; and the game reads the rest: the title, then the universes, in the order she's in them.
@@ -108,7 +121,7 @@ $(B)/tape_rv.bin: $(B)/rv.bin src/unpack.asm
 $(B)/tapeldr.bin: src/loader.asm $(B)/inks.bin $(B)/tape_rv.bin
 	$(RASM) $< -I. -DTAPE=1 -DGAME_SIZE=$(shell stat -c %s $(B)/tape_rv.bin 2>/dev/null) -ob $@
 
-$(B)/rv.cdt: $(B)/tapeldr.bin $(B)/tape_rv.bin $(B)/disk/screen.bin $(UNIFILES) ../../tools/mkcdt.py
+$(B)/rv.cdt: $(B)/tapeldr.bin $(B)/tape_rv.bin $(B)/disk/screen.bin $(UNIFILES) $(BONUSFILES) ../../tools/mkcdt.py
 	$(PY) ../../tools/mkcdt.py $@ "DANGEROUS III:$(B)/tapeldr.bin:0xA600" @$(B)/disk/screen.bin @$(B)/tape_rv.bin \
 	    $(foreach n,$(TAPE_UNIS),%$(B)/disk/universe.$(n))
 

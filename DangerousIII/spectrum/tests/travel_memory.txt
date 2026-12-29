@@ -13,12 +13,24 @@ run 1 up
 run 30
 run 1 fire
 same universe build/bc.uni
+expect bonus_on 2
+run 20
+poke back_buf 2                 ; (never mind how it's played: tests/bonus.txt)
+poke back_buf+9 0
+run 1 fire
+run 1
 run 30
 poke cur_room 1
 pokew pl_x #071a
 run 3
 run 1 up
 run 30
+run 1 fire
+same universe build/plates.uni
+expect bonus_on 1
+run 20
+poke back_buf 2                 ; (never mind how it's played: tests/bonus.txt)
+poke back_buf+9 0
 run 1 fire
 same universe build/martel.uni
 run 30
@@ -31,6 +43,12 @@ run 1 up
 run 30
 run 1 fire
 same universe build/what.uni
+expect bonus_on 2
+run 20
+poke back_buf 2                 ; (never mind how it's played: tests/bonus.txt)
+poke back_buf+9 0
+run 1 fire
+run 1
 run 30
 poke cur_room 2
 pokew pl_x #071a
@@ -39,6 +57,12 @@ expect portal_at 1
 poke patience 16                ; (squeezing through costs)
 run 1 up
 run 30
+run 1 fire
+same universe build/cups.uni
+expect bonus_on 1
+run 20
+poke back_buf 2                 ; (never mind how it's played: tests/bonus.txt)
+poke back_buf+9 0
 run 1 fire
 same universe build/trip.uni
 run 30
@@ -51,6 +75,12 @@ run 1 up
 run 30
 run 1 fire
 same universe build/skirmish.uni
+expect bonus_on 2
+run 20
+poke back_buf 2                 ; (never mind how it's played: tests/bonus.txt)
+poke back_buf+9 0
+run 1 fire
+run 1
 run 30
 poke cur_room 0
 pokew pl_x #071a
@@ -59,6 +89,12 @@ expect portal_at 1
 poke patience 16                ; (squeezing through costs)
 run 1 up
 run 30
+run 1 fire
+same universe build/flight.uni
+expect bonus_on 1
+run 20
+poke back_buf 2                 ; (never mind how it's played: tests/bonus.txt)
+poke back_buf+9 0
 run 1 fire
 same universe build/christmas.uni
 run 30
@@ -71,6 +107,12 @@ run 1 up
 run 30
 run 1 fire
 same universe build/finale.uni
+expect bonus_on 2
+run 20
+poke back_buf 2                 ; (never mind how it's played: tests/bonus.txt)
+poke back_buf+9 0
+run 1 fire
+run 1
 expect cur_room 0
 expect pl_x 4
 run 20

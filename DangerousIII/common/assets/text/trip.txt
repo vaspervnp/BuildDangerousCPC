@@ -27,3 +27,7 @@ CALL_NO1        | Not a what, dear? | Όχι τι, παιδί μου;
 CALL_NO2        | Take your time. I'll hold. | Με την ησυχία σου. Περιμένω.
 CALL_NO3        | I've got my knitting. | Έχω και το πλεκτό μου.
 CALL_NO4        | It's a long row. | Είναι μεγάλη η σειρά.
+; What the rules say (RULE_*, and so on): they know these by name (common/tools/bonusbin.py OWN)
+HIT             | Scotch: 'She cannae take more!' | Σκοτς: 'Δεν αντέχει άλλο!'
+TREBLES         | Trebles. One high note, and two. | Πρίμα. Σε κάθε ψηλή, διπλά.
+BAG_FIRST       | The handbag got there first. | Η τσάντα έφτασε πρώτη.

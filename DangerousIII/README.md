@@ -4,7 +4,7 @@
 
 ## Status
 
-**All ten milestones are done.** The game is whole, from the loading picture to the new mayor: the title and its menu, how it began, the mansion, Goth Town, Earth 42, the TARDY, the USS *Free Enterprise*, the Debt Star, the North Pole, the mansion the wrong way round, and seven men in a row, one of whom is hers. That's 46 rooms, Bambis in sixteen of them, 96 traps, and an ending for whichever she takes home.
+**All ten milestones are done.** The game is whole, from the loading picture to the new mayor: the title and its menu, how it began, the mansion, Goth Town, Earth 42, the TARDY, the USS *Free Enterprise*, the Debt Star, the North Pole, the mansion the wrong way round, and seven men in a row, one of whom is hers. That's 46 rooms, Bambis in sixteen of them, 96 traps, and an ending for whichever she takes home. And between any two of those places, a bonus.
 
 The manuals: [English](cpc/manual.md) ([PDF](cpc/manual.pdf)), [Ελληνικά](cpc/manual_gr.md) ([PDF](cpc/manual_gr.pdf)). There's a file to double-click for Windows, one for Linux, and a five-minute video in each language (`make windows linux video`).
 
@@ -71,11 +71,11 @@ Keys: the arrows or a joystick (up climbs, goes through a portal, large or small
 | | |
 |---|---|
 | `common/assets` | Pictures, rooms, universes, text, music. Nothing about any one machine, except that the pictures have four colours |
-| `common/rules` | The game, in Z80, never touching the hardware: rooms, universes, Tasha's moves, the breath, traps, vignettes, the danger, everybody else, the telephone, the cards, small portals and the dark, what else is wrong with each universe (`twists.asm`), and the line-up and the endings (`ending.asm`, which plays the scripts in `common/assets/scenes_ending.asm`, and in `scenes_title.asm` for the title). The Spectrum's version uses the same files. What they ask of a machine is listed at the top of [main.asm](cpc/src/main.asm) |
+| `common/rules` | The game, in Z80, never touching the hardware: rooms, universes, Tasha's moves, the breath, traps, vignettes, the danger, everybody else, the telephone, the cards, small portals and the dark, what else is wrong with each universe (`twists.asm`), the bonuses between them (`bonus.asm`, `bonus_*.asm`), and the line-up and the endings (`ending.asm`, which plays the scripts in `common/assets/scenes_ending.asm`, and in `scenes_title.asm` for the title). The Spectrum's version uses the same files. What they ask of a machine is listed at the top of [main.asm](cpc/src/main.asm) |
 | `common/sound` | The tunes' player, the effects, and what steps them: the machine only has to make the noise |
-| `common/tools` | `convert.py` (all of that into data), `art.py` (draws the pictures; `disasters.py` has the traps and what they do to her, `people.py` everybody else), `music.py`, `route.py` (can everything be reached and set off, in the time there is?) |
+| `common/tools` | `convert.py` (all of that into data), `art.py` (draws the pictures; `disasters.py` has the traps and what they do to her, `people.py` everybody else, `bonuses.py` the bonuses), `music.py`, `bonusbin.py` (the bonuses' programs, out of the game and into their own files), `route.py` (can everything be reached and set off, in the time there is?) |
 | `cpc/src` | The CPC: screen, sound, keys, text, HUD, the panel; the vortex (`travel.asm`), and the readers, `disk.asm` and `tape.asm` |
-| `cpc/tools` | `packuni.py`: a universe into one packed file; `play.py`: plays a universe, to see how hard it is; `film.py`: plays the whole game, and films it; `video.py`: cuts that; `shots.py`: the manuals' screenshots; `mkwin.sh`, `mklinux.sh` |
+| `cpc/tools` | `packuni.py`: a universe into one packed file; `play.py`: plays a universe, to see how hard it is; `bonus.py`: the same for the bonuses, on any of the three (`--on c64`); `film.py`: plays the whole game, and films it; `video.py`: cuts that; `shots.py`: the manuals' screenshots; `mkwin.sh`, `mklinux.sh` |
 | `spectrum/src` | The Spectrum: the same list, for the ULA; `travel.asm` has the tape, the 128K's banks and the vortex; `loader.asm` is what BASIC runs |
 | `spectrum/tools` | `zxgfx.py`: the pictures, two colours to a cell; `faces.py`: GP Weird and Mrs Eternia, small; `zxtext.py`, `packuni.py`, `packgame.py`, `mkscr.py` (a loading picture), `mktap.py`; `zxrun.py`: the test harness, a Spectrum in place of its CPC |
 | `c64/src` | The C64: `.s` files are a 6502's, `.asm` ones a Z80's, to be translated with the rules; `loader.s` is what BASIC runs |
@@ -95,6 +95,25 @@ The loader (`loader.asm`) puts up the picture, then the game, which is one file.
 - **The loading picture** is in `loadscreen/`: the user's illustration with only the title left on it, in Mode 1 (black, white, orange, mauve), by the first game's `tools/loadscreen.py --mode 1`. `make.sh` there makes a disk with nothing else on it: RUN"REVERSE. On the disk REVIVE8BIT's screen comes first, for ten seconds or until SPACE.
 
 ## Log
+
+### A bonus between universes
+
+Asked for: something between the stages that can't cost her anything. Six were thought up, and four chosen. GP Weird stops for breath, so there's no clock, and nothing in one takes a curler. All of it perfect is 1000 points and a curler; or if she'd have had no use for one, twenty seconds more breath in the next universe.
+
+| On the way to | | |
+|---|---|---|
+| BC, Doctor What, Star Skirmish, the mansion reversed | **Lost property** | She falls down the vortex, and catches his things: the white ones. A little faster every time |
+| Martel | **Smash it!** | A taverna: 24 plates from either side, high and low, and the handbag |
+| Star Trip | **Thanos here, Thanos there** | Three hard hats, and Bambis moving them. Five rounds |
+| Christmas | **The flight of Lakis** | A catapult: the angle, the power, three goes. A hundred metres is perfect |
+
+- **Lost property doesn't load.** It's in memory, and it's played on what's left of the vortex once the next universe has come. The other three are files of their own, half as long as a universe: one more load each, a second or two from the CPC's disk, about a quarter of a minute from a tape.
+- **They have their own programs in their files** (`common/rules/bonus_files.asm`), put together with the game, so that they can call it, and cut off the end of it. Nothing had been loaded but data until now.
+- **The C64 was 760 bytes short.** Whatever's only ever said in one universe has moved from the game to that universe's file, on all three machines, and the wrong Thanoses' things are his in another colour.
+- **They can all be done perfectly.** `cpc/tools/bonus.py` plays them: with sure hands, lost property came out perfect 24 times in 24, at all four speeds, and the others each time they were tried. With unsure ones it broke 15 to 18 of the plates, and found two to five of the Thanoses.
+- **Played through by itself** on a CPC, a C64, and a Spectrum of 48K and of 128K, the whole game with all seven of them, and all the tests pass on all three. The C64's were loaded in VICE as well, out of the Linux package. Not on real machines, and nobody's judged the fun of them yet.
+- The tunes are opera, as ever: the Toreador Song, the gallop from *William Tell*, and the *Flight of the Bumblebee*.
+- **The videos are from before this,** and don't have them.
 
 ### The Commodore 64's packages
 

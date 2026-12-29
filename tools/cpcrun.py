@@ -123,6 +123,9 @@ class CPC:
         self.at_wait = False
         self.booted = False
         self.wait_vbl = syms.get('WAIT_VBL')
+        # Dangerous III's bonuses have programs of their own, where a universe goes
+        self.uni = syms.get('UNIVERSE', 0) if 'BONUS_ON' in syms else 0
+        self.uni_end = syms['VARS_START'] if self.uni else 0
         # Only a game that does something in its interrupt gets any: it calls that SOUND_IRQ. (For
         # the others the handler's EI : RET, and they run without.)
         self.irqs = 'SOUND_IRQ' in syms
@@ -365,7 +368,7 @@ class CPC:
                     self.busy.append((self.frame_no, self.t - self.vsync_start_t))
                     self.vsync_start_t = None
                 self.frame_no += 1
-            if not (self.org <= pc < self.end or pc in (0x38, 0x39)):
+            if not (self.org <= pc < self.end or pc in (0x38, 0x39) or self.uni <= pc < self.uni_end):
                 raise RuntimeError(f"PC escaped the program: #{pc:04X}")
 
     def peek(self, addr):

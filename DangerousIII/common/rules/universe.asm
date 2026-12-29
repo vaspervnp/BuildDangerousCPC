@@ -43,6 +43,9 @@ UNI_CHRISTMAS   equ 6
 UNI_FINALE      equ 7               ; the mansion, reversed
 UNI_ENDING      equ 8               ; the line-up, and how it ends: not a place to play in (ending.asm)
 UNI_TITLE       equ 9               ; nor is this
+UNI_PLATES      equ 10              ; nor are these: what's between some of them (bonus.asm)
+UNI_CUPS        equ 11
+UNI_FLIGHT      equ 12
 
 NO_EXIT         equ #ff
 EXIT_LEFT       equ 0
@@ -57,7 +60,15 @@ CURLERS_BACK    equ 6               ; halves, for getting to the next one
 ; In: A = UNI_*, C = STR_*, what's said on the way. Off she goes, and there she is.
 universe_go:
         call travel
+        ld a,(UNI_ADDR+UH_ID)
+        cp UNI_PLATES
+        jp nc,bonus_start
+        ld a,(fall_due)
+        or a
+        jp nz,fall_start
+universe_arrive:
         xor a                       ; nobody here's said anything yet
+        ld (fall_due),a
         ld (told_kinds),a
         ld a,CURLERS_BACK
         call patience_gain

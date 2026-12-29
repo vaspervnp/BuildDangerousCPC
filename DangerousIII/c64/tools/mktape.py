@@ -13,7 +13,7 @@ SHORT, MEDIUM, LONG = 0x30, 0x42, 0x56                  # the KERNAL's waves, in
 ZERO, ONE = 240 // 8, 512 // 8                          # and ours (TAPE_HALF in src/tape.s)
 PILOT, COUNT = 0x02, 9
 LEADER = 2.5                                            # seconds of it: the motor stops between blocks, and has to get going
-ORDER = (9, 0, 1, 2, 3, 4, 5, 6, 7, 8)
+ORDER = (9, 0, 1, 10, 2, 3, 11, 4, 5, 12, 6, 7, 8)
 
 
 def kernal_byte(v):

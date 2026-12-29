@@ -82,7 +82,7 @@ class Reader:
         self.consts = {}                # equs whose value's known
         self.equs = {}
         self.natives = {}               # name -> (uses, gives)
-        self.skipping = False
+        self.skipping = self.elsewhere = False
         self.count = 0
 
     def name(self, n):
@@ -263,6 +263,12 @@ class Reader:
             a = split_args(rest)
             return self.raw(f"        .cerror !({self.expr(a[0])}), {a[1] if len(a) > 1 else chr(34) * 2}")
         if op == 'org':
+            a = split_args(rest)
+            if self.elsewhere:
+                self.raw("        .here")
+            self.elsewhere = len(a) > 1
+            if self.elsewhere:          # it runs there, but it comes next in the file (rasm's second is where that is)
+                return self.raw(f"        .logical {self.expr(a[0])}")
             return self.raw(f"* = {self.expr(rest)}")
         if op == 'native_line':
             return self.raw('        ' + rest)

@@ -242,3 +242,48 @@ C  | C6.12
 F  | C6.8 C#6.4
 Gm | E6.2 D6.2 C6.2 Bb5.2 A5.2 G5.2
 F  | F5.4 F5.8
+
+; A taverna: the Toreador Song, from Carmen. Bizet, 1875. The refrain: the first four bars are his, written down from memory,
+; an octave up; the four after them are ours, back to where it started.
+tune plates
+tempo 5
+bass x...x...
+chords ..x...x.
+F  | C6.4 D6.3 C6.1 A5.4 A5.4
+F  | A5.3 G5.1 A5.3 Bb5.1 A5.8
+C  | Bb5.4 G5.3 C6.1 A5.8
+Dm | F5.4 D5.3 G5.1 C5.8
+F  | C6.4 D6.3 C6.1 A5.4 A5.4
+Bb | D6.3 C6.1 D6.3 E6.1 F6.8
+C  | E6.4 C6.3 Bb5.1 G5.4 E5.4
+F  | F5.8 r.4 F5.4
+
+; Three hats: the gallop, from the overture to Guillaume Tell. Rossini, 1829. The first two bars are his, written down from memory,
+; and so are the next two; the rest is ours.
+tune cups
+tempo 4
+bass x.x.x.x.
+chords .x.x.x.x
+C  | G5.1 G5.1 G5.2 G5.1 G5.1 G5.2 G5.1 G5.1 C6.2 D6.2 E6.2
+G  | G5.1 G5.1 G5.2 G5.1 G5.1 C6.2 E6.1 E6.1 D6.2 B5.2 G5.2
+C  | G5.1 G5.1 G5.2 G5.1 G5.1 G5.2 G5.1 G5.1 C6.2 D6.2 E6.2
+G  | C6.1 E6.1 G6.4 F6.1 E6.1 D6.2 C6.2 E6.2 C6.2
+Am | A5.1 A5.1 A5.2 A5.1 A5.1 A5.2 C6.2 B5.2 A5.4
+G  | G5.1 G5.1 G5.2 B5.1 B5.1 B5.2 D6.2 C6.2 B5.4
+F  | A5.2 C6.2 F6.4 E6.2 D6.2 C6.2 A5.2
+G  | G5.2 B5.2 D6.2 F6.2 E6.4 r.4
+
+; A flight: the Flight of the Bumblebee, from The Tale of Tsar Saltan. Rimsky-Korsakov, 1900. The run at the beginning is his,
+; written down from memory; the way up again is ours.
+tune flight
+tempo 4
+bass x...x...
+chords ....x...
+Am | E6.1 Eb6.1 D6.1 C#6.1 D6.1 C#6.1 C6.1 B5.1 C6.1 B5.1 Bb5.1 A5.1 Ab5.1 G5.1 F#5.1 F5.1
+Am | E5.1 Eb5.1 D5.1 C#5.1 D5.1 C#5.1 C5.1 B4.1 C5.1 C#5.1 D5.1 Eb5.1 E5.1 F5.1 F#5.1 G5.1
+Am | E5.1 Eb5.1 D5.1 C#5.1 D5.1 C#5.1 C5.1 C#5.1 D5.1 C#5.1 C5.1 B4.1 C5.1 C#5.1 D5.1 Eb5.1
+Am | E5.1 Eb5.1 D5.1 C#5.1 D5.1 C#5.1 C5.1 C#5.1 D5.1 Eb5.1 E5.1 F5.1 F#5.1 G5.1 Ab5.1 A5.1
+Dm | A5.1 Bb5.1 A5.1 Ab5.1 A5.1 Bb5.1 A5.1 Ab5.1 A5.1 Bb5.1 A5.1 Ab5.1 A5.1 Bb5.1 A5.1 Ab5.1
+E  | B5.1 C6.1 B5.1 Bb5.1 B5.1 C6.1 B5.1 Bb5.1 B5.1 C6.1 C#6.1 D6.1 Eb6.1 E6.1 F6.1 F#6.1
+Am | G6.2 E6.2 C6.2 A5.2 Ab5.2 B5.2 E6.4
+Am | A5.4 r.4 E6.2 r.2 E6.2 r.2

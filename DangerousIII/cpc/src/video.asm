@@ -286,6 +286,13 @@ draw_bambis:
         pop hl
         jr draw_player.times_96
 
+; Lost property (rules/bonus.asm). In: A = which, D = row, E = col. Preserves DE; trashes AF,BC,HL.
+draw_lost:
+        ld l,a
+        ld h,0
+        ld bc,lost_gfx
+        jr draw_player.times_96
+
 ; Tasha in trouble. In: A = VF_* (rules/vignette.asm), D = row, E = col. Trashes AF,BC,HL.
 draw_frame:
         add a,PF_COUNT          ; (they come after the others)

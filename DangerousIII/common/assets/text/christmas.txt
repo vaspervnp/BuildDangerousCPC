@@ -27,3 +27,7 @@ CALL_NO1        | I like eleven at table. | Μ' αρέσουν οι έντεκα
 CALL_NO2        | I always have. Now, there's | τραπέζι. Πάντα. Λοιπόν,
 CALL_NO3        | me, and you, and Aunt Voula, | εγώ, εσύ, η θεία Βούλα, που
 CALL_NO4        | who doesn't eat. Or talk. | δεν τρώει. Ούτε μιλάει.
+; What the rules say (RULE_*, and so on): they know these by name (common/tools/bonusbin.py OWN)
+LETTER1         | 1712. 'Dear Santa, | 1712. 'Αγαπητέ Άγιε Βασίλη,
+LETTER2         | a husband, please. I'm not fussy | έναν άντρα. Ό,τι να 'ναι.
+LETTER3         | Tasha.' Stamped: DELIVERED. | Τασία.' Σφραγίδα: ΠΑΡΑΔΟΘΗΚΕ.

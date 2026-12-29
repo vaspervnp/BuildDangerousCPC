@@ -27,3 +27,6 @@ CALL_NO1        | Not ours. I checked. I'll | Όχι τους δικούς μα�
 CALL_NO2        | read you the list. | διαβάσω τη λίστα.
 CALL_NO3        | Aaron. Abel. Abigail, both. | Ααρών. Άβελ. Αβιγαία, κι οι
 CALL_NO4        | Abner. Are you writing? | δύο. Αβραάμ. Γράφεις;
+; What the rules say (RULE_*, and so on): they know these by name (common/tools/bonusbin.py OWN)
+GLOVE           | An oven glove. Six magnets. Oh. | Γάντι φούρνου. Έξι μαγνητάκια.
+SNAP            | Snap. Half of it's safe. Again. | Σναπ. Τα μισά ασφαλή. Πάλι.

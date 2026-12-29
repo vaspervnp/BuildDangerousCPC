@@ -27,3 +27,6 @@ CALL_NO1        | He's alive? | Ζει;
 CALL_NO2        | Oh dear. Oh dear. | Αχ. Αχ, αχ.
 CALL_NO3        | Let me sit down. No, not | Να κάτσω. Όχι, όχι σε
 CALL_NO4        | there. I'll get the chair. | αυτή. Να φέρω την άλλη.
+; What the rules say (RULE_*, and so on): they know these by name (common/tools/bonusbin.py OWN)
+MISSED          | He missed. Norms always miss. | Αστόχησε. Οι Νορμ όλο αστοχούν.
+FARCE           | The Farce is with her. | Η Φάρσα είναι μαζί της.

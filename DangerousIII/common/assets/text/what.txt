@@ -29,3 +29,7 @@ CALL_NO1        | I did. You were rude. | Σε ρώτησα. Ήσουν αγεν
 CALL_NO2        | You said, and I quote | Είπες, και το μεταφέρω
 CALL_NO3        | 'ask me tomorrow'. So. | 'ρώτα με αύριο'. Λοιπόν.
 CALL_NO4        | It's tomorrow. I'm asking. | Αύριο είναι. Ρωτάω.
+; What the rules say (RULE_*, and so on): they know these by name (common/tools/bonusbin.py OWN)
+BACK            | Hiccup. It's five seconds ago. | Λόξιγκας. Πέντε δεύτερα πριν.
+UNDONE          | That trap never happened. | Αυτή η παγίδα δεν έγινε ποτέ.
+SENT            | An Angel. It's a while ago now. | Άγγελος. Σε πήγε λίγο πίσω.

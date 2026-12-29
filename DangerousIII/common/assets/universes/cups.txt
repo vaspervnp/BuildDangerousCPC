@@ -1,0 +1,9 @@
+; Between Doctor What and Star Trip: a bonus (common/rules/bonus_cups.asm).
+bonus
+room bo_cups CU_NAME
+start bo_cups 15 20
+portal bo_cups 0 0 trip
+palette green
+music cups
+; 1-8 the edge of a table, all the way round; ( ) a lamp over it
+tiles 12345678()

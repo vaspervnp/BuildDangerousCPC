@@ -11,6 +11,7 @@ Re-running overwrites the PNGs: change the pictures here.
 import math
 import os
 from PIL import Image
+import bonuses as extra
 import disasters
 import people
 
@@ -755,6 +756,19 @@ def everybody():
     save('mother_mouths', mouths)
 
 
+def bonuses():
+    """Between some of the universes."""
+    save('lost', extra.lost())
+    save('people_plates', extra.plates())
+    save('tiles_plates', extra.plates_tiles())
+    save('people_cups', extra.cups())
+    save('tiles_cups', extra.cups_tiles())
+    save('people_flight', extra.flight())
+    save('tiles_flight', extra.flight_tiles())
+    for name in ('plates', 'cups', 'flight'):
+        save('thing_' + name, [extra.ARROW if name == 'flight' else extra.NOTHING])
+
+
 def traps():
     """Each trap taped and live; and what flies about when one goes off, the last game's."""
     save('traps', disasters.traps() + sheet('hazards', 8)[34:42])
@@ -779,6 +793,7 @@ if __name__ == '__main__':
     title()
     traps()
     everybody()
+    bonuses()
     portal()
     vortex()
     font()

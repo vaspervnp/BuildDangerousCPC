@@ -11,7 +11,7 @@ UF_LENGTH       equ 1
 UF_SUMS         equ 3
 UF_DATA         equ 5
 
-UNIVERSES       equ 10
+UNIVERSES       equ 13
 HOLD_PERIOD     equ 45              ; her note: F6
 HOLD_VOL        equ 9
 KEPT_FRAMES     equ 60              ; or it would be over before it began

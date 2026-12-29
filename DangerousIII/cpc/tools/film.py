@@ -20,12 +20,13 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import play                                                                 # noqa: E402  (it goes to cpc/)
+from bonus import Bonus                                                     # noqa: E402
 from convert import FONT_CHARS, UNIVERSES                                   # noqa: E402
 from cpcrun import CPC, FRAME_T                                             # noqa: E402
 
 VIEW_W, VIEW_H = 384, 216
 WATCHED = ('LEVEL', 'CUR_ROOM', 'PL_STATE', 'DANGER_LIVE', 'PATIENCE', 'PORTAL_OPEN', 'PL_ACT', 'CALL_CHOICE', 'DARK', 'FLAT', 'LT_GLOVE',
-           'TREBLES', 'FOLLOWERS', 'CARDS', 'NO_BONUS', 'LINE_AT', 'END_PAGE')
+           'TREBLES', 'FOLLOWERS', 'CARDS', 'NO_BONUS', 'BONUS_ON', 'LINE_AT', 'END_PAGE')
 CARD, LETTER = 13, 14
 
 
@@ -111,7 +112,13 @@ class Film(play.Player):
                 if got['why'] == 'out':
                     break
                 seed += 100
-            self.until(lambda: where() == n + 1)
+            self.until(lambda: self.v('BONUS_ON') or where() == n + 1)
+            if self.v('BONUS_ON'):
+                self.note('a bonus')
+                got = Bonus(self, self.args.hands).play()
+                self.note(f'bonus {got}')
+                print('  a bonus', got, flush=True)
+                self.until(lambda: where() == n + 1 and not self.v('BONUS_ON'))
         self.args.universe = 'ending'
         self.step(n=150)
         whose = [self.v('LINE_WHO', i) for i in range(7)]

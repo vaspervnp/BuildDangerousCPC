@@ -197,3 +197,110 @@ run 40
 = lineup ending
 run 200
 
+; What's between them. The rules' own numbers: common/rules/bonus*.asm
+= lost mansion 3 26 7
+alone
+run 3
+run 1 up
+run 40
+run 1 fire
+run 45
+poke back_buf+31 9
+poke back_buf+10 1
+poke back_buf+11 9
+poke back_buf+12 19
+poke back_buf+13 12
+poke back_buf+14 5
+poke back_buf+15 9
+poke back_buf+16 9
+poke back_buf+17 16
+poke back_buf+18 3
+poke back_buf+19 9
+poke back_buf+20 14
+poke back_buf+21 21
+run 14 right
+
+= plates plates
+run 30
+run 1 fire
+lang
+run 2
+poke back_buf+31 200
+poke back_buf+10 1
+poke back_buf+11 9
+poke back_buf+12 18
+poke back_buf+13 11
+poke back_buf+14 255
+run 1 fire+up
+run 25
+poke back_buf+10 1
+poke back_buf+11 9
+poke back_buf+12 18
+poke back_buf+13 13
+poke back_buf+14 255
+run 1 fire
+run 25
+poke back_buf+10 1
+poke back_buf+11 9
+poke back_buf+12 18
+poke back_buf+13 11
+poke back_buf+14 255
+run 1 fire+up
+run 25
+poke back_buf+10 1
+poke back_buf+11 9
+poke back_buf+12 18
+poke back_buf+13 13
+poke back_buf+14 255
+run 1 fire
+run 25
+poke back_buf+10 1
+poke back_buf+11 9
+poke back_buf+12 18
+poke back_buf+13 11
+poke back_buf+14 255
+run 1 fire+up
+run 25
+poke back_buf+10 1
+poke back_buf+11 9
+poke back_buf+12 18
+poke back_buf+13 13
+poke back_buf+14 255
+run 1 fire
+run 25
+poke back_buf+10 1
+poke back_buf+11 9
+poke back_buf+12 18
+poke back_buf+13 11
+poke back_buf+14 255
+run 1 fire+up
+run 25
+poke back_buf+10 1
+poke back_buf+11 9
+poke back_buf+12 18
+poke back_buf+13 11
+poke back_buf+14 255
+poke back_buf+15 1
+poke back_buf+16 2
+poke back_buf+17 8
+poke back_buf+18 13
+poke back_buf+19 1
+run 1 fire+up
+run 4
+
+= hats cups
+run 30
+run 1 fire
+lang
+until back_buf+10 2 - 200
+run 26
+
+= flight flight
+run 30
+run 1 fire
+lang
+until back_buf+13 6 - 200
+run 1 fire
+until back_buf+14 15 - 200
+run 1 fire
+run 42

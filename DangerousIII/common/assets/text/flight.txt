@@ -1,0 +1,16 @@
+; A bonus: the flight of Lakis (common/rules/bonus_flight.asm). First, in this order: its name, what's counted, what's said if
+; it's perfect, and if it isn't; and how it's played. 30 characters at most, but for the captions.
+FL_NAME         | The flight of Lakis | Η πτήση του Λάκη
+FL_WHAT         | Best, metres | Μέτρα
+FL_ALL          | He's asked for a window seat. | Ζήτησε θέση στο παράθυρο.
+FL_SOME         | Lakis: mostly healed. Again. | Λάκης: σχεδόν καλά. Πάλι.
+FL_HOW1         | Three goes, for 100 metres. | Τρεις βολές, για 100 μέτρα.
+FL_HOW2         | SPACE stops the angle, | Το SPACE σταματάει τη γωνία,
+FL_HOW3         | and SPACE stops the power. | και το SPACE τη δύναμη.
+FL_READY        | SPACE: go | SPACE: πάμε
+FL_ANGLE        | The angle. SPACE | Η γωνία. SPACE
+FL_POWER        | And the power. SPACE | Και η δύναμη. SPACE
+; One after each go
+FL_ONE          | Lakis: 'Is that it, then?' | Λάκης: 'Τελειώσαμε;'
+FL_TWO          | Lakis: 'I can see my office.' | Λάκης: 'Βλέπω το γραφείο μου.'
+FL_THREE        | Lakis: 'I'd like to go home.' | Λάκης: 'Θέλω να πάω σπίτι.'

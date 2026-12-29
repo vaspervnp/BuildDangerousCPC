@@ -1,0 +1,270 @@
+; What's between some of the universes (common/rules/bonus*.asm). Nothing in it costs a curler, and all of it perfect is worth
+; something. What each keeps is from back_buf+10 on, in the order it's listed in its file.
+poke boot_universe 0
+poke people_on 0
+poke calls_on 0
+poke twists_on 0
+run 5
+; Lost property, on the way to BC
+pokew pl_x #071a
+poke cur_room 3
+run 3
+poke patience 16
+run 1 up
+run 30
+poke patience 5
+run 1 fire
+same universe build/bc.uni
+expect bonus_on 2
+expect back_buf 1
+expect back_buf+3 12
+run 1 left                      ; she goes as far as the edge of the shaft
+until pl_x 6 left 100
+run 5 left
+expect pl_x 6
+until pl_x 24 right 100
+run 5 right
+expect pl_x 24
+poke back_buf+10 1              ; a hat, his, under her
+poke back_buf+11 1
+poke back_buf+12 24
+poke back_buf+13 10
+run 12
+expect back_buf+2 1
+expect back_buf+33 0
+expect score+1 1
+shot bonus_fall
+poke back_buf+10 4              ; and another's: it's worth nothing
+poke back_buf+11 1
+poke back_buf+12 23
+poke back_buf+13 9
+run 6
+expect back_buf+2 1
+expect back_buf+33 1
+expect score+1 1
+expect patience 5
+poke back_buf+31 0              ; that's the lot: all of his, but not only his
+poke back_buf+10 0
+poke back_buf+14 0
+poke back_buf+18 0
+poke back_buf+22 0
+poke back_buf+26 0
+poke back_buf+2 12
+run 2
+expect back_buf 2
+expect pl_state 2
+expect patience 5
+run 30
+shot bonus_fall_card
+run 1 fire
+run 1
+expect bonus_on 0
+expect patience 11
+expect breath_max 200
+expect pl_state 0
+expect cur_room 2
+; Plates, on the way to Martel
+pokew pl_x #071a
+poke cur_room 1
+run 3
+poke patience 16
+run 1 up
+run 30
+poke patience 16
+run 1 fire
+same universe build/plates.uni
+expect bonus_on 1
+expect back_buf 0
+run 30
+shot bonus_plates_how
+run 1 fire
+run 2
+expect back_buf 1
+expect pl_dir 0
+run 1 left
+run 1
+expect pl_dir 1
+run 1 right
+run 1
+expect pl_dir 0
+poke back_buf+31 200            ; (nobody throws any more)
+poke back_buf+10 1              ; one from the right, at her
+poke back_buf+11 9
+poke back_buf+12 18
+poke back_buf+13 13
+poke back_buf+14 #ff
+run 1 fire
+run 2
+expect back_buf+2 1
+run 30
+expect back_buf+10 0
+poke back_buf+10 1              ; one over her: the handbag goes under it
+poke back_buf+11 9
+poke back_buf+12 18
+poke back_buf+13 11
+poke back_buf+14 #ff
+run 1 fire
+run 7
+expect back_buf+2 1
+run 12
+run 1 fire+up                   ; and over her head
+run 3
+expect back_buf+2 2
+shot bonus_plates
+run 30
+poke back_buf+10 1              ; and into the hair, which holds
+poke back_buf+11 1
+poke back_buf+12 12
+poke back_buf+13 13
+poke back_buf+14 1
+run 20
+expect back_buf+2 2
+expect patience 16
+poke back_buf+30 0
+poke back_buf+2 24
+run 40
+expect back_buf 2
+expect patience 16
+expect breath_gift 20           ; no use for a curler: breath, then
+run 30
+run 1 fire
+same universe build/martel.uni
+expect breath_max 24             ; (260 and 20)
+run 1
+expect bonus_on 0
+; Lost property again; and straight out of it to the menu's no good, so on
+pokew pl_x #0719
+poke cur_room 0
+run 3
+poke patience 16
+run 1 up
+run 30
+poke patience 16
+run 1 fire
+same universe build/what.uni
+expect bonus_on 2
+expect breath_gift 0
+run 3
+poke back_buf 2
+poke back_buf+9 0
+run 1 fire
+run 1
+; Hats, on the way to Star Trip
+pokew pl_x #071a
+poke cur_room 2
+run 3
+poke patience 16
+run 1 up
+run 30
+poke patience 4
+run 1 fire
+same universe build/cups.uni
+run 30
+run 1 fire
+until back_buf+10 3 - 800
+shot bonus_cups
+poke back_buf+15 0              ; he's under the first
+until pl_x 25 right 200
+run 5
+run 1 fire
+expect back_buf+10 4
+expect back_buf+2 0
+run 20
+shot bonus_cups_ferret
+until back_buf+10 3 - 900
+poke back_buf+15 2              ; and now he's here
+run 1 fire
+expect back_buf+2 1
+until back_buf+10 3 - 900
+expect back_buf+12 2
+poke back_buf+12 4              ; the last round
+run 1 fire
+until back_buf 2 - 200
+expect patience 4
+run 30
+run 1 fire
+same universe build/trip.uni
+expect patience 10
+run 1
+pokew pl_x #0704
+poke cur_room 1
+run 3
+poke patience 16
+run 1 up
+run 30
+poke patience 16
+run 1 fire
+same universe build/skirmish.uni
+run 3
+poke back_buf 2
+poke back_buf+9 0
+run 1 fire
+run 1
+; And Lakis, on the way to the North Pole
+pokew pl_x #071a
+poke cur_room 0
+run 3
+poke patience 16
+run 1 up
+run 30
+poke patience 2
+run 1 fire
+same universe build/flight.uni
+run 30
+run 1 fire
+run 3
+until back_buf+13 6 - 200       ; forty-five degrees
+run 1 fire
+expect back_buf+10 1
+until back_buf+14 16 - 200      ; as hard as it goes
+run 1 fire
+expect back_buf+10 2
+run 40
+shot bonus_flight
+until back_buf+10 3 - 300
+expect back_buf+2 112
+run 10
+until back_buf+10 0 - 200
+until back_buf+13 0 - 200
+run 1 fire
+run 1
+expect back_buf+10 1
+run 1 fire
+run 1
+expect back_buf+10 2
+until back_buf+10 3 - 300       ; not as far
+expect back_buf+2 112
+until back_buf+10 0 - 200
+run 1 fire
+run 1
+expect back_buf+10 1
+run 1 fire
+until back_buf 2 - 600
+expect patience 4
+expect breath_gift 0
+shot bonus_flight_card
+run 30
+run 1 fire
+same universe build/christmas.uni
+expect patience 10
+; The interval, in the middle of one, and back to the menu
+run 1
+pokew pl_x #071b
+poke cur_room 0
+run 3
+poke patience 16
+run 1 up
+run 30
+poke patience 16
+run 1 fire
+same universe build/finale.uni
+expect bonus_on 2
+run 10
+run 1 esc
+run 3
+expect paused 1
+run 1 mark
+run 5
+same universe build/title.uni
+expect bonus_on 0
+expect fall_due 0

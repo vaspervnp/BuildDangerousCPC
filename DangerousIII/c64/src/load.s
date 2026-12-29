@@ -4,7 +4,10 @@
 ;@ disk_load uses a
 disk_load
         ora #"0"
-        sta disk_name
+        cmp #$3a                ; 0 to 9, a...
+        bcc _name
+        adc #$41-$3a-1
+_name   sta disk_name
         lda irq_quiet
         pha
         sei
@@ -191,15 +194,14 @@ _some   rts
 ; How far along the tape is universe A? Out: A = 0: before all of them; the title's first, and then the others in their order.
 ;@ tape_place uses a
 tape_place
-        cmp #9
-        bcc _in
-        beq _title
-        lda #0                  ; the loader's
+        cmp #UNIVERSES
+        bcs _none
+        tax
+        lda _places,x
         rts
-_title  lda #1
+_none   lda #0                  ; the loader's
         rts
-_in     adc #2
-        rts
+_places .byte 2, 3, 5, 6, 8, 9, 11, 12, 13, 1, 4, 7, 10     ; by UNI_*: the bonuses are in between (tools/mktape.py ORDER)
 ;@ tape_other
 tape_other
         lda tp_id

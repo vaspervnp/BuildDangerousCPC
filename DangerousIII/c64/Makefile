@@ -10,10 +10,14 @@ G64  := $(PY) tools/c64gfx.py
 
 UNIVERSES := mansion bc martel what trip skirmish christmas finale ending title # in the order of UNIVERSES in convert.py
 UNIFILES  := $(UNIVERSES:%=$(B)/%.uni)
+# What's between some of them. Their programs come with the game's, so their files are made after it.
+BONUSES   := plates cups flight
+BONUSFILES := $(BONUSES:%=$(B)/%.uni)
+STOPS     := $(UNIVERSES) $(BONUSES)
 PLACES    := $(filter-out ending title,$(UNIVERSES))
 
 FACES := $(B)/weird.bin $(B)/eyes.bin $(B)/mouths.bin $(B)/mother.bin $(B)/mother_mouths.bin
-BINS  := $(FACES) $(patsubst %,$(B)/%.bin,portal portal_small vignettes acts bambis traps tiles font tasha duck) $(B)/vortex.zx0
+BINS  := $(FACES) $(patsubst %,$(B)/%.bin,portal portal_small vignettes acts bambis lost traps tiles font tasha duck) $(B)/vortex.zx0
 TOOLS := tools/c64gfx.py ../spectrum/tools/zxgfx.py
 
 all: $(B)/rv.d64 $(B)/rv.tap
@@ -21,7 +25,7 @@ all: $(B)/rv.d64 $(B)/rv.tap
 $(B):
 	mkdir -p $@
 
-$(B)/tiles.bin $(B)/portal.bin $(B)/portal_small.bin $(UNIVERSES:%=$(B)/tiles_%.bin): $(B)/%.bin: $(GFX)/%.png $(TOOLS) | $(B)
+$(B)/tiles.bin $(B)/portal.bin $(B)/portal_small.bin $(STOPS:%=$(B)/tiles_%.bin): $(B)/%.bin: $(GFX)/%.png $(TOOLS) | $(B)
 	$(G64) tiles $< $@
 
 $(B)/font.bin: $(GFX)/font.png $(TOOLS) | $(B)
@@ -30,10 +34,10 @@ $(B)/font.bin: $(GFX)/font.png $(TOOLS) | $(B)
 $(B)/tasha.bin: $(GFX)/tasha.png $(TOOLS) | $(B)
 	$(G64) sprites $< $@ --mirror
 
-$(B)/duck.bin $(B)/acts.bin $(B)/vignettes.bin $(B)/bambis.bin $(PLACES:%=$(B)/costume_%.bin) $(UNIVERSES:%=$(B)/people_%.bin): $(B)/%.bin: $(GFX)/%.png $(TOOLS) | $(B)
+$(B)/duck.bin $(B)/acts.bin $(B)/vignettes.bin $(B)/bambis.bin $(B)/lost.bin $(PLACES:%=$(B)/costume_%.bin) $(STOPS:%=$(B)/people_%.bin): $(B)/%.bin: $(GFX)/%.png $(TOOLS) | $(B)
 	$(G64) sprites $< $@
 
-$(B)/traps.bin $(PLACES:%=$(B)/thing_%.bin): $(B)/%.bin: $(GFX)/%.png $(TOOLS) | $(B)
+$(B)/traps.bin $(PLACES:%=$(B)/thing_%.bin) $(BONUSES:%=$(B)/thing_%.bin): $(B)/%.bin: $(GFX)/%.png $(TOOLS) | $(B)
 	$(G64) sprites8 $< $@
 
 $(B)/thing_title.bin: $(GFX)/thing_title.png $(TOOLS) | $(B)
@@ -59,26 +63,35 @@ $(B)/strings.asm: $(B)/text/strings.txt $(GFX)/font.png $(C)/tools/convert.py | 
 	$(CONV) text $< $@ $(GFX)/font.png
 
 # A universe: its rooms, its words, its tune, its pictures; and all that as one packed file.
-$(UNIVERSES:%=$(B)/%.asm): $(B)/%.asm: $(C)/assets/universes/%.txt $(wildcard $(C)/assets/rooms/*.txt) $(C)/tools/convert.py | $(B)
+$(STOPS:%=$(B)/%.asm): $(B)/%.asm: $(C)/assets/universes/%.txt $(wildcard $(C)/assets/rooms/*.txt) $(C)/tools/convert.py | $(B)
 	$(CONV) universe $< $@
 
-$(UNIVERSES:%=$(B)/text_%.asm): $(B)/text_%.asm: $(B)/text/%.txt $(GFX)/font.png $(C)/tools/convert.py | $(B)
+$(STOPS:%=$(B)/text_%.asm): $(B)/text_%.asm: $(B)/text/%.txt $(GFX)/font.png $(C)/tools/convert.py | $(B)
 	$(CONV) text $< $@ $(GFX)/font.png uni
 
-$(UNIVERSES:%=$(B)/tune_%.asm): $(B)/tune_%.asm: $(C)/assets/music.txt $(C)/tools/music.py | $(B)
+$(STOPS:%=$(B)/tune_%.asm): $(B)/tune_%.asm: $(C)/assets/music.txt $(C)/tools/music.py | $(B)
 	$(PY) $(C)/tools/music.py $< $@ $*
 
 $(PLACES:%=$(B)/%.uni): $(B)/%.uni: $(B)/costume_%.bin
 $(UNIFILES): $(B)/%.uni: $(B)/%.asm $(B)/text_%.asm $(B)/tune_%.asm $(B)/tiles_%.bin $(B)/people_%.bin $(B)/thing_%.bin src/layout.asm tools/packuni.py ../cpc/tools/packuni.py $(wildcard $(C)/assets/scenes_*.asm) $(C)/rules/scripts.asm
 	$(PY) tools/packuni.py $* $(B)
 
+BONUS_PARTS := $(B)/own_text.asm $(foreach n,$(BONUSES),$(B)/$(n).asm $(B)/tune_$(n).asm $(B)/tiles_$(n).bin $(B)/people_$(n).bin $(B)/thing_$(n).bin)
+
+# What the bonuses say, and what's only said in one universe, by name.
+$(B)/own_text.asm: $(STOPS:%=$(B)/text_%.asm) $(C)/tools/bonusbin.py
+	$(PY) $(C)/tools/bonusbin.py text $(B)
+
 # The rules, and the rest that's a Z80's, as a 6502's; and everything together.
-$(B)/game.tas: $(wildcard src/*.asm src/*.s) $(wildcard $(C)/rules/*.asm $(C)/sound/*.asm) ../cpc/src/hud.asm ../spectrum/src/portal.asm $(B)/strings.asm tools/z80to6502.py
+$(B)/game.tas: $(wildcard src/*.asm src/*.s) $(wildcard $(C)/rules/*.asm $(C)/sound/*.asm) ../cpc/src/hud.asm ../spectrum/src/portal.asm $(B)/strings.asm $(B)/own_text.asm tools/z80to6502.py
 	$(PY) tools/z80to6502.py src/main.asm $@
 
-$(B)/rv.bin: $(B)/game.tas $(BINS)
-	$(TASS) -q -a --long-branch --nostart -I . --labels=$(B)/rv.lab --vice-labels-numeric -L $(B)/rv.lst -o $@ $<
-	$(PY) tools/symbols.py $(B)/rv.lab $(B)/rv.sym $@
+$(B)/rv.bin $(BONUSFILES) &: $(B)/game.tas $(BINS) $(BONUS_PARTS) $(C)/tools/bonusbin.py tools/packuni.py ../cpc/tools/packuni.py
+	$(TASS) -q -a --long-branch --nostart -I . --labels=$(B)/rv.lab --vice-labels-numeric -L $(B)/rv.lst -o $(B)/all.bin $<
+	cp $(B)/all.bin $(B)/rv.bin
+	$(PY) tools/symbols.py $(B)/rv.lab $(B)/rv.sym $(B)/rv.bin
+	$(PY) $(C)/tools/bonusbin.py cut $(B) src/layout.asm
+	set -e; for n in $(BONUSES); do $(PY) tools/packuni.py $$n $(B); done
 
 # Headless runs (tools/c64run.py): the CPC's scripts, for the rules are the same, except where this machine has its own in tests.
 RUN := $(PY) tools/c64run.py $(B)/rv.bin --sym $(B)/rv.sym --out $(B)/shots
@@ -111,10 +124,10 @@ $(B)/loader.prg $(B)/tapeload.prg: src/loader.s src/tape.s src/unpack.s $(B)/rev
 	(echo "ON_TAPE = $(if $(findstring tapeload,$@),1,0)"; cat $(B)/game_at.s src/loader.s) > $(@:.prg=.tas)
 	$(TASS) -q -a --long-branch -I . -o $@ $(@:.prg=.tas)
 
-$(B)/rv.tap: $(B)/tapeload.prg $(B)/revive8b.zx0 $(B)/loading.zx0 $(B)/game.zx0 $(UNIFILES) tools/mktape.py
+$(B)/rv.tap: $(B)/tapeload.prg $(B)/revive8b.zx0 $(B)/loading.zx0 $(B)/game.zx0 $(UNIFILES) $(BONUSFILES) tools/mktape.py
 	$(PY) tools/mktape.py $(B) $@
 
-$(B)/rv.d64: $(B)/loader.prg $(B)/loading.zx0 $(B)/game.zx0 $(UNIFILES) tools/mkdisk.py
+$(B)/rv.d64: $(B)/loader.prg $(B)/loading.zx0 $(B)/game.zx0 $(UNIFILES) $(BONUSFILES) tools/mkdisk.py
 	$(PY) tools/mkdisk.py disk $(B) $@
 
 # The manuals, English and Greek, as PDFs (needs: pip install markdown fpdf2). `make shots` takes their screenshots again, by the

@@ -37,7 +37,7 @@ The SID has three voices, and so has the driver: the bass and the effects on the
 |---|---|
 | $0002 | the Z80's registers, and a few more |
 | $0400 | the pens of every cell |
-| $0800 | the game, 38K; 1.9K free |
+| $0800 | the game, 40K; under 100 bytes free |
 | $A800 | a universe, one at a time: 6K |
 | $C000 | the screen's colours, tables, variables |
 | $CC19 | the title and the mansion, packed, once they've been loaded: 5K, most of it under the I/O |
@@ -52,7 +52,7 @@ The SID has three voices, and so has the driver: the bass and the effects on the
 `LOAD` (or SHIFT and RUN/STOP), PLAY, `RUN`, and PLAY stays down: the machine has the motor. The KERNAL reads only the loader, and the rest comes by `c64/src/tape.s`.
 
 - **A bit's one wave,** 240 cycles or 512, and every wave's an interrupt: about 330 bytes a second. The vortex goes on turning, and the note goes on.
-- **Three minutes to the title,** and 13 seconds at the most for a universe. 4.6 minutes of tape in all.
+- **Three minutes to the title,** and 13 seconds at the most for a universe. 5.1 minutes of tape in all.
 - **It puts up with a lot:** a deck 14% fast or slow, in the test harness. Holes, the wrong place, nobody pressing PLAY: it says so, and goes on listening while the tape's wound back.
 - **The menu and the mansion are kept in memory** after the first time, from a disk as well. Starting again needs the tape wound back to BC, but not before it's BC's turn.
 
@@ -71,4 +71,4 @@ QAOP and SPACE, or the cursor keys, or a joystick in either port; M for the Look
 - No real C64 has tried it. It's been run in two emulators: the test harness, and VICE, with a 1541 in it.
 - Nobody's listened to the SID yet. The notes are measured, and in tune.
 - About one turn in twenty is late, mostly when somebody walks into the picture. It doesn't lose any: they take two frames.
-- It nearly fills the memory. 1.9K's left for the program, and next to nothing elsewhere.
+- It fills the memory. There are under 100 bytes left for the program, and next to nothing elsewhere. A universe's file has 1.2K to spare at the least, so whatever's only wanted in one place should go there, words (`OWN` in `common/tools/bonusbin.py`) or code (`common/rules/bonus_files.asm`).

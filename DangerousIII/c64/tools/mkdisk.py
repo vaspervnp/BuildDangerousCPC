@@ -41,7 +41,7 @@ def main(what, b, *more):
         return path
     files = [('reverse', f'{b}/loader.prg'), ('p', prg('p', open(f'{b}/loading.zx0', 'rb').read(), 0x5800)),
              ('g', prg('g', open(f'{b}/game.zx0', 'rb').read(), at))]
-    files += [(str(n), f'{b}/disk/{n}') for n in (9, 0, 1, 2, 3, 4, 5, 6, 7, 8)]
+    files += [('0123456789abc'[n], f'{b}/disk/{n}') for n in (9, 0, 1, 10, 2, 3, 11, 4, 5, 12, 6, 7, 8)]
     if os.path.exists(out):
         os.remove(out)
     cmd = ['c1541', '-format', 'dangerous iii,rv', 'd64', out]

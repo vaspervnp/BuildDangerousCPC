@@ -73,6 +73,12 @@ RECOLOUR = {
                       21: {O: 'pink', B: 'dark'}, 22: {O: 'pink', B: 'red'}},
     'thing_ending': {range(9): {O: 'pink', B: 'sky'}},
     'people_title': {(0, 1): THANOS, (2, 3): {O: 'red', B: 'purple'}},
+    'tiles_plates': {(4, 5): {B: 'grey'}, 9: {O: 'wood'}, 10: {B: 'green'}, 11: {O: 'purple', B: 'green'}},
+    'tiles_cups': {tuple(range(8)): {B: 'wood', O: 'brown'}, (8, 9): {O: 'yellow'}},
+    'tiles_flight': {2: {O: 'red'}, (3, 4): {W: 'light'}, (5, 6, 7): {B: 'grey'}},
+    'people_plates': {(0, 1): {O: 'pink', B: 'sky'}, (2, 3): {O: 'red'}, (4, 5): {B: 'sky'}, (7, 8): {B: 'cyan'}},
+    'people_cups': {2: {O: 'pink', B: 'sky'}, 3: {O: 'wood'}, (4, 5): {O: 'pink', B: 'sky'}},
+    'people_flight': {(0, 1): {O: 'wood'}, range(2, 17): {O: 'pink', B: 'sky'}},
 }
 
 

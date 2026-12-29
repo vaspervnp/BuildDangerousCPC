@@ -270,6 +270,8 @@ Side-on rooms, one screen each, stairs, jump and duck, a "?" when something is i
 
 **The clock** is GP Weird's breath: 170 to 260 seconds a stop, a quarter more on easy and a fifth less on hard. She's always on the screen, holding the note, her face filling up with colour. When she's empty: with half the traps live she snatches another breath, once, and Tasha goes on without bonuses; with fewer, it's over. In the last thirty seconds the note wobbles, and the music with it.
 
+**Between universes** there's a bonus, while GP Weird gets her breath back: no clock, and nothing to lose. *Lost property*, falling down the vortex, on the way to BC, Doctor What, Star Skirmish and the mansion reversed; *Smash it!*, plates in a taverna, after BC; *Thanos here, Thanos there*, three hats, after Doctor What; *The flight of Lakis*, a catapult, after Star Skirmish. Perfect is worth a curler, or twenty seconds. (Asked for, after the game was done.)
+
 **Difficulty:** easy, normal or hard, in the menu. Besides the breath: on hard the local Thanos comes to her room whenever he's next door, there's no second breath, and a spare second is worth twenty points instead of ten (five on easy).
 
 **Controls:** as in *Relax Dangerous* (arrows or QAOP, SPACE, M, S, L, ESC; joystick with one or two buttons), with M now the Look.

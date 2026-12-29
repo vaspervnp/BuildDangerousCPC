@@ -189,7 +189,7 @@ class C64(cpcrun.CPC):
         m = self.m
         name = bytes(m.ram[(m.ram[0xBB] | m.ram[0xBC] << 8) + i] for i in range(m.ram[0xB7])).decode()
         self.loads.append(name)
-        path = os.path.join(OPTIONS['disk'], name)
+        path = os.path.join(OPTIONS['disk'], str(int(name, 16)))            # (tools/mkdisk.py calls the tenth A)
         ok = os.path.exists(path) and not self.disk.broken and m.t >= self.disk.back * 985248 / 4e6       # (its clock's a CPC's)
         if ok:
             data = open(path, 'rb').read()[2:]

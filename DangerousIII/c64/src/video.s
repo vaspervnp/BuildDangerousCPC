@@ -377,6 +377,30 @@ _same   inc zd
 ; ---------------------------------------------------------------- sprites
 ; They're drawn at whole cells, so a cell of one is eight masks, eight lines of dots, and its pens.
 
+; Lost property (rules/bonus.asm). In: A = which, D = row, E = col. Keeps DE.
+;@ draw_lost uses a,d,e
+draw_lost
+        ldx #PENS_WHITE
+        cmp #3
+        bcc _his
+        sbc #3
+        ldx #$10             ; yellow
+_his    stx lost_gfx+16         ; every cell's pens
+        stx lost_gfx+33
+        stx lost_gfx+50
+        stx lost_gfx+67
+        stx lost_gfx+84
+        stx lost_gfx+101
+        stx lost_gfx+118
+        stx lost_gfx+135
+        stx lost_gfx+152
+        stx lost_gfx+169
+        stx lost_gfx+186
+        stx lost_gfx+203
+        ldx #<lost_gfx
+        ldy #>lost_gfx
+        jmp draw_nth
+
 ; Somebody else. In: A = kind and frame (rules/people.asm person_draw), D = row, E = col. Keeps DE.
 ;@ draw_person uses a,d,e
 draw_person

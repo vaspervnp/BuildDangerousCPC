@@ -342,6 +342,11 @@ draw_bambis:
         ld c,l
         jr draw_nth
 
+; Lost property (rules/bonus.asm). In: A = which, D = row, E = col. Preserves DE; trashes AF,BC,HL.
+draw_lost:
+        ld bc,lost_gfx
+        jr draw_nth
+
 ; Tasha in trouble. In: A = VF_* (rules/vignette.asm), D = row, E = col. Trashes AF,BC,HL.
 draw_frame:
         add a,PF_COUNT          ; (they come after the others)

@@ -71,8 +71,10 @@ boot_universe:  db UNI_TITLE        ; the test harness pokes this
         include "../common/rules/extras.asm"
         include "../common/rules/twists.asm"
         include "../common/rules/ending.asm"
+        include "../common/rules/bonus.asm"
 
         include "build/strings.asm"
+        include "build/own_text.asm"
 
 tiles_gfx:      incbin "build/tiles.bin"
 font_gfx:       incbin "build/font.bin"
@@ -82,6 +84,7 @@ tasha_gfx:      incbin "build/tasha.bin"
                 incbin "build/vignettes.bin"
 traps_gfx:      incbin "build/traps.bin"
 bambis_gfx:     incbin "build/bambis.bin"
+lost_gfx:       incbin "build/lost.bin",0,204 ; (video.s draw_lost: only his. The others are the same, but yellow)
 weird_gfx:      incbin "build/weird.bin"
 eyes_gfx:       incbin "build/eyes.bin"
 mouths_gfx:     incbin "build/mouths.bin"
@@ -90,6 +93,7 @@ mother_mouths_gfx: incbin "build/mother_mouths.bin"
 
 code_end:
         assert code_end <= UNI_ADDR, "too much of it"
+        include "../common/rules/bonus_files.asm"
 
         org UNI_ADDR
 universe:                           ; (for the tests)

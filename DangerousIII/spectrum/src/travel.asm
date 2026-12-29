@@ -17,7 +17,7 @@ UF_LENGTH       equ 1
 UF_SUMS         equ 3
 UF_DATA         equ 5
 
-UNIVERSES       equ 10
+UNIVERSES       equ 13
 TAPE_FLAG       equ #10
 ROM_LOAD        equ #0562           ; in the ROM: LD-BYTES, just after it's said where to come back to
 
@@ -181,7 +181,7 @@ ld_bytes:
 ; ---------------------------------------------------------------- the 128K's other banks
 ; Four universes to a bank, 4K each.
 
-banks:  db BANK_ROM+1, BANK_ROM+3, BANK_ROM+4
+banks:  db BANK_ROM+1, BANK_ROM+3, BANK_ROM+4, BANK_ROM+6
 
 ; Is there anything to page? A 128K in 48K mode says no. Sets `media`. With interrupts off. Trashes AF,BC,DE,HL.
 memory_look:
@@ -265,16 +265,25 @@ preload:
 .one:   push bc
         ld a,UNIVERSES
         sub b
-        push af                     ; how many there are already; the title's first, and then the rest
-        sub 1
-        jr nc,.id
-        ld a,UNI_TITLE
-.id:    ld (tr_id),a
+        push af                     ; how many there are already
+        ld e,a
+        ld d,0
+        ld hl,tape_order
+        add hl,de
+        ld a,(hl)
+        ld (tr_id),a
         ld a,STR_PRELOAD
         call get_string
         pop af
-        add a,GLYPH_0
+        ld b,GLYPH_0-1
+.tens:  inc b
+        sub 10
+        jr nc,.tens
+        add a,10+GLYPH_0
+        inc hl
         ld (hl),a
+        dec hl
+        ld (hl),b
         push hl
         call say_clear
         pop hl
@@ -284,6 +293,8 @@ preload:
         pop bc
         djnz .one
         ret
+
+tape_order:     db 9, 0, 1, 10, 2, 3, 11, 4, 5, 12, 6, 7, 8         ; (the Makefile's TAPE_UNIS)
 
 ; ---------------------------------------------------------------- the vortex
 

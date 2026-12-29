@@ -1,0 +1,14 @@
+; A bonus: three hard hats (common/rules/bonus_cups.asm). First, in this order: its name, what's counted, what's said if it's all
+; of them, and if it isn't; and how it's played. 30 characters at most, but for the captions.
+CU_NAME         | Thanos here, Thanos there | Εδώ Θάνος, εκεί Θάνος
+CU_WHAT         | Found | Βρήκες
+CU_ALL          | Nobody hides from me. | Κανείς δεν μου κρύβεται.
+CU_SOME         | The ferret enjoyed that. | Το κουνάβι το ευχαριστήθηκε.
+CU_HOW1         | He's under one of the hats. | Είναι κάτω από ένα κράνος.
+CU_HOW2         | Bambis moves them about. | Ο Μπάμπης τα μπερδεύει.
+CU_HOW3         | Stand under it, and SPACE. | Στάσου από κάτω, και SPACE.
+CU_READY        | SPACE: go | SPACE: πάμε
+CU_WATCH        | Bambis: 'Watch closely, Auntie!' | Μπάμπης: 'Κοίτα καλά, θεία!'
+CU_WHERE        | So where is he? | Πού είναι λοιπόν;
+CU_HIM          | There. The same face as ever. | Εδώ. Με την ίδια πάντα φάτσα.
+CU_FERRET       | The ferret. It gets everywhere. | Το κουνάβι. Είναι παντού.

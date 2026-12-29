@@ -36,7 +36,10 @@ disk_load:
         jr nc,.none
         ld a,(tr_id)
         add a,'0'
-        ld (disk_number),a
+        cp '9'+1                    ; universe.0 to universe.9, universe.a...
+        jr c,.name
+        add a,'A'-'9'-1
+.name:  ld (disk_number),a
         ld hl,UNI_ADDR
         ld c,DIR_ENTRIES
 .entry: push hl

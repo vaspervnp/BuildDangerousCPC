@@ -15,6 +15,9 @@ main_loop:
         ld a,(paused)
         or a
         jr nz,.interval
+        ld a,(bonus_on)
+        or a
+        jr nz,.bonus
         ld a,(UNI_ADDR+UH_ID)
         cp UNI_ENDING
         jr nc,.ending
@@ -25,6 +28,9 @@ main_loop:
         call acts_update
         call phone_check
         call player_update
+        ld a,(bonus_on)             ; (she's gone, and what's there now isn't a place)
+        or a
+        jr nz,.panel
         call people_update
         call glint_update
         call sense_update
@@ -46,7 +52,9 @@ main_loop:
         jr .panel
 .ending:
         call ending_update
-        call hud_update
+        jr .hud
+.bonus: call bonus_update
+.hud:   call hud_update
         jr .panel
 
 ; L: the other language.

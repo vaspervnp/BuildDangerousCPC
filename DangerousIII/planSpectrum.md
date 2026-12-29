@@ -42,13 +42,13 @@ A room is 32×22 cells, which leaves two rows and no panel.
 | #4000 | the screen |
 | #5B00 | a universe, one at a time: 6K |
 | #7300 | pens, variables, stack, the interrupt table |
-| #8000 | the game, 25K; about 7.5K free |
-| the 128K's banks 1, 3, 4 | the ten universes, packed, 4K each |
+| #8000 | the game, 26K; 6.5K free |
+| the 128K's banks 1, 3, 4, 6 | the ten universes and the three bonuses, packed, 4K each |
 
 ## The tape
 
 - BASIC, a loader with REVIVE8BIT's screen in it, the picture, the game, then the universes in the order she visits them, and the title and the mansion again. Every block is at the ROM's own speed and is read by the ROM.
-- **A 128K** reads all ten at the start (four minutes more), and never needs the tape again.
+- **A 128K** reads all thirteen at the start (five minutes more), and never needs the tape again.
 - **A 48K** reads each when she gets there: under half a minute. There's no motor to switch off, so it asks for the tape to be started, and stopped.
 - Blocks that aren't the one she wants are passed over. Everything has a checksum besides the ROM's.
 
