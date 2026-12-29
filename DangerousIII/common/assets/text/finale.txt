@@ -1,4 +1,7 @@
 ; What's only said in the mansion, reversed.
+; The rules say them, there and in another universe: they have to be the same numbers in both (common/tools/bonusbin.py)
+SENT            | An Angel. It's a while ago now. | Άγγελος. Σε πήγε λίγο πίσω.
+MISSED          | He missed. Norms always miss. | Αστόχησε. Οι Νορμ όλο αστοχούν.
 FI_CONSERVATORY | The mansion. It's back to front. | Η έπαυλη. Από την ανάποδη.
 FI_LIBRARY      | The library. Now it's a yrarbil. | Βιβλιοθήκη. Τώρα ηκηθοιλβιβ.
 FI_SURGERY      | The surgery. Mind the other leg. | Το ιατρείο. Το άλλο πόδι.

@@ -6,7 +6,7 @@
 
 **All ten milestones are done.** The game is whole, from the loading picture to the new mayor: the title and its menu, how it began, the mansion, Goth Town, Earth 42, the TARDY, the USS *Free Enterprise*, the Debt Star, the North Pole, the mansion the wrong way round, and seven men in a row, one of whom is hers. That's 46 rooms, Bambis in sixteen of them, 96 traps, and an ending for whichever she takes home. And between any two of those places, a bonus.
 
-The manuals: [English](cpc/manual.md) ([PDF](cpc/manual.pdf)), [Ελληνικά](cpc/manual_gr.md) ([PDF](cpc/manual_gr.pdf)). There's a file to double-click for Windows, one for Linux, and a five-minute video in each language (`make windows linux video`).
+The manuals: [English](cpc/manual.md) ([PDF](cpc/manual.pdf)), [Ελληνικά](cpc/manual_gr.md) ([PDF](cpc/manual_gr.pdf)). There's a file to double-click for Windows, one for Linux, and a six-minute video in each language (`make windows linux video`).
 
 Milestone 4's question is still open: is it fun? Please play it.
 
@@ -32,7 +32,7 @@ From `cpc/`:
     make shots      # their screenshots again, in both languages, from docs/shots.txt
     make windows    # build/win: ReverseDangerous.exe, with the emulator inside, and a zip of it (from WSL)
     make linux      # build/linux: ReverseDangerous.run, the same for Linux, and a tar.gz of it (caprice32 snap)
-    make video      # build/video: five minutes of it, in Greek and in English, 1920x1080 (ffmpeg, caprice32 snap)
+    make video      # build/video: six minutes of it, in Greek and in English, 1920x1080 (ffmpeg, caprice32 snap)
     make art        # redraw common/assets/gfx, after editing common/tools/art.py
 
 It needs what the first two do: rasm, iDSK, Python 3 with Pillow and z80.
@@ -96,6 +96,12 @@ The loader (`loader.asm`) puts up the picture, then the game, which is one file.
 
 ## Log
 
+### The videos, with the bonuses
+
+- **Both filmed again,** in Greek and in English: 6:21 and 6:17. All four of the bonuses are in it, with the card at the end of each but one. Still nothing about how it ends.
+- **Six games were played in each language** to choose one. In this one she leaves Martel with a single second of breath, and finds Thanos under the hat five times out of five. Again the languages part company at the trebles in Star Trip.
+- **It showed up a mistake,** from when the C64 was short of room and what's only said in one universe went to that universe's file: a Norm and a Sleeping Angel turn up again in the mansion reversed, and there they'd have said something else, or rubbish. It was in all three machines' bonus versions; it isn't any more. `bonusbin.py` now reads the universes to see where each of those lines is wanted, and won't build if it's missing from one; and there's a test (`cpc/tests/finale_says.txt`).
+
 ### A bonus between universes
 
 Asked for: something between the stages that can't cost her anything. Six were thought up, and four chosen. GP Weird stops for breath, so there's no clock, and nothing in one takes a curler. All of it perfect is 1000 points and a curler; or if she'd have had no use for one, twenty seconds more breath in the next universe.
@@ -113,7 +119,7 @@ Asked for: something between the stages that can't cost her anything. Six were t
 - **They can all be done perfectly.** `cpc/tools/bonus.py` plays them: with sure hands, lost property came out perfect 24 times in 24, at all four speeds, and the others each time they were tried. With unsure ones it broke 15 to 18 of the plates, and found two to five of the Thanoses.
 - **Played through by itself** on a CPC, a C64, and a Spectrum of 48K and of 128K, the whole game with all seven of them, and all the tests pass on all three. The C64's were loaded in VICE as well, out of the Linux package. Not on real machines, and nobody's judged the fun of them yet.
 - The tunes are opera, as ever: the Toreador Song, the gallop from *William Tell*, and the *Flight of the Bumblebee*.
-- **The videos are from before this,** and don't have them.
+- The videos were from before this, until they were filmed again (above).
 
 ### The Commodore 64's packages
 

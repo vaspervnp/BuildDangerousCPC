@@ -83,7 +83,7 @@ $(B)/sizes.asm: $(UNIFILES) tools/packuni.py
 BONUS_PARTS := $(B)/own_text.asm $(foreach n,$(BONUSES),$(B)/$(n).asm $(B)/tune_$(n).asm $(B)/tiles_$(n).bin $(B)/people_$(n).bin $(B)/thing_$(n).bin)
 
 # What the bonuses say, and what's only said in one universe, by name.
-$(B)/own_text.asm: $(STOPS:%=$(B)/text_%.asm) $(C)/tools/bonusbin.py
+$(B)/own_text.asm: $(STOPS:%=$(B)/text_%.asm) $(C)/tools/bonusbin.py $(wildcard $(C)/assets/universes/*.txt $(C)/assets/rooms/*.txt)
 	$(PY) $(C)/tools/bonusbin.py text $(B)
 
 # The game. The bonuses' programs are at the end of it (../common/rules/bonus_files.asm), and go in their own files.

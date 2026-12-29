@@ -79,7 +79,7 @@ $(UNIFILES): $(B)/%.uni: $(B)/%.asm $(B)/text_%.asm $(B)/tune_%.asm $(B)/tiles_%
 BONUS_PARTS := $(B)/own_text.asm $(foreach n,$(BONUSES),$(B)/$(n).asm $(B)/tune_$(n).asm $(B)/tiles_$(n).bin $(B)/people_$(n).bin $(B)/thing_$(n).bin)
 
 # What the bonuses say, and what's only said in one universe, by name.
-$(B)/own_text.asm: $(STOPS:%=$(B)/text_%.asm) $(C)/tools/bonusbin.py
+$(B)/own_text.asm: $(STOPS:%=$(B)/text_%.asm) $(C)/tools/bonusbin.py $(wildcard $(C)/assets/universes/*.txt $(C)/assets/rooms/*.txt)
 	$(PY) $(C)/tools/bonusbin.py text $(B)
 
 # The rules, and the rest that's a Z80's, as a 6502's; and everything together.

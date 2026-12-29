@@ -1,4 +1,6 @@
 ; What's only said in Doctor What.
+; The rules say it, there and in another universe: it has to be the same number in both (common/tools/bonusbin.py)
+SENT            | An Angel. It's a while ago now. | Άγγελος. Σε πήγε λίγο πίσω.
 WH_CONSOLE      | The TARDY. Late since 1963. | Η ΑΡΓΩ. Άργησε από το 1963.
 WH_CORRIDOR     | The corridor. The same one. | Ο διάδρομος. Ο ίδιος πάλι.
 WH_NEXT         | Next Tuesday. Very tidy. | Η άλλη Τρίτη. Πεντακάθαρα.
@@ -32,4 +34,3 @@ CALL_NO4        | It's tomorrow. I'm asking. | Αύριο είναι. Ρωτάω
 ; What the rules say (RULE_*, and so on): they know these by name (common/tools/bonusbin.py OWN)
 BACK            | Hiccup. It's five seconds ago. | Λόξιγκας. Πέντε δεύτερα πριν.
 UNDONE          | That trap never happened. | Αυτή η παγίδα δεν έγινε ποτέ.
-SENT            | An Angel. It's a while ago now. | Άγγελος. Σε πήγε λίγο πίσω.

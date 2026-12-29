@@ -74,7 +74,7 @@ $(UNIFILES): $(B)/%.uni: $(B)/%.asm $(B)/text_%.asm $(B)/tune_%.asm $(B)/tiles_%
 BONUS_PARTS := $(B)/own_text.asm $(foreach n,$(BONUSES),$(B)/$(n).asm $(B)/tune_$(n).asm $(B)/tiles_$(n).bin $(B)/people_$(n).bin $(B)/thing_$(n).bin)
 
 # What the bonuses say, and what's only said in one universe, by name.
-$(B)/own_text.asm: $(STOPS:%=$(B)/text_%.asm) $(C)/tools/bonusbin.py
+$(B)/own_text.asm: $(STOPS:%=$(B)/text_%.asm) $(C)/tools/bonusbin.py $(wildcard $(C)/assets/universes/*.txt $(C)/assets/rooms/*.txt)
 	$(PY) $(C)/tools/bonusbin.py text $(B)
 
 # The game. The bonuses' programs are at the end of it (../common/rules/bonus_files.asm), and go in their own files.
@@ -152,7 +152,7 @@ manual.pdf manual_gr.pdf: %.pdf: %.md ../../tools/mkmanual.py $(wildcard docs/im
 shots: all
 	$(PY) tools/shots.py
 
-# Five minutes of it, cut (videos/reverse.txt) from a whole game that tools/film.py plays by itself, once in
+# Six minutes of it, cut (videos/reverse.txt) from a whole game that tools/film.py plays by itself, once in
 # Greek and once in English: build/video/reverse_dangerous_{gr,en}.mp4, 1920x1080. Needs ffmpeg, a C
 # compiler, and the caprice32 snap for the CPC's letters. The cuts go with the game as it was then: after
 # changing it, find them again (build/video/film_en.events and film_gr.events).
@@ -160,7 +160,7 @@ video: $(B)/video/reverse_dangerous_gr.mp4 $(B)/video/reverse_dangerous_en.mp4
 
 $(B)/video/film_%.mkv: $(B)/rv.dsk $(B)/rv.bin tools/film.py tools/play.py $(C)/tools/route.py
 	mkdir -p $(B)/video
-	$(PY) tools/film.py $(B)/video/film_$* --lang $* --seeds 6,6,6,6,6,6,6,6
+	$(PY) tools/film.py $(B)/video/film_$* --lang $* --seeds 15,15,15,15,15,15,15,15
 
 $(B)/ay: ../../DangerousII/tools/ay.c | $(B)
 	$(CC) -O2 -o $@ $< -lm
